@@ -1,0 +1,147 @@
+/* The board (board.html) is a whole sheet of paper: each tool's board fills the screen (.bd-panel) and everything
+   else floats on it (.bd-float): back link, tool switch, the problem as a sticky note, a toolbar pill at the top
+   centre (a dock at the bottom on phones), cards and a hint strip. Notebook tokens come from theme.css. */
+
+html:has(body.bd-page), body.bd-page { height: 100%; overflow: hidden; }
+body.bd-page { margin: 0; padding: 0 !important; color: var(--text-primary); }
+
+/* ---- layers */
+.bd-panel { position: fixed; inset: 0; z-index: 1; }
+.bd-panel[hidden] { display: none; }
+.bd-canvas, .bd-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bd-canvas { display: block; touch-action: none; cursor: crosshair; background-color: var(--card-bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+.bd-canvas[data-tool=eraser] { cursor: cell; }
+.bd-stage { background: var(--card-bg) !important; border: 0 !important; border-radius: 0 !important; touch-action: none; }
+.bd-float { position: fixed; z-index: 10; }
+.bd-float[hidden] { display: none !important; }
+
+/* ---- buttons */
+.bd-page button { font: inherit; cursor: pointer; color: var(--text-primary); }
+.bd-back { left: 20px; top: 20px; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; box-sizing: border-box; padding: 0 1rem; font-weight: 600; text-decoration: none;
+  color: var(--primary-color); background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.bd-back:hover { transform: translate(2px, 2px); box-shadow: var(--ink-1); }
+.bd-page :is(button, a):focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+.bd-corner { right: 20px; top: 20px; display: flex; gap: .6rem; align-items: center; }
+.bd-round { width: 56px; height: 56px; display: inline-grid; place-items: center; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+/* the site's theme switch is styled by id (style.css) as a round icon for the top bar; here it is a square ink button */
+.bd-corner #toggle-dark { padding: 0; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); }
+.bd-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; font-size: .88rem; font-weight: 600; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--ink-2); }
+.bd-btn:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.bd-tabs { display: inline-flex; gap: 2px; padding: 6px; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.bd-tabs [role=tab] { border: 0; background: none; min-width: 44px; height: 44px; padding: 0 .75rem; border-radius: 9px; display: inline-flex; justify-content: center; gap: .4rem; align-items: center; font-weight: 600; font-size: .88rem; color: var(--text-primary); }
+.bd-tabs [role=tab]:hover { background: var(--hl-band); }
+.bd-tabs [role=tab] span { display: none; }
+.bd-tabs [aria-selected=true] { background: var(--hl) !important; color: var(--on-hl) !important; box-shadow: inset 0 0 0 2px var(--line); }
+.bd-tabs [aria-selected=true] span { display: inline; }
+
+/* ---- toolbar pill (draw tools, geometry tool groups) */
+.bd-toolbar { left: 50%; top: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 6px 8px;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); max-width: calc(100vw - 24px); }
+.bd-toolbar > button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; position: relative; font-size: 1.05rem;
+  background: none; border: 0; border-radius: 9px; }
+.bd-toolbar > button:hover { background: var(--hl-band); }
+.bd-toolbar > button[aria-pressed=true] { background: var(--hl); color: var(--on-hl); box-shadow: inset 0 0 0 2px var(--line); }
+.bd-toolbar > button .more { position: absolute; right: 4px; bottom: 4px; border-left: 5px solid transparent; border-bottom: 5px solid currentColor; opacity: .5; }
+.bd-sep { flex: none; width: 2px; height: 26px; align-self: center; margin: 0 4px; background: var(--line); opacity: .25; }
+.bd-toolbar > .bd-color { width: 44px; }
+.bd-color::before { content: ""; width: 18px; height: 18px; border-radius: 50%; display: block; border: 2px solid var(--card-bg); box-shadow: 0 0 0 2px var(--line); box-sizing: content-box; }
+.bd-color[data-color=k]::before { background: var(--text-primary); }
+.bd-color[data-color=r]::before { background: #d23a2c; }
+.bd-color[data-color=b]::before { background: var(--primary-color); }
+.bd-toolbar > .bd-color[aria-pressed=true] { background: none; box-shadow: none; }
+.bd-color[aria-pressed=true]::before { outline: 3px solid var(--hl); outline-offset: 4px; }
+
+/* a tool group's variants drop under its button */
+#geoDrop:not([hidden]) ~ .bd-hint { display: none; }   /* the open menu takes the hint's place */
+.bd-drop { z-index: 20; display: grid; gap: .1rem; min-width: 250px; padding: .4rem; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.bd-drop button { display: flex; align-items: center; gap: .65rem; padding: .45rem .6rem; border: 0; border-radius: 8px; background: none; text-align: left; font-size: .9rem; }
+.bd-drop button i { width: 22px; text-align: center; color: var(--primary-color); }
+.bd-drop button:hover { background: var(--hl-band); }
+.bd-drop button[aria-pressed=true] { background: var(--hl-band); font-weight: 600; }
+
+/* ---- notes (problem, task) and cards (function panel, objects) fold to their title */
+.bd-note, .bd-card { width: 310px; max-width: calc(100vw - 28px); font-size: .9rem; line-height: 1.55; }
+.bd-note { background: var(--note-1); color: var(--note-ink); border-radius: var(--r-note); box-shadow: 3px 4px 0 rgba(0, 0, 0, .2); padding: .55rem .9rem .7rem; }
+.bd-card { background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); padding: .7rem 1rem .9rem; }
+.bd-note > summary, .bd-card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .5rem; font: 700 1rem var(--heading-font); }
+.bd-card > summary { color: var(--primary-color); }
+.bd-note > summary::-webkit-details-marker, .bd-card > summary::-webkit-details-marker { display: none; }
+.bd-fold { margin-left: auto; font-size: .75rem; opacity: .6; }
+details:not([open]) > summary .bd-fold::before { content: "\f065"; }   /* expand icon when folded */
+details:not([open]).bd-note, details:not([open]).bd-card { width: auto; padding-bottom: .55rem; }
+.bd-problem { left: 20px; top: 84px; transform: rotate(-.6deg); }
+.bd-problem-body { margin-top: .3rem; max-height: min(46vh, 420px); overflow: auto; overflow-wrap: anywhere; }
+.bd-question { overflow-x: auto; }
+.bd-intro { margin-bottom: .3rem; opacity: .8; }
+.bd-image { display: block; max-width: 100%; height: auto; margin: .5rem 0; background: #fff; }
+.bd-options { list-style: none; padding: 0; margin: .4rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .8rem; }
+.bd-letter { font-weight: 700; }
+.bd-solution { margin: .5rem 0 .2rem; }
+.bd-solution > summary { cursor: pointer; font-weight: 600; }
+.bd-solution-body { margin-top: .4rem; padding-left: .7rem; border-left: 3px solid var(--note-ink); overflow-x: auto; }
+.bd-links { margin: .3rem 0 0; font-size: .85rem; }
+.bd-links a, .bd-problem-body a { color: var(--note-ink); font-weight: 600; }
+.bd-note-muted { opacity: .8; }
+
+.bd-task { left: 20px; bottom: 20px; background: var(--note-4); transform: rotate(.5deg); }
+.bd-task select { width: 100%; margin: .35rem 0 .2rem; font: inherit; padding: .3rem .5rem; border-radius: 8px; border: 1.5px solid var(--note-ink); background: color-mix(in srgb, #fff 70%, transparent); color: var(--note-ink); }
+.bd-task p { margin: .3rem 0 0; }
+.bd-msg:empty { display: none; }
+.bd-msg.is-ok { background: var(--ok-bg); color: var(--ok-fg); border-radius: 8px; padding: .35rem .6rem; font-weight: 600; }
+
+.bd-side { right: 20px; top: 90px; width: 330px; max-height: calc(100vh - 110px); overflow: auto; }
+.bd-side-body { display: grid; gap: .7rem; margin-top: .5rem; }
+.bd-objects { right: 20px; top: 90px; width: 280px; }
+.bd-objlist { list-style: none; margin: .35rem 0 0; padding: 0; max-height: min(50vh, 420px); overflow: auto; font-size: .85rem; }
+.bd-objlist li { display: flex; gap: .5rem; align-items: baseline; padding: .35rem .1rem; border-bottom: 1.5px dashed var(--border-color); }
+.bd-objlist li:last-child { border-bottom: 0; }
+.bd-objlist li span:first-child { font-weight: 600; white-space: nowrap; }
+.bd-objlist li span:nth-child(2) { color: var(--text-secondary); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-objlist li span:last-child { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bd-objlist .empty { color: var(--text-secondary); }
+
+/* hint strip at the bottom centre */
+.bd-hint { left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; padding: .5rem 1.1rem; max-width: min(560px, calc(100vw - 32px)); text-align: center;
+  background: var(--card-bg); color: var(--text-secondary); border: 2px dashed var(--text-secondary); border-radius: 999px; font-size: .88rem; line-height: 1.4; }
+.bd-hint:empty { display: none; }
+
+/* ---- function lab controls */
+.bd-field { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; }
+.bd-field[hidden], .bd-challenge[hidden], .bd-error[hidden] { display: none; }
+.bd-field select, .bd-field input { font: inherit; font-weight: 500; min-height: 44px; box-sizing: border-box; padding: .35rem .7rem; border-radius: 9px; border: 2px solid var(--line); background: var(--paper); color: var(--text-primary); min-width: 0; width: 100%; }
+.bd-error { color: var(--bad-fg); background: var(--bad-bg); border-radius: 8px; padding: .35rem .7rem; font-size: .85rem; margin: 0; }
+.bd-params { display: grid; gap: .25rem; }
+.bd-slider { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) 3.2rem; align-items: center; gap: .6rem; }
+.bd-slider-name { font: italic 700 1.05rem var(--heading-font); }
+.bd-slider input { width: 100%; accent-color: var(--primary-color); margin: 0; }
+.bd-slider output { font-variant-numeric: tabular-nums; text-align: right; font-size: .88rem; }
+.bd-info { font-size: .9rem; line-height: 1.7; padding: .6rem .8rem; border: 2px dashed var(--text-secondary); border-radius: 9px; }
+.bd-info:empty { display: none; }
+.bd-info p { margin: .15rem 0; }
+.bd-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.bd-challenge p { margin: 0 0 .5rem; font-size: .88rem; line-height: 1.5; }
+.bd-challenge .is-ok { color: var(--ok-fg); background: var(--ok-bg); border-radius: 8px; padding: .4rem .7rem; font-weight: 600; }
+
+/* ---- phones: tool switch shows icons, toolbars become a dock at the bottom, notes sit at the top */
+@media (max-width: 800px) {
+  .bd-back { left: 12px; top: 12px; width: 48px; height: 48px; padding: 0; justify-content: center; }
+  .bd-corner { right: 12px; top: 12px; }
+  .bd-round { width: 48px; height: 48px; }
+  .bd-tabs { padding: 3px; }
+  .bd-back span { display: none; }
+  .bd-tabs [aria-selected=true] span { display: none; }
+  .bd-toolbar { top: auto; bottom: 10px; left: 8px; right: 8px; transform: none; overflow-x: auto; justify-content: flex-start; }
+  .bd-drop { left: 8px !important; right: 8px; top: auto !important; bottom: 76px; min-width: 0; }
+  .bd-hint { bottom: 76px; font-size: .8rem; }
+  #panelGraph .bd-hint { bottom: 16px; }
+  .bd-problem { left: 14px; right: 14px; top: 74px; width: auto; transform: none; }
+  body:not(.has-problem) .bd-problem { display: none; }   /* no problem chosen: keep the small screen for the board */
+  .bd-problem-body { max-height: 34vh; }
+  /* bottom-up: dock, hint strip, then the task note (left) and the folded objects chip (right) */
+  .bd-task { left: 10px; right: 128px; bottom: 132px; transform: none; width: auto; max-width: none; font-size: .84rem; }
+  .bd-objects { top: auto; bottom: 132px; right: 8px; width: auto; max-width: 112px; }
+  .bd-objects[open] { left: 8px; max-width: none; }
+  .bd-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bd-side { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 48vh; }
+}

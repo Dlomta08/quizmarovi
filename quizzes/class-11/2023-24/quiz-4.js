@@ -10,6 +10,7 @@ quizData = [
             "$225$მ²"
         ],
         correct: 4,
+        solution: "ვთქვათ, ორი გვერდია $a$, მესამე $b$: $2a + b = 30$. $S = a(30 - 2a) = -2(a - 7{,}5)^2 + 112{,}5$.<br><br>მაქსიმუმი: $112{,}5$ მ² ($a = 7{,}5$, $b = 15$).<br><br><strong>პასუხი:</strong> ე) $112{,}5$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["max-min","rhombus-rect-sq"],
@@ -32,6 +33,7 @@ quizData = [
         ]
         ,
         correct: 3,
+        solution: "$\\displaystyle\\int_0^{0{,}5e}\\dfrac{dx}{e - x} = \\Big[-\\ln(e - x)\\Big]_0^{0{,}5e} = -\\ln\\dfrac{e}{2} + \\ln e = \\ln 2$.<br><br><strong>პასუხი:</strong> დ) $ln 2$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral"],
@@ -53,6 +55,7 @@ quizData = [
             "$\\frac{(\\tan x)^3}{3(\\cos x)^4}$"
         ],
         correct: 2,
+        solution: "$\\text{tg}^2 x = \\dfrac{1}{\\cos^2 x} - 1$, ამიტომ პირველადია $\\text{tg}\\,x - x$.<br><br>შემოწმება: $(\\text{tg}\\,x - x)' = \\dfrac{1}{\\cos^2 x} - 1 = \\text{tg}^2 x$.<br><br><strong>პასუხი:</strong> გ) $-x + \\tan x$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["antiderivative"],
@@ -74,6 +77,7 @@ quizData = [
             "$2x + 6 = 3y + z$"
         ],
         correct: 5,
+        solution: "$2(x - 1) - 3(y - 2) - (z - 2) = 0$, ანუ $2x - 3y - z + 6 = 0$.<br><br>ეს იგივეა, რაც $2x + 6 = 3y + z$.<br><br><strong>პასუხი:</strong> ვ) $2x + 6 = 3y + z$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["vectors"],
@@ -95,6 +99,7 @@ quizData = [
             "$9(x-2)^2 + 4(y+3)^2 = 36$"
         ],
         correct: 0,
+        solution: "ნახევარღერძებია $3$ და $2$: $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$, ანუ $4x^2 + 9y^2 = 36$.<br><br>$(-2; 3)$-ით გადატანისას $x \\to x + 2$, $y \\to y - 3$: $4(x + 2)^2 + 9(y - 3)^2 = 36$.<br><br><strong>პასუხი:</strong> ა) $4(x+2)^2 + 9(y-3)^2 = 36$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics","vectors"],
@@ -116,6 +121,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "$f'(x) = (x^3 + 3x^2)e^x$, $f''(x) = (x^3 + 6x^2 + 6x)e^x = x(x^2 + 6x + 6)e^x$.<br><br>$f''$-ს აქვს სამი განსხვავებული მარტივი ნული: $0$ და $-3 \\pm \\sqrt{3}$, და თითოეულში ნიშანს იცვლის — $3$ გადაღუნვის წერტილი.<br><br><strong>პასუხი:</strong> გ) $3$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["convexity"],
@@ -137,6 +143,7 @@ quizData = [
             "$3$"
         ],
         correct: 0,
+        solution: "არე მოქცეულია $x \\in [0; 1]$-ზე, სადაც $\\sqrt{x} \\geq x^2$.<br><br>$S = \\displaystyle\\int_0^1(\\sqrt{x} - x^2)\\,dx = \\dfrac{2}{3} - \\dfrac{1}{3} = \\dfrac{1}{3}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{1}{3}$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["nonlinear-systems","quadratic-ineq","linear-systems"],
@@ -158,6 +165,7 @@ quizData = [
             "$96$"
         ],
         correct: 5,
+        solution: "$[1; 2]$-ზე $\\sqrt{7}x^3 \\geq \\sqrt{5}x^2$, ამიტომ სხეული \"რგოლია\": $V = \\pi\\displaystyle\\int_1^2\\left(\\dfrac{7x^6}{\\pi} - \\dfrac{5x^4}{\\pi}\\right)dx = \\Big[x^7 - x^5\\Big]_1^2$.<br><br>$(128 - 32) - (1 - 1) = 96$.<br><br><strong>პასუხი:</strong> ვ) $96$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral","function-props","volume-surface"],
@@ -179,6 +187,7 @@ quizData = [
             "$12$"
         ],
         correct: 3,
+        solution: "$\\dfrac{b}{a} = 0{,}75$ და $c = 5$, $c^2 = a^2 + b^2$: $a^2 + \\dfrac{9}{16}a^2 = 25$, $a = 4$.<br><br>წვეროებს შორის მანძილი $2a = 8$.<br><br><strong>პასუხი:</strong> დ) $8$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["curve-sketching","conics"],
@@ -200,6 +209,7 @@ quizData = [
             "$y^2 - 2y + 12x - 13 = 0$"
         ],
         correct: 2,
+        solution: "პარაბოლის წერტილი თანაბრადაა დაშორებული ფოკუსიდან და დირექტრისიდან: $(x + 2)^2 + (y - 1)^2 = (x - 4)^2$.<br><br>გამარტივებით: $y^2 - 2y + 12x - 11 = 0$.<br><br><strong>პასუხი:</strong> გ) $y^2 - 2y + 12x - 11 = 0$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics","quadratic-func"],
@@ -221,6 +231,7 @@ quizData = [
             "$x \\in \\mathbb{R}$"
         ],
         correct: 5,
+        solution: "$f'(x) = 2 - \\cos x \\geq 1 > 0$ ყველა $x$-ისთვის, ამიტომ ფუნქცია ზრდადია მთელ $\\mathbb{R}$-ზე.<br><br><strong>პასუხი:</strong> ვ) $x \\in \\mathbb{R}$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["function-props"],
@@ -242,6 +253,7 @@ quizData = [
             "$x^2 + y^2 = 2x + 2y + 2$"
         ],
         correct: 0,
+        solution: "მართკუთხა სამკუთხედი კათეტებით $6$ და $8$, ჰიპოტენუზით $10$: $r = \\dfrac{6 + 8 - 10}{2} = 2$, ცენტრი $(2; 2)$.<br><br>$(x - 2)^2 + (y - 2)^2 = 4$ ⟺ $x^2 + y^2 = 4x + 4y - 4 = 4(x + y - 1)$.<br><br><strong>პასუხი:</strong> ა) $x^2 + y^2 = 4(x + y - 1)$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq","conics"],
@@ -263,6 +275,7 @@ quizData = [
             "$2{,}5\\pi$"
         ],
         correct: 3,
+        solution: "ნაწილობითი ინტეგრებით: $\\displaystyle\\int_0^\\pi x\\sin x\\,dx = \\Big[-x\\cos x\\Big]_0^\\pi + \\int_0^\\pi\\cos x\\,dx = \\pi + 0 = \\pi$.<br><br><strong>პასუხი:</strong> დ) $\\pi$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral"],
@@ -284,6 +297,7 @@ quizData = [
             "$1$"
         ],
         correct: 1,
+        solution: "წრფის მიმართველი ვექტორია $(4; 0; 3)$, სიგრძით $5$.<br><br>$OX$ ღერძთან კუთხის კოსინუსი: $\\dfrac{4}{5} = 0{,}8$.<br><br><strong>პასუხი:</strong> ბ) $0{,}8$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq"],
@@ -305,6 +319,7 @@ quizData = [
             "$x + 3y - 4z = 0$"
         ],
         correct: 3,
+        solution: "$\\vec{AB} = (-1; -1; 2)$, $\\vec{AC} = (0; -2; 1)$, ნორმალი $\\vec{AB} \\times \\vec{AC} = (3; 1; 2)$.<br><br>პარალელური სიბრტყე სათავეზე: $3x + y + 2z = 0$.<br><br><strong>პასუხი:</strong> დ) $3x + y + 2z = 0$.",
         tags: ["Inequalities", "Exponential"],
         area: "solid",
         topics: ["parallel-space"],
@@ -326,6 +341,7 @@ quizData = [
             "$(0;0,5)$"
         ],
         correct: 4,
+        solution: "$x \\to \\pm\\infty$-ზე $\\dfrac{1}{x} \\to 0$, ამიტომ დახრილი ასიმპტოტია $y = 2x + 2$.<br><br>ის $OY$-ს კვეთს $(0; 2)$-ში.<br><br><strong>პასუხი:</strong> ე) $(0;2)$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["curve-sketching","linear-func","cross-sections"],
@@ -347,6 +363,7 @@ quizData = [
             "$2{,}25$მ²"
         ],
         correct: 5,
+        solution: "ტრაპეცია ტოლფერდაა, ფუძეები $2R$ და $2R\\cos\\varphi$, სიმაღლე $R\\sin\\varphi$: $S = R^2(1 + \\cos\\varphi)\\sin\\varphi$.<br><br>წარმოებულის ნულიდან $\\cos\\varphi = \\dfrac{1}{2}$ — ტრაპეცია წესიერი ექვსკუთხედის ნახევარია: $S = \\dfrac{3\\sqrt{3}}{4}R^2$.<br><br>$R^2 = \\sqrt{3}$: $S = \\dfrac{9}{4} = 2{,}25$ მ².<br><br><strong>პასუხი:</strong> ვ) $2{,}25$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["trapezoid","inscribed-circum","nth-roots"],
@@ -368,6 +385,7 @@ quizData = [
             "$\\frac{40\\sqrt{2}}{11}$"
         ],
         correct: 3,
+        solution: "ტოლობების გამოკლებით $x^2 = y^2$. ჩასმით: $x^2\\left(\\dfrac{1}{25} + \\dfrac{1}{16}\\right) = 1$, $x^2 = \\dfrac{400}{41}$.<br><br>ოთხივე წერტილი სათავიდან $\\sqrt{2x^2} = \\sqrt{\\dfrac{800}{41}}$-ზეა — ეს შემოხაზული წრეწირის რადიუსია.<br><br>დიამეტრი: $2\\sqrt{\\dfrac{800}{41}} = \\dfrac{40\\sqrt{2}}{\\sqrt{41}} = \\dfrac{40\\sqrt{82}}{41}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{40\\sqrt{82}}{41}$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics"],
@@ -389,6 +407,7 @@ quizData = [
             "$5$"
         ],
         correct: 2,
+        solution: "პირველი ელიფსის ცენტრია $(1; 1)$, ნახევარღერძები $2$ ($x$-ის გასწვრივ) და $3$; მეორისა — $(4; 2)$, ნახევარღერძები $3$ და $2$.<br><br>პირველის უკიდურესი მარჯვენა წერტილი $(3; 1)$ მეორის შიგნითაა ($4 + 9 = 13 < 36$), ხოლო მისი სხვა წერტილები, მაგ. $(1; 4)$ და $(-1; 1)$, მეორის გარეთ. პირველი ელიფსის ერთი რკალი შედის მეორეში და გამოდის მისგან — ორი გადაკვეთის წერტილი.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["linear-systems"],
@@ -410,6 +429,7 @@ quizData = [
             "$\\sqrt{8}$"
         ],
         correct: 5,
+        solution: "$XOY$ სიბრტყეზე $z = 0$: $x - y = 0$ და $2x + 3y = 10$, საიდანაც $x = y = 2$.<br><br>წერტილი $(2; 2; 0)$, სათავემდე მანძილი $\\sqrt{8}$.<br><br><strong>პასუხი:</strong> ვ) $\\sqrt{8}$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq"],
@@ -431,6 +451,7 @@ quizData = [
             "$6$"
         ],
         correct: 1,
+        solution: "$\\pi r^2h = 2\\pi$ ⇒ $h = \\dfrac{2}{r^2}$. $S = 2\\pi r^2 + 2\\pi rh = 2\\pi r^2 + \\dfrac{4\\pi}{r}$.<br><br>$S' = 4\\pi r - \\dfrac{4\\pi}{r^2} = 0$ ⇒ $r = 1$, $h = 2$.<br><br><strong>პასუხი:</strong> ბ) $2$.",
         tags: ["Inequalities", "Exponential"],
         area: "solid",
         topics: ["cylinder","volume-surface"],
@@ -452,6 +473,7 @@ quizData = [
             "$6$"
         ],
         correct: 3,
+        solution: "$t = x - 1 \\in (0; 1)$: $f = \\dfrac{1}{t} + \\dfrac{1}{1 - t} = \\dfrac{1}{t(1 - t)}$.<br><br>$t(1 - t) \\leq \\dfrac{1}{4}$, ამიტომ $f \\geq 4$, ტოლობა $t = \\dfrac{1}{2}$-ზე.<br><br><strong>პასუხი:</strong> დ) $4$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["max-min"],
@@ -473,6 +495,7 @@ quizData = [
             "$\\frac{3}{2e^2}$"
         ],
         correct: 4,
+        solution: "ალბათობა $\\{xy \\leq 1\\}$ არის ფართობის შეფარდება $e^2$-თან. $x \\leq \\dfrac{1}{e}$-ზე მთელი სვეტი შედის: ფართობი $\\dfrac{1}{e} \\cdot e = 1$. $x \\in \\left[\\dfrac{1}{e}; e\\right]$-ზე: $\\displaystyle\\int_{1/e}^{e}\\dfrac{dx}{x} = 2$.<br><br>$P = \\dfrac{1 + 2}{e^2} = \\dfrac{3}{e^2}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{3}{e^2}$.",
         tags: ["Inequalities", "Exponential"],
         area: "prob-stats",
         topics: ["probability","linear-ineq"],
@@ -494,6 +517,7 @@ quizData = [
             "$225$მ²"
         ],
         correct: 0,
+        solution: "სიმაღლე არ აღემატება ჰიპოტენუზის მედიანას: $h \\leq \\dfrac{c}{2}$. $c + h = 30$, ამიტომ $c \\geq 20$.<br><br>$S = \\dfrac{ch}{2} = \\dfrac{c(30 - c)}{2}$ კლებადია $c > 15$-ზე, მაქსიმუმი $c = 20$, $h = 10$-ზე: $S = 100$ მ² (ტოლფერდა მართკუთხა სამკუთხედი).<br><br><strong>პასუხი:</strong> ა) $100$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["right-triangle","max-min"],
@@ -515,6 +539,7 @@ quizData = [
             "$5$"
         ],
         correct: 1,
+        solution: "$f'(x) = x^4 - 13x^2 + 36 = (x^2 - 4)(x^2 - 9)$. ექსტრემუმები: $x = -3$ (მაქს.), $-2$ (მინ.), $2$ (მაქს.), $3$ (მინ.).<br><br>$f(-3) \\approx -38{,}6$, $f(-2) \\approx -42{,}7$ — ორივე უარყოფითია; $f(2) \\approx 44{,}7$, $f(3) = 40{,}6$ — ორივე დადებითი.<br><br>ამიტომ $f$ ნულს მხოლოდ ერთხელ, $(-2; 2)$ შუალედში ღებულობს.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["higher-degree"],

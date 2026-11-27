@@ -10,6 +10,7 @@ quizData = [
             "$X_n$ მიმდევრობას არ აქვს ზღვარი"
         ],
         correct: 5,
+        solution: "კენტი ნომრის წევრები მიისწრაფვის $1$-საკენ, ლუწისა — $-2$-საკენ.<br><br>ორ ქვემიმდევრობას სხვადასხვა ზღვარი აქვს, ამიტომ $X_n$-ს ზღვარი არ აქვს.<br><br><strong>პასუხი:</strong> ვ) $X_n$ მიმდევრობას არ აქვს ზღვარი.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","seq-limit","linear-systems"],
@@ -31,6 +32,7 @@ quizData = [
             "$c; b; a$"
         ],
         correct: 5,
+        solution: "$a = e^{-2} > 0$. $b = \\log_{0{,}1} e = -\\dfrac{1}{\\ln 10} \\approx -0{,}43$. $c = e - 4 \\approx -1{,}28$.<br><br>რიგი: $c, b, a$.<br><br><strong>პასუხი:</strong> ვ) $c; b; a$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["seq-limit","numeric-ineq","volume-surface"],
@@ -52,6 +54,7 @@ quizData = [
             "$\\lim\\limits_{n\\to\\infty}Y_n=-10$"
         ],
         correct: 2,
+        solution: "$Y_n \\cdot X_n = 2X_n^2 = 2|X_n|^2 \\to 2 \\cdot 25 = 50$.<br><br>დანარჩენი ზღვრები $X_n$-ის ნიშანზეა დამოკიდებული და შეიძლება არც არსებობდეს.<br><br><strong>პასუხი:</strong> გ) $\\lim\\limits_{n\\to\\infty}(Y_n\\cdot X_n)=50$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["seq-limit","volume-surface"],
@@ -73,6 +76,7 @@ quizData = [
             "$\\frac{1}{2}$"
         ],
         correct: 1,
+        solution: "ნორმალის ვექტორები: $(5; 3)$ და $(\\sqrt{17}; -\\sqrt{17}) \\parallel (1; -1)$.<br><br>$\\cos\\varphi = \\dfrac{|5 - 3|}{\\sqrt{34} \\cdot \\sqrt{2}} = \\dfrac{2}{2\\sqrt{17}} = \\dfrac{\\sqrt{17}}{17}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{\\sqrt{17}}{17}$.",
         tags: ["Geometry", "Surface Area"],
         area: "geometry",
         topics: ["line-circle-eq","volume-surface"],
@@ -94,6 +98,7 @@ quizData = [
             "$14$"
         ],
         correct: 4,
+        solution: "წრფე: $3x + y = 0$. $(-1; y)$-დან მანძილი: $\\dfrac{|y - 3|}{\\sqrt{10}} = \\sqrt{10}$, ანუ $|y - 3| = 10$.<br><br>$y = 13$ ან $y = -7$, მანძილი წერტილებს შორის $20$.<br><br><strong>პასუხი:</strong> ე) $20$.",
         tags: ["Geometry", "Surface Area"],
         area: "geometry",
         topics: ["line-circle-eq","volume-surface"],
@@ -115,6 +120,7 @@ quizData = [
             "$e^{-3}$"
         ],
         correct: 1,
+        solution: "$\\left(1 + \\dfrac{3}{n}\\right)^{2n + 1} = \\left(\\left(1 + \\dfrac{3}{n}\\right)^n\\right)^2 \\cdot \\left(1 + \\dfrac{3}{n}\\right) \\to (e^3)^2 \\cdot 1 = e^6$.<br><br><strong>პასუხი:</strong> ბ) $e^{6}$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["seq-limit","volume-surface"],
@@ -136,6 +142,7 @@ quizData = [
             "$3$"
         ],
         correct: 2,
+        solution: "გავყოთ მრიცხველი და მნიშვნელი $n^3$-ზე: $\\dfrac{3 + \\frac{8}{n} - \\frac{6}{n^3}}{-1 + \\frac{2}{n} + \\frac{1}{n^2}} \\to \\dfrac{3}{-1} = -3$.<br><br><strong>პასუხი:</strong> გ) $-3$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["seq-limit","volume-surface"],
@@ -157,6 +164,7 @@ quizData = [
             "$3$"
         ],
         correct: 0,
+        solution: "$f(x) = e^{2x\\ln(x^2 + 1)}$, $f'(x) = f(x)\\left(2\\ln(x^2 + 1) + \\dfrac{4x^2}{x^2 + 1}\\right)$.<br><br>$f'(0) = 1 \\cdot (0 + 0) = 0$.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["derivative","volume-surface"],
@@ -178,6 +186,7 @@ quizData = [
             "$4$"
         ],
         correct: 5,
+        solution: "უწყვეტობა საჭიროა $x = \\pm 0{,}5$ წერტილებში: $a = \\dfrac{1}{0{,}5^2} = 4$.<br><br><strong>პასუხი:</strong> ვ) $4$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["continuity","nonlinear-systems","volume-surface"],
@@ -199,6 +208,7 @@ quizData = [
             "$\\sqrt{5}:5:9$"
         ],
         correct: 2,
+        solution: "ცილინდრის რადიუსი $r$, სიმაღლე $2r$. სფერო გადის ფუძის წრეწირებზე: $R^2 = r^2 + r^2$, $R = r\\sqrt{2}$.<br><br>კონუსის მსახველი $\\sqrt{r^2 + 4r^2} = r\\sqrt{5}$, გვერდითი ზედაპირი $\\sqrt{5}\\pi r^2$; ცილინდრისა $2\\pi r \\cdot 2r = 4\\pi r^2$; სფეროსი $4\\pi R^2 = 8\\pi r^2$.<br><br>შეფარდება $\\sqrt{5} : 4 : 8$.<br><br><strong>პასუხი:</strong> გ) $\\sqrt{5}:4:8$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["cylinder","cone","sphere"],
@@ -220,6 +230,7 @@ quizData = [
             "$5$"
         ],
         correct: 0,
+        solution: "$\\dfrac{\\ln\\frac{1}{x}}{e^x \\cdot \\frac{1}{x}} = -\\dfrac{x\\ln x}{e^x}$.<br><br>$e^x$ ნებისმიერ ხარისხოვანზე (და მით უმეტეს $x\\ln x$-ზე) სწრაფად იზრდება, ამიტომ ზღვარი $0$-ია.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["func-limit","volume-surface","logarithms"],
@@ -241,6 +252,7 @@ quizData = [
             "უამრავი"
         ],
         correct: 1,
+        solution: "$f'(x) = \\dfrac{1}{1 + x^2} - \\dfrac{1}{\\sqrt{1 - x^2}}$, $x \\in (-1; 1)$.<br><br>$f'(x) = 0$ ⟺ $\\sqrt{1 - x^2} = 1 + x^2$ ⟺ $1 - x^2 = 1 + 2x^2 + x^4$ ⟺ $x^2(x^2 + 3) = 0$ ⟺ $x = 0$.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Geometry", "Surface Area"],
         area: "algebra",
         topics: ["inverse-trig","derivative","volume-surface"],
@@ -262,6 +274,7 @@ quizData = [
             "$0$"
         ],
         correct: 1,
+        solution: "ეს არის $(f + 2g)$ ფუნქციის წარმოებული $x$ წერტილში: $f'(x) + 2g'(x) = 2x + 2 + 6 - 2x = 8$.<br><br><strong>პასუხი:</strong> ბ) $8$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["derivative","volume-surface"],
@@ -283,6 +296,7 @@ quizData = [
             "$22{,}5\\pi$"
         ],
         correct: 0,
+        solution: "მსახველი: $\\sqrt{4^2 + (4 - 1)^2} = 5$.<br><br>$S = \\pi(R + r)l = \\pi \\cdot 5 \\cdot 5 = 25\\pi$.<br><br><strong>პასუხი:</strong> ა) $25\\pi$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone"],
@@ -304,6 +318,7 @@ quizData = [
             "$5$"
         ],
         correct: 2,
+        solution: "$x \\to 0$-ზე $\\sin^2 x \\sim x^2$, ხოლო $e^x - x - 1 \\sim \\dfrac{x^2}{2}$ (ან ლოპიტალის წესი ორჯერ).<br><br>ზღვარი: $\\dfrac{x^2}{x^2/2} = 2$.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Geometry", "Surface Area"],
         area: "calculus",
         topics: ["func-limit","volume-surface"],
@@ -325,6 +340,7 @@ quizData = [
             "$3$"
         ],
         correct: 2,
+        solution: "წვეროები: $(1; 3)$, $(0; 2)$, $(2; 1)$ (წრფეების წყვილ-წყვილად გადაკვეთა).<br><br>$(0; 2)$-დან ვექტორები $(1; 1)$ და $(2; -1)$: $S = \\dfrac{1}{2}|1 \\cdot (-1) - 1 \\cdot 2| = 1{,}5$.<br><br><strong>პასუხი:</strong> გ) $1{,}5$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","function-props","linear-func"],
@@ -346,6 +362,7 @@ quizData = [
             "$\\frac{3}{\\sqrt{2}}$"
         ],
         correct: 4,
+        solution: "წრფე პარაბოლას არ კვეთს ($x^2 - x + 3 > 0$). უახლოეს წერტილში მხები წრფის პარალელურია: $2x = 1$, წერტილი $\\left(\\dfrac{1}{2}; \\dfrac{1}{4}\\right)$.<br><br>მანძილი $x - y - 3 = 0$ წრფემდე: $\\dfrac{\\left|\\frac{1}{2} - \\frac{1}{4} - 3\\right|}{\\sqrt{2}} = \\dfrac{11}{4\\sqrt{2}}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{11}{4\\sqrt{2}}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","linear-func","quadratic-func"],
@@ -367,6 +384,7 @@ quizData = [
             "არცერთი წინა პასუხი არაა სწორი"
         ],
         correct: 1,
+        solution: "$u = \\sqrt{1 - x^2} \\in (0; 1]$ ($-1 < x < 1$). $f'(x) = 2\\sin u\\cos u \\cdot u' = \\sin 2u \\cdot \\dfrac{-x}{\\sqrt{1 - x^2}}$.<br><br>$2u \\in (0; 2]$, $2 < \\pi$, ამიტომ $\\sin 2u > 0$. $f'(x) = 0$ მხოლოდ $x = 0$-ზე.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Geometry", "Surface Area"],
         area: "algebra",
         topics: ["trig-eq","derivative","volume-surface"],
@@ -388,6 +406,7 @@ quizData = [
             "$(-1; 0)$"
         ],
         correct: 1,
+        solution: "$y' = 2^x\\ln 2$, $y'(1) = 2\\ln 2$. მხები: $y = 2 + 2\\ln 2(x - 1)$.<br><br>$y = 0$: $x = 1 - \\dfrac{1}{\\ln 2} = 1 - \\log_2 e = \\log_2\\dfrac{2}{e}$.<br><br><strong>პასუხი:</strong> ბ) $(\\log_2(2e^{-1}); 0)$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","chords-tangents","cross-sections"],
@@ -409,6 +428,7 @@ quizData = [
             "$49:100$"
         ],
         correct: 0,
+        solution: "ღერძული კვეთა ტოლფერდა სამკუთხედია გვერდებით $15, 15, 24$, ფართობი $\\dfrac{24 \\cdot 9}{2} = 108$, ნახევარპერიმეტრი $27$. ბირთვის რადიუსი მასში ჩახაზული წრის რადიუსია: $\\rho = \\dfrac{108}{27} = 4$.<br><br>$V_{ბ} = \\dfrac{4}{3}\\pi \\cdot 64$, $V_{კ} = \\dfrac{1}{3}\\pi \\cdot 144 \\cdot 9$. შეფარდება: $\\dfrac{256}{1296} = \\dfrac{16}{81}$.<br><br><strong>პასუხი:</strong> ა) $16:81$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","sphere"],
@@ -430,6 +450,7 @@ quizData = [
             "$16$"
         ],
         correct: 3,
+        solution: "$t$ წერტილში მხები: $y = 3t^2(x - t) + t^3 = 3t^2x - 2t^3$.<br><br>$(0; -16)$: $-2t^3 = -16$, $t = 2$. შეხების წერტილი $(2; 8)$, ჯამი $10$.<br><br><strong>პასუხი:</strong> დ) $10$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","chords-tangents"],
@@ -451,6 +472,7 @@ quizData = [
             "$4\\sqrt{2}$"
         ],
         correct: 0,
+        solution: "$f(x) = \\dfrac{\\sin^2 x}{\\cos^3 x}$, $f'(x) = \\dfrac{2\\sin x\\cos^2 x + 3\\sin^3 x}{\\cos^4 x}$.<br><br>$x = \\dfrac{\\pi}{4}$: მრიცხველი $\\dfrac{\\sqrt{2}}{2} + \\dfrac{3\\sqrt{2}}{4} = \\dfrac{5\\sqrt{2}}{4}$, მნიშვნელი $\\dfrac{1}{4}$. $f' = 5\\sqrt{2}$.<br><br><strong>პასუხი:</strong> ა) $5\\sqrt{2}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface"],
@@ -472,6 +494,7 @@ quizData = [
             "$1{,}5$"
         ],
         correct: 1,
+        solution: "წრფეები $A$-ზე გადის: $b_i = a - 3k_i$. $|b_1 - b_2| = 3|k_1 - k_2| = 9$, ანუ $|k_1 - k_2| = 3$; მართობულობიდან $k_1k_2 = -1$.<br><br>$(k_1 + k_2)^2 = (k_1 - k_2)^2 + 4k_1k_2 = 9 - 4 = 5$.<br><br><strong>პასუხი:</strong> ბ) $\\sqrt{5}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface"],
@@ -493,6 +516,7 @@ quizData = [
             "$\\sqrt{5}-2$"
         ],
         correct: 0,
+        solution: "$R^2 = r^2 + \\dfrac{h^2}{4}$. პირობა: $4\\pi R^2 = 2(2\\pi r^2 + 2\\pi rh)$, ანუ $R^2 = r^2 + rh$.<br><br>$\\dfrac{h^2}{4} = rh$, $h = 4r$. $d : h = 2r : 4r = 1 : 2$.<br><br><strong>პასუხი:</strong> ა) $1:2$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cylinder","sphere"],
@@ -514,6 +538,7 @@ quizData = [
             "$\\frac{\\sqrt{77}}{2}$"
         ],
         correct: 2,
+        solution: "$x^2 + 2x + 3 = kx + k$ ⇒ $x^2 + (2 - k)x + 3 - k = 0$, $D = k^2 - 8 = 0$. მეორე პარაბოლისთვის: $x^2 + (2 + k)x + 3 + k = 0$, $D = k^2 - 8$ — იგივე პირობა. $k = \\pm 2\\sqrt{2}$.<br><br>$k = 2\\sqrt{2}$: შეხების წერტილები $x_1 = \\sqrt{2} - 1$, $y_1 = 4$ და $x_2 = -\\sqrt{2} - 1$, $y_2 = -4$.<br><br>მანძილი: $\\sqrt{(2\\sqrt{2})^2 + 8^2} = \\sqrt{72} = 6\\sqrt{2}$ ($k = -2\\sqrt{2}$ სიმეტრიულად იგივეს იძლევა).<br><br><strong>პასუხი:</strong> გ) $6\\sqrt{2}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","quadratic-func"],

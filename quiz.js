@@ -860,6 +860,18 @@ function renderQuiz(){
       TagUI.ready.then(() => TagUI.renderChips(chips, q, { newTab: true })).catch(() => hint.remove());
     }
 
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the quiz stays as it is (math problems with an id only)
+    const boardId = problemIdFor(q, i);
+    if (boardId) {
+      const boardLink = document.createElement("a");
+      boardLink.className = "tag-hint-btn board-btn";
+      boardLink.href = `board.html?p=${encodeURIComponent(boardId)}`;
+      boardLink.target = "_blank";
+      boardLink.rel = "noopener";
+      boardLink.innerHTML = '<i class="fas fa-pencil" aria-hidden="true"></i><span>დაფაზე</span>';
+      foot.appendChild(boardLink);
+    }
+
     function gradeAndLock(selectedIdx, clickEvent) {
       fieldset.querySelectorAll("label.option-chip").forEach(l => {
         l.classList.remove("selected","pop");

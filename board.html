@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>დაფა · კომაროვის ქვიზები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- both fonts in one early request (they used to come through @import in style.css / theme.css) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css?v=37">
+    <link rel="stylesheet" href="board.css?v=8">
+    <link rel="icon" type="image/png" href="paper.png">
+    <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' },
+      options: { menuOptions: { settings: { inTabOrder: false } } }
+    };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
+    <script src="darkmode.js?v=8"></script>
+    <script src="practice.js?v=7" defer></script>
+    <script src="board.js?v=6" defer></script>
+</head>
+<!-- The board is the whole page ("a sheet of paper"): each tool's board fills the screen and everything else floats
+     on it. No site top bar or tab bar here; a floating back link and the theme switch take their place. -->
+<body class="bd-page">
+    <a class="bd-float bd-back" href="train.html"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>ვარჯიში</span></a>
+
+    <div class="bd-float bd-corner">
+        <div class="bd-tabs" role="tablist" aria-label="ინსტრუმენტები">
+            <button type="button" role="tab" id="tabDraw" aria-controls="panelDraw" data-tool="draw" title="ხატვა"><i class="fas fa-pen" aria-hidden="true"></i><span>ხატვა</span></button>
+            <button type="button" role="tab" id="tabGraph" aria-controls="panelGraph" data-tool="graph" title="გრაფიკი"><i class="fas fa-chart-line" aria-hidden="true"></i><span>გრაფიკი</span></button>
+            <button type="button" role="tab" id="tabGeo" aria-controls="panelGeo" data-tool="geometry" title="გეომეტრია"><i class="fas fa-draw-polygon" aria-hidden="true"></i><span>გეომეტრია</span></button>
+        </div>
+        <button type="button" id="toggle-dark" class="bd-round" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <!-- the chosen problem (?p=<grade>-<year>-<quiz>-<n>) as a sticky note that folds; filled by board.js -->
+    <details class="bd-float bd-note bd-problem" id="bdProblem" open>
+        <summary><span id="bdProblemTitle">ამოცანა</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
+        <div class="bd-problem-body" id="bdProblemBody"></div>
+    </details>
+
+    <!-- drawing -->
+    <section class="bd-panel" id="panelDraw" role="tabpanel" aria-labelledby="tabDraw">
+        <canvas id="drawCanvas" class="bd-canvas" aria-label="სახატავი დაფა"></canvas>
+        <div class="bd-float bd-toolbar bd-bar" role="toolbar" aria-label="ხატვის ხელსაწყოები">
+            <button type="button" data-draw="pen" aria-pressed="true" title="კალამი"><i class="fas fa-pen" aria-hidden="true"></i></button>
+            <button type="button" data-draw="eraser" aria-pressed="false" title="საშლელი: შეეხე ხაზს"><i class="fas fa-eraser" aria-hidden="true"></i></button>
+            <span class="bd-sep"></span>
+            <button type="button" class="bd-color" data-color="k" aria-pressed="true" aria-label="შავი" title="შავი"></button>
+            <button type="button" class="bd-color" data-color="r" aria-pressed="false" aria-label="წითელი" title="წითელი"></button>
+            <button type="button" class="bd-color" data-color="b" aria-pressed="false" aria-label="ლურჯი" title="ლურჯი"></button>
+            <button type="button" data-size="thick" aria-pressed="false" title="სქელი ხაზი"><i class="fas fa-grip-lines" aria-hidden="true"></i></button>
+            <span class="bd-sep"></span>
+            <button type="button" id="drawUndo" title="ბოლო ნაბიჯის გაუქმება"><i class="fas fa-rotate-left" aria-hidden="true"></i></button>
+            <button type="button" id="drawClear" title="ყველაფრის წაშლა"><i class="fas fa-trash" aria-hidden="true"></i></button>
+        </div>
+        <p class="bd-float bd-hint">ნახატი ინახება ამ მოწყობილობაზე, ამ ამოცანისთვის.</p>
+    </section>
+
+    <!-- function lab -->
+    <section class="bd-panel" id="panelGraph" role="tabpanel" aria-labelledby="tabGraph" hidden>
+        <div id="jxgbox" class="jxgbox bd-stage" role="img" aria-label="ფუნქციის გრაფიკი"></div>
+        <p class="bd-float bd-hint" id="gLoading">იტვირთება...</p>
+        <details class="bd-float bd-card bd-side" id="gPanel" open>
+            <summary><span>ფუნქცია</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
+            <div class="bd-side-body">
+                <label class="bd-field">რეჟიმი
+                    <select id="gMode">
+                        <option value="quad">კვადრატული: y = ax² + bx + c</option>
+                        <option value="line">წრფივი: y = kx + b</option>
+                        <option value="transform">გარდაქმნა: y = k·f(x − a) + b</option>
+                        <option value="custom">ჩემი ფორმულა</option>
+                        <option value="challenge">გამოწვევა: პარაბოლა სამ წერტილზე</option>
+                    </select>
+                </label>
+                <label class="bd-field" id="gBaseRow" hidden>f(x) =
+                    <select id="gBase">
+                        <option value="sq">x²</option>
+                        <option value="cube">x³</option>
+                        <option value="abs">|x|</option>
+                        <option value="sqrt">√x</option>
+                        <option value="inv">1/x</option>
+                        <option value="sin">sin x</option>
+                    </select>
+                </label>
+                <label class="bd-field" id="gExprRow" hidden>y =
+                    <input type="text" id="gExpr" value="sin(x)" autocomplete="off" spellcheck="false" placeholder="მაგ.: x^2 - 3x + 1">
+                </label>
+                <p class="bd-error" id="gError" role="alert" hidden></p>
+                <div id="gParams" class="bd-params"></div>
+                <div id="gInfo" class="bd-info" aria-live="polite"></div>
+                <div id="gChallenge" class="bd-challenge" hidden>
+                    <p id="gMsg" aria-live="polite"></p>
+                    <div class="bd-row">
+                        <button type="button" class="bd-btn" id="gNew"><i class="fas fa-shuffle" aria-hidden="true"></i> ახალი გამოწვევა</button>
+                        <button type="button" class="bd-btn" id="gShow"><i class="fas fa-eye" aria-hidden="true"></i> პასუხი</button>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <!-- geometry builder: tools, objects and construction tasks, filled by board.js -->
+    <section class="bd-panel" id="panelGeo" role="tabpanel" aria-labelledby="tabGeo" hidden>
+        <div id="geoBox" class="jxgbox bd-stage" role="img" aria-label="გეომეტრიის ნახაზი"></div>
+        <div class="bd-float bd-toolbar" id="geoTools" role="toolbar" aria-label="გეომეტრიის ხელსაწყოები"></div>
+        <div class="bd-float bd-drop" id="geoDrop" role="menu" hidden></div>
+        <details class="bd-float bd-card bd-objects" id="geoObjects">
+            <summary><span>ობიექტები</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
+            <ul id="geoList" class="bd-objlist"></ul>
+        </details>
+        <details class="bd-float bd-note bd-task" id="geoTaskNote" open>
+            <summary><span>დავალება</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
+            <select id="geoTask" aria-label="დავალება"></select>
+            <p id="geoText"></p>
+            <p id="geoMsg" class="bd-msg" aria-live="polite"></p>
+        </details>
+        <p class="bd-float bd-hint" id="geoHint" aria-live="polite"></p>
+        <p class="bd-float bd-hint" id="geoLoading">იტვირთება...</p>
+    </section>
+
+    <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

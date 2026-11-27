@@ -100,6 +100,10 @@ console.log(`supabase/answer-key.sql: ${keys.count} problems (re-run it in the S
 const theory = require("./build-theory-index").build();
 console.log(`data/theory.json: ${theory.count} theory pages (${theory.reviewed} reviewed)`);
 
+// The formula sheet (data/formulas.json), taken from the theory pages' formula and theorem boxes.
+const formulas = require("./build-formulas-index").build();
+console.log(`data/formulas.json: ${formulas.count} boxes from ${formulas.topics} theory pages`);
+
 // And the sitemap, which lists every quiz page (and reviewed theory pages).
 const sitemap = require("./build-sitemap").build(index);
 console.log(`sitemap.xml: ${sitemap.count} URLs`);

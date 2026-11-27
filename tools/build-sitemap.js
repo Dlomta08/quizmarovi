@@ -24,6 +24,8 @@ const MAIN_PAGES = [
   ["/", "1.00", ["math"]],
   ["/classes", "0.80", ["math", "physics"]],
   ["/problems", "0.80", ["math"]],
+  ["/train", "0.70", ["math"]],
+  ["/formulas", "0.70", ["math"]],
   ["/random-quiz-generator", "0.64", ["math", "physics"]],
 ];
 

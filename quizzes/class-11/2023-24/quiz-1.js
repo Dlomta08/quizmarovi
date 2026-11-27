@@ -10,6 +10,7 @@ quizData = [
             "$y= 2x^3 + 1$"
         ],
         correct: 3,
+        solution: "$y^3 = 0{,}5x - 1$, ამიტომ $x = 2y^3 + 2$.<br><br>ცვლადების გადარქმევით შექცეული ფუნქციაა $y = 2x^3 + 2$.<br><br><strong>პასუხი:</strong> დ) $y= 2x^3 + 2$.",
         tags: ["Functions", "Inverse Functions"],
         area: "algebra",
         topics: ["nth-roots","function-basics"],
@@ -31,6 +32,7 @@ quizData = [
             "$6$"
         ],
         correct: 3,
+        solution: "$\\sqrt{2} - 1 \\approx 0{,}41$, ამიტომ $1 < 2^{\\sqrt{2} - 1} < 2$. $3^{1{,}5} = 3\\sqrt{3} \\approx 5{,}2$.<br><br>სეგმენტში მოხვდება $2, 3, 4, 5$, ანუ $4$ მთელი რიცხვი.<br><br><strong>პასუხი:</strong> დ) $4$.",
         tags: ["Algebra", "Intervals"],
         area: "geometry",
         topics: ["circle-segments"],
@@ -52,6 +54,7 @@ quizData = [
             "$(0;6)$"
         ],
         correct: 5,
+        solution: "ორდინატთა ღერძზე $x = 0$: $9 = a^2$, ხოლო $a > 0$, ამიტომ $a = 3$.<br><br>$y = 2 \\cdot 3^{x + 1}$ ფუნქციისთვის $x = 0$-ზე $y = 6$.<br><br><strong>პასუხი:</strong> ვ) $(0;6)$.",
         tags: ["Exponential Functions", "Coordinate Geometry"],
         area: "algebra",
         topics: [],
@@ -73,6 +76,7 @@ quizData = [
             "$0{,}6$"
         ],
         correct: 1,
+        solution: "ღერძული კვეთა მართკუთხედია გვერდებით $2r$ და $4r$. დიაგონალი გრძელ გვერდთან ქმნის $\\theta$ კუთხეს, სადაც $\\text{tg}\\,\\theta = \\dfrac{2r}{4r} = \\dfrac{1}{2}$. დიაგონალებს შორის კუთხე $2\\theta$-ია.<br><br>$\\sin 2\\theta = \\dfrac{2\\,\\text{tg}\\,\\theta}{1 + \\text{tg}^2\\theta} = \\dfrac{1}{1{,}25} = 0{,}8$.<br><br><strong>პასუხი:</strong> ბ) $0{,}8$.",
         tags: ["Geometry", "Cylinder"],
         area: "solid",
         topics: ["cylinder"],
@@ -94,6 +98,7 @@ quizData = [
             "$8$"
         ],
         correct: 5,
+        solution: "$2R + 2r = 32$, ანუ $R + r = 16$, ხოლო $R - r = 4$. აქედან $R = 10$, $r = 6$.<br><br>მანძილი ცენტრიდან სიბრტყემდე: $\\sqrt{R^2 - r^2} = \\sqrt{100 - 36} = 8$.<br><br><strong>პასუხი:</strong> ვ) $8$.",
         tags: ["Geometry", "Sphere"],
         area: "solid",
         topics: ["sphere"],
@@ -115,6 +120,7 @@ quizData = [
             "არცერთი წინა პასუხი არაა სწორი."
         ],
         correct: 0,
+        solution: "$(\\sqrt{2} - 1)(\\sqrt{2} + 1) = 1$, ამიტომ $\\sqrt{2} - 1 = (\\sqrt{2} + 1)^{-1}$.<br><br>$(\\sqrt{2} - 1)^{2x - 1} = (\\sqrt{2} + 1)^{1 - 2x}$, და სხვაობა $0$-ია.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Algebra", "Exponents"],
         area: "algebra",
         topics: ["square-roots"],
@@ -136,6 +142,7 @@ quizData = [
             "$c; a; b$"
         ],
         correct: 4,
+        solution: "$a = \\log_2(\\sqrt{2} + 1) > \\log_2 1 = 0$. $b = -\\log_3 2 \\approx -0{,}63$.<br><br>$c = 2\\log_3(\\sqrt{6} - 2)$, ხოლო $\\sqrt{6} - 2 \\approx 0{,}45 < \\dfrac{1}{\\sqrt{3}}$, ამიტომ $c < 2\\log_3 3^{-\\frac{1}{2}} = -1 < b$.<br><br>რიგი: $c, b, a$.<br><br><strong>პასუხი:</strong> ე) $c; b; a$.",
         tags: ["Logarithms", "Comparison"],
         area: "algebra",
         topics: ["logarithms","numeric-ineq"],
@@ -157,6 +164,7 @@ quizData = [
             "განტოლებას აქვს ორი სხვადასხვა ნიშნიანი ამონახსნი."
         ],
         correct: 1,
+        solution: "განსაზღვრის არე $x > 0$. $f(x) = x + 3 + \\log_2 x$ ზრდადია, $x \\to 0$-ზე $-\\infty$-საკენ მიისწრაფვის, ხოლო $f(1) = 4 > 0$.<br><br>ამიტომ განტოლებას ზუსტად ერთი ამონახსნი აქვს და ის დადებითია.<br><br><strong>პასუხი:</strong> ბ) განტოლებას აქვს ერთი დადებითი ამონახსნი.",
         tags: ["Logarithmic Equations"],
         area: "algebra",
         topics: ["log-eq"],
@@ -178,6 +186,7 @@ quizData = [
             "$70$"
         ],
         correct: 1,
+        solution: "კათეტებია $12\\cos 60^\\circ = 6$ და $12\\sin 60^\\circ = 6\\sqrt{3}$, ფუძის ფართობი $\\dfrac{6 \\cdot 6\\sqrt{3}}{2} = 18\\sqrt{3}$.<br><br>$V = 18\\sqrt{3} \\cdot 5 = 90\\sqrt{3}$.<br><br><strong>პასუხი:</strong> ბ) $90\\sqrt{3}$.",
         tags: ["Geometry", "Prism"],
         area: "solid",
         topics: ["prism"],
@@ -199,6 +208,7 @@ quizData = [
             "$35$"
         ],
         correct: 4,
+        solution: "ტრაპეციის სიმაღლე (მართი ფერდი) $2r = 2$-ია, დახრილი ფერდი $\\dfrac{2}{\\sin 30^\\circ} = 4$.<br><br>წრეწირი ჩახაზულია, ამიტომ ფუძეების ჯამი ფერდების ჯამის ტოლია: $2 + 4 = 6$. ფუძის ფართობი $\\dfrac{6}{2} \\cdot 2 = 6$.<br><br>$V = 6 \\cdot 5 = 30$.<br><br><strong>პასუხი:</strong> ე) $30$.",
         tags: ["Geometry", "Prism"],
         area: "solid",
         topics: ["prism","trapezoid"],
@@ -220,6 +230,7 @@ quizData = [
             "$\\log_b a + 2 \\log_a b$"
         ],
         correct: 2,
+        solution: "აღვნიშნოთ $t = \\log_a b$. მაშინ $\\log_b a = \\dfrac{1}{t}$, $\\log_{ab} b = \\dfrac{t}{1 + t}$.<br><br>$\\left(t + \\dfrac{1}{t} + 2\\right) = \\dfrac{(t + 1)^2}{t}$, $\\left(t - \\dfrac{t}{1 + t}\\right) = \\dfrac{t^2}{1 + t}$.<br><br>ნამრავლი: $\\dfrac{(t + 1)^2}{t} \\cdot \\dfrac{t^2}{1 + t} \\cdot \\dfrac{1}{t} = t + 1 = \\log_a(a \\cdot b)$.<br><br><strong>პასუხი:</strong> გ) $\\log_a (a \\cdot b)$.",
         tags: ["Logarithms", "Algebra"],
         area: "algebra",
         topics: ["logarithms"],
@@ -241,6 +252,7 @@ quizData = [
             "$0$"
         ],
         correct: 5,
+        solution: "აღვნიშნოთ $t = \\log_a b$: $2t + \\dfrac{1}{2t} = 2$, ანუ $4t^2 - 4t + 1 = 0$, $t = \\dfrac{1}{2}$.<br><br>$b = a^{\\frac{1}{2}}$, ამიტომ $b^2 = a$ და $b^2 - a = 0$.<br><br><strong>პასუხი:</strong> ვ) $0$.",
         tags: ["Logarithmic Equations"],
         area: "algebra",
         topics: ["log-eq"],
@@ -262,6 +274,7 @@ quizData = [
             "$5$"
         ],
         correct: 2,
+        solution: "აღვნიშნოთ $u = 3^{x - 10} > 0$. მაშინ $3^{2x - 15} = 3^5 \\cdot u^2 = 243u^2$.<br><br>$243u^2 - 9u - 2 = 0$, $u = \\dfrac{9 \\pm 45}{486}$; დადებითია $u = \\dfrac{1}{9}$, ანუ $x - 10 = -2$, $x = 8$.<br><br>$8$-ის $6$-ზე გაყოფის ნაშთი $2$-ია.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Exponential Equations"],
         area: "algebra",
         topics: ["exp-eq","divisibility"],
@@ -283,6 +296,7 @@ quizData = [
             "$234\\sqrt{17}$"
         ],
         correct: 3,
+        solution: "პრიზმის დიაგონალი სფეროს დიამეტრია: $2a^2 + h^2 = 20^2$, სადაც $a$ ფუძის გვერდია.<br><br>$2a^2 + 16 \\cdot 17 = 400$, $a^2 = 64$.<br><br>$V = 64 \\cdot 4\\sqrt{17} = 256\\sqrt{17}$.<br><br><strong>პასუხი:</strong> დ) $256\\sqrt{17}$.",
         tags: ["Geometry", "Prism"],
         area: "solid",
         topics: ["prism","sphere"],
@@ -304,6 +318,7 @@ quizData = [
             "$\\sqrt{3}-\\sqrt{2}$"
         ],
         correct: 1,
+        solution: "წესიერ ექვსკუთხედში $FD \\parallel AC$, ამიტომ $AC$ პარალელურია $F_1FD$ სიბრტყის, რომელიც ფუძის მართობულია და $F_1D$-ს შეიცავს.<br><br>საძიებელი მანძილი $AC$ და $FD$ პარალელურ წრფეებს შორის მანძილის ტოლია. ორივე ქორდა ცენტრიდან $R\\cos 60^\\circ = \\dfrac{1}{2}$-ითაა დაშორებული, ცენტრის სხვადასხვა მხარეს.<br><br>მანძილი: $\\dfrac{1}{2} + \\dfrac{1}{2} = 1$.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Geometry", "Prism"],
         area: "solid",
         topics: ["prism","combinatorics"],
@@ -325,6 +340,7 @@ quizData = [
             "$6$"
         ],
         correct: 0,
+        solution: "$4 - 2\\sqrt{3} = (\\sqrt{3} - 1)^2$, ამიტომ პირველი ნამრავლი $\\log_{\\sqrt{3} - 1}(\\sqrt{3} - 1)^2 = 2$.<br><br>$(\\sqrt{3} - \\sqrt{2})(\\sqrt{3} + \\sqrt{2}) = 1$, ამიტომ $\\log_{\\sqrt{3} - \\sqrt{2}}(\\sqrt{3} + \\sqrt{2}) = -1$.<br><br>$2 - (-1) = 3$.<br><br><strong>პასუხი:</strong> ა) $3$.",
         tags: ["Logarithms", "Algebra"],
         area: "algebra",
         topics: ["logarithms"],
@@ -346,6 +362,7 @@ quizData = [
             "$2ab + 3b$"
         ],
         correct: 2,
+        solution: "$\\log_{10} 56 = \\log_{10} 8 + \\log_{10} 7 = 3a + \\log_2 7 \\cdot \\log_{10} 2 = 3a + ab$.<br><br><strong>პასუხი:</strong> გ) $3a + ab$.",
         tags: ["Logarithms", "Algebra"],
         area: "algebra",
         topics: ["logarithms"],
@@ -368,6 +385,7 @@ quizData = [
             "$1$"
         ],
         correct: [1,3],
+        solution: "ვთქვათ, ფუძის გვერდების ვექტორებია $\\vec{u}$ ($|\\vec{u}| = 4$), $\\vec{v}$ ($|\\vec{v}| = 5$), $\\vec{u} \\cdot \\vec{v} = 20c$, ხოლო გვერდითი წიბო $\\vec{w}$ ($|\\vec{w}| = 3$, მართობულია ფუძის). უდიდესი დიაგონალები $\\vec{u} + \\vec{v} \\pm \\vec{w}$-ია, უმცირესი — $\\vec{v} - \\vec{u} \\pm \\vec{w}$ (თუ $c \\neq 0$).<br><br>$(\\vec{u} + \\vec{v} + \\vec{w}) \\cdot (\\vec{v} - \\vec{u} + \\vec{w}) = 25 - 16 + 9 = 18$, ხოლო $(\\vec{u} + \\vec{v} + \\vec{w}) \\cdot (\\vec{v} - \\vec{u} - \\vec{w}) = 9 - 9 = 0$.<br><br>პირველ შემთხვევაში $\\cos\\varphi = \\dfrac{18}{\\sqrt{2500 - 1600c^2}} \\in (0{,}36; 0{,}6)$, მეორეში $\\cos\\varphi = 0$. ჩამოთვლილთაგან შესაძლებელია $0{,}4$ და $0$ — ორივე პასუხი ჩაითვალა.<br><br><strong>პასუხი:</strong> ბ) $0{,}4$ ან დ) $0$.",
         tags: ["Geometry", "Parallelepiped"],
         area: "solid",
         topics: ["prism"],
@@ -389,6 +407,7 @@ quizData = [
             "$12$"
         ],
         correct: 2,
+        solution: "ყველა წიბო $4$-ია — ეს წესიერი ტეტრაედრია, სიმაღლე $h = \\dfrac{4\\sqrt{6}}{3}$. ვთქვათ, $M$ არის $AB$-ს შუაწერტილი, $O$ — ფუძის ცენტრი: $MC = 2\\sqrt{3}$, $MO = \\dfrac{2\\sqrt{3}}{3}$.<br><br>$SMC$ სიბრტყეში $M$-დან $SO$-ს შუაწერტილზე ($K$) გავლებული წრფე $SC$-ს კვეთს $P$-ში, და გამოთვლით $MP = \\dfrac{3}{2}MK$. $MK = \\sqrt{\\dfrac{4}{3} + \\dfrac{8}{3}} = 2$, ამიტომ $MP = 3$.<br><br>$AB \\perp (SMC)$, ამიტომ $MP$ კვეთის ($ABP$ სამკუთხედის) სიმაღლეა: $S = \\dfrac{1}{2} \\cdot 4 \\cdot 3 = 6$.<br><br><strong>პასუხი:</strong> გ) $6$.",
         tags: ["Geometry", "Pyramid"],
         area: "solid",
         topics: ["pyramid","isosceles","cross-sections"],
@@ -410,6 +429,7 @@ quizData = [
             "$2{,}6$"
         ],
         correct: 1,
+        solution: "$120^\\circ$-იანი რკალის ქორდა ცენტრიდან $r\\cos 60^\\circ = 3$ მანძილზეა; ვთქვათ, $H$ ქორდის შუაწერტილია, $OH = 3$.<br><br>$SOH$ მართკუთხა სამკუთხედში ($SO = 4$, $OH = 3$, $SH = 5$) საძიებელი მანძილი $O$-დან $SH$-ზე დაშვებული სიმაღლეა: $\\dfrac{3 \\cdot 4}{5} = 2{,}4$.<br><br><strong>პასუხი:</strong> ბ) $2{,}4$.",
         tags: ["Geometry", "Cone"],
         area: "solid",
         topics: ["cone"],
@@ -431,6 +451,7 @@ quizData = [
             "$6$"
         ],
         correct: 4,
+        solution: "აღვნიშნოთ $s = \\sqrt[6]{x}$ და გავყოთ $4^s$-ზე: $4\\left(\\dfrac{9}{4}\\right)^s - 9 = 5\\left(\\dfrac{3}{2}\\right)^s$.<br><br>$t = \\left(\\dfrac{3}{2}\\right)^s > 0$: $4t^2 - 5t - 9 = 0$, $t = \\dfrac{9}{4}$, ანუ $s = 2$.<br><br>$x = 2^6 = 64$, ციფრთა ჯამი $10$.<br><br><strong>პასუხი:</strong> ე) $10$.",
         tags: ["Exponential Equations"],
         area: "algebra",
         topics: ["divisibility","nth-roots"],
@@ -452,6 +473,7 @@ quizData = [
             "$18$"
         ],
         correct: 3,
+        solution: "$\\log_{10}(x - 1)^3$ განსაზღვრულია მხოლოდ $x > 1$-ზე. აღვნიშნოთ $u = \\log_{10}(x - 1)$: $(2u)^4 + (3u)^2 = 25$.<br><br>$16u^4 + 9u^2 - 25 = 0$, $u^2 = 1$, $u = \\pm 1$.<br><br>$x - 1 = 10$ ან $0{,}1$, ანუ $x = 11$ ან $1{,}1$. ჯამი $12{,}1$.<br><br><strong>პასუხი:</strong> დ) $12{,}1$.",
         tags: ["Logarithmic Equations"],
         area: "algebra",
         topics: ["log-eq"],
@@ -473,6 +495,7 @@ quizData = [
             "$-9$"
         ],
         correct: 5,
+        solution: "პირველი: $2^{3 + \\frac{x + 3}{2}} = 2^{3 - y}$, ამიტომ $y = -\\dfrac{x + 3}{2}$.<br><br>მეორე: $(x - 2y)(3x + 2y) = 27$, სადაც $x - 2y = 2x + 3$, $3x + 2y = 2x - 3$. $(2x + 3)(2x - 3) = 27$, $x^2 = 9$.<br><br>ლოგარითმები განსაზღვრულია მხოლოდ $x = 3$-ზე ($9 > 0$, $3 > 0$), მაშინ $y = -3$. $ab = -9$.<br><br><strong>პასუხი:</strong> ვ) $-9$.",
         tags: ["System of Equations", "Logarithms"],
         area: "algebra",
         topics: ["log-eq","linear-systems"],
@@ -494,6 +517,7 @@ quizData = [
             "$\\frac{\\sqrt{3}}{2}$"
         ],
         correct: 3,
+        solution: "კუბის წიბო $2$: $D(0;2;0)$, $C(2;2;0)$, $M(0;1;0)$, $N(0;2;1)$.<br><br>$\\vec{MN} = (0;1;1)$, $\\vec{MC} = (2;1;0)$, სიბრტყის ნორმალი $\\vec{MN} \\times \\vec{MC} = (-1;2;-2)$, სიგრძე $3$.<br><br>$A_1B_1C_1D_1$ ფუძის პარალელურია, მისი ნორმალი $(0;0;1)$: $\\cos\\varphi = \\dfrac{2}{3}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{2}{3}$.",
         tags: ["Geometry", "Cube"],
         area: "prob-stats",
         topics: ["combinatorics","angles-space"],
@@ -515,6 +539,7 @@ quizData = [
             "$52$"
         ],
         correct: 4,
+        solution: "ვთქვათ, $ABB_1A_1$ მართკუთხედია, ანუ $AA_1 \\perp AB$. მაშინ $AA_1$-ის გეგმილი ფუძეზე $AB$-ს მართობულია. $A(0;0;0)$, $B(4;0;0)$, $C(2;2\\sqrt{3};0)$, $\\vec{AA_1} = \\left(0; \\pm\\dfrac{\\sqrt{13}}{2}; \\dfrac{\\sqrt{39}}{2}\\right)$.<br><br>$ACC_1A_1$-ის ფართობი $|\\vec{AC} \\times \\vec{AA_1}|$: კვადრატი $16 \\cdot \\dfrac{39}{4} + 4 \\cdot \\dfrac{13}{4} = 169$, ფართობი $13$. სიმეტრიით $BCC_1B_1$-ისაც $13$.<br><br>ჯამი: $26$.<br><br><strong>პასუხი:</strong> ე) $26$.",
         tags: ["Geometry", "Prism", "Surface Area"],
         area: "solid",
         topics: ["prism"],

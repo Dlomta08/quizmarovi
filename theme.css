@@ -3,7 +3,7 @@
    Loaded last on every page, over the older stylesheets (style.css and the page ones), so many rules still
    need !important to beat them. One block per component, in page order:
      tokens · page · top bar & tab bar · headings · buttons · footer · home · grade page · class page ·
-     quiz page · random quiz generator · problem bank & tag chips · theory · account pages · duels ·
+     quiz page · random quiz generator · problem bank & tag chips · theory · training · account pages · duels ·
      site notice · desk lamp · reduced motion & print
    Values that repeat come from the tokens: --r-* corner radii, --ink-* hard ink shadows, --page-l / --page-r
    the page margins (also used by quiz-style.css). Fonts come from the <link> in each page's <head>. */
@@ -166,7 +166,7 @@ body.home .logo span::after { content: 'ქვიზების რვეულ
   .nav-content .logo { margin-right: auto; }   /* the links are hidden: the logo pushes the buttons right */
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
     padding: 4px max(6px, calc((100vw - 640px) / 2)) calc(4px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--paper) 96%, transparent); border-top: 1.5px solid var(--line);
   }
@@ -642,6 +642,41 @@ a.th-topic:hover, a.th-topic:focus-visible {
 }
 .th-grades button { border: 2px solid var(--line) !important; border-radius: var(--r-note) !important; background: var(--card-bg) !important; color: var(--text-primary) !important; }
 .th-grades button[aria-pressed="true"] { background: var(--hl) !important; color: var(--on-hl) !important; }
+
+/* =====================================================================
+   Training (train.html hub, formulas.html): tools are sticky notes, the formula search a ruled field
+   ===================================================================== */
+.tr-wrap { margin-left: 0 !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+.tr-card { background: var(--note-1); color: var(--note-ink); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); transform: rotate(-.4deg); transition: transform .12s, box-shadow .12s; }
+.tr-card.c-lab { background: var(--note-2); transform: rotate(.5deg); }
+.tr-card.c-geo { background: var(--note-4); transform: rotate(-.6deg); }
+.tr-card.c-formulas { transform: rotate(.4deg); }
+.tr-card.tr-feature { background: var(--card-bg); color: var(--text-primary); }
+.tr-card small, .tr-soon { color: var(--note-ink); opacity: .8; }
+.tr-card.tr-feature small { color: var(--text-secondary); opacity: 1; }
+.tr-card.tr-feature b { color: var(--primary-color); }
+a.tr-card:hover, a.tr-card:focus-visible { transform: translate(2px, 2px) rotate(0); box-shadow: var(--ink-1); }
+a.tr-card:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
+.tr-card.is-soon { background: transparent; border: 2px dashed var(--text-secondary); box-shadow: none; transform: none; color: var(--text-primary); }
+.tr-card.is-soon small, .tr-card.is-soon .tr-soon { color: var(--text-secondary); opacity: 1; }
+.tr-ic { background: var(--card-bg); color: var(--primary-color); border: 2px solid var(--line); }
+.tr-feature .tr-ic { background: var(--note-1); color: var(--note-ink); }
+.tr-card.is-soon .tr-ic { border: 2px dashed var(--text-secondary); color: var(--text-secondary); background: transparent; }
+.tr-prev { border: 2px solid var(--line); border-radius: var(--r-card); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 20px 20px; }
+.tr-prev .tr-slip { background: var(--note-1); color: var(--note-ink); box-shadow: 2px 2px 0 rgba(0, 0, 0, .18); font-family: var(--heading-font); }
+.tr-art .ink { stroke: var(--text-primary); } .tr-art .blue { stroke: var(--primary-color); } .tr-art .red { stroke: var(--red); }
+.tr-art .dot { fill: var(--hl); stroke: var(--line); }
+.tr-art .knob { fill: var(--card-bg); stroke: var(--line); }
+.tr-formulas { font-family: var(--heading-font); font-size: 1rem; line-height: 1.7; opacity: .9; margin-top: .6rem; }
+.tr-title { background: linear-gradient(transparent 58%, var(--hl-band) 58%, var(--hl-band) 92%, transparent 92%); padding: 0 6px; margin-left: -6px; }
+:root[data-theme="dark"] .tr-card.c-lab, :root[data-theme="dark"] .tr-card.c-geo, :root[data-theme="dark"] .tr-card.c-formulas { box-shadow: 3px 3px 0 rgba(0, 0, 0, .7); }
+.fm-search { border: 2px solid var(--line); border-radius: var(--r-note); }
+.fm-search:focus-within { border-color: var(--primary-color); box-shadow: var(--ink-2); }
+.board-btn { text-decoration: none; }
+.pb-links { display: inline-flex; flex-wrap: wrap; gap: .3rem 1rem; }
+
+/* the board (board.html) is a full-screen sheet with its own look in board.css: dark notes keep a deeper shadow */
+:root[data-theme="dark"] .bd-note { box-shadow: 2px 3px 0 rgba(0, 0, 0, .45); }
 
 /* =====================================================================
    Account pages (mistakes, my progress, topic map): the same ink outlines
