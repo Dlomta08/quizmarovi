@@ -104,6 +104,10 @@ console.log(`data/theory.json: ${theory.count} theory pages (${theory.reviewed} 
 const formulas = require("./build-formulas-index").build();
 console.log(`data/formulas.json: ${formulas.count} boxes from ${formulas.topics} theory pages`);
 
+// One static page per reviewed topic (theory/<id>.html → /theory/<id>), so search engines see each topic.
+const theoryPages = require("./build-theory-pages").build();
+console.log(`theory/*.html: ${theoryPages.count} pages (${theoryPages.written} written, ${theoryPages.removed} removed)`);
+
 // And the sitemap, which lists every quiz page (and reviewed theory pages).
 const sitemap = require("./build-sitemap").build(index);
 console.log(`sitemap.xml: ${sitemap.count} URLs`);

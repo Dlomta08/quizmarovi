@@ -2,6 +2,8 @@
  * Theory pages (theory.html).
  *   theory.html                     list of topics, grouped area → topic group, filterable by grade (?grade=8)
  *   theory.html?topic=<topic-id>    one topic: renders theory/<topic-id>.md (Markdown via marked, math via KaTeX)
+ *   /theory/<topic-id>              the same, from the static page tools/build-theory-pages.js generates
+ *                                   (sets window.THEORY_TOPIC and <base href="/">; reviewed topics only)
  *
  * - The list of pages comes from data/theory.json (tools/build-theory-index.js), labels from data/tags.json (TagUI).
  * - Pages with "reviewed: false" are drafts: shown only locally or after opening any page with ?drafts=1
@@ -29,7 +31,7 @@
     .then(([rows, tags]) => {
       const byId = new Map(rows.map(r => [r.id, r]));
       const visible = id => { const r = byId.get(id); return r && (r.reviewed || drafts) ? r : null; };
-      const topic = params.get("topic");
+      const topic = window.THEORY_TOPIC || params.get("topic");
       if (topic) return showTopic(topic, visible, tags);
       showIndex(rows, visible, tags);
     })
@@ -80,7 +82,7 @@
             if (grade && !grades.includes(grade)) return "";
             if (row) {
               shown++;
-              return `<li><a class="th-topic" data-area="${area.id}" href="theory.html?topic=${encodeURIComponent(t.id)}">
+              return `<li><a class="th-topic" data-area="${area.id}" href="${TagUI.theoryUrl(t.id) || "theory.html?topic=" + encodeURIComponent(t.id)}">
                 <span>${esc(row.title)}</span>
                 ${row.reviewed ? "" : `<small class="th-pill th-pill--draft">მონახაზი</small>`}
                 <small>${row.n ? row.n + " ამოცანა" : ""}</small></a></li>`;
@@ -152,7 +154,7 @@
   function topicChip(id, visible) {
     const row = visible(id);
     const area = TagUI.areaOf("topic", id) || "";
-    if (row) return `<a class="th-chip" data-area="${area}" href="theory.html?topic=${encodeURIComponent(id)}">${esc(row.title)}</a>`;
+    if (row) return `<a class="th-chip" data-area="${area}" href="${TagUI.theoryUrl(id) || "theory.html?topic=" + encodeURIComponent(id)}">${esc(row.title)}</a>`;
     return `<a class="th-chip" data-area="${area}" href="${TagUI.filterUrl("topic", id)}" title="თეორია ჯერ არ არის — ამ თემის ამოცანები">` +
       `${esc(TagUI.label("topic", id))}<i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>`;
   }
@@ -178,7 +180,7 @@
 
     app.innerHTML = `<div class="th-grid">
       <aside class="th-toc" aria-label="შინაარსი"><b>შინაარსი</b>
-        ${hs.map(h => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join("")}</aside>
+        ${hs.map(h => `<a href="${esc(location.pathname + location.search)}#${h.id}">${esc(h.textContent)}</a>`).join("")}</aside>
       <article data-area="${row.area}">
         ${row.reviewed ? "" : `<div class="th-draft"><i class="fas fa-pen" aria-hidden="true"></i> მონახაზი — ეს გვერდი ჯერ არ არის გადამოწმებული.</div>`}
         <header class="th-head">
@@ -196,14 +198,15 @@
       </article></div>`;
 
     // page title, description, drafts not indexed
-    document.title = `${title} · თეორია`;
+    // a static page (tools/build-theory-pages.js) already has its title, description and canonical in the HTML
+    if (!window.THEORY_TOPIC) document.title = `${title} · თეორია`;
     const firstP = app.querySelector(".th-content p");
-    if (firstP) {
+    if (firstP && !window.THEORY_TOPIC) {
       const d = firstP.textContent.replace(/\s+/g, " ").trim().slice(0, 160);
       document.querySelector('meta[name="description"]').content = d;
       const og = document.querySelector('meta[property="og:description"]'); if (og) og.content = d;
     }
-    const ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.content = document.title;
+    const ogt = document.querySelector('meta[property="og:title"]'); if (ogt && !window.THEORY_TOPIC) ogt.content = document.title;
     if (!row.reviewed) {
       const robots = document.createElement("meta");
       robots.name = "robots"; robots.content = "noindex";

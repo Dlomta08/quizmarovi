@@ -110,6 +110,6 @@ test('problem cards link to the theory page', async ({ page }) => {
   const withProblems = rows.find(r => r.n > 0);
   test.skip(!withProblems, 'no theory page with problems yet');
   await page.goto(`${base}/problems.html?topic=${withProblems.id}`);
-  const link = page.locator(`a.tag-theory[href="theory.html?topic=${withProblems.id}"]`).first();
+  const link = page.locator(`a.tag-theory[href="/theory/${withProblems.id}.html"]`).first();
   await expect(link).toBeVisible();
 });
