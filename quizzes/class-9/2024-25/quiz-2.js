@@ -220,7 +220,7 @@ quizData = [
     solution: "$h(x) = x^3 - 3 - \\dfrac{1}{x}$. $h'(x) = 3x^2 + \\dfrac{1}{x^2} > 0$, ამიტომ $h$ ზრდადია $(-\\infty; 0)$-ზეც და $(0; +\\infty)$-ზეც.<br><br>$(-\\infty; 0)$-ზე $h$ იცვლება $-\\infty$-დან $+\\infty$-მდე, $(0; +\\infty)$-ზეც $-\\infty$-დან $+\\infty$-მდე — თითოზე ერთი ფესვი.<br><br>სულ $2$ გადაკვეთა.<br><br><strong>პასუხი:</strong> ა) $2$.",
     tags: [],
     area: "algebra",
-    topics: [],
+    topics: ["function-props","graph-transform"],
     grade: 9,
     difficulty: 2,
     type: ["compute"],

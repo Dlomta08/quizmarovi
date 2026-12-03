@@ -10,6 +10,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "ფუძე $0{,}5 < 1$, ამიტომ $0 < \\log_2\\sqrt{x + 1} < 1$, ანუ $1 < \\sqrt{x + 1} < 2$, $0 < x < 3$.<br><br>მთელი ამონახსნები $1$ და $2$, ჯამი $3$.<br><br><strong>პასუხი:</strong> გ) $3$.",
         tags: ["Logarithm", "Inequality"],
         area: "algebra",
         topics: ["log-ineq"],
@@ -31,6 +32,7 @@ quizData = [
             "$5$"
         ],
         correct: 0,
+        solution: "$\\log_{0{,}5}(x + 2) > 1 \\Leftrightarrow 0 < x + 2 < 0{,}5 \\Leftrightarrow -2 < x < -1{,}5$.<br><br>ამ შუალედში მთელი რიცხვი არ არის.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Logarithm", "Inequality"],
         area: "algebra",
         topics: ["log-ineq","diophantine"],
@@ -52,6 +54,7 @@ quizData = [
             "$\\frac{a + 1}{3}$"
         ],
         correct: 4,
+        solution: "$0 < 2x + a \\le 1$, ანუ $-\\dfrac{a}{2} < x \\le \\dfrac{1 - a}{2}$.<br><br>უდიდესი ამონახსნი $\\dfrac{-a + 1}{2}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{-a + 1}{2}$.",
         tags: ["Logarithm", "Inequality"],
         area: "algebra",
         topics: ["log-ineq"],
@@ -73,6 +76,7 @@ quizData = [
             "$4$"
         ],
         correct: 2,
+        solution: "ბირთვის ცენტრი ცილინდრის ღერძის შუაშია: $R^2 = r^2 + \\left(\\dfrac{h}{2}\\right)^2 = 4 + 2{,}25 = 6{,}25$.<br><br>$R = 2{,}5$.<br><br><strong>პასუხი:</strong> გ) $2{,}5$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["cylinder","sphere","volume-surface"],
@@ -94,6 +98,7 @@ quizData = [
             "$\\frac{3}{32}\\pi$"
         ],
         correct: 5,
+        solution: "დიაგონალებს შორის $60^\\circ$ ნიშნავს, რომ დიაგონალი დიდ გვერდთან $30^\\circ$-ს ადგენს: დიამეტრი $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$, სიმაღლე $\\sin 30^\\circ = \\dfrac{1}{2}$.<br><br>$V = \\pi \\cdot \\dfrac{3}{16} \\cdot \\dfrac{1}{2} = \\dfrac{3\\pi}{32}$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{3}{32}\\pi$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","cylinder"],
@@ -115,6 +120,7 @@ quizData = [
             "$x \\in (1; \\frac{\\sqrt{5} + 2}{3})$"
         ],
         correct: 4,
+        solution: "განსაზღვრის არე $x > 0$, $x \\ne 1$; $(2x + 3)(|x| + 1) > 0$, ამიტომ საჭიროა $\\log_x(x + 1) > 2$.<br><br>$x > 1$: $x + 1 > x^2$, $x < \\dfrac{1 + \\sqrt{5}}{2}$. $0 < x < 1$: $x + 1 < x^2$ — შეუძლებელია.<br><br>$x \\in \\left(1; \\dfrac{\\sqrt{5} + 1}{2}\\right)$.<br><br><strong>პასუხი:</strong> ე) $x \\in (1; \\frac{\\sqrt{5} + 1}{2})$.",
         tags: ["Logarithm", "Inequality"],
         area: "algebra",
         topics: ["log-ineq"],
@@ -136,6 +142,7 @@ quizData = [
             "$4800\\pi$"
         ],
         correct: 1,
+        solution: "სიბრტყეები ცენტრიდან $d$ მანძილზეა და ურთიერთმართობულია, ამიტომ ცენტრიდან მათ საერთო წრფემდე მანძილი $d\\sqrt{2} = 12$.<br><br>ბირთვში მოქცეული ქორდის ნახევარი $9$: $R^2 = 12^2 + 9^2 = 225$, $R = 15$.<br><br>$V = \\dfrac{4}{3}\\pi \\cdot 3375 = 4500\\pi$.<br><br><strong>პასუხი:</strong> ბ) $4500\\pi$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","sphere"],
@@ -157,6 +164,7 @@ quizData = [
             "$6$"
         ],
         correct: 4,
+        solution: "საჭიროა $x \\ge 0$ და $2x + 3 \\le x^2$, ანუ $(x - 3)(x + 1) \\ge 0$: $x \\ge 3$.<br><br>$8$-ზე ნაკლები მთელი ამონახსნები: $3, 4, 5, 6, 7$ — ხუთი.<br><br><strong>პასუხი:</strong> ე) $5$.",
         tags: ["Inequality"],
         area: "algebra",
         topics: ["square-roots"],
@@ -178,6 +186,7 @@ quizData = [
             "$\\frac{5 + 6\\sqrt{3}}{2}\\pi$"
         ],
         correct: 3,
+        solution: "$r = 3$, $h = 3\\sqrt{3}$, $V = \\dfrac{1}{3}\\pi \\cdot 9 \\cdot 3\\sqrt{3} = 9\\sqrt{3}\\pi$.<br><br>წვეროდან მოჭრილი კონუსები მსგავსია $\\frac{1}{3}$ და $\\frac{2}{3}$ კოეფიციენტებით: მოცულობები $\\frac{1}{27}V$ და $\\frac{8}{27}V$. მათ შორის: $\\dfrac{7}{27} \\cdot 9\\sqrt{3}\\pi = \\dfrac{7\\sqrt{3}}{3}\\pi$.<br><br><strong>პასუხი:</strong> დ) $\\frac{7\\sqrt{3}}{3}\\pi$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","cone","isosceles"],
@@ -199,6 +208,7 @@ quizData = [
             "$44$"
         ],
         correct: 4,
+        solution: "სიმაღლე $4\\sin 60^\\circ = 2\\sqrt{3}$, გვერდითი წიბოს გეგმილი $2$. დიდი ფუძის შემოხაზული რადიუსი $\\dfrac{4\\sqrt{3}}{\\sqrt{3}} = 4$, მცირისა $4 - 2 = 2$, გვერდი $2\\sqrt{3}$.<br><br>$S_1 = 12\\sqrt{3}$, $S_2 = 3\\sqrt{3}$, $\\sqrt{S_1S_2} = 6\\sqrt{3}$.<br><br>$V = \\dfrac{2\\sqrt{3}}{3}(12\\sqrt{3} + 3\\sqrt{3} + 6\\sqrt{3}) = 42$.<br><br><strong>პასუხი:</strong> ე) $42$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","pyramid"],
@@ -220,6 +230,7 @@ quizData = [
             "უამრავი"
         ],
         correct: 0,
+        solution: "$(x^2 - x)\\log_2x - (x - 1)\\log_2x = (x - 1)^2\\log_2x$, ამიტომ განტოლება ხდება $(x - 1)^2(\\log_2x - 2^x) = 0$.<br><br>$x > 0$-ზე $\\log_2x < x < 2^x$, ამიტომ ერთადერთი ამონახსნია $x = 1$.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Logarithm", "Equation"],
         area: "algebra",
         topics: ["log-eq"],
@@ -241,6 +252,7 @@ quizData = [
             "პირველი ან მეოთხე"
         ],
         correct: 2,
+        solution: "ფესვი განსაზღვრულია, როცა $\\sin\\alpha \\ge 0$ — I ან II მეოთხედი. II-ში $\\cos\\alpha < 0$ და უტოლობა სრულდება; I-ში სრულდება, მაგალითად, $\\alpha$-სთვის $90^\\circ$-თან ახლოს.<br><br><strong>პასუხი:</strong> გ) პირველი ან მეორე.",
         tags: ["Trigonometry"],
         area: "algebra",
         topics: ["trig-ineq"],
@@ -262,6 +274,7 @@ quizData = [
             "$6$"
         ],
         correct: 4,
+        solution: "$t = 2^x$: $t^2 - 4t + a = 0$. თუ $x_2 = -x_1$, მაშინ $t_1t_2 = 2^{x_1 + x_2} = 1$, ხოლო ვიეტით $t_1t_2 = a$.<br><br>$a = 1$ (ფესვები $2 \\pm \\sqrt{3} > 0$).<br><br><strong>პასუხი:</strong> ე) $1$.",
         tags: ["Exponential", "Equation"],
         area: "algebra",
         topics: ["exp-eq"],
@@ -283,6 +296,7 @@ quizData = [
             "$22(\\sqrt{2} + 3)$"
         ],
         correct: 0,
+        solution: "გვერდითი წიბოები ტოლია, ამიტომ სიმაღლე ჰიპოტენუზის ($12$) შუაში ეშვება: $H = \\sqrt{72 - 36} = 6$.<br><br>ჰიპოტენუზაზე მდგარი წახნაგის ფართობი $\\dfrac{12 \\cdot 6}{2} = 36$, კათეტებზე მდგარი წახნაგები ტოლგვერდაა (გვერდი $6\\sqrt{2}$): $2 \\cdot 18\\sqrt{3}$. გვერდითი ზედაპირი $36 + 36\\sqrt{3}$.<br><br>ზედა პატარა პირამიდის გვერდითი ზედაპირი $\\frac{1}{4}$-ია, წაკვეთილისა — $\\frac{3}{4}(36 + 36\\sqrt{3}) = 27(\\sqrt{3} + 1)$.<br><br><strong>პასუხი:</strong> ა) $27(\\sqrt{3} + 1)$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","pyramid","isosceles"],
@@ -304,6 +318,7 @@ quizData = [
             "$90\\sqrt{3}$"
         ],
         correct: 4,
+        solution: "პარალელოგრამი, რომლის დიაგონალები მართობულია, რომბია, ამიტომ ფუძის ყოველი გვერდი გვერდითი წიბოს ტოლია. ფუძე რომბია დიაგონალებით $6$ და $8$: გვერდი $5$, ფართობი $24$.<br><br>გვერდითი წიბო $5$, სიმაღლე $5\\sin 60^\\circ = \\dfrac{5\\sqrt{3}}{2}$.<br><br>$V = 24 \\cdot \\dfrac{5\\sqrt{3}}{2} = 60\\sqrt{3}$.<br><br><strong>პასუხი:</strong> ე) $60\\sqrt{3}$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","prism"],
@@ -325,6 +340,7 @@ quizData = [
             "$x \\in (-\\infty; +\\infty)$"
         ],
         correct: 5,
+        solution: "ფუძეები დადებითია, ამიტომ ლოგარითმები ნებისმიერ $x$-ზე განსაზღვრულია: მარცხენა მხარე $x\\lg\\big((2\\sqrt{3})^2 - (\\sqrt{2})^2\\big) = x\\lg 10 = x$.<br><br>ტოლობა იგივეობაა.<br><br><strong>პასუხი:</strong> ვ) $x \\in (-\\infty; +\\infty)$.",
         tags: ["Logarithm", "Equation"],
         area: "algebra",
         topics: ["log-eq"],
@@ -347,6 +363,7 @@ quizData = [
             "$6$"
         ],
         correct: [3,5],
+        solution: "<strong>ამ ამოცანაში სწორად ჩაითვალა დ) და ვ).</strong><br><br>ფუძე სამკუთხედია გვერდებით $a, b, c$, სიმაღლე $h$. ფუძეებით მიდგმისას მიიღება სამკუთხა პრიზმა, გვერდითი ზედაპირით $2h(a + b + c)$.<br><br>გვერდითი წახნაგებით მიდგმისას ფუძეში ორი ტოლი სამკუთხედისგან შედგენილი ოთხკუთხედია (ან სამკუთხედი); თუ ისინი $a$ გვერდით არის მიდგმული, პერიმეტრი $2(b + c)$-ია, გვერდითი ზედაპირი $2h(b + c)$; ასევე $2h(a + c)$ და $2h(a + b)$.<br><br>ასე სხვადასხვა სიგრძის გვერდებისთვის მიიღება ოთხი განსხვავებული მნიშვნელობა.<br><br><strong>პასუხი:</strong> დ) $4$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","prism"],
@@ -368,6 +385,7 @@ quizData = [
             "$-\\frac{255}{1024}$"
         ],
         correct: 4,
+        solution: "განსაზღვრის არე $x < 0$. $t = \\log_2(-x)$: $4 + 2t + (3 + t)^2 - 33 = 0$, $t^2 + 8t - 20 = 0$, $t = 2$ ან $t = -10$.<br><br>$x = -4$ ან $x = -2^{-10}$, ნამრავლი $4 \\cdot 2^{-10} = \\dfrac{1}{256}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{1}{256}$.",
         tags: ["Logarithm", "Equation"],
         area: "algebra",
         topics: ["log-eq","vieta"],
@@ -389,6 +407,7 @@ quizData = [
             "$1{,}5\\sqrt{3}\\pi$"
         ],
         correct: 0,
+        solution: "თითოეული კონუსი: $r = 1{,}5$, $h = \\dfrac{3\\sqrt{3}}{2}$, $V = \\dfrac{1}{3}\\pi \\cdot \\dfrac{9}{4} \\cdot \\dfrac{3\\sqrt{3}}{2} = \\dfrac{9\\sqrt{3}\\pi}{8}$. კონუსების წვეროები ერთმანეთისკენაა, თითოეულის წვერო მეორის ფუძიდან $2\\sqrt{3} - \\frac{3\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{2}$ მანძილზეა.<br><br>საერთო ნაწილი ორმაგი კონუსია: შუაში (ფუძეებს შორის მანძილის შუაზე) რადიუსი $1{,}5\\left(1 - \\frac{\\sqrt{3}}{3\\sqrt{3}/2}\\right) = 0{,}5$, თითოეული ნახევრის სიმაღლე $\\frac{\\sqrt{3}}{2}$: $V_0 = 2 \\cdot \\dfrac{1}{3}\\pi \\cdot \\dfrac{1}{4} \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{\\sqrt{3}\\pi}{12}$.<br><br>გაერთიანება: $\\dfrac{9\\sqrt{3}\\pi}{4} - \\dfrac{\\sqrt{3}\\pi}{12} = \\dfrac{26\\sqrt{3}\\pi}{12} = \\dfrac{13\\sqrt{3}\\pi}{6}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{13\\sqrt{3}\\pi}{6}$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","cone","isosceles"],
@@ -410,6 +429,7 @@ quizData = [
             "$\\frac{5}{6}\\pi$"
         ],
         correct: 2,
+        solution: "აპოთემების გამავალ კვეთაში: ფუძის ნახევარგვერდი $\\dfrac{3}{\\operatorname{tg}60^\\circ} = \\sqrt{3}$. ჩახაზული ბირთვის ცენტრი ორწახნაგა კუთხის ბისექტორზეა: $r = \\sqrt{3}\\operatorname{tg}30^\\circ = 1$.<br><br>$V = \\dfrac{4}{3}\\pi$.<br><br><strong>პასუხი:</strong> გ) $\\frac{4}{3}\\pi$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","pyramid","sphere"],
@@ -431,6 +451,7 @@ quizData = [
             "$a \\in [0; +\\infty)$"
         ],
         correct: 0,
+        solution: "$t = 7^x > 0$: საჭიროა, რომ $at^2 + 6t - 3 \\ge 0$ ერთ დადებით $t$-ზე მაინც სრულდებოდეს.<br><br>$a \\ge 0$-ზე დიდი $t$-ები გამოდგება. $a < 0$-ზე მაქსიმუმი $t = -\\frac{3}{a} > 0$-ზეა და უდრის $-\\frac{9}{a} - 3$; $-\\frac{9}{a} \\ge 3 \\Leftrightarrow a \\ge -3$.<br><br>$a \\in [-3; +\\infty)$.<br><br><strong>პასუხი:</strong> ა) $a \\in [-3;+\\infty)$.",
         tags: ["Exponential", "Inequality"],
         area: "algebra",
         topics: ["exp-ineq"],
@@ -452,6 +473,7 @@ quizData = [
             "$b \\in (-\\infty; 0.25]$"
         ],
         correct: 0,
+        solution: "$u = \\log_3x$ ნებისმიერ ნამდვილ მნიშვნელობას იღებს, ხოლო $u^2 + u + b$ საკმარისად დიდ $u$-ზე დადებითია ნებისმიერი $b$-სთვის.<br><br><strong>პასუხი:</strong> ა) $b \\in (-\\infty; +\\infty)$.",
         tags: ["Logarithm", "Inequality"],
         area: "algebra",
         topics: ["log-ineq"],
@@ -473,6 +495,7 @@ quizData = [
             "$2$"
         ],
         correct: 2,
+        solution: "ღერძული კვეთა მართკუთხა ტოლფერდა სამკუთხედია, ამიტომ $h$ სიმაღლეზე კონუსის რადიუსი $H - h$ ($H = r$). $x$ წიბოს კუბის ზედა წვეროები ღერძიდან $\\frac{x}{\\sqrt{2}}$ მანძილზეა.<br><br>დიდი კუბი: $H - a = \\dfrac{a}{\\sqrt{2}}$. მცირე: $H - a - b = \\dfrac{b}{\\sqrt{2}}$. ორივე იგივე სახისაა $H$-ისა და $H - a$-ს მიმართ, ამიტომ $\\dfrac{a}{b} = \\dfrac{H}{H - a} = \\dfrac{1 + \\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}} = \\sqrt{2} + 1$.<br><br><strong>პასუხი:</strong> გ) $\\sqrt{2} + 1$.",
         tags: ["Geometry", "Ratio"],
         area: "solid",
         topics: ["prism","cone","right-triangle"],
@@ -494,6 +517,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "სამი სიბრტყე $B$ წვეროს სამწახნაგა კუთხეს ქმნის; პარალელეპიპედის მისი შიგა ნაწილი არის $BA_1C_1D$ ტეტრაედრი და მის $A_1C_1D$ წახნაგს მიღმა მდებარე კუთხე $D_1A_1C_1D$.<br><br>$V_{BA_1C_1D} = \\dfrac{1}{3}V = 2$ (პარალელეპიპედს გამოვაკლოთ ოთხი კუთხის ტეტრაედრი, თითო $\\frac{V}{6}$), $V_{D_1A_1C_1D} = \\dfrac{1}{6}V = 1$.<br><br>სულ $3$.<br><br><strong>პასუხი:</strong> გ) $3$.",
         tags: ["Geometry", "Volume"],
         area: "solid",
         topics: ["volume-surface","combinatorics","prism"],
@@ -515,6 +539,7 @@ quizData = [
             "$6$"
         ],
         correct: 3,
+        solution: "წევრები $b, bq, bq^2$: $\\log_2(b^3q^3) = 3$, ანუ $bq = 2$.<br><br>$\\dfrac{2}{q} + 2 + 2q = 7 \\Rightarrow 2q^2 - 5q + 2 = 0$, $q = 2$ (პროგრესია ზრდადია). $b = 1$, მესამე წევრი $4$.<br><br><strong>პასუხი:</strong> დ) $4$.",
         tags: ["Geometric Progression", "Logarithm"],
         area: "algebra",
         topics: ["geometric-prog","logarithms"],

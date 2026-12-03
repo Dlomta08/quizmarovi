@@ -10,6 +10,7 @@ quizData = [
             "$4$"
         ],
         correct: 0,
+        solution: "$f'(x) = 2\\cos 2x$, $f'\\left(\\frac{\\pi}{4}\\right) = 2\\cos\\frac{\\pi}{2} = 0$.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["sum-formulas"],
@@ -31,6 +32,7 @@ quizData = [
             "$10$"
         ],
         correct: 5,
+        solution: "$\\left[x^3 + \\dfrac{x^2}{2}\\right]_0^2 = 8 + 2 = 10$.<br><br><strong>პასუხი:</strong> ვ) $10$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["definite-integral"],
@@ -52,6 +54,7 @@ quizData = [
             "სამივე"
         ],
         correct: 5,
+        solution: "$F(x) = x^2 + C$ ნებისმიერი $C$-თი. განტოლება $x^8 + x^2 = -(C + a)$ ამოხსნადია, როცა $C + a \\le 0$, და ასეთი $C$ ყოველი $a$-სთვის მოიძებნება.<br><br><strong>პასუხი:</strong> ვ) სამივე.",
         tags: ["Math"],
         area: "calculus",
         topics: ["derivative"],
@@ -73,6 +76,7 @@ quizData = [
             "$\\frac{2}{3}$"
         ],
         correct: 1,
+        solution: "$c = \\sqrt{64 + 36} = 10$, $e = \\dfrac{c}{a} = \\dfrac{10}{8} = \\dfrac{5}{4}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{5}{4}$.",
         tags: ["Math"],
         area: "geometry",
         topics: ["conics"],
@@ -94,6 +98,7 @@ quizData = [
             "$16$"
         ],
         correct: 2,
+        solution: "$a = 17$, $c = ea = 15$, $b = \\sqrt{289 - 225} = 8$.<br><br>$a + b = 25$.<br><br><strong>პასუხი:</strong> გ) $25$.",
         tags: ["Math"],
         area: "geometry",
         topics: ["conics","quadratic-eq"],
@@ -105,7 +110,7 @@ quizData = [
         tagsReviewed: false
     },
     {
-        question: "$\\alpha(x)$ და $\\beta(x)$ ფუნქციებისთვის სრულდება $\\tan(\\alpha(x)) = x$ და $\\cot(\\beta(x)) = x$ ტოლობები. გამოთვალეთ $(\\alpha(x) + \\beta(x))'$.",
+        question: "$\\alpha(x)$ და $\\beta(x)$ ფუნქციებისთვის სრულდება $\\operatorname{tg}(\\alpha(x)) = x$ და $\\operatorname{ctg}(\\beta(x)) = x$ ტოლობები. გამოთვალეთ $(\\alpha(x) + \\beta(x))'$.",
         options: [
             "$0$",
             "$1$",
@@ -115,6 +120,7 @@ quizData = [
             "$\\sqrt{1 - x^2}$"
         ],
         correct: 0,
+        solution: "$\\alpha = \\operatorname{arctg} x$, $\\beta = \\operatorname{arcctg} x$ (ძირითად მნიშვნელობებში), $\\alpha + \\beta = \\dfrac{\\pi}{2}$ — მუდმივა.<br><br>წარმოებული $0$.<br><br><strong>პასუხი:</strong> ა) $0$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["trig-identities"],
@@ -136,6 +142,7 @@ quizData = [
             "$\\frac{\\pi}{8}$"
         ],
         correct: 0,
+        solution: "$f'(x) = 4(x^2 + \\sin^2 x)^3(2x + \\sin 2x)$, ამიტომ $g(x) = \\dfrac{2x + \\sin 2x}{2}$, $g'(x) = 1 + \\cos 2x$.<br><br>$g'\\left(\\frac{\\pi}{4}\\right) = 1$.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["derivative"],
@@ -157,6 +164,7 @@ quizData = [
             "$(1;5)$"
         ],
         correct: 2,
+        solution: "$y' = x^3 - 3x^2 - x + 3 = (x - 3)(x - 1)(x + 1)$, დადებითია $(-1; 1)$-სა და $(3; +\\infty)$-ზე.<br><br>ჩამონათვალიდან მხოლოდ $[0; 1]$ შედის ზრდადობის შუალედში.<br><br><strong>პასუხი:</strong> გ) $[0; 1]$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["function-props"],
@@ -178,6 +186,7 @@ quizData = [
             "არცერთი"
         ],
         correct: 0,
+        solution: "$6^2 = 36 = 9 \\cdot 4$, ანუ $A$ პარაბოლაზე მდებარეობს — მასზე ერთი მხები გადის.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Math"],
         area: "geometry",
         topics: ["conics","quadratic-func","chords-tangents"],
@@ -199,6 +208,7 @@ quizData = [
             "$y=-\\frac{9}{4}x$"
         ],
         correct: 1,
+        solution: "ასიმპტოტები $y = \\pm\\dfrac{b}{a}x = \\pm\\dfrac{\\sqrt{20}}{\\sqrt{45}}x = \\pm\\dfrac{2}{3}x$.<br><br><strong>პასუხი:</strong> ბ) $y=\\frac{2}{3}x$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["curve-sketching","conics"],
@@ -220,6 +230,7 @@ quizData = [
             "$\\frac{\\pi}{4} + 1$"
         ],
         correct: 5,
+        solution: "$2\\cos^2\\left(\\frac{\\pi}{4} - \\frac{x}{2}\\right) = 1 + \\cos\\left(\\frac{\\pi}{2} - x\\right) = 1 + \\sin x$.<br><br>$\\displaystyle\\int_0^{\\pi/4}(1 + \\sin x + \\cos x)\\,dx = \\dfrac{\\pi}{4} + \\left[\\sin x - \\cos x\\right]_0^{\\pi/4} = \\dfrac{\\pi}{4} + 1$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{\\pi}{4} + 1$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["definite-integral","real-exponent"],
@@ -241,6 +252,7 @@ quizData = [
             "$(1;3)$"
         ],
         correct: 0,
+        solution: "$f'(x) = 3x^2 + 4x = -1$: $x = -1$ ან $x = -\\frac{1}{3}$. $f(-1) = 1$.<br><br><strong>პასუხი:</strong> ა) $(-1;1)$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["linear-func","chords-tangents"],
@@ -262,6 +274,7 @@ quizData = [
             "$8$"
         ],
         correct: 1,
+        solution: "$a = 5$, $c = \\sqrt{25 - 21} = 2$. დირექტრისები $x = \\pm\\dfrac{a^2}{c} = \\pm\\dfrac{25}{2}$, მანძილი $25$.<br><br><strong>პასუხი:</strong> ბ) $25$.",
         tags: ["Math"],
         area: "geometry",
         topics: ["conics"],
@@ -283,13 +296,14 @@ quizData = [
             "$-1$"
         ],
         correct: 1,
+        solution: "სიბრტყე $Oz$-ის მართობულია: $A = B = 0$, ანუ $z = 1$, $Cz - C = 0$.<br><br>$A + B + C + D = 0$.<br><br><strong>პასუხი:</strong> ბ) $0$.",
         tags: ["Math"],
-        area: "algebra",
-        topics: [],
+        area: "solid",
+        topics: ["perpendicular-space","vectors"],
         grade: 11,
         difficulty: 2,
         type: ["compute"],
-        method: [],
+        method: ["coordinates"],
         source: {"book":"","section":"","number":null},
         tagsReviewed: false
     },
@@ -304,6 +318,7 @@ quizData = [
             "$7$"
         ],
         correct: 0,
+        solution: "$f'(x) = ax^2 + 8x + a \\le 0$ ყველა $x$-ზე: $a < 0$ და $64 - 4a^2 \\le 0$, ანუ $a \\le -4$.<br><br>ჩამონათვალიდან $a = -8$.<br><br><strong>პასუხი:</strong> ა) $-8$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["function-props"],
@@ -325,6 +340,7 @@ quizData = [
             "$\\sqrt{5}$"
         ],
         correct: 1,
+        solution: "მანძილის კვადრატი $x^2 + 10 + x - 2x^2 = -x^2 + x + 10$, განსაზღვრის არე $[-2; 2{,}5]$.<br><br>ჩაზნექილი ფუნქციის მინიმუმი ბოლოშია: $x = -2$-ზე $4$, $x = 2{,}5$-ზე $6{,}25$. უმცირესი მანძილი $2$.<br><br><strong>პასუხი:</strong> ბ) $2$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["square-roots"],
@@ -346,6 +362,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "განსაზღვრის არე $x > 0$ ან $x < -1$. $x \\to +\\infty$: $f \\to 1$; $x \\to -\\infty$: $f \\to -1$. ორი დახრილი (აქ ჰორიზონტალური) ასიმპტოტი: $y = 1$ და $y = -1$ ($x = -1$ ვერტიკალურია და ამ სახისა არ არის).<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["curve-sketching","linear-func"],
@@ -367,6 +384,7 @@ quizData = [
             "$18$"
         ],
         correct: 3,
+        solution: "$c^2 = 13 + 36 = 49$, ფოკუსები $(\\pm 7; 0)$, წარმოსახვითი ღერძის ბოლოები $(0; \\pm 6)$.<br><br>რომბის დიაგონალები $14$ და $12$: $S = \\dfrac{14 \\cdot 12}{2} = 84$.<br><br><strong>პასუხი:</strong> დ) $84$.",
         tags: ["Math"],
         area: "geometry",
         topics: ["conics"],
@@ -388,6 +406,7 @@ quizData = [
             "$117\\pi$"
         ],
         correct: 5,
+        solution: "$V = \\pi\\displaystyle\\int_1^4(2x + 1)^2dx = \\pi\\left[\\dfrac{(2x + 1)^3}{6}\\right]_1^4 = \\pi \\cdot \\dfrac{729 - 27}{6} = 117\\pi$.<br><br><strong>პასუხი:</strong> ვ) $117\\pi$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["definite-integral","function-props","linear-func"],
@@ -409,6 +428,7 @@ quizData = [
             "$90$"
         ],
         correct: 1,
+        solution: "$V(t) = 18 + 18t - 3t^2$, მაქსიმუმი $t = 3$-ზე: $18 + 54 - 27 = 45$.<br><br><strong>პასუხი:</strong> ბ) $45$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["word-problems","max-min"],
@@ -430,9 +450,10 @@ quizData = [
             "$(4;6)$"
         ],
         correct: 4,
+        solution: "ჯამი $0$-ის ტოლი ხდება, თუ $A$ ორივე გრაფიკზე მდებარეობს ($M = N = A$). $(2; 8)$: $f(2) = 16 - 8 = 8$, $g(2) = 20 - 12 = 8$.<br><br><strong>პასუხი:</strong> ე) $(2; 8)$.",
         tags: ["Math"],
         area: "algebra",
-        topics: [],
+        topics: ["higher-degree","max-min"],
         grade: 11,
         difficulty: 3,
         type: ["graph"],
@@ -451,6 +472,7 @@ quizData = [
             "$5$"
         ],
         correct: 1,
+        solution: "$f$ მკაცრად კლებადია, ამიტომ ურთიერთცალსახაა: $f(f(x)) = f(x) \\Leftrightarrow f(x) = x$.<br><br>$x^5 = 3 - x^3 - x$, $x^5 + x^3 + x - 3 = 0$ — ზრდადი ფუნქცია, ერთადერთი ფესვი $x = 1$.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["nth-roots"],
@@ -472,6 +494,7 @@ quizData = [
             "$11$"
         ],
         correct: 3,
+        solution: "სიბრტყე: $\\dfrac{x}{2} + y + \\dfrac{z}{2} = 1$, ანუ $x + 2y + z - 2 = 0$.<br><br>$d = \\dfrac{|1 + 6 + 7 - 2|}{\\sqrt{6}} = \\dfrac{12}{\\sqrt{6}} = 2\\sqrt{6}$.<br><br><strong>პასუხი:</strong> დ) $2\\sqrt{6}$.",
         tags: ["Math"],
         area: "algebra",
         topics: ["square-roots"],
@@ -493,6 +516,7 @@ quizData = [
             "ყველა წინა პასუხი მცდარია"
         ],
         correct: 2,
+        solution: "ნორმალი $\\vec{OM} = (0; 1; 2)$-ისა და $(3; -4; 5)$-ის მართობულია: $(0; 1; 2) \\times (3; -4; 5) = (13; 6; -3)$.<br><br>$\\dfrac{A}{C} = -\\dfrac{13}{3}$.<br><br><strong>პასუხი:</strong> გ) $-\\frac{13}{3}$.",
         tags: ["Math"],
         area: "solid",
         topics: ["perpendicular-space"],
@@ -514,6 +538,7 @@ quizData = [
             "$6$"
         ],
         correct: 4,
+        solution: "გადაკვეთები: $O$, $(4; 2)$ ($y = \\frac{x}{2}$ და $y^2 = x$), $(8; 4)$ ($y = \\frac{x}{2}$ და $y^2 = 2x$).<br><br>$S = \\displaystyle\\int_0^2\\left(y^2 - \\frac{y^2}{2}\\right)dy + \\int_2^4\\left(2y - \\frac{y^2}{2}\\right)dy = \\frac{4}{3} + \\frac{8}{3} = 4$.<br><br><strong>პასუხი:</strong> ე) $4$.",
         tags: ["Math"],
         area: "calculus",
         topics: ["definite-integral","conics","function-props"],

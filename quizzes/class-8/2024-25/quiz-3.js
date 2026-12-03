@@ -6,7 +6,7 @@ quizData = [
     tags: [],
     solution: "$A$-ს კოორდინატებია $(x; 2x)$, $x > 0$. $A$ ძევს $y = x^2$ პარაბოლაზე: $2x = x^2$, $x = 2$, ანუ $A(2; 4)$.<br><br>$A$ ძევს წრფეზეც: $4 = 3 \\cdot 2 + b$, $b = -2$.<br><br>შემოწმება: $x^2 = 3x - 2$-ს აქვს ორი ფესვი, $1$ და $2$.<br><br><strong>პასუხი:</strong> $b = -2$.",
     area: "algebra",
-    topics: [],
+    topics: ["quadratic-eq","nonlinear-systems"],
     grade: 8,
     difficulty: 2,
     type: ["compute"],

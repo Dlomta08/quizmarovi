@@ -11,6 +11,7 @@
 
   "topics": [
     { "id": "numbers", "ka": "რიცხვები და არითმეტიკა", "area": "algebra", "children": [
+      { "id": "fractions",        "ka": "წილადები და ათწილადები, პერიოდული წილადი",  "grades": [7, 8] },
       { "id": "divisibility",     "ka": "გაყოფადობა, ნაშთები",                    "grades": [7, 8, 9] },
       { "id": "gcd-lcm",          "ka": "უსგ და უსჯ, ევკლიდეს ალგორითმი",          "grades": [7] },
       { "id": "prime-factor",     "ka": "მარტივ მამრავლებად დაშლა, გამყოფთა რაოდენობა", "grades": [7] },
@@ -20,7 +21,8 @@
       { "id": "sets",             "ka": "სიმრავლეები და მოქმედებები",              "grades": [7] },
       { "id": "new-operations",   "ka": "ახალი ოპერაციები",                        "grades": [7] },
       { "id": "powers",           "ka": "ხარისხი (ნატურალური, მთელი მაჩვენებელი)",  "grades": [7, 8] },
-      { "id": "integer-part",     "ka": "მთელი და წილადი ნაწილი",                   "grades": [9] }
+      { "id": "integer-part",     "ka": "მთელი და წილადი ნაწილი",                   "grades": [9] },
+      { "id": "number-systems",   "ka": "თვლის სისტემები (ორობითი სისტემა)",        "grades": [8] }
     ]},
     { "id": "expressions", "ka": "გამოსახულებები", "area": "algebra", "children": [
       { "id": "polynomials",      "ka": "ერთწევრი და მრავალწევრი",                 "grades": [7] },

@@ -10,6 +10,7 @@ quizData = [
             "$225$მ²"
         ],
         correct: 4,
+        solution: "ორი გვერდი $a$, მესამე $b = 30 - 2a$: $S = a(30 - 2a)$, მაქსიმუმი $a = 7{,}5$-ზე.<br><br>$S = 7{,}5 \\cdot 15 = 112{,}5$ მ².<br><br><strong>პასუხი:</strong> ე) $112{,}5$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["max-min","rhombus-rect-sq"],
@@ -32,6 +33,7 @@ quizData = [
         ]
         ,
         correct: 3,
+        solution: "$\\displaystyle\\int_0^{0{,}5e}\\frac{dx}{e - x} = -\\ln(e - x)\\Big|_0^{0{,}5e} = -\\ln\\frac{e}{2} + \\ln e = \\ln 2$.<br><br><strong>პასუხი:</strong> დ) $\\ln 2$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral"],
@@ -43,16 +45,17 @@ quizData = [
         tagsReviewed: false
     },
     {
-        question: "ჩამოთვლილთაგან რომელია $f(x) = (\\tan x)^2$ ფუნქციის პირველადი?",
+        question: "ჩამოთვლილთაგან რომელია $f(x) = (\\operatorname{tg} x)^2$ ფუნქციის პირველადი?",
         options: [
             "$ 2 tan x$",
-            "$\\frac{1}{3}(\\tan x)^3$",
-            "$-x + \\tan x$",
-            "$\\frac{(\\tan x)^3}{3\\cos x}$",
-            "$\\frac{(\\tan x)^3}{3(\\cos x)^2}$",
-            "$\\frac{(\\tan x)^3}{3(\\cos x)^4}$"
+            "$\\frac{1}{3}(\\operatorname{tg} x)^3$",
+            "$-x + \\operatorname{tg} x$",
+            "$\\frac{(\\operatorname{tg} x)^3}{3\\cos x}$",
+            "$\\frac{(\\operatorname{tg} x)^3}{3(\\cos x)^2}$",
+            "$\\frac{(\\operatorname{tg} x)^3}{3(\\cos x)^4}$"
         ],
         correct: 2,
+        solution: "$\\operatorname{tg}^2x = \\dfrac{1}{\\cos^2x} - 1$, ამიტომ პირველადია $\\operatorname{tg}x - x$.<br><br><strong>პასუხი:</strong> გ) $-x + \\operatorname{tg} x$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["antiderivative"],
@@ -74,6 +77,7 @@ quizData = [
             "$2x + 6 = 3y + z$"
         ],
         correct: 5,
+        solution: "$2(x - 1) - 3(y - 2) - (z - 2) = 0$, ანუ $2x - 3y - z + 6 = 0$.<br><br>ეს იგივეა, რაც $2x + 6 = 3y + z$.<br><br><strong>პასუხი:</strong> ვ) $2x + 6 = 3y + z$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["vectors"],
@@ -95,6 +99,7 @@ quizData = [
             "$9(x-2)^2 + 4(y+3)^2 = 36$"
         ],
         correct: 0,
+        solution: "საწყისი ელიფსი: $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$, ანუ $4x^2 + 9y^2 = 36$.<br><br>$\\vec{a}(-2; 3)$ ვექტორით გადატანა: $x \\to x + 2$, $y \\to y - 3$: $4(x + 2)^2 + 9(y - 3)^2 = 36$.<br><br><strong>პასუხი:</strong> ა) $4(x+2)^2 + 9(y-3)^2 = 36$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics","vectors"],
@@ -116,6 +121,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "$f'(x) = (x^3 + 3x^2)e^x$, $f''(x) = (x^3 + 6x^2 + 6x)e^x = x(x^2 + 6x + 6)e^x$.<br><br>$f''$-ს სამი მარტივი ნული აქვს ($0$, $-3 \\pm \\sqrt{3}$), რომლებშიც ნიშანს იცვლის — სამი გადაღუნვის წერტილი.<br><br><strong>პასუხი:</strong> გ) $3$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["convexity"],
@@ -137,6 +143,7 @@ quizData = [
             "$3$"
         ],
         correct: 0,
+        solution: "მრუდები იკვეთება $x = 0$ და $x = 1$ წერტილებში, მათ შორის $\\sqrt{x} > x^2$.<br><br>$\\displaystyle S = \\int_0^1(\\sqrt{x} - x^2)\\,dx = \\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{1}{3}$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["nonlinear-systems","quadratic-ineq","linear-systems"],
@@ -158,6 +165,7 @@ quizData = [
             "$96$"
         ],
         correct: 5,
+        solution: "$[1; 2]$-ზე $\\sqrt{7}x^3 > \\sqrt{5}x^2$. ბრუნვის სხეულის მოცულობა:<br><br>$\\displaystyle V = \\pi\\int_1^2\\left(\\frac{7x^6}{\\pi} - \\frac{5x^4}{\\pi}\\right)dx = \\Big(x^7 - x^5\\Big)\\Big|_1^2 = 96 - 0 = 96$.<br><br><strong>პასუხი:</strong> ვ) $96$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral","function-props","volume-surface"],
@@ -179,6 +187,7 @@ quizData = [
             "$12$"
         ],
         correct: 3,
+        solution: "$\\dfrac{b}{a} = \\dfrac{3}{4}$, $c = 5$, $a^2 + b^2 = 25$: $a = 4$, $b = 3$.<br><br>წვეროებს შორის მანძილი $2a = 8$.<br><br><strong>პასუხი:</strong> დ) $8$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["curve-sketching","conics"],
@@ -200,6 +209,7 @@ quizData = [
             "$y^2 - 2y + 12x - 13 = 0$"
         ],
         correct: 2,
+        solution: "პარაბოლის წერტილი ფოკუსიდან და დირექტრისიდან თანაბრადაა დაშორებული: $(x + 2)^2 + (y - 1)^2 = (x - 4)^2$.<br><br>$y^2 - 2y + 12x - 11 = 0$.<br><br><strong>პასუხი:</strong> გ) $y^2 - 2y + 12x - 11 = 0$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics","quadratic-func"],
@@ -221,6 +231,7 @@ quizData = [
             "$x \\in \\mathbb{R}$"
         ],
         correct: 5,
+        solution: "$f'(x) = 2 - \\cos x \\ge 1 > 0$, ამიტომ ფუნქცია მთელ რიცხვით ღერძზე ზრდადია.<br><br><strong>პასუხი:</strong> ვ) $x \\in \\mathbb{R}$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["function-props"],
@@ -242,6 +253,7 @@ quizData = [
             "$x^2 + y^2 = 2x + 2y + 2$"
         ],
         correct: 0,
+        solution: "მართკუთხა სამკუთხედი კათეტებით $6$ და $8$, ჰიპოტენუზით $10$: $r = \\dfrac{6 + 8 - 10}{2} = 2$, ცენტრი $(2; 2)$.<br><br>$(x - 2)^2 + (y - 2)^2 = 4 \\Leftrightarrow x^2 + y^2 = 4(x + y - 1)$.<br><br><strong>პასუხი:</strong> ა) $x^2 + y^2 = 4(x + y - 1)$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq","conics"],
@@ -263,6 +275,7 @@ quizData = [
             "$2{,}5\\pi$"
         ],
         correct: 3,
+        solution: "ნაწილობითი ინტეგრებით: $\\displaystyle\\int_0^{\\pi} x\\sin x\\,dx = \\Big(-x\\cos x + \\sin x\\Big)\\Big|_0^{\\pi} = \\pi$.<br><br><strong>პასუხი:</strong> დ) $\\pi$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["definite-integral"],
@@ -284,6 +297,7 @@ quizData = [
             "$1$"
         ],
         correct: 1,
+        solution: "წრფის მიმართველი ვექტორია $(4; 0; 3)$, სიგრძე $5$.<br><br>$\\cos\\varphi = \\dfrac{4}{5} = 0{,}8$.<br><br><strong>პასუხი:</strong> ბ) $0{,}8$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq"],
@@ -305,6 +319,7 @@ quizData = [
             "$x + 3y - 4z = 0$"
         ],
         correct: 3,
+        solution: "$\\vec{AB} = (-1; -1; 2)$, $\\vec{AC} = (0; -2; 1)$, ნორმალი $\\vec{AB} \\times \\vec{AC} = (3; 1; 2)$.<br><br>სათავეზე გამავალი პარალელური სიბრტყე: $3x + y + 2z = 0$.<br><br><strong>პასუხი:</strong> დ) $3x + y + 2z = 0$.",
         tags: ["Inequalities", "Exponential"],
         area: "solid",
         topics: ["parallel-space"],
@@ -326,6 +341,7 @@ quizData = [
             "$(0;0,5)$"
         ],
         correct: 4,
+        solution: "$x \\to \\pm\\infty$-ზე $\\dfrac{1}{x} \\to 0$, ამიტომ დახრილი ასიმპტოტია $y = 2x + 2$.<br><br>ის ორდინატთა ღერძს $(0; 2)$-ში კვეთს.<br><br><strong>პასუხი:</strong> ე) $(0;2)$.",
         tags: ["Inequalities", "Exponential"],
         area: "calculus",
         topics: ["curve-sketching","linear-func","cross-sections"],
@@ -347,6 +363,7 @@ quizData = [
             "$2{,}25$მ²"
         ],
         correct: 5,
+        solution: "ტრაპეცია ტოლფერდაა; ზედა ფუძის ბოლოები $(\\pm R\\cos t; R\\sin t)$: $S = R^2(1 + \\cos t)\\sin t$. $S' = 0$: $\\cos 2t + \\cos t = 0$, $t = 60^\\circ$ (წესიერი ექვსკუთხედის ნახევარი).<br><br>$S = \\dfrac{3\\sqrt{3}}{4}R^2 = \\dfrac{3\\sqrt{3}}{4} \\cdot \\sqrt{3} = 2{,}25$ მ².<br><br><strong>პასუხი:</strong> ვ) $2{,}25$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["trapezoid","inscribed-circum","nth-roots"],
@@ -368,6 +385,7 @@ quizData = [
             "$\\frac{40\\sqrt{2}}{11}$"
         ],
         correct: 3,
+        solution: "განტოლებების გამოკლებით $x^2 = y^2$, ჩასმით $x^2\\left(\\frac{1}{25} + \\frac{1}{16}\\right) = 1$, $x^2 = \\dfrac{400}{41}$.<br><br>ოთხი წერტილი $(\\pm x; \\pm x)$ სათავიდან $\\sqrt{2x^2} = \\dfrac{20\\sqrt{2}}{\\sqrt{41}}$ მანძილზეა — ეს წრეწირის რადიუსია.<br><br>დიამეტრი $\\dfrac{40\\sqrt{2}}{\\sqrt{41}} = \\dfrac{40\\sqrt{82}}{41}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{40\\sqrt{82}}{41}$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["conics"],
@@ -389,6 +407,7 @@ quizData = [
             "$5$"
         ],
         correct: 2,
+        solution: "პირველი: $\\frac{(x - 1)^2}{4} + \\frac{(y - 1)^2}{9} = 1$ (ცენტრი $(1; 1)$), მეორე: $\\frac{(x - 4)^2}{9} + \\frac{(y - 2)^2}{4} = 1$ (ცენტრი $(4; 2)$).<br><br>პირველის მარჯვენა წვერო $(3; 1)$ მეორის შიგნითაა ($\\frac{1}{9} + \\frac{1}{4} < 1$), ხოლო დანარჩენი წვეროები $(1; 4)$, $(-1; 1)$, $(1; -2)$ — გარეთ. პირველი ელიფსი მეორეში ერთი რკალით შედის და გამოდის.<br><br>ამონახსნი ორი წყვილია.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["linear-systems"],
@@ -410,6 +429,7 @@ quizData = [
             "$\\sqrt{8}$"
         ],
         correct: 5,
+        solution: "$z = 0$: $x - y = 0$, $2x + 3y = 10$, ამიტომ $x = y = 2$. წერტილი $(2; 2; 0)$.<br><br>მანძილი სათავემდე $\\sqrt{8}$.<br><br><strong>პასუხი:</strong> ვ) $\\sqrt{8}$.",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["line-circle-eq"],
@@ -431,6 +451,7 @@ quizData = [
             "$6$"
         ],
         correct: 1,
+        solution: "$\\pi r^2h = 2\\pi$, $h = \\dfrac{2}{r^2}$. $S = 2\\pi r^2 + 2\\pi rh = 2\\pi r^2 + \\dfrac{4\\pi}{r}$.<br><br>$S' = 4\\pi r - \\dfrac{4\\pi}{r^2} = 0$, $r = 1$, $h = 2$.<br><br><strong>პასუხი:</strong> ბ) $2$.",
         tags: ["Inequalities", "Exponential"],
         area: "solid",
         topics: ["cylinder","volume-surface"],
@@ -452,6 +473,7 @@ quizData = [
             "$6$"
         ],
         correct: 3,
+        solution: "$a = x - 1 > 0$, $b = 2 - x > 0$, $a + b = 1$. $\\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{a + b}{ab} = \\dfrac{1}{ab} \\ge 4$, რადგან $ab \\le \\dfrac{1}{4}$.<br><br>მინიმუმი $4$ ($x = 1{,}5$).<br><br><strong>პასუხი:</strong> დ) $4$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["max-min"],
@@ -473,6 +495,7 @@ quizData = [
             "$\\frac{3}{2e^2}$"
         ],
         correct: 4,
+        solution: "$(X; Y)$ თანაბრადაა განაწილებული $e \\times e$ კვადრატში. $xy \\le 1$ არის ფართობი: $x \\le \\frac{1}{e}$-ზე მთელი ზოლი ($\\frac{1}{e} \\cdot e = 1$), დანარჩენი $\\displaystyle\\int_{1/e}^{e}\\frac{dx}{x} = 2$.<br><br>$P = \\dfrac{3}{e^2}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{3}{e^2}$.",
         tags: ["Inequalities", "Exponential"],
         area: "prob-stats",
         topics: ["probability","linear-ineq"],
@@ -494,6 +517,7 @@ quizData = [
             "$225$მ²"
         ],
         correct: 0,
+        solution: "ჰიპოტენუზა $c$, სიმაღლე $h$: $c + h = 30$, $S = \\dfrac{ch}{2}$. ჰიპოტენუზაზე დაშვებული სიმაღლე მედიანაზე არ აღემატება: $h \\le \\dfrac{c}{2}$.<br><br>$c\\,h = c(30 - c)$ იზრდება $c \\le 15$-მდე, ხოლო $h \\le \\frac{c}{2}$ ნიშნავს $c \\ge 20$; ამიტომ მაქსიმუმი $c = 20$, $h = 10$-ზეა (ტოლფერდა მართკუთხა სამკუთხედი).<br><br>$S = 100$ მ².<br><br><strong>პასუხი:</strong> ა) $100$მ².",
         tags: ["Inequalities", "Exponential"],
         area: "geometry",
         topics: ["right-triangle","max-min"],
@@ -515,6 +539,7 @@ quizData = [
             "$5$"
         ],
         correct: 1,
+        solution: "$f'(x) = x^4 - 13x^2 + 36 = (x^2 - 4)(x^2 - 9)$, კრიტიკული წერტილები $\\pm 2, \\pm 3$.<br><br>$f(-3) = -38{,}6$ (ლოკ. მაქსიმუმი $< 0$), $f(-2) \\approx -42{,}7$, $f(2) \\approx 44{,}7$, $f(3) = 40{,}6$ (ლოკ. მინიმუმი $> 0$).<br><br>ფუნქცია ნიშანს მხოლოდ $(-2; 2)$-ში იცვლის — ერთი ამონახსნი.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Inequalities", "Exponential"],
         area: "algebra",
         topics: ["higher-degree"],

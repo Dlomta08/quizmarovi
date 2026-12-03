@@ -2,6 +2,7 @@ quizData = [
   {
   question: "გამოთვალეთ:  \n$\\frac{\\sin 35^\\circ \\cdot \\sin 84^\\circ - \\sin 55^\\circ \\cdot \\sin 6^\\circ}{\\cos 50^\\circ \\cdot \\sin 21^\\circ - \\cos 40^\\circ \\cdot \\cos 21^\\circ}$",
   options: [],
+  solution: "მრიცხველში $\\sin84^\\circ=\\cos6^\\circ$ და $\\sin55^\\circ=\\cos35^\\circ$, ამიტომ მივიღებთ $\\sin(35^\\circ-6^\\circ)=\\sin29^\\circ$. მნიშვნელში $\\cos50^\\circ=\\sin40^\\circ$, ამიტომ მივიღებთ $-\\cos(40^\\circ+21^\\circ)=-\\cos61^\\circ=-\\sin29^\\circ$.<br><br><strong>პასუხი:</strong> $-1$.",
   tags: [],
   area: "algebra",
   topics: ["product-sum"],
@@ -15,6 +16,7 @@ quizData = [
   {
     question: "ამოხსენით უტოლობა: \n$2 \\cos^2 x + 5 \\cos x + 2 \\geq 0$",
     options: [],
+    solution: "ფაქტორებად დაშლით გვაქვს $(2\\cos x+1)(\\cos x+2)\\ge0$. მეორე მამრავლი დადებითია, ამიტომ $\\cos x\\ge-\\dfrac12$. ერთეულოვან წრეწირზე ამის შესაბამისი რკალია $[-2\\pi/3;2\\pi/3]$, რომელიც მეორდება ყოველ $2\\pi$-ში.<br><br><strong>პასუხი:</strong> $x\\in[2\\pi k-2\\pi/3;2\\pi k+2\\pi/3]$, $k\\in\\mathbb Z$.",
     tags: [],
     area: "algebra",
     topics: ["trig-ineq"],
@@ -26,8 +28,9 @@ quizData = [
     tagsReviewed: false
   },
   {
-    question: "გამოთვალეთ $\\cot x$, თუ \n$6\\sin^4 x + \\sin^2 x = 1$ და $\\pi < x < \\frac{3\\pi}{2}$.",
+    question: "გამოთვალეთ $\\operatorname{ctg} x$, თუ \n$6\\sin^4 x + \\sin^2 x = 1$ და $\\pi < x < \\frac{3\\pi}{2}$.",
     options: [],
+    solution: "დავსვათ $t=\\sin^2x$. განტოლება $(3t-1)(2t+1)=0$ გვაძლევს $t=1/3$, რადგან $t\\ge0$. მაშინ $\\operatorname{ctg}^2x=(1-t)/t=2$. მესამე მეოთხედში სინუსი და კოსინუსი უარყოფითია, ამიტომ კოტანგენსი დადებითია.<br><br><strong>პასუხი:</strong> $\\sqrt2$.",
     tags: [],
     area: "algebra",
     topics: ["trig-ineq","product-sum"],
@@ -41,6 +44,7 @@ quizData = [
   {
     question: "წესიერი სამკუთხა პირამიდის აპოთემა $6$ სმ-ია, ხოლო ფუძესთან მდებარე ორწახნაგა კუთხე $60^\\circ$-ია. იპოვეთ პირამიდის სრული ზედაპირის ფართობი.",
     options: [],
+    solution: "ფუძის ცენტრი შევაერთოთ გვერდის შუაწერტილთან. ეს მონაკვეთი აპოთემის გეგმილია და მისი სიგრძეა $6\\cos60^\\circ=3$ სმ. ტოლგვერდა ფუძეში ჩახაზული წრის რადიუსის ფორმულიდან $a=2\\sqrt3\\cdot3=6\\sqrt3$. ფუძის ფართობია $3a\\cdot3/2=27\\sqrt3$, გვერდითი ზედაპირისა კი $3a\\cdot6/2=54\\sqrt3$.<br><br><strong>პასუხი:</strong> $81\\sqrt3$ სმ².",
     tags: [],
     area: "solid",
     topics: ["pyramid","angles-space"],
@@ -54,6 +58,7 @@ quizData = [
   {
     question: "მანძილი $M$ წერტილიდან $ABCD$ რომბის სიბრტყემდე $12$-ის ტოლია, ხოლო ამავე წერტილიდან რომბის გვერდებამდე $13$-ის ტოლია. იპოვეთ $ABCD$ ოთხკუთხედის ფართობი, თუ $AB + CD = 30$.",
     options: [],
+    solution: "$M$-ის გეგმილიდან თითოეული გვერდის წრფემდე მანძილია $\\sqrt{13^2-12^2}=5$. გეგმილი თითოეული წყვილი პარალელური წრფის შუა ხაზზეა, ამიტომ რომბის სიმაღლეა $10$. გვერდია $30/2=15$.<br><br><strong>პასუხი:</strong> $150$.",
     tags: [],
     area: "geometry",
     topics: ["rhombus-rect-sq"],
@@ -67,6 +72,7 @@ quizData = [
   {
     question: "ამოხსენით განტოლება: \n$\\sqrt{25 - 4x^2} \\cdot \\sin2\\pi x = 0$",
     options: [],
+    solution: "განსაზღვრის არეა $[-5/2;5/2]$. ფესვი ნულდება მხოლოდ საზღვრებზე. სინუსი ნულდება, როცა $2\\pi x=k\\pi$, ანუ $x=k/2$. ეს რიგი საზღვრებსაც მოიცავს.<br><br><strong>პასუხი:</strong> $x=k/2$, სადაც $k$ მთელი რიცხვია და $-5\\le k\\le5$.",
     tags: [],
     area: "algebra",
     topics: ["quadratic-eq"],
@@ -80,6 +86,7 @@ quizData = [
   {
     question: "$ABCDA_1B_1C_1D_1$ წესიერი წაკვეთილი ოთხკუთხა პირამიდის ფუძის გვერდებია $AB = 4\\sqrt{2}$ და $A_1B_1 = 3\\sqrt{2}$, ხოლო სიმაღლე $4$-ის ტოლია. იპოვეთ $A_1B_1CD$ ოთხკუთხედის ფართობი.",
     options: [],
+    solution: "კვეთა ტრაპეციაა ფუძეებით $3\\sqrt2$ და $4\\sqrt2$. მათი შუაწერტილების შემაერთებელი ტრაპეციის სიმაღლეა. მისი ჰორიზონტალური გეგმილი კვადრატების ნახევარგვერდების ჯამია $7\\sqrt2/2$, ვერტიკალური კომპონენტი კი $4$. ამიტომ სიმაღლეა $\\sqrt{16+49/2}=9/\\sqrt2$.<br><br><strong>პასუხი:</strong> $\\dfrac{63}{2}$.",
     tags: [],
     area: "prob-stats",
     topics: ["combinatorics","pyramid"],
@@ -91,8 +98,9 @@ quizData = [
     tagsReviewed: false
   },
   {
-    question: "ამოხსენით განტოლებათა სისტემა: \n$\\begin{cases} \\tan x + \\tan y = 2 \\\\ \\cos x \\cdot \\cos y = \\frac{1}{2} \\end{cases}$",
+    question: "ამოხსენით განტოლებათა სისტემა: \n$\\begin{cases} \\operatorname{tg} x + \\operatorname{tg} y = 2 \\\\ \\cos x \\cdot \\cos y = \\frac{1}{2} \\end{cases}$",
     options: [],
+    solution: "$\\sin(x+y)=\\cos x\\cos y(\\operatorname{tg} x+\\operatorname{tg} y)=1$. აქედან $\\cos(x+y)=0$ და, რადგან $\\cos x\\cos y\\ne0$, $\\operatorname{tg} x\\operatorname{tg} y=1$. ორი ტანგენსის ჯამია $2$, ნამრავლი კი $1$, ამიტომ ორივე $1$-ია. კოსინუსების ნამრავლი დადებითია, როცა მათი ნიშნები ემთხვევა.<br><br><strong>პასუხი:</strong> $x=\\pi/4+k\\pi$, $y=\\pi/4+m\\pi$, სადაც მთელ რიცხვებს $k,m$ ერთნაირი ლუწობა აქვთ.",
     tags: [],
     area: "algebra",
     topics: ["trig-eq","linear-systems"],
@@ -106,6 +114,7 @@ quizData = [
   {
     question: "მართი $ABCA_1B_1C_1$ სამკუთხა პრიზმის ფუძეშია მართკუთხა სამკუთხედი $C$ მართი კუთხით, რომლის კათეტებია $3$ და $4$. $ACB_1$ სიბრტყე დახრილია პრიზმის ფუძის სიბრტყისადმი $45^\\circ$-იანი კუთხით. იპოვეთ პრიზმის სრული ზედაპირის ფართობი.",
     options: [],
+    solution: "ფუძის სიბრტყისა და $ACB_1$-ის თანაკვეთა $AC$-ია. ორივე სიბრტყის $AC$-ს მართობული კვეთა შეიცავს $CB$ და $CB_1$ მონაკვეთებს, ამიტომ $\\operatorname{tg}45^\\circ=BB_1/CB$ და პრიზმის სიმაღლეა $CB$. ფუძის ფართობია $6$, პერიმეტრი $12$. პირობა არ აკონკრეტებს, $CB$ არის $3$ თუ $4$.<br><br><strong>პასუხი:</strong> თუ $CB=3$, სრული ფართობია $48$, ხოლო თუ $CB=4$, ფართობია $60$.",
     tags: [],
     area: "prob-stats",
     topics: ["combinatorics","prism","right-triangle"],
@@ -119,6 +128,7 @@ quizData = [
   {
     question: "ამოხსენით განტოლება: \n$2 \\arcsin2 x = \\arccos 7x$",
     options: [],
+    solution: "განსაზღვრის არიდან $\\lvert x\\rvert\\le1/7$. რადგან მარჯვენა მხარე არაუარყოფითია, $x\\ge0$. ორივე მხარის კოსინუსის აღებით $1-8x^2=7x$, ანუ $(8x-1)(x+1)=0$. დასაშვებია მხოლოდ $x=1/8$. ამ მნიშვნელობაზე ორივე კუთხე $[0;\\pi]$-შია, სადაც კოსინუსი მკაცრად კლებადია, ამიტომ კოსინუსების ტოლობა საკმარისია.<br><br><strong>პასუხი:</strong> $x=\\dfrac18$.",
     tags: [],
     area: "algebra",
     topics: ["inverse-trig","sum-formulas"],

@@ -259,7 +259,7 @@ quizData = [
       "$6$",
       "$\\sin \\alpha$",
       "$4\\sin^2 \\alpha$",
-      "$2\\sin^2 \\alpha + 2\\tan^2 \\alpha$"
+      "$2\\sin^2 \\alpha + 2\\operatorname{tg}^2 \\alpha$"
     ],
     correct: 1,
     solution: "წვეროები ცენტრიდან $\\sqrt{2}$ მანძილზეა. $A$ და $C$ $AC$-ზეა, რომელიც წრფესთან $\\alpha$ კუთხეს ქმნის: მანძილი $\\sqrt{2}\\sin\\alpha$. $B$ და $D$ $BD \\perp AC$-ზეა: მანძილი $\\sqrt{2}\\cos\\alpha$.<br><br>$2 \\cdot 2\\sin^2\\alpha + 2 \\cdot 2\\cos^2\\alpha = 4$.<br><br><strong>პასუხი:</strong> ბ) $4$.",

@@ -54,8 +54,8 @@ quizData = [
     correct: 4,
     solution: "$E = 2V$, $E = F + 9$. ეილერის ფორმულით $V - E + F = 2$: $\\dfrac{E}{2} - E + E - 9 = 2$, $E = 22$.<br><br><strong>პასუხი:</strong> ე) $22$.",
     tags: [],
-    area: "algebra",
-    topics: [],
+    area: "solid",
+    topics: ["prism"],
     grade: 10,
     difficulty: 1,
     type: ["compute"],
@@ -178,10 +178,10 @@ quizData = [
   },
   // 12
   {
-    question: "დაალაგეთ ზრდის მიხედვით $A = 5 \\sin 200°$, $B = \\cos 49°$, $C = 5 \\tan 100°$, $D = \\tan 240°$.",
+    question: "დაალაგეთ ზრდის მიხედვით $A = 5 \\sin 200°$, $B = \\cos 49°$, $C = 5 \\operatorname{tg} 100°$, $D = \\operatorname{tg} 240°$.",
     options: ["$A; B; C; D$", "$C; A; B; D$", "$B; C; D; A$", "$D; C; A; B$", "$C; B; A; D$", "$B; C; A; D$"],
     correct: 1,
-    solution: "$A = -5\\sin 20° \\approx -1{,}71$, $B = \\cos 49° \\approx 0{,}66$, $C = -5\\tan 80° \\approx -28{,}4$, $D = \\tan 60° = \\sqrt{3} \\approx 1{,}73$.<br><br>ზრდით: $C; A; B; D$.<br><br><strong>პასუხი:</strong> ბ) $C; A; B; D$.",
+    solution: "$A = -5\\sin 20° \\approx -1{,}71$, $B = \\cos 49° \\approx 0{,}66$, $C = -5\\operatorname{tg} 80° \\approx -28{,}4$, $D = \\operatorname{tg} 60° = \\sqrt{3} \\approx 1{,}73$.<br><br>ზრდით: $C; A; B; D$.<br><br><strong>პასუხი:</strong> ბ) $C; A; B; D$.",
     tags: [],
     area: "algebra",
     topics: ["numeric-ineq"],
@@ -242,7 +242,7 @@ quizData = [
   },
   // 16
   {
-    question: "მოცემული I. $\\sin \\alpha + \\cos \\alpha \\leq \\sqrt{2}$, II. $\\sin \\alpha + \\cos \\alpha \\geq \\sqrt{2\\sin 2\\alpha}$, III. $\\sin \\alpha + \\cos \\alpha \\leq \\sqrt{2\\cos 2\\alpha}$, IV. $\\sin \\alpha + \\cos \\alpha \\leq 2 \\tan \\alpha$. ოთხი უტოლობიდან რომელი ჭეშმარიტია ნებისმიერი $\\alpha \\in (0; \\frac{\\pi}{2})$-თვის?",
+    question: "მოცემული I. $\\sin \\alpha + \\cos \\alpha \\leq \\sqrt{2}$, II. $\\sin \\alpha + \\cos \\alpha \\geq \\sqrt{2\\sin 2\\alpha}$, III. $\\sin \\alpha + \\cos \\alpha \\leq \\sqrt{2\\cos 2\\alpha}$, IV. $\\sin \\alpha + \\cos \\alpha \\leq 2 \\operatorname{tg} \\alpha$. ოთხი უტოლობიდან რომელი ჭეშმარიტია ნებისმიერი $\\alpha \\in (0; \\frac{\\pi}{2})$-თვის?",
     options: ["მხოლოდ I", "მხოლოდ II", "მხოლოდ I და II", "მხოლოდ I და III", "მხოლოდ I და IV", "ოთხივე"],
     correct: 2,
     solution: "I. $\\sin\\alpha + \\cos\\alpha = \\sqrt{2}\\sin(\\alpha + 45°) \\le \\sqrt{2}$ — ჭეშმარიტია.<br>II. $(\\sin\\alpha + \\cos\\alpha)^2 = 1 + \\sin 2\\alpha \\ge 2\\sin 2\\alpha$, რადგან $\\sin 2\\alpha \\le 1$ — ჭეშმარიტია.<br>III. $\\alpha > \\dfrac{\\pi}{4}$-ზე $\\cos 2\\alpha < 0$ და ფესვს აზრი არ აქვს — არა.<br>IV. $\\alpha \\to 0$-ზე მარცხენა მხარე $\\to 1$, მარჯვენა $\\to 0$ — არა.<br><br><strong>პასუხი:</strong> გ) მხოლოდ I და II.",
@@ -274,10 +274,10 @@ quizData = [
   },
   // 18
   {
-    question: "გამოთვალეთ $\\sin 4\\alpha$, თუ $\\tan(\\pi + \\alpha) = −3$.",
+    question: "გამოთვალეთ $\\sin 4\\alpha$, თუ $\\operatorname{tg}(\\pi + \\alpha) = −3$.",
     options: ["$\\frac{24}{25}$", "$\\frac{10}{27}$", "$\\frac{7}{18}$", "$\\frac{9}{10}$", "$\\frac{27}{28}$", "შეუძლებელია დადგენა"],
     correct: 0,
-    solution: "$\\tan\\alpha = \\tan(\\pi + \\alpha) = -3$. $\\sin 2\\alpha = \\dfrac{2\\tan\\alpha}{1 + \\tan^2\\alpha} = -\\dfrac{3}{5}$, $\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} = -\\dfrac{4}{5}$.<br><br>$\\sin 4\\alpha = 2 \\cdot \\left(-\\dfrac{3}{5}\\right)\\left(-\\dfrac{4}{5}\\right) = \\dfrac{24}{25}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{24}{25}$.",
+    solution: "$\\operatorname{tg}\\alpha = \\operatorname{tg}(\\pi + \\alpha) = -3$. $\\sin 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 + \\operatorname{tg}^2\\alpha} = -\\dfrac{3}{5}$, $\\cos 2\\alpha = \\dfrac{1 - \\operatorname{tg}^2\\alpha}{1 + \\operatorname{tg}^2\\alpha} = -\\dfrac{4}{5}$.<br><br>$\\sin 4\\alpha = 2 \\cdot \\left(-\\dfrac{3}{5}\\right)\\left(-\\dfrac{4}{5}\\right) = \\dfrac{24}{25}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{24}{25}$.",
     tags: [],
     area: "algebra",
     topics: ["trig-identities"],
@@ -322,10 +322,10 @@ quizData = [
   },
   // 21
   {
-    question: "გამოთვალეთ $(1 + \\tan 1°)(1 + \\tan 2°) \\ldots (1 + \\tan 45°)$.",
+    question: "გამოთვალეთ $(1 + \\operatorname{tg} 1°)(1 + \\operatorname{tg} 2°) \\ldots (1 + \\operatorname{tg} 45°)$.",
     options: ["$1$", "$2^{11}$", "$2^{23}$", "$2^{45}$", "$\\sqrt{2}^{11}$", "$\\sqrt{2}^{45}$"],
     correct: 2,
-    solution: "თუ $a + b = 45°$, მაშინ $\\tan a + \\tan b = 1 - \\tan a\\tan b$, ანუ $(1 + \\tan a)(1 + \\tan b) = 2$.<br><br>წყვილები $(1°; 44°), \\ldots, (22°; 23°)$ — $22$ წყვილი, და $1 + \\tan 45° = 2$.<br><br>ნამრავლი: $2^{22} \\cdot 2 = 2^{23}$.<br><br><strong>პასუხი:</strong> გ) $2^{23}$.",
+    solution: "თუ $a + b = 45°$, მაშინ $\\operatorname{tg} a + \\operatorname{tg} b = 1 - \\operatorname{tg} a\\operatorname{tg} b$, ანუ $(1 + \\operatorname{tg} a)(1 + \\operatorname{tg} b) = 2$.<br><br>წყვილები $(1°; 44°), \\ldots, (22°; 23°)$ — $22$ წყვილი, და $1 + \\operatorname{tg} 45° = 2$.<br><br>ნამრავლი: $2^{22} \\cdot 2 = 2^{23}$.<br><br><strong>პასუხი:</strong> გ) $2^{23}$.",
     tags: [],
     area: "algebra",
     topics: ["powers"],
@@ -354,7 +354,7 @@ quizData = [
   },
   // 23
   {
-    question: "რომელი მოცემული ოთხი ფუნქციიდან — I. $f(x) = \\tan x$; II. $f(x) = \\sin^2 x$; III. $f(x) = \\sin x \\cos x$; IV. $f(x) = x^2 + 3x$ — ფუნქციისთვის მოიძებნება ისეთი $p(x)$ და $q(x)$ ფუნქციები, რომ შესრულდეს ტოლობა $f(x) = p(x) \\sin x + q(x) \\cos x$ ($x \\neq \\frac{\\pi}{2} \\cdot k$, $k \\in \\mathbb{Z}$)?",
+    question: "რომელი მოცემული ოთხი ფუნქციიდან — I. $f(x) = \\operatorname{tg} x$; II. $f(x) = \\sin^2 x$; III. $f(x) = \\sin x \\cos x$; IV. $f(x) = x^2 + 3x$ — ფუნქციისთვის მოიძებნება ისეთი $p(x)$ და $q(x)$ ფუნქციები, რომ შესრულდეს ტოლობა $f(x) = p(x) \\sin x + q(x) \\cos x$ ($x \\neq \\frac{\\pi}{2} \\cdot k$, $k \\in \\mathbb{Z}$)?",
     options: ["მხოლოდ I-სთვის", "მხოლოდ II-სთვის", "მხოლოდ III-სთვის", "მხოლოდ IV-სთვის", "მხოლოდ II და III-სთვის", "ოთხივესთვის"],
     correct: 5,
     solution: "ავიღოთ $p(x) = f(x)\\sin x$, $q(x) = f(x)\\cos x$: $p\\sin x + q\\cos x = f(x)(\\sin^2 x + \\cos^2 x) = f(x)$.<br><br>ეს ნებისმიერი $f$-სთვის მუშაობს, ამიტომ ოთხივესთვის.<br><br><strong>პასუხი:</strong> ვ) ოთხივესთვის.",

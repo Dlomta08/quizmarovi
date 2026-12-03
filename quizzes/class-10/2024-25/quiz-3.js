@@ -1,7 +1,7 @@
 quizData = [
   // 1
   {
-    question: "ამოხსენით $\\sin x = \ tg x$ განტოლება. (სავარაუდო პასუხებში ყველგან $n \\in \\mathbb{Z}$)",
+    question: "ამოხსენით $\\sin x = \\operatorname{tg} x$ განტოლება. (სავარაუდო პასუხებში ყველგან $n \\in \\mathbb{Z}$)",
     options: ["$x = 0$", "$x = \\pi n$", "$x = 2\\pi n$", "$x = \\pi + 2\\pi n$", "$x = \\frac{\\pi}{2} + 2\\pi n$", "$x = \\frac{\\pi}{2} - 2\\pi n$"],
     correct: 1,
     solution: "$\\sin x = \\dfrac{\\sin x}{\\cos x}$, $\\cos x \\ne 0$: $\\sin x\\left(1 - \\dfrac{1}{\\cos x}\\right) = 0$, ანუ $\\sin x = 0$ ან $\\cos x = 1$.<br><br>ორივე შემთხვევა იძლევა $x = \\pi n$-ს.<br><br><strong>პასუხი:</strong> ბ) $x = \\pi n$.",
@@ -343,17 +343,17 @@ quizData = [
 
 // 18
 {
-  question: "ჩამოთვლილთაგან რომლის ტოლია $2\ arctg\\frac{1}{5} + \ arctg\\frac{1}{4}$ გამოსახულების მნიშვნელობა?",
+  question: "ჩამოთვლილთაგან რომლის ტოლია $2\\operatorname{arctg}\\frac{1}{5} + \\operatorname{arctg}\\frac{1}{4}$ გამოსახულების მნიშვნელობა?",
   options: [
-    "$\ arctg\\frac{11}{20}$",
-    "$\ arctg\\frac{12}{37}$",
-    "$\ arctg\\frac{32}{43}$",
+    "$\\operatorname{arctg}\\frac{11}{20}$",
+    "$\\operatorname{arctg}\\frac{12}{37}$",
+    "$\\operatorname{arctg}\\frac{32}{43}$",
     "$30^\\circ$",
     "$45^\\circ$",
     "$60^\\circ$"
   ],
   correct: 2,
-  solution: "$\\tan\\left(2\\arctan\\dfrac{1}{5}\\right) = \\dfrac{2/5}{1 - 1/25} = \\dfrac{5}{12}$.<br><br>$\\tan(\\ldots + \\arctan\\dfrac{1}{4}) = \\dfrac{\\frac{5}{12} + \\frac{1}{4}}{1 - \\frac{5}{48}} = \\dfrac{32/48}{43/48} = \\dfrac{32}{43}$; კუთხე $\\left(0; \\dfrac{\\pi}{2}\\right)$-შია, ამიტომ მნიშვნელობა $\\arctan\\dfrac{32}{43}$.<br><br><strong>პასუხი:</strong> გ) $arctg\\frac{32}{43}$.",
+  solution: "$\\operatorname{tg}\\left(2\\operatorname{arctg}\\dfrac{1}{5}\\right) = \\dfrac{2/5}{1 - 1/25} = \\dfrac{5}{12}$.<br><br>$\\operatorname{tg}(\\ldots + \\operatorname{arctg}\\dfrac{1}{4}) = \\dfrac{\\frac{5}{12} + \\frac{1}{4}}{1 - \\frac{5}{48}} = \\dfrac{32/48}{43/48} = \\dfrac{32}{43}$; კუთხე $\\left(0; \\dfrac{\\pi}{2}\\right)$-შია, ამიტომ მნიშვნელობა $\\operatorname{arctg}\\dfrac{32}{43}$.<br><br><strong>პასუხი:</strong> გ) $\\operatorname{arctg}\\frac{32}{43}$.",
   tags: [],
   area: "algebra",
   topics: ["inverse-trig"],

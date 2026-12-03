@@ -38,7 +38,7 @@ quizData = [
     tags: [],
     solution: "ჩავწეროთ რიცხვები ჩვეულებრივი წილადებით: $a = 3{,}(6) = 3\\dfrac{2}{3} = \\dfrac{11}{3}$, $b = -14\\dfrac{2}{3} = -\\dfrac{44}{3}$.<br><br>$a + b = \\dfrac{11 - 44}{3} = -11$; $b - a = -\\dfrac{55}{3}$, $|b - a| = \\dfrac{55}{3}$.<br><br>$a \\otimes b = -11 : \\dfrac{55}{3} = -\\dfrac{33}{55} = -\\dfrac{3}{5}$.<br><br><strong>პასუხი:</strong> $-0{,}6$.",
     area: "algebra",
-    topics: ["new-operations"],
+    topics: ["new-operations","fractions"],
     grade: 7,
     difficulty: 1,
     type: ["compute"],

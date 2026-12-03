@@ -347,7 +347,7 @@ quizData = [
     tags: [],
     solution: "$0{,}(3) = \\dfrac{1}{3}$, ამიტომ $\\dfrac{1}{1 + \\frac{1}{3}} = \\dfrac{3}{4}$: $a = \\dfrac{3}{4}m$, $b = \\dfrac{3}{4}n$, $c = \\dfrac{3}{4}k$.<br><br>$a + b + c = \\dfrac{3}{4}(m + n + k)$, ამიტომ $\\dfrac{5(m + n + k)}{a + b + c} = 5 \\cdot \\dfrac{4}{3} = \\dfrac{20}{3} = 6\\dfrac{2}{3} \\in (6;\\ 7)$.<br><br><strong>პასუხი:</strong> დ) $(6;\\ 7)$.",
     area: "algebra",
-    topics: ["proportion"],
+    topics: ["proportion","fractions"],
     grade: 8,
     difficulty: 2,
     type: ["compute"],

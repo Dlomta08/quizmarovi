@@ -1,10 +1,10 @@
 quizData = [
   // 1
   {
-    question: "დაალაგეთ კლებადობის მიხედვით $a = \\tan 243°$, $b = \\sin 90°$, $c = \\tan 223°$.",
+    question: "დაალაგეთ კლებადობის მიხედვით $a = \\operatorname{tg} 243°$, $b = \\sin 90°$, $c = \\operatorname{tg} 223°$.",
     options: ["$a,c,b$", "$c,b,a$", "$a,b,c$", "$b,c,a$", "$b,a,c$", "$c,a,b$"],
     correct: 2,
-    solution: "ტანგენსის პერიოდია $180°$: $a = \\tan 243° = \\tan 63° > \\tan 45° = 1$, $c = \\tan 223° = \\tan 43° < 1$, $b = 1$.<br><br>კლებადობით: $a, b, c$.<br><br><strong>პასუხი:</strong> გ) $a,b,c$.",
+    solution: "ტანგენსის პერიოდია $180°$: $a = \\operatorname{tg} 243° = \\operatorname{tg} 63° > \\operatorname{tg} 45° = 1$, $c = \\operatorname{tg} 223° = \\operatorname{tg} 43° < 1$, $b = 1$.<br><br>კლებადობით: $a, b, c$.<br><br><strong>პასუხი:</strong> გ) $a,b,c$.",
     tags: [],
     area: "algebra",
     topics: ["numeric-ineq","function-props"],
@@ -81,10 +81,10 @@ quizData = [
   },
   // 6
   {
-    question: "იპოვეთ $\\cos 2\\alpha$, თუ $\\tan \\alpha = 2$.",
+    question: "იპოვეთ $\\cos 2\\alpha$, თუ $\\operatorname{tg} \\alpha = 2$.",
     options: ["$1$", "$\\frac{5}{13}$", "$\\frac{2}{5}$", "$-\\frac{3}{5}$", "$2$", "$-1$"],
     correct: 3,
-    solution: "$\\cos 2\\alpha = \\dfrac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} = \\dfrac{1 - 4}{1 + 4} = -\\dfrac{3}{5}$.<br><br><strong>პასუხი:</strong> დ) $-\\frac{3}{5}$.",
+    solution: "$\\cos 2\\alpha = \\dfrac{1 - \\operatorname{tg}^2\\alpha}{1 + \\operatorname{tg}^2\\alpha} = \\dfrac{1 - 4}{1 + 4} = -\\dfrac{3}{5}$.<br><br><strong>პასუხი:</strong> დ) $-\\frac{3}{5}$.",
     tags: [],
     area: "algebra",
     topics: ["sum-formulas"],
@@ -113,10 +113,10 @@ quizData = [
   },
   // 8
   {
-    question: "ჩამოთვლილთაგან $y = \\sin^3 x; y = \\cos 5x; y = x^6(x + 4); y = \\cos^5 x; y = |5x|; y = |\\tan x + \\sin x|$ რამდენია ლუწი ფუნქცია?",
+    question: "ჩამოთვლილთაგან $y = \\sin^3 x; y = \\cos 5x; y = x^6(x + 4); y = \\cos^5 x; y = |5x|; y = |\\operatorname{tg} x + \\sin x|$ რამდენია ლუწი ფუნქცია?",
     options: ["არცერთი", "$1$", "$6$", "$2$", "$5$", "$4$"],
     correct: 5,
-    solution: "• $\\sin^3 x$ — კენტი;<br>• $\\cos 5x$ — ლუწი;<br>• $x^6(x + 4)$ — არც ლუწი, არც კენტი;<br>• $\\cos^5 x$ — ლუწი;<br>• $|5x|$ — ლუწი;<br>• $|\\tan x + \\sin x|$ — ლუწი (მოდულის ქვეშ კენტი ფუნქციაა).<br><br>სულ $4$ ლუწი.<br><br><strong>პასუხი:</strong> ვ) $4$.",
+    solution: "• $\\sin^3 x$ — კენტი;<br>• $\\cos 5x$ — ლუწი;<br>• $x^6(x + 4)$ — არც ლუწი, არც კენტი;<br>• $\\cos^5 x$ — ლუწი;<br>• $|5x|$ — ლუწი;<br>• $|\\operatorname{tg} x + \\sin x|$ — ლუწი (მოდულის ქვეშ კენტი ფუნქციაა).<br><br>სულ $4$ ლუწი.<br><br><strong>პასუხი:</strong> ვ) $4$.",
     tags: [],
     area: "algebra",
     topics: ["abs-eq","function-props"],
@@ -134,8 +134,8 @@ quizData = [
     correct: 3,
     solution: "სამი კოსინუსის თეორემით: $\\cos\\varphi = \\cos 45° \\cdot \\cos 45° = \\dfrac{1}{2}$ (დახრილსა და გეგმილს შორის კუთხის კოსინუსი გამრავლებული გეგმილსა და წრფეს შორის კუთხის კოსინუსზე).<br><br>$\\varphi = 60°$.<br><br><strong>პასუხი:</strong> დ) $60°$.",
     tags: [],
-    area: "geometry",
-    topics: [],
+    area: "solid",
+    topics: ["angles-space","perpendicular-space"],
     grade: 10,
     difficulty: 1,
     type: ["compute"],
@@ -150,8 +150,8 @@ quizData = [
     correct: 5,
     solution: "$a$-ზე გამავალი ნებისმიერი სიბრტყე, გარდა იმისა, რომელიც $b$-საც შეიცავს, $b$-ს პარალელურია ($b \\parallel a$ და $b$ ამ სიბრტყეში არ ძევს). ასეთი სიბრტყე უამრავია.<br><br><strong>პასუხი:</strong> ვ) $4$-ზე მეტი.",
     tags: [],
-    area: "algebra",
-    topics: [],
+    area: "solid",
+    topics: ["parallel-space"],
     grade: 10,
     difficulty: 2,
     type: ["compute"],
@@ -161,10 +161,10 @@ quizData = [
   },
   // 11
   {
-    question: "გამოთვალეთ რისი ტოლია $\\sin^2 (\\frac{\\alpha}{2} + \\frac{7\\pi}{2}) + \\cos^2 (\\frac{\\alpha}{2} - \\frac{9\\pi}{2}) + \\tan^2 (\\frac{\\alpha}{2} + \\frac{5\\pi}{2}) + \\frac{\\sin (\\frac{3\\pi}{2} - \\alpha)}{1 + \\cos (\\pi - \\alpha)}$ გამოსახულების მნიშვნელობა თუ $\\alpha = \\frac{\\pi}{3}$.",
+    question: "გამოთვალეთ რისი ტოლია $\\sin^2 (\\frac{\\alpha}{2} + \\frac{7\\pi}{2}) + \\cos^2 (\\frac{\\alpha}{2} - \\frac{9\\pi}{2}) + \\operatorname{tg}^2 (\\frac{\\alpha}{2} + \\frac{5\\pi}{2}) + \\frac{\\sin (\\frac{3\\pi}{2} - \\alpha)}{1 + \\cos (\\pi - \\alpha)}$ გამოსახულების მნიშვნელობა თუ $\\alpha = \\frac{\\pi}{3}$.",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$", "$6$"],
     correct: 2,
-    solution: "$\\dfrac{\\alpha}{2} = \\dfrac{\\pi}{6}$. დაყვანის ფორმულებით:<br>• $\\sin^2\\left(\\dfrac{\\pi}{6} + \\dfrac{7\\pi}{2}\\right) = \\cos^2\\dfrac{\\pi}{6} = \\dfrac{3}{4}$;<br>• $\\cos^2\\left(\\dfrac{\\pi}{6} - \\dfrac{9\\pi}{2}\\right) = \\sin^2\\dfrac{\\pi}{6} = \\dfrac{1}{4}$;<br>• $\\tan^2\\left(\\dfrac{\\pi}{6} + \\dfrac{5\\pi}{2}\\right) = \\cot^2\\dfrac{\\pi}{6} = 3$;<br>• $\\dfrac{\\sin(3\\pi/2 - \\alpha)}{1 + \\cos(\\pi - \\alpha)} = \\dfrac{-\\cos\\alpha}{1 - \\cos\\alpha} = \\dfrac{-1/2}{1/2} = -1$.<br><br>ჯამი: $\\dfrac{3}{4} + \\dfrac{1}{4} + 3 - 1 = 3$.<br><br><strong>პასუხი:</strong> გ) $3$.",
+    solution: "$\\dfrac{\\alpha}{2} = \\dfrac{\\pi}{6}$. დაყვანის ფორმულებით:<br>• $\\sin^2\\left(\\dfrac{\\pi}{6} + \\dfrac{7\\pi}{2}\\right) = \\cos^2\\dfrac{\\pi}{6} = \\dfrac{3}{4}$;<br>• $\\cos^2\\left(\\dfrac{\\pi}{6} - \\dfrac{9\\pi}{2}\\right) = \\sin^2\\dfrac{\\pi}{6} = \\dfrac{1}{4}$;<br>• $\\operatorname{tg}^2\\left(\\dfrac{\\pi}{6} + \\dfrac{5\\pi}{2}\\right) = \\operatorname{ctg}^2\\dfrac{\\pi}{6} = 3$;<br>• $\\dfrac{\\sin(3\\pi/2 - \\alpha)}{1 + \\cos(\\pi - \\alpha)} = \\dfrac{-\\cos\\alpha}{1 - \\cos\\alpha} = \\dfrac{-1/2}{1/2} = -1$.<br><br>ჯამი: $\\dfrac{3}{4} + \\dfrac{1}{4} + 3 - 1 = 3$.<br><br><strong>პასუხი:</strong> გ) $3$.",
     tags: [],
     area: "algebra",
     topics: ["reduction"],
@@ -177,10 +177,10 @@ quizData = [
   },
   // 12
   {
-    question: "იპოვეთ რისი ტოლია $f(x) = \\cos x + \\tan 2x$ ფუნქციის უმცირესი დადებითი პერიოდი.",
+    question: "იპოვეთ რისი ტოლია $f(x) = \\cos x + \\operatorname{tg} 2x$ ფუნქციის უმცირესი დადებითი პერიოდი.",
     options: ["$\\frac{2\\pi}{3}$", "$2\\pi$", "$\\pi$", "$\\frac{\\pi}{3}$", "$\\frac{4\\pi}{3}$", "$6\\pi$"],
     correct: 1,
-    solution: "$\\cos x$-ის პერიოდია $2\\pi$, $\\tan 2x$-ისა — $\\dfrac{\\pi}{2}$. ჯამის უმცირესი პერიოდი მათი უმცირესი საერთო ჯერადია: $2\\pi$.<br><br><strong>პასუხი:</strong> ბ) $2\\pi$.",
+    solution: "$\\cos x$-ის პერიოდია $2\\pi$, $\\operatorname{tg} 2x$-ისა — $\\dfrac{\\pi}{2}$. ჯამის უმცირესი პერიოდი მათი უმცირესი საერთო ჯერადია: $2\\pi$.<br><br><strong>პასუხი:</strong> ბ) $2\\pi$.",
     tags: [],
     area: "algebra",
     topics: ["function-props"],
@@ -193,10 +193,10 @@ quizData = [
   },
   // 13
   {
-    question: "იპოვეთ რას უდრის $\\tan (\\alpha + \\beta)$, თუ $\\tan \\alpha + \\tan \\beta = 2$ და $\\cot \\alpha + \\cot \\beta = 3$.",
+    question: "იპოვეთ რას უდრის $\\operatorname{tg} (\\alpha + \\beta)$, თუ $\\operatorname{tg} \\alpha + \\operatorname{tg} \\beta = 2$ და $\\operatorname{ctg} \\alpha + \\operatorname{ctg} \\beta = 3$.",
     options: ["$\\frac{2}{3}$", "$\\frac{4}{9}$", "$5$", "$6$", "$1$", "$\\frac{1}{8}$"],
     correct: 3,
-    solution: "$\\cot\\alpha + \\cot\\beta = \\dfrac{\\tan\\alpha + \\tan\\beta}{\\tan\\alpha\\tan\\beta} = 3$, ამიტომ $\\tan\\alpha\\tan\\beta = \\dfrac{2}{3}$.<br><br>$\\tan(\\alpha + \\beta) = \\dfrac{2}{1 - 2/3} = 6$.<br><br><strong>პასუხი:</strong> დ) $6$.",
+    solution: "$\\operatorname{ctg}\\alpha + \\operatorname{ctg}\\beta = \\dfrac{\\operatorname{tg}\\alpha + \\operatorname{tg}\\beta}{\\operatorname{tg}\\alpha\\operatorname{tg}\\beta} = 3$, ამიტომ $\\operatorname{tg}\\alpha\\operatorname{tg}\\beta = \\dfrac{2}{3}$.<br><br>$\\operatorname{tg}(\\alpha + \\beta) = \\dfrac{2}{1 - 2/3} = 6$.<br><br><strong>პასუხი:</strong> დ) $6$.",
     tags: [],
     area: "algebra",
     topics: ["trig-identities"],

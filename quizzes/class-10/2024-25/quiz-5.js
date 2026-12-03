@@ -24,10 +24,10 @@ quizData = [
   },
   //2
   {
-    question: "გამოთვალეთ $\ tg^2\\alpha$, თუ $\\cos^4\\alpha = \\frac{1}{9}$.",
+    question: "გამოთვალეთ $\\operatorname{tg}^2\\alpha$, თუ $\\cos^4\\alpha = \\frac{1}{9}$.",
     options: ["$1$", "$2$", "$3$", "$4$", "$6$", "$9$"],
     correct: 1,
-    solution: "$\\cos^2\\alpha = \\dfrac{1}{3}$ (კვადრატი არაუარყოფითია). $\\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha} - 1 = 3 - 1 = 2$.<br><br><strong>პასუხი:</strong> ბ) $2$.",
+    solution: "$\\cos^2\\alpha = \\dfrac{1}{3}$ (კვადრატი არაუარყოფითია). $\\operatorname{tg}^2\\alpha = \\dfrac{1}{\\cos^2\\alpha} - 1 = 3 - 1 = 2$.<br><br><strong>პასუხი:</strong> ბ) $2$.",
     tags: [],
     area: "algebra",
     topics: ["trig-identities"],
@@ -219,7 +219,7 @@ quizData = [
     question: "მართი პარალელეპიპედის ფუძეა პარალელოგრამი, რომლის გვერდებია $3$ და $\\sqrt{68}$, ხოლო პარალელოგრამის ერთ-ერთი დიაგონალია $\\sqrt{65}$. იპოვეთ პარალელეპიპედის უმცირესი ფართობის დიაგონალურ კვეთასა და უმცირესი ფართობის მქონე გვერდით წახნაგს შორის კუთხის ტანგესი.",
     options: ["$3$", "$6$", "$8$", "$9$", "$12$", "$2$"],
     correct: 2,
-    solution: "ფუძე $ABCD$: $AB = 3$, $AD = \\sqrt{68}$, $BD = \\sqrt{65}$. მეორე დიაგონალი: $d^2 = 2(9 + 68) - 65 = 89$, ამიტომ უმცირესი დიაგონალური კვეთა $BD$-ზე გადის, უმცირესი გვერდითი წახნაგი — $AB$-ზე.<br><br>ორივე სიბრტყე ფუძის მართობულია, ამიტომ მათ შორის კუთხე $\\angle ABD$-ს ტოლია: $\\cos\\angle ABD = \\dfrac{9 + 65 - 68}{2 \\cdot 3 \\cdot \\sqrt{65}} = \\dfrac{1}{\\sqrt{65}}$.<br><br>$\\tan\\angle ABD = \\sqrt{65 - 1} = 8$.<br><br><strong>პასუხი:</strong> გ) $8$.",
+    solution: "ფუძე $ABCD$: $AB = 3$, $AD = \\sqrt{68}$, $BD = \\sqrt{65}$. მეორე დიაგონალი: $d^2 = 2(9 + 68) - 65 = 89$, ამიტომ უმცირესი დიაგონალური კვეთა $BD$-ზე გადის, უმცირესი გვერდითი წახნაგი — $AB$-ზე.<br><br>ორივე სიბრტყე ფუძის მართობულია, ამიტომ მათ შორის კუთხე $\\angle ABD$-ს ტოლია: $\\cos\\angle ABD = \\dfrac{9 + 65 - 68}{2 \\cdot 3 \\cdot \\sqrt{65}} = \\dfrac{1}{\\sqrt{65}}$.<br><br>$\\operatorname{tg}\\angle ABD = \\sqrt{65 - 1} = 8$.<br><br><strong>პასუხი:</strong> გ) $8$.",
     tags: [],
     area: "geometry",
     topics: ["parallelogram","prism","cross-sections"],
@@ -405,11 +405,11 @@ quizData = [
     solution: "ვექტორებით: $\\vec M = \\dfrac{\\vec P + \\vec Q}{2} = \\dfrac{\\vec A + \\vec B + \\vec C + \\vec D}{4}$, $\\vec N = \\dfrac{\\vec S + \\vec T}{2} = \\dfrac{\\vec B + \\vec C + \\vec D + \\vec E}{4}$.<br><br>$\\vec{MN} = \\dfrac{\\vec E - \\vec A}{4}$, $MN = \\dfrac{EA}{4} = \\dfrac{24}{4} = 6$.<br><br><strong>პასუხი:</strong> დ) $6$.",
     tags: [],
     area: "geometry",
-    topics: [],
+    topics: ["vectors"],
     grade: 10,
     difficulty: 3,
     type: ["compute"],
-    method: [],
+    method: ["vectors"],
     source: {"book":"","section":"","number":null},
     tagsReviewed: false
   }

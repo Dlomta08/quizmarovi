@@ -190,10 +190,10 @@ quizData = [
   },
   // 11
   {
-    question: "იპოვეთ $\\lim\\limits_{x \\to 0} \\left( \\frac{1}{x^2} − \\frac{\\cot x}{x} \\right)$",
+    question: "იპოვეთ $\\lim\\limits_{x \\to 0} \\left( \\frac{1}{x^2} − \\frac{\\operatorname{ctg} x}{x} \\right)$",
     options: ["$\\frac{1}{3}$", "$\\frac{3}{4}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$", "$\\frac{2}{7}$", "$1$"],
     correct: 0,
-    solution: "$\\dfrac{1}{x^2} - \\dfrac{\\cot x}{x} = \\dfrac{\\sin x - x\\cos x}{x^2\\sin x}$. ტეილორით: $\\sin x - x\\cos x = \\left(x - \\dfrac{x^3}{6}\\right) - \\left(x - \\dfrac{x^3}{2}\\right) + \\ldots = \\dfrac{x^3}{3} + \\ldots$, ხოლო $x^2\\sin x \\approx x^3$.<br><br>ზღვარი: $\\dfrac{1}{3}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{1}{3}$.",
+    solution: "$\\dfrac{1}{x^2} - \\dfrac{\\operatorname{ctg} x}{x} = \\dfrac{\\sin x - x\\cos x}{x^2\\sin x}$. ტეილორით: $\\sin x - x\\cos x = \\left(x - \\dfrac{x^3}{6}\\right) - \\left(x - \\dfrac{x^3}{2}\\right) + \\ldots = \\dfrac{x^3}{3} + \\ldots$, ხოლო $x^2\\sin x \\approx x^3$.<br><br>ზღვარი: $\\dfrac{1}{3}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{1}{3}$.",
     tags: [],
     area: "calculus",
     topics: ["func-limit"],
@@ -286,10 +286,10 @@ quizData = [
   },
   // 17
   {
-    question: "თუ $\\lim\\limits_{x \\to \\sqrt{3}} \\frac{3\\arctan x − \\pi}{x − \\sqrt{3}} = \\frac{m}{n}$, სადაც $m$ და $n$ ურთიერთმარტივი ნატურალური რიცხვებია, მაშინ $m + n$",
+    question: "თუ $\\lim\\limits_{x \\to \\sqrt{3}} \\frac{3\\operatorname{arctg} x − \\pi}{x − \\sqrt{3}} = \\frac{m}{n}$, სადაც $m$ და $n$ ურთიერთმარტივი ნატურალური რიცხვებია, მაშინ $m + n$",
     options: ["$3$", "$9$", "$100$", "$39$", "$199$", "$7$"],
     correct: 5,
-    solution: "$3\\arctan\\sqrt{3} = \\pi$, ამიტომ ზღვარი $3\\arctan x$-ის წარმოებულია $\\sqrt{3}$-ში: $\\dfrac{3}{1 + 3} = \\dfrac{3}{4}$.<br><br>$m + n = 7$.<br><br><strong>პასუხი:</strong> ვ) $7$.",
+    solution: "$3\\operatorname{arctg}\\sqrt{3} = \\pi$, ამიტომ ზღვარი $3\\operatorname{arctg} x$-ის წარმოებულია $\\sqrt{3}$-ში: $\\dfrac{3}{1 + 3} = \\dfrac{3}{4}$.<br><br>$m + n = 7$.<br><br><strong>პასუხი:</strong> ვ) $7$.",
     tags: [],
     area: "algebra",
     topics: ["inverse-trig","func-limit"],
@@ -383,7 +383,7 @@ quizData = [
     question: "ოთხკუთხა პირამიდის ფუძეშია რომბი, რომლის გვერდია $7$ სმ, ხოლო ამ რომბის სიმაღლეა $4$ სმ. ამ პირამიდის თითოეული აპოთემა ფუძის სიბრტყესთან ადგენს $\\alpha$ კუთხეს. $\\sin\\alpha = \\frac{3}{5}$. პირამიდაში ჩახაზული სფეროს (ეხება ხუთივე წახნაგს) ზედაპირის ფართობია $\\frac{a}{b}\\pi$ სმ², სადაც $a$ და $b$ ურთიერთმარტივი ნატურალური რიცხვებია. იპოვეთ $a^2 + b^2$.",
     options: ["$96$", "$112$", "$170$", "$284$", "$136$", "$337$"],
     correct: 5,
-    solution: "აპოთემები ფუძესთან ტოლ კუთხეებს ქმნის, ამიტომ წვერო რომბის ცენტრში გეგმილდება; რომბის ჩახაზული წრეწირის რადიუსი $\\dfrac{4}{2} = 2$.<br><br>$\\cos\\alpha = \\dfrac{4}{5}$, $\\tan\\dfrac{\\alpha}{2} = \\dfrac{\\sin\\alpha}{1 + \\cos\\alpha} = \\dfrac{1}{3}$, სფეროს რადიუსი $\\rho = 2 \\cdot \\dfrac{1}{3} = \\dfrac{2}{3}$.<br><br>$S = 4\\pi\\rho^2 = \\dfrac{16}{9}\\pi$, $a^2 + b^2 = 256 + 81 = 337$.<br><br><strong>პასუხი:</strong> ვ) $337$.",
+    solution: "აპოთემები ფუძესთან ტოლ კუთხეებს ქმნის, ამიტომ წვერო რომბის ცენტრში გეგმილდება; რომბის ჩახაზული წრეწირის რადიუსი $\\dfrac{4}{2} = 2$.<br><br>$\\cos\\alpha = \\dfrac{4}{5}$, $\\operatorname{tg}\\dfrac{\\alpha}{2} = \\dfrac{\\sin\\alpha}{1 + \\cos\\alpha} = \\dfrac{1}{3}$, სფეროს რადიუსი $\\rho = 2 \\cdot \\dfrac{1}{3} = \\dfrac{2}{3}$.<br><br>$S = 4\\pi\\rho^2 = \\dfrac{16}{9}\\pi$, $a^2 + b^2 = 256 + 81 = 337$.<br><br><strong>პასუხი:</strong> ვ) $337$.",
     tags: [],
     area: "solid",
     topics: ["pyramid","sphere","rhombus-rect-sq"],

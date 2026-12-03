@@ -10,6 +10,7 @@ quizData = [
             "$3$"
         ],
         correct: 4,
+        solution: "$\\dfrac{2x^3 + 3x^2}{x^3} = 2 + \\dfrac{3}{x} \\to 2$.<br><br><strong>პასუხი:</strong> ე) $2$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -31,6 +32,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "არითმეტიკული პროგრესიის ჯამი $\\dfrac{5 + 4n + 1}{2} \\cdot n = 2n^2 + 3n$.<br><br>$\\dfrac{2n^2 + 3n}{n^2} \\to 2$.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Calculus", "Series"],
         area: "calculus",
         topics: ["seq-limit","func-limit"],
@@ -52,6 +54,7 @@ quizData = [
             "$7$"
         ],
         correct: 3,
+        solution: "$\\dfrac{2\\sin 7x}{3x} = \\dfrac{14}{3} \\cdot \\dfrac{\\sin 7x}{7x} \\to \\dfrac{14}{3}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{14}{3}$.",
         tags: ["Trigonometry", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -73,6 +76,7 @@ quizData = [
             "$6$"
         ],
         correct: 0,
+        solution: "სამკუთხედი მიიღება მხოლოდ წვეროზე გამავალი სიბრტყით, და მისი ორი გვერდი მსახველებია — ტოლი სიგრძის. ამიტომ სამკუთხედი ყოველთვის ტოლფერდაა (შესაბამისი კონუსისთვის შეიძლება იყოს ტოლგვერდა, მართკუთხა ან ბლაგვკუთხა), წრეწირი კი ღერძის მართობული კვეთით მიიღება.<br><br>შეუძლებელია მხოლოდ სხვადასხვაგვერდა სამკუთხედი.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Geometry", "Conic Sections"],
         area: "solid",
         topics: ["cone","isosceles","right-triangle"],
@@ -94,6 +98,7 @@ quizData = [
             "$\\frac{7}{\\sqrt{13}}$"
         ],
         correct: 5,
+        solution: "$d = \\dfrac{|3 \\cdot 1 - 2 \\cdot 3 - 4|}{\\sqrt{9 + 4}} = \\dfrac{7}{\\sqrt{13}}$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{7}{\\sqrt{13}}$.",
         tags: ["Geometry", "Distance"],
         area: "algebra",
         topics: ["square-roots"],
@@ -115,6 +120,7 @@ quizData = [
             "$1$"
         ],
         correct: 0,
+        solution: "$\\left(1 + \\dfrac{5}{x - 3}\\right)^x = \\left[\\left(1 + \\dfrac{5}{x - 3}\\right)^{\\frac{x - 3}{5}}\\right]^{\\frac{5x}{x - 3}} \\to e^5$.<br><br><strong>პასუხი:</strong> ა) $e^5$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -126,7 +132,7 @@ quizData = [
         tagsReviewed: false
     },
     {
-        question: "იპოვეთ $\\lim\\limits_{x\\to1^+} \\arctan\\frac{1}{1-x}$ მარჯვენა ზღვარი ($x$ მიისწრაფის $1$-სკენ მარჯვნიდან).",
+        question: "იპოვეთ $\\lim\\limits_{x\\to1^+} \\operatorname{arctg}\\frac{1}{1-x}$ მარჯვენა ზღვარი ($x$ მიისწრაფის $1$-სკენ მარჯვნიდან).",
         options: [
             "$-\\infty$",
             "$-\\frac{\\pi}{2}$",
@@ -136,6 +142,7 @@ quizData = [
             "$+\\infty$"
         ],
         correct: 1,
+        solution: "$x \\to 1^+$: $1 - x \\to 0^-$, $\\dfrac{1}{1 - x} \\to -\\infty$, $\\operatorname{arctg} \\to -\\dfrac{\\pi}{2}$.<br><br><strong>პასუხი:</strong> ბ) $-\\frac{\\pi}{2}$.",
         tags: ["Trigonometry", "Limits"],
         area: "calculus",
         topics: ["func-limit","inverse-trig"],
@@ -157,6 +164,7 @@ quizData = [
             "$-2$"
         ],
         correct: 0,
+        solution: "$(n + 2)!$-ზე გაყოფით: $\\dfrac{(n + 5)(n + 4)(n + 3) - 1}{n^3} \\to 1$.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Calculus", "Factorials"],
         area: "calculus",
         topics: ["seq-limit","func-limit"],
@@ -178,6 +186,7 @@ quizData = [
             "$32$"
         ],
         correct: 1,
+        solution: "შლილის კუთხე $360^\\circ \\cdot \\dfrac{r}{l} = 72^\\circ$, ამიტომ $l = 5r$. $\\pi rl = 5\\pi r^2 = 20$, $\\pi r^2 = 4$.<br><br>სრული ზედაპირი $20 + 4 = 24$.<br><br><strong>პასუხი:</strong> ბ) $24$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","circle-angles"],
@@ -199,6 +208,7 @@ quizData = [
             "$210\\pi$"
         ],
         correct: 4,
+        solution: "ღერძულ კვეთაში (ტრაპეცია) ჩახაზულია წრეწირი, ამიტომ $2R + 2r = 2 \\cdot 13$, $R + r = 13$.<br><br>გვერდითი ზედაპირი $\\pi(R + r)l = 13 \\cdot 13\\pi = 169\\pi$.<br><br><strong>პასუხი:</strong> ე) $169\\pi$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","sphere"],
@@ -220,6 +230,7 @@ quizData = [
             "$1$"
         ],
         correct: 1,
+        solution: "$f'(x) = 12\\sin^2\\left(4x + \\frac{\\pi}{3}\\right)\\cos\\left(4x + \\frac{\\pi}{3}\\right)$. $x = \\frac{\\pi}{12}$: $4x + \\frac{\\pi}{3} = \\frac{2\\pi}{3}$.<br><br>$12 \\cdot \\dfrac{3}{4} \\cdot \\left(-\\dfrac{1}{2}\\right) = -\\dfrac{9}{2}$.<br><br><strong>პასუხი:</strong> ბ) $-\\frac{9}{2}$.",
         tags: ["Trigonometry", "Derivatives"],
         area: "calculus",
         topics: ["derivative"],
@@ -241,6 +252,7 @@ quizData = [
             "$-\\pi$"
         ],
         correct: 1,
+        solution: "$\\left(\\dfrac{1}{x}\\right)^{\\sin x} = e^{-\\sin x \\ln x}$, ხოლო $\\sin x\\ln x \\sim x\\ln x \\to 0$.<br><br>ზღვარი $e^0 = 1$.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -262,6 +274,7 @@ quizData = [
             "$11$"
         ],
         correct: 5,
+        solution: "$f'(x) = 3(3x^4 - 10x + 8)^2(12x^3 - 10) + 5x^4$.<br><br>$f'(1) = 3 \\cdot 1 \\cdot 2 + 5 = 11$.<br><br><strong>პასუხი:</strong> ვ) $11$.",
         tags: ["Calculus", "Derivatives"],
         area: "calculus",
         topics: ["derivative"],
@@ -283,6 +296,7 @@ quizData = [
             "$\\frac{4\\pi a^2\\sqrt{3}}{3}$"
         ],
         correct: 1,
+        solution: "მიიღება ორი კონუსი (მსახველი $a$, რადიუსი $\\frac{a\\sqrt{3}}{2}$) და ცილინდრი (რადიუსი $\\frac{a\\sqrt{3}}{2}$, სიმაღლე $a$).<br><br>$S = 2\\pi \\cdot \\dfrac{a\\sqrt{3}}{2} \\cdot a + 2\\pi \\cdot \\dfrac{a\\sqrt{3}}{2} \\cdot a = 2\\sqrt{3}\\pi a^2$.<br><br><strong>პასუხი:</strong> ბ) $2\\pi a^2\\sqrt{3}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","definite-integral","regular-polygon"],
@@ -304,6 +318,7 @@ quizData = [
             "$12{,}5$"
         ],
         correct: 5,
+        solution: "$\\vec{AB} = (4; 3)$, $\\vec{AC} = (3; -4)$. $S = \\dfrac{1}{2}|4 \\cdot (-4) - 3 \\cdot 3| = 12{,}5$.<br><br><strong>პასუხი:</strong> ვ) $12{,}5$.",
         tags: ["Geometry", "Area"],
         area: "geometry",
         topics: ["area-formulas"],
@@ -325,6 +340,7 @@ quizData = [
             "$1$"
         ],
         correct: 4,
+        solution: "$\\left|\\dfrac{\\sqrt{n}\\cos n}{n + 1}\\right| \\le \\dfrac{\\sqrt{n}}{n + 1} \\to 0$.<br><br><strong>პასუხი:</strong> ე) $0$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit","seq-limit"],
@@ -336,7 +352,7 @@ quizData = [
         tagsReviewed: false
     },
     {
-        question: "გამოთვალეთ $f'(1)$, თუ $f(x) = \\arctan\\sqrt{4x-1}$.",
+        question: "გამოთვალეთ $f'(1)$, თუ $f(x) = \\operatorname{arctg}\\sqrt{4x-1}$.",
         options: [
             "$4$",
             "$1$",
@@ -346,6 +362,7 @@ quizData = [
             "$\\sqrt{3}$"
         ],
         correct: 3,
+        solution: "$f'(x) = \\dfrac{1}{1 + (4x - 1)} \\cdot \\dfrac{4}{2\\sqrt{4x - 1}} = \\dfrac{1}{2x\\sqrt{4x - 1}}$.<br><br>$f'(1) = \\dfrac{1}{2\\sqrt{3}}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{1}{2\\sqrt{3}}$.",
         tags: ["Trigonometry", "Derivatives"],
         area: "calculus",
         topics: ["derivative","inverse-trig"],
@@ -367,6 +384,7 @@ quizData = [
             "$1000$-ზე მეტი"
         ],
         correct: 2,
+        solution: "$(1000 + k)^2 = 1000000 + 2000k + k^2$. ბოლო ორი ციფრის წაშლით: $10000 + 20k + \\left[\\dfrac{k^2}{100}\\right]$.<br><br>$k = 0, \\ldots, 9$-ზე $k^2 < 100$ და წევრები $20$-ით იზრდება; $k = 10$-ზე სხვაობა $21$ ხდება.<br><br>$n = 10$.<br><br><strong>პასუხი:</strong> გ) $10$.",
         tags: ["Algebra", "Sequences"],
         area: "algebra",
         topics: ["arithmetic-prog"],
@@ -382,12 +400,13 @@ quizData = [
         options: [
             "$\\frac{\\pi}{3}$",
             "$\\frac{2\\pi}{3}$",
-            "$\\arctan 2$",
+            "$\\operatorname{arctg} 2$",
             "$\\arcsin\\frac{1}{3}$",
             "$\\frac{3\\pi}{4}$",
             "$\\frac{\\pi}{4}$"
         ],
         correct: 5,
+        solution: "$k_1 = -3$, $k_2 = 2$: $\\operatorname{tg}\\varphi = \\left|\\dfrac{2 - (-3)}{1 + 2 \\cdot (-3)}\\right| = 1$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{\\pi}{4}$.",
         tags: ["Geometry", "Angles"],
         area: "algebra",
         topics: ["linear-func","inverse-trig"],
@@ -409,6 +428,7 @@ quizData = [
             "$(-\\frac{12}{5};\\frac{5}{4})$"
         ],
         correct: 3,
+        solution: "ამოზნექილი $ABCD$ ოთხკუთხედისთვის $KA + KC \\ge AC$ და $KB + KD \\ge BD$, ტოლობა — დიაგონალების გადაკვეთაში.<br><br>$AC$: $t(6; 3)$; $BD$: $(5; 1) + s(-6; 3)$. $s = \\frac{1}{4}$, $t = \\frac{7}{12}$: $K\\left(\\frac{7}{2}; \\frac{7}{4}\\right)$.<br><br><strong>პასუხი:</strong> დ) $(\\frac{7}{2};\\frac{7}{4})$.",
         tags: ["Geometry", "Optimization"],
         area: "geometry",
         topics: ["line-circle-eq","max-min"],
@@ -430,6 +450,7 @@ quizData = [
             "შეუძლებელია განსაზღვრა"
         ],
         correct: 1,
+        solution: "$x \\ne \\pm 1$-ზე $f(x) = x^2$. უწყვეტობა: $\\log_3 a = 1$, $a = 3$; $\\sqrt{b} = 1$, $b = 1$.<br><br>$a + b = 4$.<br><br><strong>პასუხი:</strong> ბ) $4$.",
         tags: ["Calculus", "Continuity"],
         area: "calculus",
         topics: ["continuity","nonlinear-systems","linear-systems"],
@@ -451,6 +472,7 @@ quizData = [
             "$7$"
         ],
         correct: 4,
+        solution: "$f'(x) = x^3 + 6x^2 + 3x - 10 = (x - 1)(x + 2)(x + 5)$.<br><br>$a - b + c = (a + b + c) - 2b = -6 - 2b$, უდიდესია $b = -5$-ზე: $4$.<br><br><strong>პასუხი:</strong> ე) $4$.",
         tags: ["Calculus", "Extrema"],
         area: "calculus",
         topics: ["derivative","monotonic-extrema"],
@@ -462,7 +484,7 @@ quizData = [
         tagsReviewed: false
     },
     {
-        question: "იპოვეთ ჩამოთვლილთაგან რისი ტოლი შეიძლება იყოს $x+y$, თუ $x = \log_{\log_{\log ... 27} 27} 27$, ხოლო $y=\\log_2 8$.",
+        question: "იპოვეთ ჩამოთვლილთაგან რისი ტოლი შეიძლება იყოს $x+y$, თუ $x = \\log_{\\log_{\\log ... 27} 27} 27$, ხოლო $y=\\log_2 8$.",
         options: [
             "$3 + \\log_2 27$",
             "$9$",
@@ -472,6 +494,7 @@ quizData = [
             "$3 + e^{27}$"
         ],
         correct: 4,
+        solution: "უსასრულო ჩანაწერი თავის თავს შეიცავს: $x = \\log_x 27$, ანუ $x^x = 27$, $x = 3$. $y = 3$.<br><br>$x + y = 6$.<br><br><strong>პასუხი:</strong> ე) $6$.",
         tags: ["Algebra", "Logarithms"],
         area: "algebra",
         topics: ["logarithms"],
@@ -493,6 +516,7 @@ quizData = [
             "2"
         ],
         correct: 2,
+        solution: "$R = 3$, მსახველი $6$, სიმაღლე $3\\sqrt{3}$. $A$ კონუსის გარეთაა ($4 > 3$), სფეროს ცენტრი $(4; \\rho)$, მსახველის წრფე $\\sqrt{3}x + y = 3\\sqrt{3}$.<br><br>$\\dfrac{4\\sqrt{3} + \\rho - 3\\sqrt{3}}{2} = \\rho$, $\\rho = \\sqrt{3}$, სფეროს ზედაპირი $12\\pi$.<br><br>კონუსის ზედაპირი $\\pi \\cdot 3 \\cdot 6 + 9\\pi = 27\\pi$. შეფარდება $\\dfrac{27}{12} = \\dfrac{9}{4}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{9}{4}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","sphere"],
@@ -514,6 +538,7 @@ quizData = [
             "$5 + 2\\sqrt{2}$"
         ],
         correct: 3,
+        solution: "სიბრტყეზე მდებარე, ერთმანეთის მხები $a$ და $b$ რადიუსიანი სფეროების ცენტრების გეგმილებს შორის მანძილი $2\\sqrt{ab}$. დიდი ცენტრების გეგმილები ერთმანეთისგან $2R$-ზეა, პატარებისა — $2r$-ზე, დიდიდან პატარამდე — $2\\sqrt{Rr}$.<br><br>პატარების გეგმილები $B_1B_2$-ის შუამართობზეა, შუაწერტილიდან $\\sqrt{4Rr - R^2}$ მანძილზე: $4Rr - R^2 = r^2$.<br><br>$\\dfrac{R}{r} = 2 + \\sqrt{3}$, ზედაპირების შეფარდება $(2 + \\sqrt{3})^2 = 7 + 4\\sqrt{3}$.<br><br><strong>პასუხი:</strong> დ) $7 + 4\\sqrt{3}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","sphere"],
