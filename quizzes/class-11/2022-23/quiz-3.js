@@ -10,6 +10,7 @@ quizData = [
             "$3$"
         ],
         correct: 4,
+        solution: "$\\dfrac{2x^3 + 3x^2}{x^3} = 2 + \\dfrac{3}{x} \\to 2$.<br><br><strong>პასუხი:</strong> ე) $2$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -31,6 +32,7 @@ quizData = [
             "$6$"
         ],
         correct: 2,
+        solution: "მრიცხველი არითმეტიკული პროგრესიის ჯამია: $\\dfrac{n(5 + 4n + 1)}{2} = 2n^2 + 3n$. $\\dfrac{2n^2 + 3n}{n^2} \\to 2$.<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["Calculus", "Series"],
         area: "calculus",
         topics: ["seq-limit","func-limit"],
@@ -52,6 +54,7 @@ quizData = [
             "$7$"
         ],
         correct: 3,
+        solution: "$\\dfrac{2\\sin 7x}{3x} = \\dfrac{14}{3} \\cdot \\dfrac{\\sin 7x}{7x} \\to \\dfrac{14}{3}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{14}{3}$.",
         tags: ["Trigonometry", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -73,6 +76,7 @@ quizData = [
             "$6$"
         ],
         correct: 0,
+        solution: "წვეროზე გამავალი სიბრტყე კონუსს სამკუთხედად კვეთს, რომლის ორი გვერდი მსახველებია, ე.ი. ის ყოველთვის ტოლფერდაა (შესაბამისი კონუსისთვის — ტოლგვერდა, მართკუთხა ან ბლაგვკუთხაც). ფუძის პარალელური კვეთა წრეა. სხვადასხვაგვერდა სამკუთხედი ვერ მიიღება.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Geometry", "Conic Sections"],
         area: "solid",
         topics: ["cone","isosceles","right-triangle"],
@@ -94,6 +98,7 @@ quizData = [
             "$\\frac{7}{\\sqrt{13}}$"
         ],
         correct: 5,
+        solution: "$d = \\dfrac{|3 \\cdot 1 - 2 \\cdot 3 - 4|}{\\sqrt{9 + 4}} = \\dfrac{7}{\\sqrt{13}}$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{7}{\\sqrt{13}}$.",
         tags: ["Geometry", "Distance"],
         area: "algebra",
         topics: ["square-roots"],
@@ -115,6 +120,7 @@ quizData = [
             "$1$"
         ],
         correct: 0,
+        solution: "$\\left(1 + \\dfrac{5}{x - 3}\\right)^x = \\left[\\left(1 + \\dfrac{5}{x - 3}\\right)^{\\frac{x - 3}{5}}\\right]^{\\frac{5x}{x - 3}} \\to e^5$.<br><br><strong>პასუხი:</strong> ა) $e^5$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -136,6 +142,7 @@ quizData = [
             "$+\\infty$"
         ],
         correct: 1,
+        solution: "$x \\to 1^+$: $1 - x \\to 0^-$, $\\dfrac{1}{1 - x} \\to -\\infty$, $\\arctan \\to -\\dfrac{\\pi}{2}$.<br><br><strong>პასუხი:</strong> ბ) $-\\frac{\\pi}{2}$.",
         tags: ["Trigonometry", "Limits"],
         area: "calculus",
         topics: ["func-limit","inverse-trig"],
@@ -157,6 +164,7 @@ quizData = [
             "$-2$"
         ],
         correct: 0,
+        solution: "$\\dfrac{(n + 5)!}{(n + 2)!} = (n + 3)(n + 4)(n + 5)$, ამიტომ გამოსახულება $\\dfrac{(n + 3)(n + 4)(n + 5) - 1}{n^3} \\to 1$.<br><br><strong>პასუხი:</strong> ა) $1$.",
         tags: ["Calculus", "Factorials"],
         area: "calculus",
         topics: ["seq-limit","func-limit"],
@@ -178,6 +186,7 @@ quizData = [
             "$32$"
         ],
         correct: 1,
+        solution: "შლილის კუთხე $360° \\cdot \\dfrac{r}{l} = 72°$, $l = 5r$. $\\pi rl = 5\\pi r^2 = 20$, ფუძე $\\pi r^2 = 4$.<br><br>სრული: $24$ სმ$^2$.<br><br><strong>პასუხი:</strong> ბ) $24$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","circle-angles"],
@@ -199,6 +208,7 @@ quizData = [
             "$210\\pi$"
         ],
         correct: 4,
+        solution: "ღერძული კვეთა სფეროს შემოხაზული ტოლფერდა ტრაპეციაა: ფუძეთა ჯამი $= 2 \\cdot 13 = 26$, ანუ $R_1 + R_2 = 13$.<br><br>$S_{გვ} = \\pi(R_1 + R_2)l = 169\\pi$.<br><br><strong>პასუხი:</strong> ე) $169\\pi$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","sphere"],
@@ -220,6 +230,7 @@ quizData = [
             "$1$"
         ],
         correct: 1,
+        solution: "$f' = 12\\sin^2\\left(4x + \\frac{\\pi}{3}\\right)\\cos\\left(4x + \\frac{\\pi}{3}\\right)$. $x = \\frac{\\pi}{12}$: არგუმენტი $\\frac{2\\pi}{3}$, $\\sin^2 = \\frac{3}{4}$, $\\cos = -\\frac{1}{2}$.<br><br>$12 \\cdot \\dfrac{3}{4} \\cdot \\left(-\\dfrac{1}{2}\\right) = -\\dfrac{9}{2}$.<br><br><strong>პასუხი:</strong> ბ) $-\\frac{9}{2}$.",
         tags: ["Trigonometry", "Derivatives"],
         area: "calculus",
         topics: ["derivative"],
@@ -241,6 +252,7 @@ quizData = [
             "$-\\pi$"
         ],
         correct: 1,
+        solution: "$\\left(\\dfrac{1}{x}\\right)^{\\sin x} = e^{-\\sin x \\ln x}$, ხოლო $\\sin x\\ln x \\sim x\\ln x \\to 0$. ზღვარი $e^0 = 1$.<br><br><strong>პასუხი:</strong> ბ) $1$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit"],
@@ -262,6 +274,7 @@ quizData = [
             "$11$"
         ],
         correct: 5,
+        solution: "$f' = 3(3x^4 - 10x + 8)^2(12x^3 - 10) + 5x^4$. $x = 1$: $3 \\cdot 1 \\cdot 2 + 5 = 11$.<br><br><strong>პასუხი:</strong> ვ) $11$.",
         tags: ["Calculus", "Derivatives"],
         area: "calculus",
         topics: ["derivative"],
@@ -283,6 +296,7 @@ quizData = [
             "$\\frac{4\\pi a^2\\sqrt{3}}{3}$"
         ],
         correct: 1,
+        solution: "სხეული — ცილინდრი (რადიუსი $\\frac{\\sqrt{3}}{2}a$, სიგრძე $a$) და ორი კონუსი (იგივე რადიუსი, მსახველი $a$). ზედაპირი: $2\\pi \\cdot \\frac{\\sqrt{3}}{2}a \\cdot a + 2 \\cdot \\pi \\cdot \\frac{\\sqrt{3}}{2}a \\cdot a = 2\\sqrt{3}\\pi a^2$.<br><br><strong>პასუხი:</strong> ბ) $2\\pi a^2\\sqrt{3}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","definite-integral","regular-polygon"],
@@ -304,6 +318,7 @@ quizData = [
             "$12{,}5$"
         ],
         correct: 5,
+        solution: "$S = \\dfrac{1}{2}|3(8 - 1) + 7(1 - 5) + 6(5 - 8)| = \\dfrac{1}{2}|21 - 28 - 18| = 12{,}5$.<br><br><strong>პასუხი:</strong> ვ) $12{,}5$.",
         tags: ["Geometry", "Area"],
         area: "geometry",
         topics: ["area-formulas"],
@@ -325,6 +340,7 @@ quizData = [
             "$1$"
         ],
         correct: 4,
+        solution: "$\\left|\\dfrac{\\sqrt{n}\\cos n}{n + 1}\\right| \\le \\dfrac{\\sqrt{n}}{n + 1} \\to 0$.<br><br><strong>პასუხი:</strong> ე) $0$.",
         tags: ["Calculus", "Limits"],
         area: "calculus",
         topics: ["func-limit","seq-limit"],
@@ -346,6 +362,7 @@ quizData = [
             "$\\sqrt{3}$"
         ],
         correct: 3,
+        solution: "$f' = \\dfrac{1}{1 + (4x - 1)} \\cdot \\dfrac{4}{2\\sqrt{4x - 1}} = \\dfrac{1}{4x} \\cdot \\dfrac{2}{\\sqrt{4x - 1}}$. $x = 1$: $\\dfrac{1}{4} \\cdot \\dfrac{2}{\\sqrt{3}} = \\dfrac{1}{2\\sqrt{3}}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{1}{2\\sqrt{3}}$.",
         tags: ["Trigonometry", "Derivatives"],
         area: "calculus",
         topics: ["derivative","inverse-trig"],
@@ -367,6 +384,7 @@ quizData = [
             "$1000$-ზე მეტი"
         ],
         correct: 2,
+        solution: "$(1000 + k)^2 = 10^6 + 2000k + k^2$; ბოლო ორი ციფრის წაშლით: $10000 + 20k + \\left[\\dfrac{k^2}{100}\\right]$. ეს პროგრესიაა, სანამ $k^2 < 100$, ანუ $k = 0, \\ldots, 9$ — $10$ წევრი ($k = 10$-ზე ნახტომი).<br><br><strong>პასუხი:</strong> გ) $10$.",
         tags: ["Algebra", "Sequences"],
         area: "algebra",
         topics: ["arithmetic-prog"],
@@ -388,6 +406,7 @@ quizData = [
             "$\\frac{\\pi}{4}$"
         ],
         correct: 5,
+        solution: "დახრები $-3$ და $2$: $\\tan φ = \\left|\\dfrac{2 - (-3)}{1 + (-3) \\cdot 2}\\right| = 1$.<br><br><strong>პასუხი:</strong> ვ) $\\frac{\\pi}{4}$.",
         tags: ["Geometry", "Angles"],
         area: "algebra",
         topics: ["linear-func","inverse-trig"],
@@ -409,6 +428,7 @@ quizData = [
             "$(-\\frac{12}{5};\\frac{5}{4})$"
         ],
         correct: 3,
+        solution: "$ABCD$ ამოზნექილი ოთხკუთხედია. სამკუთხედის უტოლობით $KA + KC \\ge AC$ და $KB + KD \\ge BD$, ტოლობა — დიაგონალების გადაკვეთაზე. $AC$: $t(6; 3)$; $BD$: $(5 - 6s; 1 + 3s)$ ⇒ $s = \\frac{1}{4}$, $t = \\frac{7}{12}$.<br><br>$K\\left(\\dfrac{7}{2}; \\dfrac{7}{4}\\right)$.<br><br><strong>პასუხი:</strong> დ) $(\\frac{7}{2};\\frac{7}{4})$.",
         tags: ["Geometry", "Optimization"],
         area: "geometry",
         topics: ["line-circle-eq","max-min"],
@@ -430,6 +450,7 @@ quizData = [
             "შეუძლებელია განსაზღვრა"
         ],
         correct: 1,
+        solution: "$x \\ne \\pm 1$-ზე $f(x) = x^2$, ზღვრები $\\pm 1$-ში $1$-ია. $\\log_3 a = 1$, $a = 3$; $\\sqrt{b} = 1$, $b = 1$.<br><br>$a + b = 4$.<br><br><strong>პასუხი:</strong> ბ) $4$.",
         tags: ["Calculus", "Continuity"],
         area: "calculus",
         topics: ["continuity","nonlinear-systems","linear-systems"],
@@ -451,6 +472,7 @@ quizData = [
             "$7$"
         ],
         correct: 4,
+        solution: "$f'(x) = x^3 + 6x^2 + 3x - 10 = (x - 1)(x + 2)(x + 5)$. $a - b + c = (a + b + c) - 2b = -6 - 2b$, უდიდესია $b = -5$-ზე: $4$.<br><br><strong>პასუხი:</strong> ე) $4$.",
         tags: ["Calculus", "Extrema"],
         area: "calculus",
         topics: ["derivative","monotonic-extrema"],
@@ -472,6 +494,7 @@ quizData = [
             "$3 + e^{27}$"
         ],
         correct: 4,
+        solution: "უსასრულო ჩანაწერი აკმაყოფილებს $x = \\log_x 27$, ანუ $x^x = 27$, $x = 3$. $y = \\log_2 8 = 3$.<br><br>$x + y = 6$.<br><br><strong>პასუხი:</strong> ე) $6$.",
         tags: ["Algebra", "Logarithms"],
         area: "algebra",
         topics: ["logarithms"],
@@ -493,6 +516,7 @@ quizData = [
             "2"
         ],
         correct: 2,
+        solution: "$R = 3$, მსახველი $6$, სიმაღლე $3\\sqrt{3}$. $A$ ღერძიდან $4 > 3$-ზეა — სფერო კონუსის გარეთაა. ღერძული კვეთაში: მსახველი $\\sqrt{3}x + y - 3\\sqrt{3} = 0$, წრის ცენტრი $(4; ρ)$: $\\dfrac{4\\sqrt{3} + ρ - 3\\sqrt{3}}{2} = ρ$, $ρ = \\sqrt{3}$.<br><br>კონუსი: $\\pi \\cdot 3(3 + 6) = 27\\pi$; სფერო: $4\\pi \\cdot 3 = 12\\pi$. შეფარდება $\\dfrac{9}{4}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{9}{4}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","cone","sphere"],
@@ -514,6 +538,7 @@ quizData = [
             "$5 + 2\\sqrt{2}$"
         ],
         correct: 3,
+        solution: "ცენტრების გეგმილები სიბრტყეზე: დიდებს შორის $2R$, პატარებს შორის $2r$, დიდსა და პატარას შორის $\\sqrt{(R + r)^2 - (R - r)^2} = 2\\sqrt{Rr}$. სიმეტრიით პატარების გეგმილები $B_1B_2$-ს შუამართობზეა: $2\\sqrt{4Rr - R^2} = 2r$, ანუ $R^2 - 4Rr + r^2 = 0$, $\\dfrac{R}{r} = 2 + \\sqrt{3}$.<br><br>ფართობების შეფარდება: $(2 + \\sqrt{3})^2 = 7 + 4\\sqrt{3}$.<br><br><strong>პასუხი:</strong> დ) $7 + 4\\sqrt{3}$.",
         tags: ["Geometry", "Surface Area"],
         area: "solid",
         topics: ["volume-surface","sphere"],

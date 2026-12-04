@@ -10,6 +10,7 @@ quizData = [
             "$66$"
         ],
         correct: 5, 
+        solution: "$f'(x) = 6x^2 + 30(3x - 1)$, $f'(1) = 6 + 60 = 66$.<br><br><strong>პასუხი:</strong> ვ) $66$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["derivative","cylinder"],
@@ -31,6 +32,7 @@ quizData = [
             "ასეთი $a$ და $b$ არ არსებობს."
         ],
         correct: 1, 
+        solution: "$\\dfrac{x^2 + ax + b}{2 - x} = -\\left(x + a + 2 + \\dfrac{b + 2a + 4}{x - 2}\\right)$, ამიტომ დახრილი ასიმპტოტი $y = -x - (a + 2)$. $-(a + 2) = 7$, $a = -9$ ($b$-ზე პირობა არ არის) — შესაბამისი პასუხი $a = -9$, $b = 11$.<br><br><strong>პასუხი:</strong> ბ) $a=-9; b=11$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["curve-sketching","cylinder"],
@@ -52,6 +54,7 @@ quizData = [
             "$0$"
         ],
         correct: 5, // ე) πR³/√2 is the correct answer
+        solution: "$\\arcsin x + \\arccos x = \\dfrac{\\pi}{2}$ — მუდმივა, წარმოებული $0$.<br><br><strong>პასუხი:</strong> ვ) $0$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "algebra",
         topics: ["inverse-trig","cylinder"],
@@ -73,6 +76,7 @@ quizData = [
             "$\\frac{1}{9}$"
         ],
         correct: 1, // ე) πR³/√2 is the correct answer
+        solution: "$c = \\sqrt{9 - 5} = 2$, $e = \\dfrac{c}{a} = \\dfrac{2}{3}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{2}{3}$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["conics","cylinder"],
@@ -94,6 +98,7 @@ quizData = [
             "$(-2;5)$"
         ],
         correct: 1, // ე) πR³/√2 is the correct answer
+        solution: "$(x_0; y_0)$-ში მხები: $\\dfrac{xx_0}{36} + \\dfrac{yy_0}{12} = 1$; მოცემული: $\\dfrac{x}{12} - \\dfrac{y}{4} = 1$. $\\dfrac{x_0}{36} = \\dfrac{1}{12}$, $\\dfrac{y_0}{12} = -\\dfrac{1}{4}$: $(3; -3)$.<br><br><strong>პასუხი:</strong> ბ) $(3; -3)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["conics","cylinder","quadratic-eq"],
@@ -115,6 +120,7 @@ quizData = [
             "$5$"
         ],
         correct: 2, // ე) πR³/√2 is the correct answer
+        solution: "ექსტრემუმები: $2x = \\dfrac{\\pi}{2} + \\pi k$, $x = \\dfrac{\\pi}{4} + \\dfrac{\\pi k}{2}$. $(0; 3)$-ში: $\\dfrac{\\pi}{4}$ და $\\dfrac{3\\pi}{4}$ ($\\dfrac{5\\pi}{4} > 3$).<br><br><strong>პასუხი:</strong> გ) $2$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["monotonic-extrema","cylinder","sum-formulas"],
@@ -136,6 +142,7 @@ quizData = [
             "$4$"
         ],
         correct: 3, // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = 3\\tan^2 4x \\cdot \\dfrac{4}{\\cos^2 4x}$. $x = \\frac{\\pi}{16}$: $\\tan\\frac{\\pi}{4} = 1$, $\\cos^2\\frac{\\pi}{4} = \\frac{1}{2}$: $12 \\cdot 2 = 24$.<br><br><strong>პასუხი:</strong> დ) $24$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["cylinder"],
@@ -157,6 +164,7 @@ quizData = [
             "$x-3y+2z=0$"
         ],
         correct: 5, // ე) πR³/√2 is the correct answer
+        solution: "ნორმალი $\\vec{a} \\times \\vec{b} = (1 \\cdot 2 - 1 \\cdot 1;\\ 1 \\cdot (-1) - 1 \\cdot 2;\\ 1 \\cdot 1 - 1 \\cdot (-1)) = (1; -3; 2)$. $A$-ზე: $x - 3y + 2z = 0$.<br><br><strong>პასუხი:</strong> ვ) $x-3y+2z=0$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["vectors","cylinder"],
@@ -178,6 +186,7 @@ quizData = [
             "$4$-ზე მეტი"
         ],
         correct: 5, // ე) πR³/√2 is the correct answer
+        solution: "$Oxy$-ის პარალელური სიბრტყისთვის $A = B = 0$, განტოლება $0 \\cdot x = 0$ — ნებისმიერი $x$ ამონახსნია.<br><br><strong>პასუხი:</strong> ვ) $4$-ზე მეტი.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["cylinder"],
@@ -199,6 +208,7 @@ quizData = [
             "არცერთი"
         ],
         correct: 5, // ე) πR³/√2 is the correct answer
+        solution: "$\\dfrac{1}{20} + \\dfrac{4}{16} = 0{,}3 < 1$ — $A$ ელიფსის შიგნითაა, მხები არ გაივლება.<br><br><strong>პასუხი:</strong> ვ) არცერთი.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["conics","cylinder","chords-tangents"],
@@ -220,6 +230,7 @@ quizData = [
             "$e^e$"
         ],
         correct: 2, // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = \\cos(xe^x)(e^x + xe^x)$, $f'(1) = 2e\\cos e$.<br><br><strong>პასუხი:</strong> გ) $2e\\cdot\\cos e$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["derivative","cylinder"],
@@ -241,6 +252,7 @@ quizData = [
             "$4$"
         ],
         correct: 0, // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = (x - 1)(x - 7)$: $[-1; 2]$-ზე $f$ იზრდება $x = 1$-მდე, შემდეგ კლებულობს — მაქსიმუმი $x = 1$-ში. $g$ მინიმალურია, როცა $x^2 - ax$ მინიმალურია, ანუ $x = \\dfrac{a}{2} = 1$.<br><br><strong>პასუხი:</strong> ა) $2$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["cylinder","max-min"],
@@ -262,6 +274,7 @@ quizData = [
             "$\\frac{2\\pi}{3}$"
         ],
         correct: 3, // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = 3\\sin^2\\left(x^2 + \\frac{\\pi}{6}\\right)\\cos\\left(x^2 + \\frac{\\pi}{6}\\right) \\cdot 2x$. $x^2 + \\frac{\\pi}{6} = \\frac{\\pi}{3}$: $3 \\cdot \\frac{3}{4} \\cdot \\frac{1}{2} \\cdot 2\\sqrt{\\frac{\\pi}{6}} = \\frac{9}{4}\\sqrt{\\frac{\\pi}{6}}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{9}{4}\\sqrt{\\frac{\\pi}{6}}$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["cylinder"],
@@ -283,6 +296,7 @@ quizData = [
             "$(3; 0)$"
         ],
         correct: 3, // ე) πR³/√2 is the correct answer
+        solution: "$\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$, $c = \\sqrt{16 + 9} = 5$: ფოკუსები $(\\pm 5; 0)$.<br><br><strong>პასუხი:</strong> დ) $(5; 0)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["conics","cylinder"],
@@ -304,6 +318,7 @@ quizData = [
             "$8$"
         ],
         correct: 2, // ე) πR³/√2 is the correct answer
+        solution: "$y^2 = 12x$: ფოკუსი $(3; 0)$. $A(3; 6)$ — მანძილი $6$ (ის პარაბოლაზეა: $36 = 36$, და მანძილი დირექტრისამდე $x = -3$ ასევე $6$).<br><br><strong>პასუხი:</strong> გ) $6$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["conics","cylinder","quadratic-func"],
@@ -326,6 +341,7 @@ quizData = [
             "$0$ ან $7$"
         ],
         correct: [0,1,2,3,4,5], // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = 3ax^2 + 6x + 1$. $a = 0$-ზე $f' = 6x + 1$ — ერთი ექსტრემუმი. $a \\ne 0$-ზე: $D > 0$ — ორი ექსტრემუმი, $D \\le 0$ — არცერთი (ნიშანი არ იცვლება). ამიტომ მხოლოდ $a = 0$; ზუსტად ეს პასუხი ჩამოთვლილთა შორის არ არის, ამიტომ ყველა პასუხი ჩაითვალა.<br><br><strong>პასუხი:</strong> $a = 0$ (ყველა პასუხი ჩათვლილია).",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["monotonic-extrema","cylinder"],
@@ -347,6 +363,7 @@ quizData = [
             "$(-1;9)$"
         ],
         correct: 1, // ე) πR³/√2 is the correct answer
+        solution: "$f'(x) = x^3 - 2x^2 - 5x + 6 = (x - 1)(x - 3)(x + 2) > 0$: $(-2; 1) \\cup (3; +\\infty)$.<br><br><strong>პასუხი:</strong> ბ) $(-2;1) \\cup (3;+\\infty)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["monotonic-extrema","cylinder","function-props"],
@@ -368,6 +385,7 @@ quizData = [
             "$7$"
         ],
         correct: 2, // ე) πR³/√2 is the correct answer
+        solution: "წრფე პარაბოლას არ კვეთს ($x^2 - 4x + 7 > 0$). უახლოესი წერტილი იქაა, სადაც მხები წრფის პარალელურია: $2x = 4$, $(2; 4)$. $d = \\dfrac{|8 - 4 - 7|}{\\sqrt{17}} = \\dfrac{3}{\\sqrt{17}}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{3}{\\sqrt{17}}$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["line-circle-eq","cylinder","linear-func"],
@@ -389,6 +407,7 @@ quizData = [
             "$3x+6y-2z+45=0$"
         ],
         correct: 0, // ე) πR³/√2 is the correct answer
+        solution: "$x + 2y - 2z + D = 0$: $\\dfrac{|4 + 6 + 4 + D|}{3} = 7$, $D = 7$ ან $D = -35$.<br><br><strong>პასუხი:</strong> ა) $x+2y-2z-35=0$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["parallel-space","cylinder"],
@@ -410,6 +429,7 @@ quizData = [
             "$(0; 7; 1)$"
         ],
         correct: 2, // ე) πR³/√2 is the correct answer
+        solution: "სიბრტყე თავის თავში გადადის, თუ $\\vec{a}$ სიბრტყის პარალელურია: $\\vec{n} \\cdot \\vec{a} = 0$. $(2; -3; 5) \\cdot (1; 4; 2) = 2 - 12 + 10 = 0$.<br><br><strong>პასუხი:</strong> გ) $(1; 4; 2)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "geometry",
         topics: ["vectors","cylinder"],
@@ -431,6 +451,7 @@ quizData = [
             "$(-\\infty; 2) \\cup (2; +\\infty)$"
         ],
         correct: 3, // ე) πR³/√2 is the correct answer
+        solution: "არე: $|x| > 2$. $f'(x) = \\dfrac{2x}{(x^2 - 4)\\ln 0{,}3}$, $\\ln 0{,}3 < 0$ და $x^2 - 4 > 0$, ამიტომ $f' \\ge 0 \\iff x \\le 0$, ე.ი. $x < -2$.<br><br><strong>პასუხი:</strong> დ) $(-\\infty; -2)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "algebra",
         topics: ["log-ineq","derivative","cylinder"],
@@ -452,6 +473,7 @@ quizData = [
             "$y=3x-1$"
         ],
         correct: 0, // ე) πR³/√2 is the correct answer
+        solution: "$f(x) = x + 2 - \\dfrac{1}{x}$, ამიტომ $f(x) - (x + 2) \\to 0$.<br><br><strong>პასუხი:</strong> ა) $y=x+2$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["curve-sketching","cylinder"],
@@ -473,6 +495,7 @@ quizData = [
             "$5$"
         ],
         correct: 3, // ე) πR³/√2 is the correct answer
+        solution: "ფუნქცია განსაზღვრული და უწყვეტია სამ შუალედზე: $(-\\infty; -\\sqrt{5})$, $(-\\sqrt{5}; \\sqrt{5})$, $(\\sqrt{5}; +\\infty)$.<br><br><strong>პასუხი:</strong> დ) $3$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "calculus",
         topics: ["continuity","cylinder"],
@@ -494,6 +517,7 @@ quizData = [
             "$4$"
         ],
         correct: 4, // ე) πR³/√2 is the correct answer
+        solution: "სიბრტყეებს შორის კუთხე მახვილია, თუ ისინი მართობული არ არის: $\\vec{n}_1 \\cdot \\vec{n}_2 = t^2 + 2bt + a - 4 \\ne 0$ ყველა $t$-ზე, ანუ $b^2 < a - 4$. ასეთი $b$ არსებობს, როცა $a > 4$.<br><br><strong>პასუხი:</strong> ე) $5$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["angles-space","cylinder"],
@@ -515,6 +539,7 @@ quizData = [
             "$(0; 0; 5)$"
         ],
         correct: 5, // ე) πR³/√2 is the correct answer
+        solution: "ბისექტორი სიბრტყე (ნორმალების სიგრძე ორივეს $3$-ია): $2x - 2y + z - 3 = \\pm(x + 2y - 2z + 12)$. „$+$“: $x - 4y + 3z - 15 = 0$, $Oz$-ზე $z = 5$; „$-$“: $3x - z + 9 = 0$, $z = 9$ (პასუხებში არ არის).<br><br><strong>პასუხი:</strong> ვ) $(0; 0; 5)$.",
         tags: ["სტერეომეტრია", "ცილინდრი"],
         area: "solid",
         topics: ["angles-space","cylinder"],
