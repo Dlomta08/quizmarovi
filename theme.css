@@ -672,6 +672,56 @@ a.tr-card:focus-visible { outline: 3px solid var(--primary-color); outline-offse
 :root[data-theme="dark"] .tr-card.c-lab, :root[data-theme="dark"] .tr-card.c-geo, :root[data-theme="dark"] .tr-card.c-formulas { box-shadow: 3px 3px 0 rgba(0, 0, 0, .7); }
 .fm-search { border: 2px solid var(--line); border-radius: var(--r-note); }
 .fm-search:focus-within { border-color: var(--primary-color); box-shadow: var(--ink-2); }
+/* trainer (drills.html): drills as sticky notes, the problem on a big note, ink inputs and buttons */
+.tr-card.dr-c2 { background: var(--note-2); transform: rotate(.5deg); }
+.tr-card.dr-c3 { background: var(--note-3); transform: rotate(-.3deg); }
+.tr-card.dr-c4 { background: var(--note-4); transform: rotate(.4deg); }
+.tr-card.dr-c5 { background: var(--note-5); transform: rotate(-.5deg); }
+.tr-card.c-drills { background: var(--note-3); transform: rotate(-.3deg); }
+:root[data-theme="dark"] .dr-grid .tr-card, :root[data-theme="dark"] .tr-card.c-drills { box-shadow: 3px 3px 0 rgba(0, 0, 0, .7); }
+.dr-grades { color: var(--note-ink); opacity: .7; }
+.dr-rec { color: var(--note-ink); }
+.dr-rec i { color: var(--red); }
+.dr-back, .dr-other { color: var(--primary-color); }
+.dr-start .tr-ic { background: var(--note-1); color: var(--note-ink); }
+.dr-modes button { background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: var(--ink-2); }
+.dr-modes button small { color: var(--text-secondary); }
+.dr-modes button i { color: var(--primary-color); }
+.dr-modes button[aria-checked="true"] { background: var(--hl); color: var(--on-hl); box-shadow: var(--ink-3); }
+.dr-modes button[aria-checked="true"] :is(small, i) { color: var(--on-hl); }
+.dr-go, .dr-check { background: var(--primary-color); color: var(--on-primary); border: 2px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--ink-2); transition: transform .1s, box-shadow .1s; }
+.dr-go:hover, .dr-check:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.dr-wrap :is(button, a, input):focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+.dr-level { background: var(--note-1); color: var(--note-ink); border-radius: var(--r-note); box-shadow: 1px 2px 0 rgba(0, 0, 0, .16); }
+.dr-stat i { color: var(--primary-color); }
+.dr-ok i { color: var(--green); }
+.dr-stop, .dr-keys button, .dr-next { background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--ink-2); }
+.dr-stop:hover, .dr-keys button:hover, .dr-next:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.dr-timebar { border: 2px solid var(--line); border-radius: var(--r-pill); background: var(--card-bg); }
+.dr-timebar span { background: var(--primary-color); }
+.dr-timebar.is-low span { background: var(--red); }
+.dr-sheet { background: var(--note-1); color: var(--note-ink); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.dr-sheet.is-right { background: var(--note-4); }
+.dr-sheet.is-wrong { background: var(--note-3); }
+.dr-ask { opacity: .75; }
+.dr-answer input { background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-btn); outline: 0; }
+.dr-answer input:focus { box-shadow: var(--ink-2); border-color: var(--primary-color); }
+.dr-answer input:disabled { opacity: .6; }
+.dr-choices button { background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: var(--ink-2); transition: transform .1s, box-shadow .1s; }
+.dr-choices button:hover:not(:disabled) { background: var(--hl-band); transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.dr-choices button.is-right { background: var(--note-4); color: var(--note-ink); }
+.dr-choices button.is-wrong { background: var(--note-3); color: var(--note-ink); }
+.dr-choices button:disabled { cursor: default; }
+.dr-yes { color: var(--green); }
+.dr-no { color: var(--red); }
+.dr-score b { color: var(--primary-color); }
+.dr-record { background: var(--hl); color: var(--on-hl); border-radius: var(--r-note); box-shadow: 2px 2px 0 rgba(0, 0, 0, .18); transform: rotate(-1.5deg); }
+.dr-record i { color: var(--red); }
+.dr-best { color: var(--text-secondary); }
+.dr-sum b { font-family: var(--heading-font); font-size: 1.2rem; }
+.dr-mistakes li + li { border-top: 1.5px dashed var(--border-color); }
+.dr-m-a { color: var(--text-secondary); }
+.dr-m-no { color: var(--red); font-weight: 700; }
 .board-btn { text-decoration: none; }
 .pb-links { display: inline-flex; flex-wrap: wrap; gap: .3rem 1rem; }
 
