@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="style.css?v=7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="theme.css?v=37">
-    <link rel="stylesheet" href="board.css?v=8">
+    <link rel="stylesheet" href="theme.css?v=38">
+    <link rel="stylesheet" href="board.css?v=11">
     <link rel="icon" type="image/png" href="paper.png">
     <script>
     window.MathJax = {
@@ -24,14 +24,77 @@
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
     <script src="darkmode.js?v=8"></script>
     <script src="practice.js?v=7" defer></script>
-    <script src="board.js?v=6" defer></script>
+    <script src="board.js?v=12" defer></script>
+    <!-- board rooms ("ერთად"): login (Supabase) + room.js, after board.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
+    <script src="supabase-config.js?v=6" defer></script>
+    <script src="auth.js?v=9" defer></script>
+    <script src="room.js?v=3" defer></script>
 </head>
 <!-- The board is the whole page ("a sheet of paper"): each tool's board fills the screen and everything else floats
      on it. No site top bar or tab bar here; a floating back link and the theme switch take their place. -->
 <body class="bd-page">
     <a class="bd-float bd-back" href="train.html"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>ვარჯიში</span></a>
 
+    <!-- in a room: everyone's avatar and the code; a click opens the invite card -->
+    <button type="button" class="bd-float rm-pill" id="rmPill" aria-haspopup="dialog" aria-expanded="false" aria-controls="rmPop" title="ოთახი: მოწვევა და წევრები">
+        <span class="rm-avs" id="rmPillAv"></span><span class="rm-code" id="rmPillCode"></span><i class="fas fa-caret-down" aria-hidden="true"></i>
+    </button>
+    <section class="bd-float rm-pop" id="rmPop" aria-label="ოთახი" hidden>
+        <h3>მოიწვიე მეგობრები</h3>
+        <p class="rm-bigcode" id="rmPopCode"></p>
+        <div class="rm-row">
+            <input type="text" id="rmPopLink" readonly aria-label="ოთახის ბმული">
+            <button type="button" class="rm-btn rm-main" id="rmCopy"><i class="fas fa-copy" aria-hidden="true"></i> კოპირება</button>
+        </div>
+        <button type="button" class="rm-btn rm-wide" id="rmShare" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i> გაზიარება</button>
+        <ul class="rm-who" id="rmWho"></ul>
+        <div class="rm-row">
+            <button type="button" class="rm-btn rm-wide" id="rmHome"><i class="fas fa-house" aria-hidden="true"></i> ჩემს დაფაზე</button>
+            <button type="button" class="rm-btn rm-wide rm-bad" id="rmLeave"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> დატოვება</button>
+        </div>
+    </section>
+    <div class="rm-cursors" id="rmCursors" aria-hidden="true"></div>
+    <p class="bd-float rm-toast" id="rmToast" role="status" hidden></p>
+
+    <!-- "ერთად": create a room, join with a code, my rooms -->
+    <div class="bd-scrim" id="rmScrim" hidden></div>
+    <section class="rm-dlg" id="rmDlg" role="dialog" aria-modal="true" aria-labelledby="rmTitle" hidden>
+        <div class="rm-dlg-top">
+            <h2 id="rmTitle"><i class="fas fa-user-group" aria-hidden="true"></i> ერთად ვარჯიში</h2>
+            <button type="button" class="bd-x" id="rmClose" aria-label="დახურვა"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="rm-lead">შექმენი ოთახი და მოიწვიე მეგობრები ბმულით ან კოდით. ოთახში ყველა ერთსა და იმავე დაფაზე ხატავს, ერთსა და იმავე ამოცანას ხსნის, ერთად აგებს გრაფიკებს და ნახაზებს.</p>
+        <p class="rm-msg" id="rmMsg" role="alert" hidden></p>
+        <div class="rm-login" id="rmLogin" hidden>
+            <p>ოთახებისთვის საჭიროა შესვლა: ასე მეგობრები დაინახავენ, ვინ ხარ.</p>
+            <button type="button" class="rm-btn rm-main" id="rmLoginBtn"><i class="fab fa-google" aria-hidden="true"></i> შესვლა Google-ით</button>
+        </div>
+        <div id="rmStart" hidden>
+            <div class="rm-two">
+                <div class="rm-card rm-card-new">
+                    <b>ახალი ოთახი</b>
+                    <small>მიიღებ ბმულს და 6-ნიშნა კოდს. ოთახში გადავა შენი ამოცანა და ფუნქციები. ოთახი 7 დღე ინახება.</small>
+                    <button type="button" class="rm-btn rm-main" id="rmCreate"><i class="fas fa-plus" aria-hidden="true"></i> ოთახის შექმნა</button>
+                </div>
+                <form class="rm-card" id="rmJoin">
+                    <b>შესვლა კოდით</b>
+                    <small>მეგობრისგან მიღებული კოდი:</small>
+                    <div class="rm-row">
+                        <input type="text" id="rmJoinCode" class="rm-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P2QX" aria-label="ოთახის კოდი">
+                        <button type="submit" class="rm-btn rm-main">შესვლა</button>
+                    </div>
+                </form>
+            </div>
+            <div class="rm-mine" id="rmMineBox">
+                <h4>ჩემი ოთახები</h4>
+                <div id="rmMine"></div>
+            </div>
+        </div>
+    </section>
+
     <div class="bd-float bd-corner">
+        <button type="button" class="bd-round rm-open" id="rmOpen" title="ერთად ვარჯიში: ოთახი მეგობრებთან"><i class="fas fa-user-group" aria-hidden="true"></i><span>ერთად</span></button>
         <div class="bd-tabs" role="tablist" aria-label="ინსტრუმენტები">
             <button type="button" role="tab" id="tabDraw" aria-controls="panelDraw" data-tool="draw" title="ხატვა"><i class="fas fa-pen" aria-hidden="true"></i><span>ხატვა</span></button>
             <button type="button" role="tab" id="tabGraph" aria-controls="panelGraph" data-tool="graph" title="გრაფიკი"><i class="fas fa-chart-line" aria-hidden="true"></i><span>გრაფიკი</span></button>
@@ -40,11 +103,45 @@
         <button type="button" id="toggle-dark" class="bd-round" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
     </div>
 
-    <!-- the chosen problem (?p=<grade>-<year>-<quiz>-<n>) as a sticky note that folds; filled by board.js -->
-    <details class="bd-float bd-note bd-problem" id="bdProblem" open>
-        <summary><span id="bdProblemTitle">ამოცანა</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
-        <div class="bd-problem-body" id="bdProblemBody"></div>
-    </details>
+    <!-- the chosen problem (?p=<grade>-<year>-<quiz>-<n>) on a tall sticky sheet that folds to its header; filled by board.js -->
+    <section class="bd-float bd-sheet" id="bdProblem" aria-labelledby="bdProblemTitle">
+        <div class="bd-sheet-head">
+            <div class="bd-sheet-bar">
+                <button type="button" class="bd-ib" id="bdPrev" title="წინა ამოცანა" aria-label="წინა ამოცანა" hidden><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <h2 class="bd-sheet-title" id="bdProblemTitle">ამოცანა</h2>
+                <button type="button" class="bd-ib" id="bdNext" title="შემდეგი ამოცანა" aria-label="შემდეგი ამოცანა" hidden><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" class="bd-ib bd-ib-wide" id="bdPickOpen" title="სხვა ამოცანის არჩევა" aria-haspopup="dialog"><i class="fas fa-shuffle" aria-hidden="true"></i><span>სხვა</span></button>
+                <button type="button" class="bd-ib" id="bdFold" title="ჩაკეცვა" aria-expanded="true" aria-controls="bdProblemBody"><i class="fas fa-minus" aria-hidden="true"></i></button>
+            </div>
+            <p class="bd-sheet-sub" id="bdProblemSub"></p>
+        </div>
+        <div class="bd-sheet-body" id="bdProblemBody"></div>
+    </section>
+
+    <!-- problem picker: a dialog over the board (a sheet from the bottom on phones) -->
+    <div class="bd-scrim" id="bdPickScrim" hidden></div>
+    <section class="bd-pick" id="bdPick" role="dialog" aria-modal="true" aria-labelledby="bdPickTitle" hidden>
+        <header class="bd-pick-head">
+            <div class="bd-pick-top">
+                <h2 id="bdPickTitle">ამოცანის არჩევა</h2>
+                <button type="button" class="bd-x" id="bdPickClose" aria-label="დახურვა"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <label class="bd-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="bdPickQ" placeholder="ძებნა ტექსტით ან ნომრით, მაგ.: სფერო" autocomplete="off" aria-label="ძებნა">
+            </label>
+            <div class="bd-pick-filters">
+                <div class="bd-chips" id="bdPickGrades" role="group" aria-label="კლასი"></div>
+                <select id="bdPickArea" aria-label="განხრა"></select>
+                <select id="bdPickTopic" aria-label="თემა"></select>
+                <button type="button" class="bd-chip" id="bdPickNew" aria-pressed="false">ამოუხსნელი</button>
+            </div>
+        </header>
+        <div class="bd-pick-list" id="bdPickList"></div>
+        <footer class="bd-pick-foot"><span id="bdPickCount"></span><span class="bd-pick-keys">↑ ↓ და Enter</span></footer>
+    </section>
+
+    <!-- a problem's picture, full size -->
+    <div class="bd-zoom" id="bdZoom" tabindex="-1" role="dialog" aria-label="ნახაზი" hidden><img alt=""></div>
 
     <!-- drawing -->
     <section class="bd-panel" id="panelDraw" role="tabpanel" aria-labelledby="tabDraw">
@@ -68,43 +165,30 @@
     <section class="bd-panel" id="panelGraph" role="tabpanel" aria-labelledby="tabGraph" hidden>
         <div id="jxgbox" class="jxgbox bd-stage" role="img" aria-label="ფუნქციის გრაფიკი"></div>
         <p class="bd-float bd-hint" id="gLoading">იტვირთება...</p>
-        <details class="bd-float bd-card bd-side" id="gPanel" open>
-            <summary><span>ფუნქცია</span><i class="fas fa-minus bd-fold" aria-hidden="true"></i></summary>
-            <div class="bd-side-body">
-                <label class="bd-field">რეჟიმი
-                    <select id="gMode">
-                        <option value="quad">კვადრატული: y = ax² + bx + c</option>
-                        <option value="line">წრფივი: y = kx + b</option>
-                        <option value="transform">გარდაქმნა: y = k·f(x − a) + b</option>
-                        <option value="custom">ჩემი ფორმულა</option>
-                        <option value="challenge">გამოწვევა: პარაბოლა სამ წერტილზე</option>
-                    </select>
-                </label>
-                <label class="bd-field" id="gBaseRow" hidden>f(x) =
-                    <select id="gBase">
-                        <option value="sq">x²</option>
-                        <option value="cube">x³</option>
-                        <option value="abs">|x|</option>
-                        <option value="sqrt">√x</option>
-                        <option value="inv">1/x</option>
-                        <option value="sin">sin x</option>
-                    </select>
-                </label>
-                <label class="bd-field" id="gExprRow" hidden>y =
-                    <input type="text" id="gExpr" value="sin(x)" autocomplete="off" spellcheck="false" placeholder="მაგ.: x^2 - 3x + 1">
-                </label>
-                <p class="bd-error" id="gError" role="alert" hidden></p>
-                <div id="gParams" class="bd-params"></div>
-                <div id="gInfo" class="bd-info" aria-live="polite"></div>
-                <div id="gChallenge" class="bd-challenge" hidden>
-                    <p id="gMsg" aria-live="polite"></p>
-                    <div class="bd-row">
-                        <button type="button" class="bd-btn" id="gNew"><i class="fas fa-shuffle" aria-hidden="true"></i> ახალი გამოწვევა</button>
-                        <button type="button" class="bd-btn" id="gShow"><i class="fas fa-eye" aria-hidden="true"></i> პასუხი</button>
-                    </div>
+        <!-- Desmos-like list: one line per function / point / slider; filled by board.js -->
+        <section class="bd-float bd-exprs" id="gPanel" aria-labelledby="gTitle">
+            <div class="bd-exprs-top">
+                <h2 id="gTitle">ფუნქციები</h2>
+                <button type="button" class="bd-tb" id="gAdd" title="ახალი სტრიქონი"><i class="fas fa-plus" aria-hidden="true"></i><span>ახალი</span></button>
+                <div class="bd-tpl">
+                    <button type="button" class="bd-tb" id="gTplBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="gTplMenu">შაბლონი <i class="fas fa-caret-down" aria-hidden="true"></i></button>
+                    <div class="bd-drop bd-tpl-menu" id="gTplMenu" role="menu" hidden></div>
+                </div>
+                <button type="button" class="bd-tb" id="gUndo" title="დაბრუნება (Ctrl+Z)" aria-label="დაბრუნება"><i class="fas fa-rotate-left" aria-hidden="true"></i></button>
+                <button type="button" class="bd-tb" id="gFold" title="ჩაკეცვა" aria-label="ჩაკეცვა" aria-expanded="true" aria-controls="gList"><i class="fas fa-minus" aria-hidden="true"></i></button>
+            </div>
+            <div class="bd-exprlist" id="gList"></div>
+            <div id="gChallenge" class="bd-challenge" hidden>
+                <p id="gMsg" aria-live="polite"></p>
+                <div class="bd-row">
+                    <button type="button" class="bd-btn" id="gNew"><i class="fas fa-shuffle" aria-hidden="true"></i> ახალი</button>
+                    <button type="button" class="bd-btn" id="gShow"><i class="fas fa-eye" aria-hidden="true"></i> პასუხი</button>
+                    <button type="button" class="bd-btn" id="gEnd"><i class="fas fa-xmark" aria-hidden="true"></i> დასრულება</button>
                 </div>
             </div>
-        </details>
+            <p class="bd-exprs-foot">ასოები (a, b, c…) Enter-ის შემდეგ სლაიდერად იქცევა. წერტილი: A = (1; 2). დააჭირე სტრიქონს — გრაფიკზე გამოჩნდება ფესვები, წვერო და გადაკვეთები.</p>
+            <div class="bd-keys" id="gKeys" role="group" aria-label="სიმბოლოები"></div>
+        </section>
     </section>
 
     <!-- geometry builder: tools, objects and construction tasks, filled by board.js -->

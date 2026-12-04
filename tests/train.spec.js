@@ -171,9 +171,11 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await expect(page.locator('.bd-question')).toBeVisible();
       await expect(page.locator('.bd-options li').first()).toBeVisible();
       // the answer and solution load only when opened
-      await page.locator('.bd-solution > summary').click();
-      await expect(page.locator('.bd-solution-body')).toContainText('სწორი პასუხი');
-      // draw one stroke; it survives a reload; undo removes it
+      await page.locator('#bdSolBtn').click();
+      await expect(page.locator('#bdSolution')).toContainText('სწორი პასუხი');
+      // fold the sheet (on a phone it covers the middle of the board), then draw one stroke; it survives a reload; undo removes it
+      await page.locator('#bdFold').click();
+      await expect(page.locator('#bdProblemBody')).toBeHidden();
       await page.locator('#drawCanvas').scrollIntoViewIfNeeded();
       const box = await page.locator('#drawCanvas').boundingBox();
       const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
@@ -199,11 +201,41 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       expect(errors).toEqual([]);
     });
 
-    test('board: no problem chosen', async ({ page }) => {
+    test('board: no problem chosen, picking one, next / previous', async ({ page }) => {
+      const errors = watchErrors(page);
       await page.goto(`${base}/board.html`);
       await page.waitForSelector('body[data-board-ready]');
       await expect(page.locator('#bdProblemTitle')).toContainText('არ არის არჩეული');
       await expect(page.locator('#drawCanvas')).toBeVisible();
+      // the picker: grade 9, search, open the first result
+      await page.locator('#bdPickOpen').click();
+      await expect(page.locator('#bdPick')).toBeVisible();
+      await expect(page.locator('.bd-prow').first()).toBeVisible();
+      await page.locator('#bdPickGrades [data-g="9"]').click();
+      await expect(page.locator('.bd-prow .m').first()).toContainText('მე-9');
+      await page.locator('#bdPickQ').fill('სამკუთხედ');
+      const first = page.locator('.bd-prow').first();
+      const id = await first.getAttribute('data-id');
+      await first.click();
+      await expect(page.locator('#bdPick')).toBeHidden();
+      await expect(page).toHaveURL(new RegExp(`p=${id}`));
+      await expect(page.locator('.bd-question')).toBeVisible();
+      // ▶ goes to the next problem of the same quiz, ◀ back; each problem keeps its own drawing
+      const [g, y1, y2, q, n] = id.split('-');
+      const next = `${g}-${y1}-${y2}-${q}-${+n + 1}`;
+      if (await page.locator('#bdNext').isEnabled()) {
+        await page.locator('#bdNext').click();
+        await expect(page).toHaveURL(new RegExp(`p=${next}`));
+        await expect(page.locator('#bdProblemTitle')).toContainText(`№${+n + 1}`);
+        await page.locator('#bdPrev').click();
+        await expect(page.locator('#bdProblemTitle')).toContainText(`№${n}`);
+      }
+      // Escape closes the picker
+      await page.locator('#bdPickOpen').click();
+      await expect(page.locator('#bdPick')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#bdPick')).toBeHidden();
+      expect(errors).toEqual([]);
     });
 
     test('board: function lab', async ({ page }) => {
@@ -211,20 +243,54 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await page.goto(`${base}/board.html?tool=graph`);
       await page.waitForSelector('body[data-board-ready]');
       await expect(page.locator('#jxgbox svg')).toBeVisible({ timeout: 20000 });
-      await expect(page.locator('#gInfo')).toContainText('D = b²');
+      // the first visit starts with the parabola template: y = ax² + bx + c and sliders a = 1, b = 0, c = 0
+      const line = i => page.locator('.bd-ex').nth(i);
+      await expect(line(0).locator('.bd-ex-in')).toHaveValue('y = ax² + bx + c');
+      await expect(line(0).locator('.bd-ex-note')).toContainText('მინიმუმი (0; 0)');
       // a slider changes the readout: y = x² - 4 has roots ±2
-      await page.locator('#gParams input[data-id="c"]').fill('-4');
-      await expect(page.locator('#gInfo')).toContainText('x₁ = −2');
-      // own formula: valid input, then an invalid one shows a message
-      await page.locator('#gMode').selectOption('custom');
-      await page.locator('#gExpr').fill('-x^2 + 3x(x - 1)');
-      await expect(page.locator('#gError')).toBeHidden();
-      await page.locator('#gExpr').fill('2y + 1');
-      await expect(page.locator('#gError')).toBeVisible();
-      await page.locator('#gExpr').fill('sin x');
-      await expect(page.locator('#gError')).toContainText('sin(x)');
-      // challenge: showing the answer solves it
-      await page.locator('#gMode').selectOption('challenge');
+      await line(3).locator('input[type=range]').fill('-4');
+      await expect(line(0).locator('.bd-ex-note')).toContainText('ფესვები: −2, 2');
+      await expect(line(3).locator('.bd-ex-in')).toHaveValue('c = -4');
+      // a new line: a function in the blank last line, its crossings with the parabola
+      const blank = page.locator('.bd-ex.is-blank .bd-ex-in');
+      await blank.fill('y = 2x - 4');
+      await expect(line(4).locator('.bd-ex-note')).toContainText('კვეთს 1-ს');
+      // typing a function name key by key makes no sliders from its letters (s of sin, l of log)
+      await page.locator('.bd-ex.is-blank .bd-ex-in').click();
+      await page.keyboard.type('y = sin(x) + log(x)', { delay: 20 });
+      await page.keyboard.press('Enter');
+      const values = await page.locator('.bd-ex-in').evaluateAll(els => els.map(e => e.value));
+      expect(values.filter(v => /^[a-z] = -?[\d.]+$/.test(v))).toEqual(['a = 1', 'b = 0', 'c = -4']);
+      await page.locator('.bd-ex-in').nth(5).fill('');
+      await page.locator('.bd-ex-in').nth(5).press('Backspace');
+      // a new letter becomes a slider after Enter
+      await line(4).locator('.bd-ex-in').fill('y = 2x - 4 + d');
+      await expect(line(4).locator('.bd-ex-note')).toContainText('სლაიდერი: d');
+      await line(4).locator('.bd-ex-in').press('Enter');
+      await expect(page.locator('.bd-ex-in').nth(5)).toHaveValue('d = 1');
+      // errors show under the line; "sin x" without brackets works
+      await page.locator('.bd-ex.is-blank .bd-ex-in').fill('2y + 1');
+      await expect(page.locator('.bd-ex.is-error .bd-ex-note')).toBeVisible();
+      await page.locator('.bd-ex.is-error .bd-ex-in').fill('y = sin x');
+      await expect(page.locator('.bd-ex.is-error')).toHaveCount(0);
+      // a point
+      await page.locator('.bd-ex.is-blank .bd-ex-in').fill('A = (1; 2)');
+      await expect(page.locator('.bd-ex.is-error')).toHaveCount(0);
+      // hide / delete / undo
+      const count = await page.locator('.bd-ex').count();
+      await line(0).locator('.bd-dot').click();
+      await expect(line(0).locator('.bd-dot')).toHaveClass(/is-off/);
+      await line(0).locator('.bd-ex-del').click();
+      await expect(page.locator('.bd-ex')).toHaveCount(count - 1);
+      await page.locator('#gUndo').click();
+      await expect(page.locator('.bd-ex')).toHaveCount(count);
+      // the list survives a reload
+      await page.reload();
+      await page.waitForSelector('body[data-board-ready]');
+      await expect(page.locator('.bd-ex-in').first()).toHaveValue('y = ax² + bx + c');
+      // challenge (a template): showing the answer solves it
+      await page.locator('#gTplBtn').click();
+      await page.locator('#gTplMenu [data-tpl="challenge"]').click();
       await expect(page.locator('#gMsg')).toContainText('/3');
       await page.locator('#gShow').click();
       await expect(page.locator('#gMsg')).toContainText('ყოჩაღ');
@@ -370,6 +436,59 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await expect(page.locator('.fm-topic h4 a').first()).toContainText(name.slice(0, 6));
       await page.locator('#fmSearch').fill('zzzzzz');
       await expect(page.locator('.th-empty')).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+
+    test('trainer', async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.goto(`${base}/drills.html`);
+      await expect(page.locator('.dr-card-link')).toHaveCount(10);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+      // every drill's hardest problems fit the problem sheet
+      await page.goto(`${base}/drills.html?d=mult&mode=free`);
+      await page.locator('#drGo').click();
+      const wide = await page.evaluate(() => {
+        const box = document.getElementById('drProblem'), out = [];
+        for (const d of QuizDrills.DRILLS) for (let l = 1; l <= 3; l++) for (let i = 0; i < 25; i++) {
+          box.innerHTML = d.gen(l).html;
+          if (box.scrollWidth > box.clientWidth + 1) out.push(d.id + ' ' + l + ': ' + box.textContent.slice(0, 60));
+        }
+        return out;
+      });
+      expect(wide, 'problems wider than the sheet').toEqual([]);
+
+      // a sprint: a right answer counts, a wrong one shows the answer; stopping shows the result and keeps the record
+      await page.goto(`${base}/drills.html?d=fractions`);
+      await page.locator('#drGo').click();
+      await expect(page.locator('#drTime')).toBeVisible();
+      const ans = await page.evaluate(() => QuizDrills.current.ans.join('/'));
+      await page.locator('#drInput').fill(ans);
+      await page.locator('#drInput').press('Enter');
+      await expect(page.locator('#drRight')).toHaveText('1');
+      await expect(page.locator('#drInput')).toBeEnabled();
+      await expect(page.locator('#drInput')).toHaveValue('');
+      await page.locator('#drInput').fill('999999');
+      await page.locator('#drInput').press('Enter');
+      await expect(page.locator('.dr-no')).toBeVisible();
+      await page.locator('#drStop').click();
+      await expect(page.locator('.dr-score b')).toHaveText('1');
+      await expect(page.locator('.dr-mistakes li')).toHaveCount(1);
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('drills-best')).fractions.sprint)).toBe(1);
+
+      // free mode with choices: number keys answer, a mistake waits for next
+      await page.goto(`${base}/drills.html?d=trig&mode=free`);
+      await page.locator('#drGo').click();
+      const right = await page.evaluate(() => { window.__first = QuizDrills.current; return QuizDrills.current.ans; });
+      await page.keyboard.press(String(right + 1));
+      await expect(page.locator('#drStreak')).toHaveText('1');
+      await page.waitForFunction(() => QuizDrills.current !== window.__first);   // the next problem is up
+      const wrong = await page.evaluate(() => (QuizDrills.current.ans + 1) % 6);
+      await page.locator(`#drChoices button[data-i="${wrong}"]`).click();
+      await expect(page.locator('#drStreak')).toHaveText('0');
+      await page.locator('#drNext').click();
+      await expect(page.locator('.dr-no')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       expect(errors).toEqual([]);
     });
   });
