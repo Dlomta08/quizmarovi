@@ -12,9 +12,11 @@ applyTheme();
 // like the browser's Back button. The link's own href stays as the fallback for a page opened directly
 // (a shared link, a new tab, a reload) or reached from another site. Ctrl/middle click still opens the href.
 // Lives here because darkmode.js is the one script every page with a back link loads.
+// A link that names a place ("მთავარი", "ვარჯიში"...) carries data-direct and always goes there: going "back"
+// from it could land on an unrelated page (e.g. the board you came from instead of the home page).
 document.addEventListener('click', (e) => {
     const link = e.target.closest('.main-nav a.logo');
-    if (!link || !link.querySelector('.fa-arrow-left')) return;
+    if (!link || !link.querySelector('.fa-arrow-left') || link.hasAttribute('data-direct')) return;
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     let from;
     try { from = new URL(document.referrer); } catch (err) { return; }

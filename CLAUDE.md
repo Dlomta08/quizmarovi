@@ -88,5 +88,6 @@ Run `build-quiz-index.js` after adding/removing/emptying a quiz file; run `build
 - Every local CSS/JS link in the HTML pages carries a `?v=N` cache-busting query. N differs per file but must be the same for a file on every page; when a file changes, bump its N by one in every HTML page that loads it.
 - MathJax loads async and `window.MathJax` is only the config object until it starts, so never call `MathJax.typeset*` unguarded; in `quiz.js` use `typesetMath(nodes)`.
 - `404.html` is served by Vercel for any missing URL, so it uses absolute asset paths.
+- Top-bar arrow links (`.main-nav a.logo` with `.fa-arrow-left`) act like the browser's Back button (`darkmode.js`), which suits "უკან დაბრუნება". A link that names a place ("მთავარი", "ვარჯიში", "ჩემი პროგრესი") must carry `data-direct` so it always opens its `href`.
 - Quiz PDFs are named like `მათ-<grade>-<quiz>-<variant>[-პას]` (`-პას` = answer key) and map to `quizzes/class-G/YEAR/quiz-N.js`.
 - After editing quiz files, check they still parse (e.g. `new Function(src + ';return quizData')()` in Node) and that MathJax renders without errors in the browser.

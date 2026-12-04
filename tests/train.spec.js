@@ -146,6 +146,26 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
   test.describe(device, () => {
     test.use({ viewport: { width, height } });
 
+    test('top-bar links: a named place goes there, "უკან დაბრუნება" goes back', async ({ page }) => {
+      // hub -> board -> (back) hub: "მთავარი" must open the home page, not go back to the board
+      await page.goto(`${base}/train.html`);
+      await page.goto(`${base}/board.html`);
+      await page.goBack();
+      await expect(page).toHaveURL(/train\.html$/);
+      await page.locator('.main-nav a.logo').click();
+      await expect(page).toHaveURL(/index\.html$/);
+      // drills -> formulas: "ვარჯიში" opens the hub, not the drills page
+      await page.goto(`${base}/drills.html`);
+      await page.goto(`${base}/formulas.html`);
+      await page.locator('.main-nav a.logo').click();
+      await expect(page).toHaveURL(/train\.html$/);
+      // a "უკან დაბრუნება" link still works like the browser's Back button
+      await page.goto(`${base}/train.html`);
+      await page.goto(`${base}/problems.html`, { referer: `${base}/train.html` });   // as if a link on the hub was clicked
+      await page.locator('.main-nav a.logo').click();
+      await expect(page).toHaveURL(/train\.html$/);
+    });
+
     test('hub', async ({ page }) => {
       const errors = watchErrors(page);
       await page.goto(`${base}/train.html`);
