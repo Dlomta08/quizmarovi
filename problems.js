@@ -354,7 +354,17 @@
     open.className = "pb-open";
     open.href = `quiz.html?class=${p.g}&year=${p.y}&number=${p.q}`;
     open.innerHTML = `ქვიზში გახსნა <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
-    meta.append(where, open);
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are
+    const board = document.createElement("a");
+    board.className = "pb-open";
+    board.href = `board.html?p=${p.g}-${p.y}-${p.q}-${p.n}`;
+    board.target = "_blank";
+    board.rel = "noopener";
+    board.innerHTML = `დაფაზე <i class="fas fa-pencil" aria-hidden="true"></i>`;
+    const links = document.createElement("span");
+    links.className = "pb-links";
+    links.append(board, open);
+    meta.append(where, links);
 
     const body = document.createElement("div");
     body.className = "pb-question";

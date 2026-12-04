@@ -1,7 +1,13 @@
-
 {
-    
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "cleanUrls": true
-    
+    "cleanUrls": true,
+    "redirects": [
+        {
+            "source": "/theory",
+            "has": [{ "type": "query", "key": "topic", "value": "(?<topic>[a-z0-9-]+)" }],
+            "missing": [{ "type": "query", "key": "drafts" }],
+            "destination": "/theory/:topic",
+            "permanent": true
+        }
+    ]
 }

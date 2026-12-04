@@ -113,9 +113,15 @@
     return `problems.html?${kind}=${encodeURIComponent(id)}`;
   }
 
-  /** Link to the theory page of a topic, or null if it has none (yet). */
+  /** Link to the theory page of a topic, or null if it has none (yet).
+   *  Reviewed topics have their own static page (tools/build-theory-pages.js): /theory/<id> on the site,
+   *  /theory/<id>.html locally (a plain static server has no clean URLs). Drafts stay on theory.html?topic=. */
   function theoryUrl(id) {
-    return state.theory.has(id) ? `theory.html?topic=${encodeURIComponent(id)}` : null;
+    const row = state.theory.get(id);
+    if (!row) return null;
+    if (!row.reviewed) return `theory.html?topic=${encodeURIComponent(id)}`;
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    return `/theory/${encodeURIComponent(id)}${local ? ".html" : ""}`;
   }
 
   /** The chips for one problem, in display order. */

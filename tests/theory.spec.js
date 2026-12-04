@@ -107,9 +107,9 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
 }
 
 test('problem cards link to the theory page', async ({ page }) => {
-  const withProblems = rows.find(r => r.n > 0);
+  const withProblems = rows.find(r => r.n > 0 && r.reviewed);   // drafts link to theory.html?topic=, not to a static page
   test.skip(!withProblems, 'no theory page with problems yet');
   await page.goto(`${base}/problems.html?topic=${withProblems.id}`);
-  const link = page.locator(`a.tag-theory[href="theory.html?topic=${withProblems.id}"]`).first();
+  const link = page.locator(`a.tag-theory[href="/theory/${withProblems.id}.html"]`).first();
   await expect(link).toBeVisible();
 });

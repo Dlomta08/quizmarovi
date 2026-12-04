@@ -24,6 +24,9 @@ const MAIN_PAGES = [
   ["/", "1.00", ["math"]],
   ["/classes", "0.80", ["math", "physics"]],
   ["/problems", "0.80", ["math"]],
+  ["/train", "0.70", ["math"]],
+  ["/formulas", "0.70", ["math"]],
+  ["/drills", "0.70", ["math"]],
   ["/random-quiz-generator", "0.64", ["math", "physics"]],
 ];
 
@@ -73,7 +76,7 @@ function build(index) {
   const theoryFile = path.join(ROOT, "data/theory.json");
   const theory = fs.existsSync(theoryFile) ? JSON.parse(fs.readFileSync(theoryFile, "utf8")).filter(r => r.reviewed) : [];
   if (theory.length) {
-    const pages = theory.map(r => ({ loc: url("/theory", "math", { topic: r.id }), lastmod: dateOf(`theory/${r.id}.md`) }));
+    const pages = theory.map(r => ({ loc: `${SITE}/theory/${r.id}`, lastmod: dateOf(`theory/${r.id}.md`) }));
     add(url("/theory", "math"), pages.reduce((d, p) => (p.lastmod > d ? p.lastmod : d), dateOf("theory.html")), "0.70");
     pages.forEach(p => add(p.loc, p.lastmod, "0.60"));
   }
