@@ -352,7 +352,8 @@
     }
     const open = document.createElement("a");
     open.className = "pb-open";
-    open.href = `quiz.html?class=${p.g}&year=${p.y}&number=${p.q}`;
+    // the quiz's own page (tools/build-quiz-pages.js); the local server needs the .html name
+    open.href = `/quiz/${p.g}/${p.y}/${p.q}` + (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ".html" : "");
     open.innerHTML = `ქვიზში გახსნა <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
     // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are
     const board = document.createElement("a");

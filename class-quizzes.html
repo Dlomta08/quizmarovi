@@ -17,17 +17,17 @@
     <link rel="stylesheet" href="style.css?v=7">
     <link rel="stylesheet" href="quiz-pages.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="theme.css?v=38">
+    <link rel="stylesheet" href="theme.css?v=39">
     <link rel="icon" type="image/png" href="paper.png">
     <script src="darkmode.js?v=9"></script>
-    <script src="nav.js?v=4" defer></script>
+    <script src="nav.js?v=5" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
     <script src="auth.js?v=9" defer></script>
     <script src="cloud.js?v=9" defer></script>
-    <script src="subjects.js?v=6"></script>
-    <script src="feedback.js?v=6" defer></script>
+    <script src="subjects.js?v=7"></script>
+    <script src="feedback.js?v=7" defer></script>
     <script src="notice.js?v=8" defer></script>
 </head>
 <body>
@@ -73,8 +73,8 @@
 
     <script>
     (function () {
-        const { subject, pageUrl, loadQuizIndex, ordinal } = window.QuizSite;
-        const classNum = parseInt(new URLSearchParams(location.search).get("class"), 10);
+        const { subject, params, pageUrl, quizUrl, loadQuizIndex, ordinal } = window.QuizSite;
+        const classNum = parseInt(params.get("class"), 10);
         // No grade in the link (e.g. old /physics-quizzes links): let the student pick one.
         if (!classNum) {
             location.replace(pageUrl("classes.html"));
@@ -82,7 +82,7 @@
         }
 
         const heading = `${ordinal(classNum)} კლასის ${subject.genitive} ქვიზები`;
-        document.title = heading;
+        if (!window.QUIZ_PAGE) document.title = heading;   // a generated page (/quiz/9) has its own, longer title
         document.querySelector(".text-title").textContent = heading;
         document.getElementById("back-link").href = pageUrl("classes.html");
 
@@ -164,7 +164,7 @@
             // A real link, so it works with Tab/Enter and "open in new tab".
             const card = document.createElement("a");
             card.className = "quiz-card";
-            card.href = pageUrl("quiz.html", { class: classNum, year, number: q });
+            card.href = quizUrl(classNum, year, q);
             card.dataset.year = year;
             card.dataset.q = q;
             card.dataset.keyprefix = `done-${subject.keyPrefix}${classNum}-${year}-${q}`;
@@ -187,6 +187,7 @@
         }
 
         function render(years) {
+            yearsGrid.innerHTML = "";   // a generated page (/quiz/9) has the plain list in its HTML
             const entries = Object.entries(years);
             if (!entries.length) {
                 yearsGrid.innerHTML = "<p>ამ კლასისთვის ქვიზები ჯერ არ არის დამატებული.</p>";
@@ -223,7 +224,7 @@
             bar.setAttribute("aria-label", "კლასები");
             Object.keys(index).map(Number).sort((a, b) => a - b).forEach(g => {
                 const a = document.createElement("a");
-                a.href = pageUrl("class-quizzes.html", { class: g });
+                a.href = quizUrl(g);
                 a.textContent = g;
                 a.title = `${ordinal(g)} კლასი`;
                 if (g === classNum) a.setAttribute("aria-current", "page");

@@ -490,6 +490,12 @@ body.home .home-side .cover { margin: 0; }
 .mode-btn:first-child, .mode-btn:first-child:hover { background: var(--primary-color) !important; }
 .mode-btn:first-child b, .mode-btn:first-child small { color: var(--on-primary); }
 .mode-btn:first-child small { opacity: .92; }
+/* generated quiz pages (tools/build-quiz-pages.js): the quiz's problems as text, folded under the mode buttons */
+.quiz-static { margin-top: 1rem; }
+.quiz-static summary { cursor: pointer; font-weight: 600; color: var(--text-secondary); font-size: .95rem; }
+.quiz-static summary:hover { color: var(--primary-color); }
+.quiz-static ol { margin: .7rem 0 0; padding-left: 1.6rem; color: var(--text-primary); line-height: 1.6; overflow-wrap: anywhere; }
+.quiz-static li + li { margin-top: .45rem; }
 
 #timer { margin-left: 0 !important; border: 2px solid var(--line); background: var(--card-bg); font-variant-numeric: tabular-nums; }
 /* simulation timer: an outlined card; on phones in the bottom-left corner so it never covers the title */

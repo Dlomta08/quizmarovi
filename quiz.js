@@ -434,7 +434,10 @@ function removeFloatingTimer(){
 
 /* ===== Simulation progress saved in sessionStorage (survives a page refresh) ===== */
 // One entry per quiz page (URL), shaped like { endTime: <ms timestamp>, answers: { "<question index>": <option index> } }.
-const SIM_STATE_KEY = "sim-state:" + location.pathname + location.search;
+// A generated quiz page (/quiz/9/2024-25/3) uses the same key as quiz.html?class=9&year=2024-25&number=3,
+// so class-quizzes.html can read the class/year/number out of it either way.
+const SIM_STATE_KEY = "sim-state:" +
+  (window.QUIZ_PAGE ? "/quiz.html?" + new URLSearchParams(window.QUIZ_PAGE) : location.pathname + location.search);
 let simState = null;
 
 function loadSimState() {
@@ -603,7 +606,7 @@ function problemIdFor(q, i) {
   const o = q.origin;
   if (o && o.n) return QuizProgress.id(o.class, o.year, o.quiz, o.n);
   if (window.QUIZ_SUBJECT) return null;
-  const p = new URLSearchParams(location.search);
+  const p = window.QuizSite ? QuizSite.params : new URLSearchParams(location.search);
   const g = p.get("class"), y = p.get("year"), n = p.get("number");
   return g && y && n ? QuizProgress.id(g, y, n, i + 1) : null;
 }
@@ -1073,7 +1076,7 @@ function renderQuiz(){
   tickSpan.className = "tick-mark";
   tickSpan.textContent = "";
 
-  const urlParams = new URLSearchParams(window.location.search);
+  const urlParams = window.QuizSite ? QuizSite.params : new URLSearchParams(window.location.search);
   const year = urlParams.get("year");
   const number = urlParams.get("number");
   const classNum = urlParams.get("class");

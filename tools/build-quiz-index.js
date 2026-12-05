@@ -108,6 +108,10 @@ console.log(`data/formulas.json: ${formulas.count} boxes from ${formulas.topics}
 const theoryPages = require("./build-theory-pages").build();
 console.log(`theory/*.html: ${theoryPages.count} pages (${theoryPages.written} written, ${theoryPages.removed} removed)`);
 
+// One static page per grade and per quiz (quiz/9.html → /quiz/9, quiz/9/2024-25/3.html → /quiz/9/2024-25/3).
+const quizPages = require("./build-quiz-pages").build();
+console.log(`quiz/*.html: ${quizPages.grades} grade pages, ${quizPages.quizzes} quiz pages (${quizPages.written} written, ${quizPages.removed} removed)`);
+
 // And the sitemap, which lists every quiz page (and reviewed theory pages).
 const sitemap = require("./build-sitemap").build(index);
 console.log(`sitemap.xml: ${sitemap.count} URLs`);

@@ -29,7 +29,9 @@
   const NO_TAB_BAR = ["quiz", "random-quiz"];
 
   // "/classes", "/classes.html" and "/" -> "classes" / "index"
-  const page = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
+  // generated grade / quiz pages (/quiz/9, /quiz/9/2024-25/3) say what they are in window.QUIZ_PAGE
+  const page = window.QUIZ_PAGE ? (window.QUIZ_PAGE.number ? "quiz" : "class-quizzes")
+    : location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
   const current = SECTIONS.find((s) => s.pages.includes(page));
 
   function link(s, cls, text) {

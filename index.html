@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="კომაროვის N199 სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–11 კლასებისთვის: წინა წლების ამოცანები ონლაინ ვარჯიშისთვის.">
+  <meta name="description" content="წინა წლების ქვიზები 7–11 კლასებისთვის: 4000+ ამოცანა ამოხსნებით, თეორია თემების მიხედვით, დღის ამოცანა და დუელი მეგობართან.">
+  <link rel="canonical" href="https://www.komaroviqvizebi.ge/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="კომაროვის ქვიზები">
   <meta property="og:locale" content="ka_GE">
   <meta property="og:title" content="კომაროვის ქვიზები">
-  <meta property="og:description" content="კომაროვის N199 სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–11 კლასებისთვის: წინა წლების ამოცანები ონლაინ ვარჯიშისთვის.">
-  <title>კომაროვის ქვიზები</title>  
+  <meta property="og:description" content="წინა წლების ქვიზები 7–11 კლასებისთვის: 4000+ ამოცანა ამოხსნებით, თეორია თემების მიხედვით, დღის ამოცანა და დუელი მეგობართან.">
+  <title>კომაროვის ქვიზები — მათემატიკა და ფიზიკა, 7–11 კლასი</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/paper.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/paper.png">
   <link rel="icon" type="image/png" href="/paper.png">  
@@ -27,16 +28,16 @@
   <noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </noscript>
-  <link rel="stylesheet" href="theme.css?v=38">
+  <link rel="stylesheet" href="theme.css?v=39">
 
   <script src="darkmode.js?v=9"></script>
-  <script src="nav.js?v=4" defer></script>
+  <script src="nav.js?v=5" defer></script>
   <!-- student accounts (optional login): library, project config, header widget -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
   <script src="supabase-config.js?v=6" defer></script>
   <script src="auth.js?v=9" defer></script>
   <script src="cloud.js?v=9" defer></script>
-  <script src="feedback.js?v=6" defer></script>
+  <script src="feedback.js?v=7" defer></script>
   <script src="notice.js?v=8" defer></script>
   <!-- daily problem card: formulas (MathJax), quiz builder, card logic -->
   <script>window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
@@ -172,13 +173,14 @@
         if (!last || !last.class || !last.year || !last.number) return;
 
         const physics = last.subject === "physics";
-        const params = new URLSearchParams({ class: last.class, year: last.year, number: last.number });
-        if (physics) params.set("subject", "physics");
+
         const quizName = Number(last.number) === 1 ? "1-ელი" : `მე-${last.number}`;
 
         const card = document.createElement("a");
         card.className = "continue-card";
-        card.href = "quiz.html?" + params;
+        // the quiz's own page (tools/build-quiz-pages.js); the local server needs the .html name
+        card.href = `/quiz/${physics ? "physics/" : ""}${last.class}/${last.year}/${last.number}` +
+            (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ".html" : "");
         card.innerHTML = '<span class="ic"><i class="fas fa-play"></i></span>' +
             '<span><small>გააგრძელე, სადაც გაჩერდი</small><b></b></span><i class="fas fa-arrow-right go"></i>';
         card.querySelector("b").textContent =

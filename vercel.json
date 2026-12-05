@@ -8,6 +8,44 @@
             "missing": [{ "type": "query", "key": "drafts" }],
             "destination": "/theory/:topic",
             "permanent": true
+        },
+        {
+            "source": "/quiz",
+            "has": [
+                { "type": "query", "key": "subject", "value": "physics" },
+                { "type": "query", "key": "class", "value": "(?<c>\\d{1,2})" },
+                { "type": "query", "key": "year", "value": "(?<y>\\d{4}-\\d{2})" },
+                { "type": "query", "key": "number", "value": "(?<n>\\d{1,2})" }
+            ],
+            "destination": "/quiz/physics/:c/:y/:n",
+            "permanent": true
+        },
+        {
+            "source": "/quiz",
+            "has": [
+                { "type": "query", "key": "class", "value": "(?<c>\\d{1,2})" },
+                { "type": "query", "key": "year", "value": "(?<y>\\d{4}-\\d{2})" },
+                { "type": "query", "key": "number", "value": "(?<n>\\d{1,2})" }
+            ],
+            "missing": [{ "type": "query", "key": "subject" }],
+            "destination": "/quiz/:c/:y/:n",
+            "permanent": true
+        },
+        {
+            "source": "/class-quizzes",
+            "has": [
+                { "type": "query", "key": "subject", "value": "physics" },
+                { "type": "query", "key": "class", "value": "(?<c>\\d{1,2})" }
+            ],
+            "destination": "/quiz/physics/:c",
+            "permanent": true
+        },
+        {
+            "source": "/class-quizzes",
+            "has": [{ "type": "query", "key": "class", "value": "(?<c>\\d{1,2})" }],
+            "missing": [{ "type": "query", "key": "subject" }],
+            "destination": "/quiz/:c",
+            "permanent": true
         }
     ]
 }

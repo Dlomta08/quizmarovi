@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="შექმენით შემთხვევითი ქვიზი კომაროვის სკოლის წინა წლების ამოცანებიდან: აირჩიეთ კლასები, ქვიზები და ამოცანების რაოდენობა.">
+    <meta name="description" content="აირჩიე კლასი და ამოცანების რაოდენობა და მიიღე ახალი ქვიზი 4000+ ამოცანიდან: პასუხების მყისიერი შემოწმება და ამოხსნა ყველა ამოცანაზე.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="კომაროვის ქვიზები">
     <meta property="og:locale" content="ka_GE">
-    <meta property="og:title" content="შემთხვევითი ქვიზის გენერატორი · კომაროვის ქვიზები">
-    <meta property="og:description" content="შექმენით შემთხვევითი ქვიზი კომაროვის სკოლის წინა წლების ამოცანებიდან: აირჩიეთ კლასები, ქვიზები და ამოცანების რაოდენობა.">
-    <title>შემთხვევითი ქვიზის გენერატორი</title>
+    <meta property="og:title" content="შექმენი შენი ქვიზი — კომაროვის ამოცანები, 7–11 კლასი">
+    <meta property="og:description" content="აირჩიე კლასი და ამოცანების რაოდენობა და მიიღე ახალი ქვიზი 4000+ ამოცანიდან: პასუხების მყისიერი შემოწმება და ამოხსნა ყველა ამოცანაზე.">
+    <title>შექმენი შენი ქვიზი — კომაროვის ამოცანები, 7–11 კლასი</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- both fonts in one early request (they used to come through @import in style.css / theme.css) -->
@@ -17,17 +17,17 @@
     <link rel="stylesheet" href="style.css?v=7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="random-quiz-generator.css?v=5">
-    <link rel="stylesheet" href="theme.css?v=38">
+    <link rel="stylesheet" href="theme.css?v=39">
     <link rel="icon" type="image/png" href="paper.png">
     <script src="darkmode.js?v=9"></script>
-    <script src="nav.js?v=4" defer></script>
+    <script src="nav.js?v=5" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
     <script src="auth.js?v=9" defer></script>
     <script src="cloud.js?v=9" defer></script>
-    <script src="subjects.js?v=6"></script>
-    <script src="feedback.js?v=6" defer></script>
+    <script src="subjects.js?v=7"></script>
+    <script src="feedback.js?v=7" defer></script>
     <script src="notice.js?v=8" defer></script>
 </head>
 <body>
@@ -101,7 +101,12 @@
         (function () {
             const { subject, pageUrl, loadQuizIndex, ordinal } = window.QuizSite;
             const title = `${subject.genitive} შემთხვევითი ქვიზის გენერატორი`;
-            document.title = title;
+            // the <title> in the HTML is the math one (what Google shows); physics gets its own here
+            if (subject.id === 'physics') {
+                document.title = 'შექმენი შენი ქვიზი — ფიზიკის ამოცანები, 7–11 კლასი';
+                const d = document.querySelector('meta[name="description"]');
+                if (d) d.content = 'აირჩიე კლასი და ამოცანების რაოდენობა და მიიღე ახალი ფიზიკის ქვიზი წინა წლების ამოცანებიდან, პასუხების მყისიერი შემოწმებით.';
+            }
             document.querySelector('.generator-title').textContent = title;
             document.querySelector('.main-nav .logo').href = pageUrl('classes.html');
 

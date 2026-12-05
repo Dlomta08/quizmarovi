@@ -140,7 +140,7 @@
           : "") +
         `<div class="bd-actions">` +
         `<button type="button" class="bd-pill" id="bdSolBtn" aria-expanded="false" aria-controls="bdSolution"><i class="fas fa-check" aria-hidden="true"></i> პასუხი და ამოხსნა</button>` +
-        `<a class="bd-pill" href="quiz.html?class=${p.g}&year=${p.y}&number=${p.q}">ქვიზში <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` +
+        `<a class="bd-pill" href="/quiz/${p.g}/${p.y}/${p.q}${/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ".html" : ""}">ქვიზში <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` +
         `</div><div class="bd-solution-body" id="bdSolution" hidden></div>`;
       body.querySelectorAll("img").forEach(img => img.addEventListener("load", edge));
       typeset([body]);

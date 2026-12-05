@@ -99,7 +99,7 @@
 
   // Page context sent along with the message, so we know which quiz it is about.
   function pageContext() {
-    const p = new URLSearchParams(location.search);
+    const p = window.QuizSite ? QuizSite.params : new URLSearchParams(location.search);
     const parts = [];
     const subject = window.QUIZ_SUBJECT === "physics" || /physics/.test(location.pathname) ? "ფიზიკა" : "მათემატიკა";
     if (p.get("class")) parts.push(`კლასი: ${p.get("class")}`);
