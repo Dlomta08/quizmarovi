@@ -629,6 +629,17 @@ html, body {
 [data-area="calculus"]   { --tag-rgb: var(--area-calculus);   --tag-fg: var(--area-calculus-fg); }
 [data-area="prob-stats"] { --tag-rgb: var(--area-prob-stats); --tag-fg: var(--area-prob-stats-fg); }
 
+/* Physics areas (data/physics-tags.json) reuse the math colors, plus two of their own */
+[data-area="mechanics"]    { --tag-rgb: var(--area-algebra);    --tag-fg: var(--area-algebra-fg); }
+[data-area="thermal"]      { --tag-rgb: var(--area-calculus);   --tag-fg: var(--area-calculus-fg); }
+[data-area="electricity"]  { --tag-rgb: var(--area-geometry);   --tag-fg: var(--area-geometry-fg); }
+[data-area="magnetism"]    { --tag-rgb: var(--area-solid);      --tag-fg: var(--area-solid-fg); }
+[data-area="oscillations"] { --tag-rgb: var(--area-prob-stats); --tag-fg: var(--area-prob-stats-fg); }
+[data-area="optics"]       { --tag-rgb: 202, 138, 4;  --tag-fg: #a16207; }
+[data-area="modern"]       { --tag-rgb: 192, 38, 211; --tag-fg: #a21caf; }
+[data-theme="dark"] [data-area="optics"] { --tag-fg: #fde047; }
+[data-theme="dark"] [data-area="modern"] { --tag-fg: #f0abfc; }
+
 .tag-chip {
     display: inline-flex;
     align-items: center;

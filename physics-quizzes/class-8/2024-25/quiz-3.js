@@ -9,7 +9,15 @@ const quizData = [
       "$25$მ",
       "$30$მ"
     ], correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=5$ მ/წმ, $v=15$ მ/წმ<br><strong>საძიებელია:</strong> $h$<br><br>მექანიკური ენერგია ინახება: $\\frac{mv_0^2}{2}+mgh=\\frac{mv^2}{2}$.<br><br>$h=\\frac{v^2-v_0^2}{2g}=\\frac{225-25}{20}=10$ მ.<br><br><strong>პასუხი:</strong> ა) $10$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 2
   {
@@ -22,7 +30,15 @@ const quizData = [
       "$125$ნ",
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=5$ კგ, საყრდენი სიგრძის $\\frac{1}{3}$-ზე<br><strong>საძიებელია:</strong> საყრდენზე დაწოლის ძალა<br><br>ძელის სიმძიმის ცენტრი მის შუაშია, საყრდენიდან $\\frac{L}{2}-\\frac{L}{3}=\\frac{L}{6}$ მანძილზე (გრძელ მხარეს). ტვირთი მოკლე ნაწილის ბოლოზეა, საყრდენიდან $\\frac{L}{3}$-ზე.<br><br>მომენტების ტოლობა: $mg\\cdot\\frac{L}{3}=Mg\\cdot\\frac{L}{6}$, ანუ $mg=\\frac{Mg}{2}=25$ ნ.<br><br>საყრდენს აწვება ძელისა და ტვირთის ჯამური წონა: $50+25=75$ ნ.<br><br><strong>პასუხი:</strong> გ) $75$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 3
   {image: "physics-quizzes/class-8/images/image-20.png",
@@ -36,7 +52,15 @@ const quizData = [
       "$9$კგ"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F=30$ ნ, მოძრავი ჭოჭონაქი<br><strong>საძიებელია:</strong> $m$<br><br>მოძრავ ჭოჭონაქს ტვირთი თოკის ორი ნაწილით უჭირავს, თითოეულში დაჭიმულობაა $F$. ამიტომ $mg=2F=60$ ნ.<br><br>$m=6$ კგ.<br><br><strong>პასუხი:</strong> დ) $6$ კგ",
+    tags: [],
+    area: "mechanics",
+    topics: ["pulley"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
@@ -49,7 +73,15 @@ const quizData = [
       "$0{,}5$"
     ],
   correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $l=5$ მ, $h=3$ მ, $\\eta=60\\%$, $N=0{,}8mg$<br><strong>საძიებელია:</strong> $\\mu$<br><br>$\\eta=\\frac{mgh}{Fl}$, აქედან წევის ძალა $F=\\frac{mgh}{\\eta l}=\\frac{mg\\cdot3}{0{,}6\\cdot5}=mg$.<br><br>თანაბარი მოძრაობისას $F=mg\\frac{h}{l}+\\mu N=0{,}6mg+\\mu\\cdot0{,}8mg$.<br><br>$mg=0{,}6mg+0{,}8\\mu mg$, $\\mu=\\frac{0{,}4}{0{,}8}=0{,}5$.<br><br><strong>პასუხი:</strong> ე) $0{,}5$",
+    tags: [],
+    area: "mechanics",
+    topics: ["inclined-plane","machine-efficiency"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 5
   {
@@ -62,7 +94,15 @@ const quizData = [
       "$77{,}5\\%$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=8$ მ, $v=6$ მ/წმ<br><strong>საძიებელია:</strong> სითბოს წილი<br><br>საწყისი პოტენციური ენერგია: $mgh=80m$. ძირში კინეტიკური ენერგია: $\\frac{mv^2}{2}=18m$.<br><br>გამოყოფილი სითბო: $80m-18m=62m$, რაც შეადგენს $\\frac{62}{80}=77{,}5\\%$-ს.<br><br><strong>პასუხი:</strong> ე) $77{,}5\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["mech-to-heat","energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 6
   {
@@ -75,7 +115,15 @@ const quizData = [
       "$5$კგ"
     ],
    correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $mg-F=25$ ნ, $l=1{,}4h$, ხახუნი არ არის<br><strong>საძიებელია:</strong> $m$<br><br>გლუვ სიბრტყეზე $Fl=mgh$, ანუ $F=\\frac{mg}{1{,}4}$.<br><br>$mg-\\frac{mg}{1{,}4}=25$, $mg\\cdot\\frac{0{,}4}{1{,}4}=25$, $mg=87{,}5$ ნ.<br><br>$m=8{,}75$ კგ.<br><br><strong>პასუხი:</strong> გ) $8{,}75$ კგ",
+    tags: [],
+    area: "mechanics",
+    topics: ["inclined-plane"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
@@ -88,7 +136,15 @@ const quizData = [
       "$50$ჯ-ით"
     ],
   correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E_k=120$ ჯ, შეფარდება $2:1$<br><strong>საძიებელია:</strong> სხეულის შინაგანი ენერგიის ზრდა<br><br>მთელი კინეტიკური ენერგია ($120$ ჯ) სითბოდ იქცა და სხეულსა და იატაკს შორის $2:1$ შეფარდებით გადანაწილდა.<br><br>სხეულს ერგო $\\frac{2}{3}\\cdot120=80$ ჯ.<br><br><strong>პასუხი:</strong> ა) $80$ ჯ-ით",
+    tags: [],
+    area: "thermal",
+    topics: ["mech-to-heat"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
@@ -101,14 +157,30 @@ const quizData = [
       "$0{,}802$კგ"
     ],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> წყალი $2$ კგ $0^\\circ C$, ყინული $0{,}3$ კგ $-55^\\circ C$<br><strong>საძიებელია:</strong> ყინულის მასა ბოლოს<br><br>ყინულის $0^\\circ C$-მდე გასათბობად საჭიროა $Q=c_{\\text{ყ}}m\\Delta t=2100\\cdot0{,}3\\cdot55=34650$ ჯ.<br><br>წყალი უკვე $0^\\circ C$-ზეა, ამიტომ ამ სითბოს გასცემს გაყინვით: $m=\\frac{34650}{330000}=0{,}105$ კგ წყალი იქცევა ყინულად (წყალი საკმარისია, ამიტომ ბოლოს ყველაფერი $0^\\circ C$-ზეა).<br><br>ყინული: $0{,}3+0{,}105=0{,}405$ კგ.<br><br><strong>პასუხი:</strong> ა) $0{,}405$ კგ",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "ერთმანეთს შეურიეს $0{,}2$ კგ, $0{,}3$ კგ, $0{,}5$ კგ მასის და შესაბამისად $20^{\\circ}\\text{C}$, $40^{\\circ}\\text{C}$, $60^{\\circ}\\text{C}$ ტემპერატურის წყლის სამი ულუფა. რა ტემპერატურა დამყარდება ნარევში სითბური წონასწორობის დადგომისას? გარემოში სითბური დანაკარგები და ჭურჭლების სითბოტევადობები არ გაითვალისწინოთ.",
     options: ["$41^{\\circ}\\text{C}$", "$43^{\\circ}\\text{C}$", "$46^{\\circ}\\text{C}$", "$51^{\\circ}\\text{C}$", "$53^{\\circ}\\text{C}$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $0{,}2$ კგ $20^\\circ C$, $0{,}3$ კგ $40^\\circ C$, $0{,}5$ კგ $60^\\circ C$<br><strong>საძიებელია:</strong> $t$<br><br>ერთი და იგივე ნივთიერებისთვის ნარევის ტემპერატურა მასებით შეწონილი საშუალოა:<br>$t=\\frac{0{,}2\\cdot20+0{,}3\\cdot40+0{,}5\\cdot60}{0{,}2+0{,}3+0{,}5}=\\frac{46}{1}=46^\\circ C$.<br><br><strong>პასუხი:</strong> გ) $46^\\circ C$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
@@ -121,11 +193,19 @@ const quizData = [
       "$1500$კჯ"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}5$ კგ, $L=2{,}3\\cdot10^6$ ჯ/კგ<br><strong>საძიებელია:</strong> $Q$<br><br>წყალი უკვე დუღილის ტემპერატურაზეა, ამიტომ სითბო მხოლოდ ორთქლადქცევას სჭირდება:<br>$Q=Lm=2{,}3\\cdot10^6\\cdot0{,}5=1{,}15\\cdot10^6$ ჯ $=1150$ კჯ.<br><br><strong>პასუხი:</strong> ბ) $1150$ კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
-    question: "რა რაოდენობის სითბო უნდა გადავცეთ $0^{\\circ}\\text{C}$ ტემპერატურის $1{,}5$კგ ყინულს, რომ იგი $0^{\\circ}\\text{C}$ იან ყინულად იქცეს?",
+    question: "რა რაოდენობის სითბო უნდა გადავცეთ $0^{\\circ}\\text{C}$ ტემპერატურის $1{,}5$კგ ყინულს, რომ იგი $0^{\\circ}\\text{C}$ იან წყლად იქცეს?",
      options: [
       "$495$კჯ",
       "$330$კჯ",
@@ -134,7 +214,15 @@ const quizData = [
       "$375$კჯ"
     ],
    correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1{,}5$ კგ, $\\lambda=330$ კჯ/კგ<br><strong>საძიებელია:</strong> $Q$<br><br>ყინული უკვე დნობის ტემპერატურაზეა, ამიტომ სითბო მხოლოდ დნობას სჭირდება:<br>$Q=\\lambda m=330\\cdot1{,}5=495$ კჯ.<br><br><strong>პასუხი:</strong> ა) $495$ კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["melting"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-8/images/image-21.png",
@@ -147,14 +235,30 @@ const quizData = [
       "$10$კჯ/კგ"
     ],
      correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}2$ კგ, $t(Q)$ გრაფიკი<br><strong>საძიებელია:</strong> $L$<br><br>ჯერ აირი ცივდება ($0$-დან $2$ კჯ-მდე), შემდეგ ტემპერატურა მუდმივია: ეს კონდენსაციაა ($2$-დან $8$ კჯ-მდე), ბოლოს სითხე ცივდება.<br><br>კონდენსაციისას გაცემული სითბო: $Q=8-2=6$ კჯ.<br><br>$L=\\frac{Q}{m}=\\frac{6}{0{,}2}=30$ კჯ/კგ.<br><br><strong>პასუხი:</strong> დ) $30$ კჯ/კგ",
+    tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "კალორიმეტრში $-5^{\\circ}\\text{C}$ ტემპერატურის $1$კგ ყინულია. მასში ჩაასხეს $0{,}01$კგ წყალი რის შემდეგაც დამყარდა $-2^{\\circ}\\text{C}$ ტემპერატურის სითბური წონასწორობა. რისი ტოლია კალორიმეტრში ჩასხმული წყლის საწყისი ტემპერატურა? (ამ ამოცანაში (!) ჩათვალეთ: წყლის კუთრი სითბოტევადობა-$4000$ ჯ/კგ°$C$, ყინული კუთრი სითბოტევადობა-$2000$ ჯ/კგ°$C$, ყინულის დნობის კუთრი სითბო-$330$ კჯ/კგ). კალორიმეტრის სითბოტევადობა არ გაითვალისწინოთ.",
     options: ["$20{,}5^{\\circ}\\text{C}$", "$55^{\\circ}\\text{C}$", "$66{,}5^{\\circ}\\text{C}$", "$83^{\\circ}\\text{C}$", "$75^{\\circ}\\text{C}$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ყინული $1$ კგ $-5^\\circ C$, წყალი $0{,}01$ კგ, ბოლოს $-2^\\circ C$; $c_{\\text{წ}}=4000$, $c_{\\text{ყ}}=2000$ ჯ/(კგ°C), $\\lambda=330$ კჯ/კგ<br><strong>საძიებელია:</strong> წყლის საწყისი ტემპერატურა $t$<br><br>ბოლოს ყველაფერი $-2^\\circ C$-იანი ყინულია.<br><br>ყინულმა მიიღო: $2000\\cdot1\\cdot3=6000$ ჯ.<br><br>წყალმა გასცა: გაცივება $t$-დან $0^\\circ C$-მდე — $4000\\cdot0{,}01\\cdot t=40t$; გაყინვა — $330000\\cdot0{,}01=3300$ ჯ; მიღებული ყინულის გაცივება $-2^\\circ C$-მდე — $2000\\cdot0{,}01\\cdot2=40$ ჯ.<br><br>$40t+3300+40=6000$, $t=66{,}5^\\circ C$.<br><br><strong>პასუხი:</strong> გ) $66{,}5^\\circ C$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
@@ -167,7 +271,15 @@ const quizData = [
       "$22\\%$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $N=60000$ ვტ, $t=1$ სთ $=3600$ წმ, $m=18$ კგ, $q=42\\cdot10^6$ ჯ/კგ<br><strong>საძიებელია:</strong> $\\eta$<br><br>სასარგებლო მუშაობა: $A=Nt=60000\\cdot3600=2{,}16\\cdot10^8$ ჯ.<br><br>საწვავის წვისას გამოყოფილი სითბო: $Q=qm=42\\cdot10^6\\cdot18=7{,}56\\cdot10^8$ ჯ.<br><br>$\\eta=\\frac{2{,}16}{7{,}56}=\\frac{2}{7}=\\frac{200}{7}\\%$.<br><br><strong>პასუხი:</strong> დ) $\\frac{200}{7}\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
@@ -180,7 +292,15 @@ const quizData = [
       "$720$კჯ"
     ],
    correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=2$ კგ, $20^\\circ C$, ადუღების შემდეგ $1{,}9$ კგ<br><strong>საძიებელია:</strong> $Q$<br><br>წყლის $100^\\circ C$-მდე გათბობა: $Q_1=4200\\cdot2\\cdot80=672000$ ჯ.<br><br>$0{,}1$ კგ წყალი ორთქლად იქცა: $Q_2=2{,}3\\cdot10^6\\cdot0{,}1=230000$ ჯ.<br><br>$Q=672+230=902$ კჯ.<br><br><strong>პასუხი:</strong> ა) $902$ კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["vaporization","heat-capacity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
@@ -193,14 +313,30 @@ const quizData = [
       "$30{,}2$კჯ"
     ],
   correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $0{,}2$ კგ $40^\\circ C$, $0{,}8$ კგ $80^\\circ C$, ნარევი $60^\\circ C$<br><strong>საძიებელია:</strong> გარემოში დაკარგული სითბო<br><br>ცხელმა წყალმა გასცა: $4200\\cdot0{,}8\\cdot(80-60)=67200$ ჯ.<br><br>ცივმა წყალმა მიიღო: $4200\\cdot0{,}2\\cdot(60-40)=16800$ ჯ.<br><br>სხვაობა გარემომ წაიღო: $67200-16800=50400$ ჯ $=50{,}4$ კჯ.<br><br><strong>პასუხი:</strong> ბ) $50{,}4$ კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "$m$ მასისა და $t$ ტემპერატურის წყალი შეურიეს უცნობი მასის $3t$ ტემპერატურის წყალს. სითბური წონასწორობის დამყარების შემდეგ ტემპერატურა $8t/3$ გახდა. რისი ტოლია უცნობი მასა? სითბურ დანაკარგებს ნუ გაითვალისწინებთ.",
     options: ["$m$", "$2m$", "$3m$", "$4m$", "$5m$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m$, $t$; $M$, $3t$; ნარევი $\\frac{8t}{3}$<br><strong>საძიებელია:</strong> $M$<br><br>სითბური ბალანსი: $cm\\left(\\frac{8t}{3}-t\\right)=cM\\left(3t-\\frac{8t}{3}\\right)$.<br><br>$m\\cdot\\frac{5t}{3}=M\\cdot\\frac{t}{3}$, $M=5m$.<br><br><strong>პასუხი:</strong> ე) $5m$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
@@ -212,7 +348,15 @@ const quizData = [
       "მხოლოდ III",
       "არც ერთი არ იცვლება"
     ], correct: 1,
-    tags: []
+    solution: "I. დნობისას ტემპერატურა არ იცვლება ($0^\\circ C$).<br><br>II. ყინული დნობისთვის სითბოს იღებს, ამიტომ შინაგანი ენერგია იზრდება.<br><br>III. წყლის სიმკვრივე ყინულისაზე მეტია, ამიტომ დნობისას ჯამური მოცულობა მცირდება.<br><br>იცვლება II და III.<br><br><strong>პასუხი:</strong> ბ) მხოლოდ II და III",
+    tags: [],
+    area: "thermal",
+    topics: ["melting"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
@@ -224,7 +368,15 @@ const quizData = [
       "ჯერ შემცირდა, შემდეგ გაიზარდა",
       "ჯერ გაიზარდა, შემდეგ შემცირდა"
     ], correct: 2,
-    tags: []
+    solution: "დუღილისას მიწოდებული სითბო მთლიანად ორთქლადქცევას ხმარდება, ამიტომ წყლის ტემპერატურა მუდმივი რჩება (მოცემული წნევისთვის დუღილის ტემპერატურაზე). ცეცხლის გაძლიერება მხოლოდ დუღილს აჩქარებს.<br><br><strong>პასუხი:</strong> გ) არ შეიცვალა",
+    tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
@@ -236,7 +388,15 @@ const quizData = [
       "$0{,}21$კგ",
       "$0{,}165$კგ"
     ],  correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> წყალი $20^\\circ C$, ყინული $0^\\circ C$, წყალი $0{,}042$ კგ-ით მეტი<br><strong>საძიებელია:</strong> წყლის საწყისი მასა $M$<br><br>ბოლოს $0^\\circ C$-იანი წყალი $0{,}042$ კგ-ით მეტია, ანუ $0{,}042$ კგ ყინული გადნა: $\\lambda m=330000\\cdot0{,}042=13860$ ჯ.<br><br>ეს სითბო გასცა $20^\\circ C$-დან $0^\\circ C$-მდე გაციებულმა წყალმა: $4200\\cdot M\\cdot20=13860$.<br><br>$M=\\frac{13860}{84000}=0{,}165$ კგ.<br><br><strong>პასუხი:</strong> ე) $0{,}165$ კგ",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {task:"პირველი $2q$ და მეორე ($-q$) მუხტებით დამუხტული და ერთმანეთისგან $r$ მანძილით დაშორებული მცირე ზომის ორი ერთნაირი ლითონის ბურთულა ერთმანეთს იზიდავს $F$ ძალით. ამ (!) პირობით შეასრულეთ დავალებები $N21$, $N22$ და $N23$",
@@ -248,7 +408,15 @@ const quizData = [
       "$\\dfrac{r}{2}$",
       "$2r$"
     ], correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F\\sim\\frac{1}{r^2}$, $F'=4F$<br><strong>საძიებელია:</strong> $r'$<br><br>კულონის ძალა მანძილის კვადრატის უკუპროპორციულია. ძალა 4-ჯერ რომ გაიზარდოს, მანძილი $\\sqrt4=2$-ჯერ უნდა შემცირდეს: $r'=\\frac{r}{2}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{r}{2}$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
@@ -261,7 +429,15 @@ const quizData = [
       "$\\dfrac{F}{8}$"
     ],
    correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_1=2q$, $q_2=-q$, $F=\\frac{k\\cdot2q^2}{r^2}$<br><strong>საძიებელია:</strong> $F'$<br><br>ერთნაირი ბურთულების შეხებისას ჯამური მუხტი თანაბრად ნაწილდება: $\\frac{2q+(-q)}{2}=\\frac{q}{2}$ თითოეულზე.<br><br>$F'=\\frac{k\\left(\\frac{q}{2}\\right)^2}{r^2}=\\frac{kq^2}{4r^2}$. $\\frac{F'}{F}=\\frac{1/4}{2}=\\frac{1}{8}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{F}{8}$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","charge-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 23
   {
@@ -274,7 +450,15 @@ const quizData = [
       "$\\dfrac{F}{8}$"
     ],
    correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_1'=3q_1$, $|q_2'|=\\frac{|q_2|}{4}$, $r'=\\frac{r}{2}$<br><strong>საძიებელია:</strong> $F'$<br><br>$F=\\frac{k|q_1q_2|}{r^2}$. ახალი ძალა: $F'=F\\cdot3\\cdot\\frac{1}{4}\\cdot2^2=3F$.<br><br><strong>პასუხი:</strong> ბ) $3F$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 24
   {
@@ -287,7 +471,15 @@ const quizData = [
       "$2$მ"
     ],
      correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_A=+36$ მკკ, $q_B=-9$ მკკ, $AB=2$ მ<br><strong>საძიებელია:</strong> $BC$<br><br>მუხტები სხვადასხვა ნიშნისაა, ამიტომ ძალები ერთმანეთს მათ შორის ვერ გააბათილებს — $C$ წერტილი გარეთაა, მცირე მუხტის ($B$) მხარეს.<br><br>ვთქვათ $BC=x$, მაშინ $AC=x+2$: $\\frac{36}{(x+2)^2}=\\frac{9}{x^2}$.<br><br>ფესვის ამოღებით $\\frac{6}{x+2}=\\frac{3}{x}$, $6x=3x+6$, $x=2$ მ.<br><br><strong>პასუხი:</strong> ე) $2$ მ",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 25
   {image: "physics-quizzes/class-8/images/image-22.png",
@@ -300,6 +492,14 @@ const quizData = [
       "არ შეცვლილა"
     ],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_1=2q$, $q_2=-4q$, $q_3=2q$<br><strong>საძიებელია:</strong> მე-3 ბურთულის მუხტის შემცირება<br><br>1 და 2 ბურთულების შეხებისას: $\\frac{2q-4q}{2}=-q$ თითოეულზე.<br><br>შემდეგ 1 ($-q$) და 3 ($2q$): $\\frac{-q+2q}{2}=\\frac{q}{2}$ თითოეულზე.<br><br>მე-3 ბურთულის მუხტი $2q$-დან $\\frac{q}{2}$-მდე, ანუ 4-ჯერ შემცირდა.<br><br><strong>პასუხი:</strong> ა) $4$-ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["charge-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

@@ -4,174 +4,374 @@ const quizData = [
     question: "ელექტროჩაიდნით $1{,}5$ კგ მასის წყალი ადუღების ტემპერატურამდე მიიყვანეს $5$ წთ-ში. ელექტრული ჩაიდნის სიმძლავრეა $2000$ ვტ, ხოლო მ.ქ.კ - $84\\%$. რისი ტოლი იყო წყლის საწყისი ტემპერატურა? (წყლის კუთრი თბოტევადობაა $4200$ ჯ/კგ$^{\\circ}C$)",
     options: ["$20^{\\circ}C$", "$15^{\\circ}C$", "$22^{\\circ}C$", "$10^{\\circ}C$", "$35^{\\circ}C$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1{,}5$ კგ, $t=5$ წთ $=300$ წმ, $N=2000$ ვტ, $\\eta=84\\%$<br><strong>საძიებელია:</strong> $t_0$<br><br>ჩაიდანმა გამოყო $Nt=2000\\cdot300=600000$ ჯ, წყალმა მიიღო ამის $84\\%$: $Q=0{,}84\\cdot600000=504000$ ჯ.<br><br>$Q=cm(100-t_0)$: $504000=4200\\cdot1{,}5\\cdot(100-t_0)$, $100-t_0=80$.<br><br>$t_0=20^\\circ C$.<br><br><strong>პასუხი:</strong> ა) $20^\\circ C$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-capacity","current-work-power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 2
   {
     question: "ჭიქაში $-5^{\\circ}C$ ტემპერატურის ყინულია, მასში ჩაასხეს $40^{\\circ}C$ ტემპერატურის წყალი. ყინული მთლიანად გადნა და ჭიქაში დამყარდა $0^{\\circ}C$ ტემპერატურა. განსაზღვრეთ საწყისი წყლის მასის ყინულის მასასთან შეფარდება. (სითბური დანაკარგები არ გაითვალისწინოთ. წყლის კუთრი თბოტევადობა - $4200$ ჯ/კგ$^{\\circ}C$. ამ ამოცანაში ჩათვალეთ ყინულის კუთრი სითბოტევადობა - $2000$ ჯ/კგ$^{\\circ}C$, ყინულის დნობის კუთრი სითბო - $326000$ ჯ/კგ)",
     options: ["$5$", "$4$", "$3$", "$2$", "$1$"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ყინული $-5^\\circ C$, წყალი $40^\\circ C$, ბოლოს $0^\\circ C$ და ყინული გადნა<br><strong>საძიებელია:</strong> $\\frac{m_{\\text{წ}}}{m_{\\text{ყ}}}$<br><br>ყინულმა მიიღო: გათბობა $0^\\circ C$-მდე და დნობა: $m_{\\text{ყ}}(2000\\cdot5+326000)=336000\\,m_{\\text{ყ}}$.<br><br>წყალმა გასცა: $4200\\cdot m_{\\text{წ}}\\cdot40=168000\\,m_{\\text{წ}}$.<br><br>$168000\\,m_{\\text{წ}}=336000\\,m_{\\text{ყ}}$, $\\frac{m_{\\text{წ}}}{m_{\\text{ყ}}}=2$.<br><br><strong>პასუხი:</strong> დ) $2$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // Task 3
   {
     question: "რა სიმაღლიდან ვარდება წყალი, თუ დაცემისას თბება $0{,}02^\\circ C$-ით. ჩათვალეთ, რომ წყლის კინეტიკური ენერგიის $30\\%$ გადადის მის შინაგან ენერგიაში (წყლის კუთრი თბოტევადობაა $4200$ ჯ/კგ$^\\circ C$)",
  options: ["$15\\mathrm{მ}$", "$28\\mathrm{მ}$", "$46\\mathrm{მ}$", "$52\\mathrm{მ}$", "$36\\mathrm{მ}$"],
   correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\Delta t=0{,}02^\\circ C$, $30\\%$ შინაგან ენერგიაში<br><strong>საძიებელია:</strong> $h$<br><br>წყლის კინეტიკური ენერგია დაცემისას $mgh$-ის ტოლია. მისი $30\\%$ ათბობს წყალს: $0{,}3\\,mgh=cm\\Delta t$.<br><br>$h=\\frac{c\\Delta t}{0{,}3g}=\\frac{4200\\cdot0{,}02}{0{,}3\\cdot10}=28$ მ.<br><br><strong>პასუხი:</strong> ბ) $28$ მ",
+    tags: [],
+    area: "thermal",
+    topics: ["mech-to-heat"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 4
   {image: "physics-quizzes/class-8/images/image--1.png",
     question: "ნახაზზე მოცემულია თავიდან მყარი $200$ გ ნივთიერების ტემპერატურის გადაცემულ სითბოზე დამოკიდებულების გრაფიკი. განსაზღვრეთ ამ ნივთიერების კუთრი სითბოტევადობა თხევად მდგომარეობაში.",
   options: ["$625$ ჯ/კგ$^\\circ C$", "$4200$ ჯ/კგ$^\\circ C$", "$336$ ჯ/კგ$^\\circ C$", "$1200$ ჯ/კგ$^\\circ C$", "$750$ ჯ/კგ$^\\circ C$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=200$ გ $=0{,}2$ კგ, $t(Q)$ გრაფიკი<br><strong>საძიებელია:</strong> სითხის $c$<br><br>გრაფიკზე: მყარი სხეული თბება ($30\\to40^\\circ C$), შემდეგ დნება (ჰორიზონტალური ნაწილი, $2{,}5$-დან $10$ კჯ-მდე), ბოლოს სითხე თბება: $40^\\circ C$-დან $80^\\circ C$-მდე, $10$-დან $15$ კჯ-მდე.<br><br>სითხემ მიიღო $5$ კჯ და $40^\\circ C$-ით გათბა: $c=\\frac{5000}{0{,}2\\cdot40}=625$ ჯ/(კგ°C).<br><br><strong>პასუხი:</strong> ა) $625$ ჯ/(კგ°C)",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-capacity","melting"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 5
   {
     question: "რას უდრის ძაბვა $35$ ომი წინაღობის გამტარის ბოლოებზე, თუ მასში ყოველ $3$ წთ-ში $900$ კ მუხტი გადის.",
     options: ["$7\\mathrm{ვ}$", "$105\\mathrm{ვ}$", "$220\\mathrm{ვ}$", "$175\\mathrm{ვ}$", "$12\\mathrm{ვ}$"],
   correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=35$ ომი, $q=900$ კ, $t=3$ წთ $=180$ წმ<br><strong>საძიებელია:</strong> $U$<br><br>$I=\\frac{q}{t}=\\frac{900}{180}=5$ ა.<br><br>$U=IR=5\\cdot35=175$ ვ.<br><br><strong>პასუხი:</strong> დ) $175$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 6
   {
     question: "რეზისტორზე $U$ ძაბვის მოდებისას, მასში გამავალი დენის ძალა $I$-ის ტოლია. როგორ შეიცვალა ძაბვა, თუ რეზისტორში დენის ძალა $4I$ გახდა.",
     options: ["შემცირდა $2$-ჯერ", "გაიზარდა $2$-ჯერ", "შემცირდა $4$-ჯერ", "გაიზარდა $4$-ჯერ", "არ შეიცვალა"],
 correct: 3,
-    tags: []
+    solution: "რეზისტორის წინაღობა არ იცვლება, ამიტომ ომის კანონით $U=IR$ დენის ძალის პროპორციულია. დენი 4-ჯერ გაიზარდა, ძაბვაც 4-ჯერ გაიზარდა.<br><br><strong>პასუხი:</strong> დ) გაიზარდა $4$-ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 7
   {
     question: "წრედის უბანზე $15$ კ მუხტის გავლისას ელექტრულმა ველმა $75$ ჯ მუშაობა შეასრულა. განსაზღვრეთ ძაბვა ამ უბანზე.",
     options: ["$12$ ვ", "$220$ ვ", "$15$ ვ", "$175$ ვ", "$5$ ვ"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q=15$ კ, $A=75$ ჯ<br><strong>საძიებელია:</strong> $U$<br><br>ძაბვა ერთეულოვანი მუხტის გადატანისას ველის მუშაობაა: $U=\\frac{A}{q}=\\frac{75}{15}=5$ ვ.<br><br><strong>პასუხი:</strong> ე) $5$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 8
   {
     question: "$24$ ვ ძაბვაზე ჩართულ ნათურაში გამავალი დენის ძალა $0{,}5$ ა-ია. განსაზღვრეთ $3$ წთ-ში ნათურას მიერ მოხმარებული ელექტრული ენერგია.",
   options: ["$2160\\mathrm{ჯ}$", "$3600\\mathrm{ჯ}$", "$1440\\mathrm{ჯ}$", "$400\\mathrm{ჯ}$", "$1200\\mathrm{ჯ}$"],
   correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U=24$ ვ, $I=0{,}5$ ა, $t=3$ წთ $=180$ წმ<br><strong>საძიებელია:</strong> $W$<br><br>$W=UIt=24\\cdot0{,}5\\cdot180=2160$ ჯ.<br><br><strong>პასუხი:</strong> ა) $2160$ ჯ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 9
   {
     question: "ელექტროჩაიდნის სახურებლის წინაღობა $40$ ომია, განსაზღვრეთ დენის სიმძლავრე ჩაიდნის $120$ ვ ძაბვაზე ჩართვისას.",
   options: ["$300\\mathrm{ვტ}$", "$3\\mathrm{ვტ}$", "$360\\mathrm{ვტ}$", "$480\\mathrm{ვტ}$", "$120\\mathrm{ვტ}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=40$ ომი, $U=120$ ვ<br><strong>საძიებელია:</strong> $P$<br><br>$P=\\frac{U^2}{R}=\\frac{14400}{40}=360$ ვტ.<br><br><strong>პასუხი:</strong> გ) $360$ ვტ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 10
   {
     question: "ელექტროჩაიდანს ორი სპირალი აქვს. ერთი წყალს $12$ წთ-ში ადუღებს, მეორე კი იგივე საწყისი მდგომარეობის წყალს $18$ წთ-ში. რამდენ წთ-ში აადუღებს ამავე წყალს ჩაიდანი, თუ ორივე სპირალს პარალელურად ჩავრთვთ?",
    options: ["$30\\mathrm{წთ}$", "$7{,}2\\mathrm{წთ}$", "$15\\mathrm{წთ}$", "$6{,}3\\mathrm{წთ}$", "$6\\mathrm{წთ}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $t_1=12$ წთ, $t_2=18$ წთ<br><strong>საძიებელია:</strong> $t$ პარალელურად<br><br>წყლის ასადუღებლად საჭიროა სითბო $Q$. პირველი სპირალის სიმძლავრე $\\frac{Q}{12}$, მეორისა $\\frac{Q}{18}$ (წთ-ში).<br><br>პარალელურად ჩართვისას თითოეულზე იგივე ძაბვაა, ამიტომ სიმძლავრეები იკრიბება: $\\frac{Q}{12}+\\frac{Q}{18}=\\frac{5Q}{36}$.<br><br>$t=\\frac{Q}{5Q/36}=\\frac{36}{5}=7{,}2$ წთ.<br><br><strong>პასუხი:</strong> ბ) $7{,}2$ წთ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 11
   {image: "physics-quizzes/class-8/images/image--2.png",
     question: "ნახაზზე ყველა წინაღობა $2$ ომია, ძაბვა დენის წყაროს მომჭერებზე $5$ ვ. განსაზღვრეთ ამპერმეტრების ჩვენებების სხვაობის მოდული.",
   options: ["$0{,}25\\mathrm{ა}$", "$0{,}75\\mathrm{ა}$", "$0{,}5\\mathrm{ა}$", "$1\\mathrm{ა}$", "$1{,}5\\mathrm{ა}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ყველა $R=2$ ომი, $U=5$ ვ<br><strong>საძიებელია:</strong> $|I_1-I_2|$<br><br>I წრედი: ორი მიმდევრობითი რეზისტორი და ორი პარალელური: $2+2+\\frac{2}{2}=5$ ომი, $I_1=\\frac{5}{5}=1$ ა.<br><br>II წრედი: ერთი რეზისტორი მიმდევრობით ჩართულია ბლოკთან, სადაც ერთი რეზისტორი პარალელურია ორი მიმდევრობითისა: $\\frac{2\\cdot4}{2+4}=\\frac{4}{3}$ ომი. სულ $2+\\frac{4}{3}=\\frac{10}{3}$ ომი, $I_2=\\frac{5}{10/3}=1{,}5$ ა.<br><br>$|I_1-I_2|=0{,}5$ ა.<br><br><strong>პასუხი:</strong> გ) $0{,}5$ ა",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // Task 12
   {
     question: "მეტალის ორი ერთნაირი მცირე ზომის ბურთულა, რომელთა მუხტები ერთნაირია და $q$-ს ტოლია, ერთმანეთს განიზიდავს $F$ ძალით. მას შემდეგ რაც თითოეულს დამატებით მიანიჭეს $2\\cdot10^{-7}$ კ მუხტი ისე რომ დაშორება ბურთულებს შორის არ შეუცვლიათ, აღმოჩნდა, რომ იგივე ძალით განიზიდავენ ერთმანეთს, შემდეგ ბურთულები ერთმანეთს შეახეს და იგივე მანძილით დააშორეს, ისევ აღმოჩნდა, რომ იგივე ძალით განიზიდებიან. ჩამოთვლილთაგან რისი ტოლი შეიძლება იყოს $q$ მუხტი?",
     options: ["$-10^{-7}\\ \\mathrm{კ}$", "$10^{-7}\\ \\mathrm{კ}$", "$2\\cdot10^{-7}\\ \\mathrm{კ}$", "$-2\\cdot10^{-7}\\ \\mathrm{კ}$", "$5\\cdot10^{-7}\\ \\mathrm{კ}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_1=q_2=q$, დამატება $Q=2\\cdot10^{-7}$ კ ორივეზე, ძალა არ იცვლება<br><strong>საძიებელია:</strong> $q$<br><br>ძალა $F=\\frac{kq^2}{r^2}$ დამოკიდებულია მუხტის მოდულზე. დამატების შემდეგ ძალა იგივეა, ამიტომ $|q+Q|=|q|$. რადგან $Q\\neq0$, ეს ნიშნავს $q+Q=-q$, ანუ $q=-\\frac{Q}{2}=-10^{-7}$ კ.<br><br>შემოწმება: დამატების შემდეგ თითოეულზე $10^{-7}$ კ-ია, ბურთულები ერთნაირადაა დამუხტული, ამიტომ შეხების შემდეგაც მუხტები არ იცვლება და ძალაც იგივე რჩება.<br><br><strong>პასუხი:</strong> ა) $-10^{-7}$ კ",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","charge-conservation"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 13
   {task:"პირველი $3q$ და მეორე ($-q$) მუხტებით დამუხტული და ერთმანეთისგან $r$ მანძილით დაშორებული მცირე ზომის ორი ერთნაირი ლითონის ბურთულა ერთმანეთს მიიზიდავენ $F$ ძალით. შეასრულეთ დავალებები $13, 14, 15$",
     question: "ერთმანეთისაგან რა მანძილზე უნდა მოვათავსოთ ეს ბურთულები, რომ მათი ურთიერთქმედების ძალა $9$-ჯერ გაიზარდოს?",
   options: ["$\\dfrac{r}{12}$", "$\\dfrac{r}{16}$", "$\\dfrac{r}{3}$", "$\\dfrac{r}{2}$", "$r$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F'=9F$<br><strong>საძიებელია:</strong> $r'$<br><br>$F\\sim\\frac{1}{r^2}$. ძალა 9-ჯერ რომ გაიზარდოს, მანძილი $\\sqrt9=3$-ჯერ უნდა შემცირდეს: $r'=\\frac{r}{3}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{r}{3}$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 14
   {
     question: "მოდულით რა ძალით იმოქმედებენ ერთმანეთზე ბურთულები, თუ მათ ერთმანეთს შევახებთ და შემდეგ დავაშორებთ $2r$ მანძილით?",
   options: ["$F$", "$3F$", "$\\dfrac{2F}{3}$", "$\\dfrac{F}{12}$", "$\\dfrac{F}{8}$"],
   correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $3q$ და $-q$, $F=\\frac{3kq^2}{r^2}$; შეხება, შემდეგ $2r$<br><strong>საძიებელია:</strong> $F'$<br><br>შეხებისას მუხტი თანაბრად ნაწილდება: $\\frac{3q-q}{2}=q$ თითოეულზე.<br><br>$F'=\\frac{kq^2}{(2r)^2}=\\frac{kq^2}{4r^2}$. $\\frac{F'}{F}=\\frac{1/4}{3}=\\frac{1}{12}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{F}{12}$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","charge-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // Task 15
   {
     question: "თუ პირველი და მეორე ბურთულას მუხტის მოდულებს გავზრდით $3$-ჯერ, ხოლო მათ შორის მანძილს შევამცირებთ $3$-ჯერ, მოდულით რა ძალით იმოქმედებენ ბურთულები ერთმანეთზე?",
     options: ["$27F$", "$36F$", "$81F$", "$3F$", "$54F$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> მუხტები $3$-ჯერ მეტი, მანძილი $3$-ჯერ ნაკლები<br><strong>საძიებელია:</strong> $F'$<br><br>$F=\\frac{k|q_1q_2|}{r^2}$: მუხტების ნამრავლი იზრდება $3\\cdot3=9$-ჯერ, $\\frac{1}{r^2}$ — $9$-ჯერ.<br><br>$F'=81F$.<br><br><strong>პასუხი:</strong> გ) $81F$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // Task 16
   {image: "physics-quizzes/class-8/images/image--3.png",
     question: "განსაზღვრეთ ნახაზზე მოცემული წრედის წინაღობა, როდესაც $K$ ჩამრთველი ჩართულია.",
    options: ["$4\\ \\mathrm{ომი}$", "$6\\ \\mathrm{ომი}$", "$8\\ \\mathrm{ომი}$", "$12\\ \\mathrm{ომი}$", "$10\\ \\mathrm{ომი}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ნახაზი, $K$ ჩართულია<br><strong>საძიებელია:</strong> $R$<br><br>ჩართული $K$ ჩამრთველის სადენი აერთებს მარცხენა პარალელური ბლოკის ორივე კვანძს. ამიტომ ეს ბლოკი ($4$ ომი და $2+2$ ომი) მოკლედ არის ჩართული და დენი მასში არ გადის.<br><br>რჩება მხოლოდ მარჯვენა $4$ ომიანი რეზისტორი: $R=4$ ომი.<br><br><strong>პასუხი:</strong> ა) $4$ ომი",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // Task 17
   {image: "physics-quizzes/class-8/images/image--4.png",
     question: "ნახაზზე ნაჩვენებ წრედის უბანზე პირველი ამპერმეტრის ჩვენება $0{,}1$ ა-ია. იპოვეთ მეორე ამპერმეტრის ჩვენება (ამპერმეტრები იდეალურია).",
   options: ["$0{,}1\\mathrm{ა}$", "$0{,}15\\mathrm{ა}$", "$0{,}5\\mathrm{ა}$", "$0{,}2\\mathrm{ა}$", "$0{,}3\\mathrm{ა}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $I_1=0{,}1$ ა, ამპერმეტრები იდეალურია<br><strong>საძიებელია:</strong> $I_2$<br><br>ზედა სადენი აერთებს მარცხენა კვანძს $a$-ს და $2R$ და $R$ რეზისტორებს შორის მყოფ კვანძს. ამიტომ ეს ორი წერტილი ერთი კვანძია.<br><br>მაშინ $R$ (პირველ ამპერმეტრთან) და ზედა $2R$ პარალელურია და ორივე აერთებს $a$ კვანძს $b$ კვანძთან ($R$-ის მარჯვენა ბოლო). მათზე ძაბვა ერთნაირია: $U=0{,}1\\cdot R$, ამიტომ $2R$-ში გადის $\\frac{0{,}1R}{2R}=0{,}05$ ა.<br><br>$b$ კვანძიდან ორივე დენი ერთადერთი გზით — ქვედა $2R$-ით და მეორე ამპერმეტრით — მიდის: $I_2=0{,}1+0{,}05=0{,}15$ ა.<br><br><strong>პასუხი:</strong> ბ) $0{,}15$ ა",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge","ohm-section"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // Task 18
   {image: "physics-quizzes/class-8/images/image--5.png",
     question: "ნახაზზე ყველა რეზისტორი ერთნაირია, დენის წყაროს ძაბვა $9$ ვ-ია. იპოვეთ ნახაზზე ნაჩვენები იდეალური ვოლტმეტრის ჩვენება.",
   options: ["$1{,}2\\mathrm{ვ}$", "$1{,}6\\mathrm{ვ}$", "$2\\mathrm{ვ}$", "$2{,}2\\mathrm{ვ}$", "$1{,}8\\mathrm{ვ}$"],
   correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ყველა რეზისტორი $R$, $U=9$ ვ<br><strong>საძიებელია:</strong> ვოლტმეტრის ჩვენება<br><br>ზედა $R$ პარალელურია ორი მიმდევრობით ჩართული $R$-ის: $\\frac{R\\cdot2R}{3R}=\\frac{2R}{3}$. მარჯვენა $R$ ამ ბლოკთან მიმდევრობითაა: სულ $\\frac{5R}{3}$.<br><br>ბლოკზე ძაბვა: $U_{\\text{ბ}}=9\\cdot\\frac{2R/3}{5R/3}=3{,}6$ ვ.<br><br>ვოლტმეტრი ორი მიმდევრობითი რეზისტორიდან ერთზეა მიერთებული, ამიტომ აჩვენებს ნახევარს: $1{,}8$ ვ.<br><br><strong>პასუხი:</strong> ე) $1{,}8$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // Task 19
   {image: "physics-quizzes/class-8/images/image--6.png",
     question: "ნახაზზე მოცემულ ელექტრულ სქემაზე, რომელი ნათურა(ები) არ ანათებს?",
   options: ["მხოლოდ $4$", "მხოლოდ $2$", "$1$; $3$ და $5$", "$2$ და $4$", "არცერთი არ ანათებს"],
   correct: 3,
-    tags: []
+    solution: "4 ნათურა ზედა სადენითაა მოკლედ ჩართული: მისი ორივე ბოლო ერთმანეთთანაა შეერთებული, ამიტომ დენი სადენით გადის და 4 არ ანათებს.<br><br>2 ნათურის ორივე ბოლო ქვედა სადენით უშუალოდაა შეერთებული წყაროს ერთსა და იმავე პოლუსთან, ამიტომ მასზე ძაბვა ნულია და არც ის ანათებს.<br><br>1, 3 და 5 ნათურებზე ძაბვაა და ისინი ანათებენ.<br><br><strong>პასუხი:</strong> დ) $2$ და $4$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // Task 20
   {
     question: "ვარდნილი სხეულის სიჩქარის მოდული $15$ მ სიმაღლეზე $10$ მ/წმ-ია. რა სიმაღლეზე იქნება სხეულის პოტენციური ენერგია კინეტიკურის ტოლი? (წინააღმდეგობის ძალები უგულებელყავით)",
   options: ["$5\\mathrm{მ}$", "$10\\mathrm{მ}$", "$7{,}5\\mathrm{მ}$", "$12\\mathrm{მ}$", "$2{,}5\\mathrm{მ}$"],
   correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h_1=15$ მ, $v_1=10$ მ/წმ<br><strong>საძიებელია:</strong> $h$, სადაც $E_p=E_k$<br><br>სრული მექანიკური ენერგია: $mgh_1+\\frac{mv_1^2}{2}=150m+50m=200m$.<br><br>როცა $E_p=E_k$, თითოეული სრული ენერგიის ნახევარია: $mgh=100m$, $h=10$ მ.<br><br><strong>პასუხი:</strong> ბ) $10$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 21
   {image: "physics-quizzes/class-8/images/image--7.png",
     question: "რა მასის ტვირთი უნდა დავდოთ $0{,}2$ კგ მასის ერთგვაროვან ღეროს შუაში, რომ სისტემა წონასწორობაში იყოს? ჭოჭონაქზე გადადებული მცირე მასის ძაფის ბოლოზე დაკიდებული ტვირთის მასაა $0{,}3$ კგ",
    options: ["$0{,}1\\mathrm{კგ}$", "$0{,}2\\mathrm{კგ}$", "$0{,}3\\mathrm{კგ}$", "$0{,}4\\mathrm{კგ}$", "$0{,}5\\mathrm{კგ}$"],
 correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ღერო $0{,}2$ კგ, ძაფის ბოლოზე $0{,}3$ კგ<br><strong>საძიებელია:</strong> ტვირთის მასა $m$<br><br>ღერო მარჯვენა ბოლოთი ეყრდნობა საყრდენს, მარცხენა ბოლოს კი ძაფი ზევით ექაჩება $T=0{,}3\\cdot10=3$ ნ ძალით (უძრავი ჭოჭონაქი ძალას არ ცვლის).<br><br>ღეროს და ტვირთის წონა შუაშია მოდებული. მომენტების ტოლობა საყრდენის მიმართ: $T\\cdot L=(m+0{,}2)g\\cdot\\frac{L}{2}$.<br><br>$3=(m+0{,}2)\\cdot5$, $m=0{,}4$ კგ.<br><br><strong>პასუხი:</strong> დ) $0{,}4$ კგ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","pulley"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // Task 22
   {
     question: "$0{,}5$ კგ მასის სხეულმა $3$ მ სიმაღლის დახრილი სიბრტის წვეროდან ფუძემდე ჩამოსრიალებისას შეიძინა $6$ მ/წმ სიჩქარე. განსაზღვრეთ ხახუნის ძალის მიერ შესრულებული მუშაობის მოდული.",
    options: ["$6\\mathrm{ჯ}$", "$18\\mathrm{ჯ}$", "$3\\mathrm{ჯ}$", "$12\\mathrm{ჯ}$", "$8\\mathrm{ჯ}$"],
   correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}5$ კგ, $h=3$ მ, $v=6$ მ/წმ<br><strong>საძიებელია:</strong> $|A_{\\text{ხ}}|$<br><br>საწყისი პოტენციური ენერგია: $mgh=0{,}5\\cdot10\\cdot3=15$ ჯ. ბოლოს კინეტიკური: $\\frac{0{,}5\\cdot36}{2}=9$ ჯ.<br><br>ხახუნის მუშაობა მექანიკური ენერგიის დანაკარგის ტოლია: $15-9=6$ ჯ.<br><br><strong>პასუხი:</strong> ა) $6$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 23
   {image: "physics-quizzes/class-8/images/image--8.png",
     question: "ნახაზზე ნაჩვენებ მოძრავ ჭოჭონაქზე ამოდებულ მსუბუქ თოკს მოსდეს რა $100$ ნ ძალა, ზევით თანაბრად წევენ $15$ კგ მასის სხეულს. ჭოჭონაქის მასაა $1$ კგ. რამდენით განსხვავდება ჭოჭონაქის მარჯვნივ და მარცხნივ თოკების დაჭიმულობის ძალები?",
    options: ["$10\\mathrm{ნ}$-ით", "$20\\mathrm{ნ}$-ით", "$30\\mathrm{ნ}$-ით", "$40\\mathrm{ნ}$-ით", "$50\\mathrm{ნ}$-ით"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F=100$ ნ, $m=15$ კგ, ჭოჭონაქი $1$ კგ<br><strong>საძიებელია:</strong> დაჭიმულობების სხვაობა<br><br>ჭოჭონაქი ტვირთთან ერთად თანაბრად ადის, ამიტომ მასზე ზევით მიმართული ორი დაჭიმულობის ჯამი სისტემის წონის ტოლია: $T_1+T_2=(15+1)\\cdot10=160$ ნ.<br><br>მარცხენა თოკის დაჭიმულობაა $T_1=F=100$ ნ, მარჯვენასი $T_2=160-100=60$ ნ.<br><br>სხვაობა: $100-60=40$ ნ.<br><br><strong>პასუხი:</strong> დ) $40$ ნ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["pulley"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 24
   {
     question: "$0{,}5$ კგ მასის სხეული უძრავად ჰკიდია ზამბარაზე. რამდენი სანტიმეტრით არის გაჭიმული ზამბარა, თუ დრეკადობის ძალის პოტენციური ენერგია $0{,}2$ ჯ-ია?",
     options: ["$2\\mathrm{სმ}$", "$4\\mathrm{სმ}$", "$8\\mathrm{სმ}$", "$16\\mathrm{სმ}$", "$20\\mathrm{სმ}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}5$ კგ, $E_p=0{,}2$ ჯ<br><strong>საძიებელია:</strong> $x$<br><br>წონასწორობაში დრეკადობის ძალა სიმძიმის ძალას აწონასწორებს: $kx=mg$.<br><br>$E_p=\\frac{kx^2}{2}=\\frac{mg\\,x}{2}$, აქედან $x=\\frac{2E_p}{mg}=\\frac{0{,}4}{5}=0{,}08$ მ $=8$ სმ.<br><br><strong>პასუხი:</strong> გ) $8$ სმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 25
   {
     question: "ამწემ $10$ წმ-ის განმავლობაში $1000$ კგ მასის ტვირთი თანაბარი მოძრაობით ვერტიკალურად აიტანა $15$ მ სიმაღლიდან $25$ მ სიმაღლემდე. განსაზღვრეთ ამწეს მიერ განვითარებული სიმძლავრე.",
    options: ["$12000\\mathrm{ვტ}$", "$40000\\mathrm{ვტ}$", "$25000\\mathrm{ვტ}$", "$15000\\mathrm{ვტ}$", "$10000\\mathrm{ვტ}$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1000$ კგ, $h=25-15=10$ მ, $t=10$ წმ<br><strong>საძიებელია:</strong> $N$<br><br>$A=mgh=1000\\cdot10\\cdot10=10^5$ ჯ.<br><br>$N=\\frac{A}{t}=\\frac{10^5}{10}=10000$ ვტ.<br><br><strong>პასუხი:</strong> ე) $10000$ ვტ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

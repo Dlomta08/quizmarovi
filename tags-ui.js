@@ -33,7 +33,9 @@
       rows.forEach(r => { if (r.reviewed || drafts) state.theory.set(r.id, r); });
     });
 
-  const tagsReady = fetch("data/tags.json", { cache: "no-cache" })
+  // physics pages (subjects.js sets QUIZ_SUBJECT) use their own taxonomy; they have no problem browser or theory pages yet
+  const physics = window.QUIZ_SUBJECT === "physics";
+  const tagsReady = fetch(physics ? "data/physics-tags.json" : "data/tags.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then(tags => {
       state.tags = tags;
@@ -59,15 +61,23 @@
   const AREA_ICON = {
     algebra: "fa-square-root-variable", geometry: "fa-draw-polygon", solid: "fa-cube",
     calculus: "fa-wave-square", "prob-stats": "fa-dice",
+    // physics
+    mechanics: "fa-gear", thermal: "fa-temperature-half", electricity: "fa-bolt", magnetism: "fa-magnet",
+    oscillations: "fa-wave-square", optics: "fa-eye", modern: "fa-atom",
   };
   const TYPE_ICON = {
     compute: "fa-calculator", solve: "fa-equals", proof: "fa-scroll", word: "fa-book-open",
     construction: "fa-compass-drafting", graph: "fa-chart-line",
+    formula: "fa-superscript", conceptual: "fa-lightbulb", diagram: "fa-diagram-project", experiment: "fa-flask",
   };
   const METHOD_ICON = {
     parameter: "fa-sliders", absolute: "fa-grip-lines-vertical", substitution: "fa-right-left",
     graphical: "fa-chart-area", estimation: "fa-scale-balanced", "full-square": "fa-square",
     "aux-construct": "fa-pen-ruler", coordinates: "fa-crosshairs", vectors: "fa-arrow-right-long",
+    "energy-conservation": "fa-battery-half", "momentum-conservation": "fa-arrows-left-right",
+    "free-body": "fa-arrows-up-down-left-right", "torque-balance": "fa-rotate", "frame-change": "fa-shuffle",
+    ratio: "fa-divide", "graph-area": "fa-chart-area", "equivalent-circuit": "fa-diagram-project",
+    superposition: "fa-layer-group", dimensional: "fa-ruler",
   };
 
   /** The area a tag belongs to (topics and areas only) — used for its color. */
@@ -110,6 +120,7 @@
 
   /** Link to the problem browser filtered by one tag. */
   function filterUrl(kind, id) {
+    if (physics) return null; // the problem browser is math only
     return `problems.html?${kind}=${encodeURIComponent(id)}`;
   }
 
@@ -117,7 +128,7 @@
    *  Reviewed topics have their own static page (tools/build-theory-pages.js): /theory/<id> on the site,
    *  /theory/<id>.html locally (a plain static server has no clean URLs). Drafts stay on theory.html?topic=. */
   function theoryUrl(id) {
-    const row = state.theory.get(id);
+    const row = !physics && state.theory.get(id);
     if (!row) return null;
     if (!row.reviewed) return `theory.html?topic=${encodeURIComponent(id)}`;
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -148,8 +159,9 @@
       a.className = `tag-chip tag-chip--${kind}` + (kind === "difficulty" ? ` tag-chip--d${id}` : "");
       const area = areaOf(kind, id);
       if (area) a.dataset.area = area;
-      a.href = filterUrl(kind, id);
-      if (opts.newTab) { a.target = "_blank"; a.rel = "noopener"; }
+      const url = filterUrl(kind, id);
+      if (url) a.href = url;
+      if (url && opts.newTab) { a.target = "_blank"; a.rel = "noopener"; }
       const m = marker(kind, id);
       if (m) a.appendChild(m);
       const text = document.createElement("span");

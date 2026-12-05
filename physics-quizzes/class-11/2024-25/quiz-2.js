@@ -11,7 +11,15 @@ const quizData = [
       "$600\\ \\text{მ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_m=10^{-6}$ კ, $I_m=2\\sqrt{10}$ ა, $\\pi^2=10$<br><strong>საძიებელია:</strong> $\\lambda$<br><br>$I_m=\\omega q_m$, $\\omega=\\frac{2\\sqrt{10}}{10^{-6}}$ რად/წმ.<br><br>$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi\\cdot10^{-6}}{2\\sqrt{10}}=10^{-6}$ წმ ($\\pi=\\sqrt{10}$).<br><br>$\\lambda=cT=3\\cdot10^8\\cdot10^{-6}=300$ მ.<br><br><strong>პასუხი:</strong> გ) $300$ მ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","em-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #2
@@ -25,7 +33,15 @@ const quizData = [
       "$600\\ \\text{ნმ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\lambda_0=720$ ნმ, $n=1{,}5$<br><strong>საძიებელია:</strong> $\\lambda$ მინაში<br><br>სიხშირე არ იცვლება, სიჩქარე $n$-ჯერ მცირდება: $\\lambda=\\frac{\\lambda_0}{n}=\\frac{720}{1{,}5}=480$ ნმ.<br><br><strong>პასუხი:</strong> ბ) $480$ ნმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #3
@@ -39,7 +55,15 @@ const quizData = [
       "$2\\cdot10^{-3}\\ \\text{კ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $I=0{,}8\\cos200t$<br><strong>საძიებელია:</strong> $q_m$<br><br>$I=q'$, ამიტომ $I_m=\\omega q_m$: $q_m=\\frac{0{,}8}{200}=4\\cdot10^{-3}$ კ.<br><br><strong>პასუხი:</strong> ბ) $4\\cdot10^{-3}$ კ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #4
@@ -53,7 +77,15 @@ const quizData = [
       "$53\\ \\text{ვ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U_1=360$ ვ, $k=12$, $I_2=2$ ა, $r_2=4$ ომი<br><strong>საძიებელია:</strong> $U_2$<br><br>მეორეულ გრაგნილში ინდუქციის ე.მ.ძ.: $\\varepsilon_2=\\frac{U_1}{k}=30$ ვ.<br><br>გრაგნილის საკუთარ წინაღობაზე ძაბვა ვარდება: $U_2=\\varepsilon_2-I_2r_2=30-8=22$ ვ.<br><br><strong>პასუხი:</strong> ა) $22$ ვ",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #5
@@ -68,7 +100,15 @@ const quizData = [
       "$4\\ \\text{მჯ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $C=10^{-5}$ ფ, $L=10^{-3}$ ჰნ, $R=10$ ომი, $\\varepsilon=10$ ვ<br><strong>საძიებელია:</strong> გამოყოფილი სითბო $Q$<br><br>სტაციონარულ რეჟიმში კონდენსატორში დენი არ გადის, კოჭაში: $I=\\frac{\\varepsilon}{R}=1$ ა. კონდენსატორი და კოჭა პარალელურია, ამიტომ $U_C=\\varepsilon=10$ ვ.<br><br>$K$-ის გამორთვის შემდეგ კონტურის მთელი ენერგია კოჭის წინაღობაში სითბოდ იქცევა:<br>$Q=\\frac{LI^2}{2}+\\frac{CU^2}{2}=0{,}5\\cdot10^{-3}+0{,}5\\cdot10^{-3}=1$ მჯ.<br><br><strong>პასუხი:</strong> გ) $1$ მჯ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","coil-energy"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #6
@@ -82,7 +122,15 @@ const quizData = [
       "$\\sqrt{2}$ ჯერ შემცირდება"
     ],
     correct: 0,
-    tags: []
+    solution: "$C=\\frac{\\varepsilon_0S}{d}$ — მანძილის $4$-ჯერ გაზრდისას ტევადობა $4$-ჯერ მცირდება.<br><br>$\\nu=\\frac{1}{2\\pi\\sqrt{LC}}\\sim\\frac{1}{\\sqrt C}$ — სიხშირე $2$-ჯერ იზრდება.<br><br><strong>პასუხი:</strong> ა) $2$ ჯერ გაიზრდება",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","capacitance"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #7
@@ -96,7 +144,15 @@ const quizData = [
       "$0{,}5\\pi\\cdot10^{-2}\\ \\text{წმ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $C=80\\cdot10^{-6}$ ფ, $L=20$ ჰნ<br><strong>საძიებელია:</strong> დრო, როცა $W_C=\\frac{W_0}{2}$<br><br>$q=q_m\\cos\\omega t$, $W_C\\sim\\cos^2\\omega t=\\frac12$: $\\omega t=\\frac\\pi4$, $t=\\frac T8$.<br><br>$T=2\\pi\\sqrt{LC}=2\\pi\\sqrt{1{,}6\\cdot10^{-3}}=2\\pi\\cdot0{,}04=0{,}08\\pi$ წმ.<br><br>$t=0{,}01\\pi=\\pi\\cdot10^{-2}$ წმ.<br><br><strong>პასუხი:</strong> დ) $\\pi\\cdot10^{-2}$ წმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #8
@@ -111,7 +167,15 @@ const quizData = [
       "$I_0/\\sqrt{3}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $0$–$2t$: სინუსოიდის ნახევარი ($I_0$), $2t$–$3t$: $-I_0$, $T=3t$<br><strong>საძიებელია:</strong> $I_{\\text{ეფ}}$<br><br>ეფექტური დენი: $I_{\\text{ეფ}}^2=\\frac{1}{T}\\sum I^2\\Delta t$ (იგივე სითბო გამოიყოფა).<br><br>სინუსოიდის ნახევარზე $I^2$-ის საშუალო $\\frac{I_0^2}{2}$, ხანგრძლივობა $2t$; მუდმივ ნაწილზე $I_0^2$, ხანგრძლივობა $t$.<br><br>$I_{\\text{ეფ}}^2=\\frac{\\frac{I_0^2}{2}\\cdot2t+I_0^2t}{3t}=\\frac23I_0^2$, $I_{\\text{ეფ}}=\\frac{I_0\\sqrt2}{\\sqrt3}$.<br><br><strong>პასუხი:</strong> ა) $I_0\\sqrt{2}/\\sqrt{3}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #9
@@ -126,7 +190,15 @@ const quizData = [
       "$25\\ \\text{მკფ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $r=5$ ომი, $\\nu=\\frac{1000}{\\pi}$ ჰც, $U_m=4\\varepsilon$<br><strong>საძიებელია:</strong> $C$<br><br>სტაციონარულ რეჟიმში იდეალური კოჭა კონდენსატორს შუნტავს: $I=\\frac{\\varepsilon}{r}$, $U_C=0$.<br><br>გამორთვის შემდეგ: $\\frac{LI^2}{2}=\\frac{CU_m^2}{2}$, $\\sqrt{\\frac LC}=\\frac{U_m}{I}=4r=20$ ომი.<br><br>$\\omega=2\\pi\\nu=2000=\\frac{1}{\\sqrt{LC}}$.<br><br>გავყოთ: $C=\\frac{1}{\\omega\\sqrt{L/C}}=\\frac{1}{2000\\cdot20}=2{,}5\\cdot10^{-5}$ ფ $=25$ მკფ.<br><br><strong>პასუხი:</strong> ე) $25$ მკფ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #10
@@ -140,7 +212,15 @@ const quizData = [
       "$\\sqrt{3}T$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $a=6$ მ/წმ² ზევით → $T$; შემდეგ $a=6$ მ/წმ² ქვევით<br><strong>საძიებელია:</strong> $T'$<br><br>ლიფტში ეფექტური აჩქარება: ზევით აჩქარებისას $g+a=16$ მ/წმ², დამუხრუჭებისას (აჩქარება ქვევით) $g-a=4$ მ/წმ².<br><br>$T\\sim\\frac{1}{\\sqrt{g_{\\text{ეფ}}}}$: $T'=T\\sqrt{\\frac{16}{4}}=2T$.<br><br><strong>პასუხი:</strong> ა) $2T$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum","inertial-forces"],
+    grade: 11,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
 
   // #11
@@ -155,7 +235,15 @@ const quizData = [
       "$4\\ \\text{მ/წმ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x=0{,}8\\cos20t$<br><strong>საძიებელია:</strong> $v_{\\max}$<br><br>$v_{\\max}=A\\omega=0{,}8\\cdot20=16$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $16$ მ/წმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #12
@@ -169,7 +257,15 @@ const quizData = [
       "$24\\ \\text{მ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x=0{,}8\\cos20t$, $t=\\pi$ წმ<br><strong>საძიებელია:</strong> გავლილი მანძილი<br><br>$T=\\frac{2\\pi}{20}=\\frac{\\pi}{10}$ წმ; $\\pi$ წმ-ში $10$ სრული რხევაა.<br><br>ყოველ რხევაში $4A=3{,}2$ მ, სულ $32$ მ.<br><br><strong>პასუხი:</strong> დ) $32$ მ",
+    tags: [],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #13
@@ -183,7 +279,15 @@ const quizData = [
       "$24/17\\ \\text{წმ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $T_1=1$ წმ, $T_2=2{,}4$ წმ<br><strong>საძიებელია:</strong> $T$ ($L_1+L_2$)<br><br>$T^2\\sim L$, ამიტომ $T^2=T_1^2+T_2^2=1+5{,}76=6{,}76$.<br><br>$T=2{,}6$ წმ.<br><br><strong>პასუხი:</strong> დ) $2{,}6$ წმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }, 
     // #14
   { task:"$U = 200\\cdot\\cos(1000t)$ კანონით ცვლადი ძაბვის (ძაბვა იზომება ვოლტებში, ხოლო დრო კი წამებში) წრედში მიმდევრობით ჩართულია $C=20$ მკფ ტევადობის კონდენსატორი, $R = 40$ ომი წინაღობის რეზისტორი და $L = 0{,}08$ ჰნ ინდუქციურობის კოჭა. ამ პირობის მიხედვით უპასუხეთ $N14$ და $N15$ კითხვებს",
@@ -196,7 +300,15 @@ const quizData = [
       "$170\\ \\text{ომი}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\omega=1000$ რად/წმ, $C=2\\cdot10^{-5}$ ფ, $R=40$ ომი, $L=0{,}08$ ჰნ<br><strong>საძიებელია:</strong> $Z$<br><br>$X_L=\\omega L=80$ ომი, $X_C=\\frac{1}{\\omega C}=50$ ომი.<br><br>$Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{1600+900}=50$ ომი.<br><br><strong>პასუხი:</strong> გ) $50$ ომი",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #15
@@ -210,7 +322,15 @@ const quizData = [
       "$3/5$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=40$ ომი, $X_L-X_C=30$ ომი, $Z=50$ ომი<br><strong>საძიებელია:</strong> $\\sin\\varphi$<br><br>ვექტორულ დიაგრამაზე $\\sin\\varphi=\\frac{X_L-X_C}{Z}=\\frac{30}{50}=\\frac35$.<br><br><strong>პასუხი:</strong> ე) $3/5$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #16
@@ -225,7 +345,15 @@ const quizData = [
       "$20\\ \\text{ვ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $I_L=12$ ა, $I_C=5$ ა, $R=10$ ომი<br><strong>საძიებელია:</strong> $U_R$<br><br>კოჭა და კონდენსატორი პარალელურადაა, ერთ ძაბვაზე. კოჭის დენი ძაბვას $90^\\circ$-ით ჩამორჩება, კონდენსატორისა — $90^\\circ$-ით უსწრებს: ისინი საპირისპირო ფაზაშია.<br><br>$R$-ში გამავალი დენი: $12-5=7$ ა.<br><br>$U_R=7\\cdot10=70$ ვ.<br><br><strong>პასუხი:</strong> ა) $70$ ვ",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #17
@@ -239,7 +367,15 @@ const quizData = [
       "$\\sqrt{7}\\ \\text{სმ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $A_1=2$ სმ, $A_2=3$ სმ, $\\Delta\\varphi=\\frac\\pi3$<br><strong>საძიებელია:</strong> $A$<br><br>$A^2=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi=4+9+2\\cdot6\\cdot\\frac12=19$.<br><br>$A=\\sqrt{19}$ სმ.<br><br><strong>პასუხი:</strong> დ) $\\sqrt{19}$ სმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["wave-addition"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
 
   // #18
@@ -254,7 +390,15 @@ const quizData = [
       "$40\\ \\text{ვ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U_R=60$ ვ, $U_L=80$ ვ<br><strong>საძიებელია:</strong> $U$ ($V_3$)<br><br>რეზისტორზე ძაბვა დენთან ერთ ფაზაშია, იდეალურ კოჭაზე — $90^\\circ$-ით უსწრებს. ჯამური ძაბვა ვექტორული ჯამია:<br>$U=\\sqrt{60^2+80^2}=100$ ვ.<br><br><strong>პასუხი:</strong> ა) $100$ ვ",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #19
@@ -268,7 +412,15 @@ const quizData = [
       "$30\\ \\text{ომი}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=0{,}03$ ჰნ, $\\omega=1000$ რად/წმ, $\\Delta\\varphi(I_L,I)=\\frac\\pi3$<br><strong>საძიებელია:</strong> $R$<br><br>პარალელურ შეერთებაში საერთოა ძაბვა. $I_R$ ძაბვასთან ერთ ფაზაშია, $I_L$ მას $90^\\circ$-ით ჩამორჩება.<br><br>სრული დენი $I_L$-თან $60^\\circ$-ს ადგენს, ანუ $I_R$-თან $30^\\circ$-ს: $\\frac{I_L}{I_R}=\\operatorname{tg}30^\\circ=\\frac{1}{\\sqrt3}$.<br><br>$\\frac{I_L}{I_R}=\\frac{R}{X_L}$, $X_L=30$ ომი: $R=\\frac{30}{\\sqrt3}=10\\sqrt3$ ომი.<br><br><strong>პასუხი:</strong> დ) $10\\sqrt{3}$ ომი",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #20
@@ -282,7 +434,15 @@ const quizData = [
       "$0{,}03\\ \\text{ტლ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $S=4\\cdot10^{-3}$ მ², $N=100$, $\\varepsilon=60\\sin250t$<br><strong>საძიებელია:</strong> $B$<br><br>მბრუნავ ჩარჩოში $\\varepsilon_m=NBS\\omega$.<br><br>$B=\\frac{60}{100\\cdot4\\cdot10^{-3}\\cdot250}=0{,}6$ ტლ.<br><br><strong>პასუხი:</strong> ბ) $0{,}6$ ტლ",
+    tags: [],
+    area: "magnetism",
+    topics: ["motor-generator","faraday-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #21
@@ -296,7 +456,15 @@ const quizData = [
       "$0{,}2\\ \\text{ა}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $P=10^4$ ვტ, $U_1=500$ ვ, $N_1=30$, $N_2=3000$<br><strong>საძიებელია:</strong> $I_2$<br><br>$U_2=U_1\\frac{N_2}{N_1}=50000$ ვ. იდეალურ ტრანსფორმატორში სიმძლავრე იგივეა:<br>$I_2=\\frac{P}{U_2}=\\frac{10^4}{5\\cdot10^4}=0{,}2$ ა.<br><br><strong>პასუხი:</strong> ე) $0{,}2$ ა",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #22
@@ -310,7 +478,15 @@ const quizData = [
       "$16\\ \\text{კ}\\text{ომი}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $P=200$ კვტ, დანაკარგი $\\le1\\%$, $I=0{,}5$ ა<br><strong>საძიებელია:</strong> $R_{\\max}$<br><br>დასაშვები დანაკარგი: $0{,}01\\cdot2\\cdot10^5=2000$ ვტ.<br><br>$I^2R\\le2000$, $R\\le\\frac{2000}{0{,}25}=8000$ ომი $=8$ კომი.<br><br><strong>პასუხი:</strong> დ) $8$ კომი",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power","transformer"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #23
@@ -324,7 +500,15 @@ const quizData = [
       "$21\\ \\text{მა}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\omega=2000$ რად/წმ, $C=25$ მკფ, $L=0{,}01$ ჰნ, $R_1=200$ ომი, $R_2=500$ ომი, $\\Delta I=35$ მა<br><strong>საძიებელია:</strong> $I_2$<br><br>$X_L=20$ ომი, $X_C=\\frac{1}{2000\\cdot25\\cdot10^{-6}}=20$ ომი — რეზონანსია, $Z=R$.<br><br>$\\frac{U}{200}-\\frac{U}{700}=\\frac{U}{280}=0{,}035$ ა, $U=9{,}8$ ვ.<br><br>$I_2=\\frac{9{,}8}{700}=0{,}014$ ა $=14$ მა.<br><br><strong>პასუხი:</strong> გ) $14$ მა",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit","resonance"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #24
@@ -338,7 +522,15 @@ const quizData = [
       "$360\\ \\text{კმ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_1=4$ კმ/წმ, $v_2=6$ კმ/წმ, $\\Delta t=30$ წმ<br><strong>საძიებელია:</strong> $L$<br><br>$\\frac L4-\\frac L6=\\frac{L}{12}=30$, $L=360$ კმ.<br><br><strong>პასუხი:</strong> ე) $360$ კმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #25
@@ -352,7 +544,15 @@ const quizData = [
       "$3/2\\ \\text{მ/წმ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $d=3$ მ, $120$ რხევა წუთში, ბურცობი–ღრმული, შორის $2$ ბურცობი<br><strong>საძიებელია:</strong> $v$<br><br>$\\nu=\\frac{120}{60}=2$ ჰც.<br><br>პირველი ტივტივა ბურცობზეა, შემდეგ ორი სრული ბურცობი, მეორე ღრმულში: $d=2\\lambda+\\frac\\lambda2=2{,}5\\lambda$, $\\lambda=1{,}2$ მ.<br><br>$v=\\lambda\\nu=2{,}4=\\frac{12}{5}$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $12/5$ მ/წმ",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 
 ];

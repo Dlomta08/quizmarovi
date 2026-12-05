@@ -682,12 +682,15 @@ function renderTopicStats(box, rows) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.className = "topic-stat" + (pct < 60 ? " is-weak" : "");
-    a.href = TagUI.filterUrl("topic", g.id);
-    a.target = "_blank";
-    a.rel = "noopener";
+    const url = TagUI.filterUrl("topic", g.id); // null for physics (no problem browser yet)
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = "ამ თემის ამოცანები ამოცანების ბაზაში";
+    }
     const area = TagUI.areaOf("topic", g.id);
     if (area) a.dataset.area = area;
-    a.title = "ამ თემის ამოცანები ამოცანების ბაზაში";
 
     const name = document.createElement("span");
     name.className = "topic-stat-name";
@@ -699,7 +702,7 @@ function renderTopicStats(box, rows) {
     num.className = "topic-stat-num";
     num.textContent = `${g.right}/${g.total}`;
     a.append(name, bar, num);
-    if (pct < 60) a.insertAdjacentHTML("beforeend", `<span class="topic-stat-practice">ივარჯიშე <i class="fas fa-arrow-right" aria-hidden="true"></i></span>`);
+    if (pct < 60 && url) a.insertAdjacentHTML("beforeend", `<span class="topic-stat-practice">ივარჯიშე <i class="fas fa-arrow-right" aria-hidden="true"></i></span>`);
     li.appendChild(a);
     ul.appendChild(li);
   });

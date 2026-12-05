@@ -5,35 +5,75 @@ const quizData = [
       options: ["$50\\ \\text{მ}$", "$60\\ \\text{მ}$", "$70\\ \\text{მ}$", "$120\\ \\text{მ}$", "$130\\ \\text{მ}$"],
 
   correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x=40-6t$, $y=-60+12t$, $t=15$ წმ<br><strong>საძიებელია:</strong> მანძილი სათავიდან<br><br>$t=15$ წმ-ზე: $x=40-90=-50$ მ, $y=-60+180=120$ მ.<br><br>$d=\\sqrt{50^2+120^2}=130$ მ.<br><br><strong>პასუხი:</strong> ე) $130$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-motion","vector-ops"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "წრფივად და თანაბარაჩქარებულად მოძრავმა სხეულმა $5$მ მანძილზე გაზარდა სიჩქარე $5$მ/წმ-დან $15$მ/წმ-მდე. განსაზღვრეთ სხეულის აჩქარება.",
     options: ["$5\\text{მ/წმ}^2$", "$10\\text{მ/წმ}^2$", "$15\\text{მ/წმ}^2$", "$20\\text{მ/წმ}^2$", "$25\\text{მ/წმ}^2$"],
   correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $s=5$ მ, $v_0=5$ მ/წმ, $v=15$ მ/წმ<br><strong>საძიებელია:</strong> $a$<br><br>$v^2-v_0^2=2as$, $a=\\frac{225-25}{2\\cdot5}=20$ მ/წმ².<br><br><strong>პასუხი:</strong> დ) $20$ მ/წმ²",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "პირველი სხეული გაისროლეს $60$მ/წმ სიჩქარით ჰორიზონტისადმი $45^{\\circ}$ კუთხით, მეორე $20$მ/წმ სიჩქარით ჰორიზონტისადმი $30^{\\circ}$ კუთხით. განსაზღვრეთ პირველი სხეულის ფრენის სიშორის შეფარდება მეორე სხეულის ფრენის სიშორესთან. ჰაერის წინააღმდეგობა არ გაითვალისწინოთ.",
     options: ["$8\\sqrt{3}$", "$6\\sqrt{3}$", "$5\\sqrt{3}$", "$4\\sqrt{3}$", "$3\\sqrt{3}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_1=60$ მ/წმ, $45^\\circ$; $v_2=20$ მ/წმ, $30^\\circ$<br><strong>საძიებელია:</strong> $\\frac{L_1}{L_2}$<br><br>ფრენის სიშორე: $L=\\frac{v_0^2\\sin2\\alpha}{g}$.<br><br>$\\frac{L_1}{L_2}=\\frac{3600\\cdot\\sin90^\\circ}{400\\cdot\\sin60^\\circ}=\\frac{9}{\\sqrt3/2}=\\frac{18}{\\sqrt3}=6\\sqrt3$.<br><br><strong>პასუხი:</strong> ბ) $6\\sqrt{3}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 4
   {
     question: "მეტროს ესკალატორს მასზე ქვემოთ მოძრავი ადამიანი $60$ წმ-ში ჩამოჰყავს. თუ ადამიანი $2$ ჯერ გაზრდის საკუთარ სიჩქარეს, მაშინ იგი $40$ წმ-ში ჩამოვა. რა დროში ჩამოიყვანს ესკალატორი მასზე უძრავად მდგომ ადამიანს?",
       options: ["$90\\ \\text{წმ}$", "$100\\ \\text{წმ}$", "$110\\ \\text{წმ}$", "$120\\ \\text{წმ}$", "$130\\ \\text{წმ}$"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ადამიანი $v$ სიჩქარით: $60$ წმ; $2v$ სიჩქარით: $40$ წმ<br><strong>საძიებელია:</strong> უძრავად მდგომის დრო<br><br>ესკალატორის სიგრძე $L$, სიჩქარე $u$: $u+v=\\frac{L}{60}$, $u+2v=\\frac{L}{40}$.<br><br>გამოვაკლოთ: $v=\\frac{L}{40}-\\frac{L}{60}=\\frac{L}{120}$, მაშინ $u=\\frac{L}{60}-\\frac{L}{120}=\\frac{L}{120}$.<br><br>უძრავად მდგომს ჩამოიყვანს $\\frac{L}{u}=120$ წმ-ში.<br><br><strong>პასუხი:</strong> დ) $120$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ორი თანამგზავრი ბრუნავს დედამიწის გარშემო წრიულ ორბიტებზე. პირველი თანამგზავრი ბრუნავს $V$ სიჩქარით $R$ რადიუსის ორბიტაზე. განსაზღვრეთ მეორე თანამგზავრის სიჩქარე, თუ ის ბრუნავს $4R$ რადიუსის ორბიტაზე.",
      options: ["$\\frac{V}{4}$", "$\\frac{V}{2}$", "$2V$", "$4V$", "$16V$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_1=V$, $r_1=R$, $r_2=4R$<br><strong>საძიებელია:</strong> $v_2$<br><br>წრიულ ორბიტაზე მიზიდულობის ძალა ცენტრისკენულ აჩქარებას ანიჭებს: $\\frac{GMm}{r^2}=\\frac{mv^2}{r}$, ანუ $v=\\sqrt{\\frac{GM}{r}}$.<br><br>რადიუსი 4-ჯერ მეტია, სიჩქარე $\\sqrt4=2$-ჯერ ნაკლები: $v_2=\\frac{V}{2}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{V}{2}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites"],
+    grade: 9,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 6
   {task:"$60$კგ მასის ადამიანი დგას ჭოჭონაქზე გადაკიდებულ $10$კგ მასის ბაქანზ. სისტემა წონასწორობაშია. ჩათვალეთ, რომ $g=10$მ/წმ$^2$ და უპასუხეთ $N6$ და $N7$ კითხვებს: ",
@@ -41,21 +81,45 @@ const quizData = [
     question: "რა ძალით აწვება ადამიანი ბაქანს?",
      options: ["$250\\ \\text{ნ}$", "$225\\ \\text{ნ}$", "$200\\ \\text{ნ}$", "$175\\ \\text{ნ}$", "$150\\ \\text{ნ}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=60$ კგ, $m=10$ კგ, წონასწორობა<br><strong>საძიებელია:</strong> ადამიანის დაწოლის ძალა $N$<br><br>ჭოჭონაქზე გადადებული თოკის ერთი ბოლო ბაქანზეა მიბმული, მეორე ადამიანს უჭირავს. თოკის დაჭიმულობა ორივე ბოლოში $T$-ა.<br><br>ადამიანი და ბაქანი ერთად: $2T=(60+10)\\cdot10=700$ ნ, $T=350$ ნ.<br><br>ადამიანზე: $T+N=Mg$, $N=600-350=250$ ნ.<br><br><strong>პასუხი:</strong> ა) $250$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-3"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 7
   {image: "physics-quizzes/class-9/images/image-1.png",
     question: "ადამიანმა თოკზე მოქმედი ძალა ისე შეცვალა (მუხლებში მოუხრელად დაქაჩა თოკს), რომ მისი მხრიდან ბაქანზე დაწოლის ძალა $300$ ნ გახდა. რა აჩქარება შეიძინა ამ დროს ბაქანმა?",
    options: ["$0{,}5\\text{მ/წმ}^2$", "$1\\text{მ/წმ}^2$", "$1{,}5\\text{მ/წმ}^2$", "$2\\text{მ/წმ}^2$", "$2{,}5\\text{მ/წმ}^2$"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=60$ კგ, $m=10$ კგ, $N=300$ ნ<br><strong>საძიებელია:</strong> $a$<br><br>ადამიანი და ბაქანი ერთად მოძრაობენ $a$ აჩქარებით (ზევით).<br><br>ადამიანზე: $T+N-Mg=Ma$, $T-300=60a$.<br><br>ბაქანზე: $T-N-mg=ma$, $T-400=10a$.<br><br>გამოვაკლოთ: $100=50a$, $a=2$ მ/წმ².<br><br><strong>პასუხი:</strong> დ) $2$ მ/წმ²",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-2"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "მოძრაობისას, ნავზე მოქმედი წინააღმდეგობის ძალა ნავის სიჩქარის პროპორციულია. ცნობილია, რომ როდესაც ნავი მოძრაობს მუდმივი $4$ მ/წმ სიჩქარით, ის ამ დროს ავითარებს $800$ ვტ სიმძლავრეს. რა მუდმივი სიჩქარით უნდა იმოძრაოს ნავმა, რათა ამ დროს $1800$ ვტ სიმძლავრე განავითაროს?",
       options: ["$5\\ \\text{მ/წმ}$", "$5{,}5\\ \\text{მ/წმ}$", "$6\\ \\text{მ/წმ}$", "$6{,}5\\ \\text{მ/წმ}$", "$8\\ \\text{მ/წმ}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F\\sim v$, $v_1=4$ მ/წმ, $N_1=800$ ვტ, $N_2=1800$ ვტ<br><strong>საძიებელია:</strong> $v_2$<br><br>თანაბარი მოძრაობისას წევის ძალა წინააღმდეგობას უდრის: $F\\sim v$, ამიტომ $N=Fv\\sim v^2$.<br><br>$\\frac{v_2}{v_1}=\\sqrt{\\frac{1800}{800}}=1{,}5$, $v_2=6$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $6$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {image: "physics-quizzes/class-9/images/image-2.png",
@@ -63,7 +127,15 @@ const quizData = [
        options: ["$0{,}2$", "$0{,}3$", "$0{,}4$", "$0{,}5$", "$0{,}6$"],
 
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $l=0{,}5$ მ, $L=0{,}5$ მ, $v_1=2$ მ/წმ, $v_2=1$ მ/წმ<br><strong>საძიებელია:</strong> $\\mu$<br><br>ძელაკის თითოეული ნაწილი მქისე უბანზე ზუსტად $L$ მანძილს გადის. ამიტომ ხახუნის ძალის ჯამური მუშაობა $\\mu mgL$-ია (იგივე, რაც მცირე სხეულისთვის).<br><br>$\\frac{mv_1^2}{2}-\\frac{mv_2^2}{2}=\\mu mgL$: $\\frac{4-1}{2}=\\mu\\cdot10\\cdot0{,}5$.<br><br>$\\mu=0{,}3$.<br><br><strong>პასუხი:</strong> ბ) $0{,}3$",
+    tags: [],
+    area: "mechanics",
+    topics: ["friction","work-energy"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 10
   {image: "physics-quizzes/class-9/images/image-3.png",
@@ -72,14 +144,30 @@ const quizData = [
    options: ["$2{,}5\\ \\text{ნ}$", "$3\\ \\text{ნ}$", "$3{,}5\\ \\text{ნ}$", "$4\\ \\text{ნ}$", "$4{,}5\\ \\text{ნ}$"],
 
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=0{,}35$ კგ, $m_2=0{,}25$ კგ, $F=6$ ნ, $\\mu=0{,}3$<br><strong>საძიებელია:</strong> $T$<br><br>ორივე ძელაკი ერთად: $a=\\frac{F-\\mu(m_1+m_2)g}{m_1+m_2}=\\frac{6-1{,}8}{0{,}6}=7$ მ/წმ².<br><br>მეორე ძელაკს მხოლოდ თოკი ეწევა: $T-\\mu m_2g=m_2a$, $T=0{,}25\\cdot(7+3)=2{,}5$ ნ.<br><br><strong>პასუხი:</strong> ა) $2{,}5$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-9/images/image-3.png",
     question: "რა აჩქარებით მოძრაობენ ძელაკები?",
      options: ["$5{,}5\\text{მ/წმ}^2$", "$6\\text{მ/წმ}^2$", "$6{,}5\\text{მ/წმ}^2$", "$7\\text{მ/წმ}^2$", "$7{,}5\\text{მ/წმ}^2$"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=0{,}35$ კგ, $m_2=0{,}25$ კგ, $F=6$ ნ, $\\mu=0{,}3$<br><strong>საძიებელია:</strong> $a$<br><br>ორივე ძელაკს ერთ სხეულად განვიხილავთ (თოკის დაჭიმულობა შიგა ძალაა):<br>$(m_1+m_2)a=F-\\mu(m_1+m_2)g$.<br><br>$a=\\frac{6-0{,}3\\cdot0{,}6\\cdot10}{0{,}6}=\\frac{4{,}2}{0{,}6}=7$ მ/წმ².<br><br><strong>პასუხი:</strong> დ) $7$ მ/წმ²",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 12
   {task:"$1$მ სიგრძის და $60$სმ სიმაღლის დახრილი სიბრტყის ქვედა წერტილში მდებარე ძელაკს მიანიჭეს სიბრტყის პარალელური ზევით მიმართული სიჩქარე. $80$სმ მანძილის გავლის შემდეგ მისი სიჩქარე განულდა და დაუყონებლიც უკან დაიწყო ჩამოსრიალება. ჩამოსრიალებას ძელაკმა $\\sqrt{5}$ ჯერ მეტი დრო მოანდომა, ვიდრე ასრიალებას. ჩათვალეთ, რომ $g\\approx10$მ/წმ$^2$ და უპასუხეთ $N12, N13$ და $N14$ კითხვებს: ",
@@ -87,21 +175,45 @@ const quizData = [
     options: ["$0{,}2$", "$0{,}3$", "$0{,}4$", "$0{,}5$", "$0{,}6$"],
 
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $l=1$ მ, $h=0{,}6$ მ, $s=0{,}8$ მ, $t_{\\text{ჩ}}=\\sqrt5\\,t_{\\text{ა}}$<br><strong>საძიებელია:</strong> $\\mu$<br><br>$\\sin\\alpha=0{,}6$, $\\cos\\alpha=0{,}8$. ასვლისას ხახუნი ქვევითაა მიმართული: $a_1=g(\\sin\\alpha+\\mu\\cos\\alpha)$; ჩამოსვლისას ზევით: $a_2=g(\\sin\\alpha-\\mu\\cos\\alpha)$.<br><br>ორივე შემთხვევაში იგივე მანძილი უსაწყისო (ან საბოლოო ნულოვანი) სიჩქარით: $s=\\frac{at^2}{2}$, ამიტომ $\\frac{a_1}{a_2}=\\left(\\frac{t_{\\text{ჩ}}}{t_{\\text{ა}}}\\right)^2=5$.<br><br>$0{,}6+0{,}8\\mu=5(0{,}6-0{,}8\\mu)$, $4{,}8\\mu=2{,}4$, $\\mu=0{,}5$.<br><br><strong>პასუხი:</strong> დ) $0{,}5$",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["free-body","ratio"],
+    tagsReviewed: false
   },
   // 13
   {
     question: "რა საწყისი სიჩქარე მიანიჭეს ძელაკს?",
     options: ["$4{,}5\\ \\text{მ/წმ}$", "$4\\ \\text{მ/წმ}$", "$3{,}5\\ \\text{მ/წმ}$", "$3\\ \\text{მ/წმ}$", "$2{,}5\\ \\text{მ/წმ}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\mu=0{,}5$, $\\sin\\alpha=0{,}6$, $\\cos\\alpha=0{,}8$, $s=0{,}8$ მ<br><strong>საძიებელია:</strong> $v_0$<br><br>ასვლისას: $a_1=g(\\sin\\alpha+\\mu\\cos\\alpha)=10(0{,}6+0{,}4)=10$ მ/წმ².<br><br>$v_0^2=2a_1s=2\\cdot10\\cdot0{,}8=16$, $v_0=4$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $4$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 14
   {
     question: "რა დრო მოანდომა ძელაკმა ზემოთ ასრიალებას (მოძრაობის დაწყებიდან გაჩერებამდე)?",
     options: ["$0{,}2\\ \\text{წმ}$", "$0{,}3\\ \\text{წმ}$", "$0{,}4\\ \\text{წმ}$", "$0{,}5\\ \\text{წმ}$", "$0{,}6\\ \\text{წმ}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=4$ მ/წმ, $a_1=10$ მ/წმ²<br><strong>საძიებელია:</strong> ასვლის დრო<br><br>$t=\\frac{v_0}{a_1}=\\frac{4}{10}=0{,}4$ წმ.<br><br><strong>პასუხი:</strong> გ) $0{,}4$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
@@ -109,58 +221,122 @@ const quizData = [
      options: ["$10\\text{მ/წმ}$", "$15\\text{მ/წმ}$", "$20\\text{მ/წმ}$", "$25\\text{მ/წმ}$", "$30\\text{მ/წმ}$"],
 
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=125$ მ, $\\mu=0{,}5$<br><strong>საძიებელია:</strong> $v_{\\max}$<br><br>ცენტრისკენულ აჩქარებას ხახუნის ძალა ანიჭებს: $\\frac{mv^2}{R}\\le\\mu mg$.<br><br>$v_{\\max}=\\sqrt{\\mu gR}=\\sqrt{0{,}5\\cdot10\\cdot125}=25$ მ/წმ.<br><br><strong>პასუხი:</strong> დ) $25$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-dynamics","friction"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 16
   {
     question: "$m$ მასის თავდაპირველად უძრავმა სხეულმა $F$ ძალის მოქმედებით $t$ დროის განმავლობაში შეიძინა $p$ იმპულსი. რა იმპულსს შეიძენდა $2m$ მასის თავდაპირველად უძრავი სხეული $2F$ ძალის მოქმედებით $3t$ დროის განმავლობაში?",
      options: ["$\\frac{p}{6}$", "$\\frac{2p}{3}$", "$\\frac{3p}{2}$", "$3p$", "$6p$"],
   correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $p=Ft$<br><strong>საძიებელია:</strong> $p'$ ($2F$, $3t$)<br><br>უძრავი სხეულის შეძენილი იმპულსი ძალის იმპულსის ტოლია: $p=Ft$ (მასაზე არ არის დამოკიდებული).<br><br>$p'=2F\\cdot3t=6p$.<br><br><strong>პასუხი:</strong> ე) $6p$",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 17
   {image: "physics-quizzes/class-9/images/image-4.png",
     question: "გლუვ ჰორიზონტალურ ზედაპირზე მოთავსებულ $1$ კგ და $3$ კგ მასების სხეულებს შორის, სხეულებზე მიუმაგრებლად, ჩადებულია $54$ ჯ ენერგიის შეკუმშული უმასო ზამბარა. სხეულებს აკავებენ ხელით. ისინი ერთდროულად გაათავისუფლეს. განსაზღვრეთ, რა სიჩქარეს შეიძენს $3$ კგ მასის სხეული.",
         options: ["$3\\ \\text{მ/წმ}$", "$4\\ \\text{მ/წმ}$", "$6\\ \\text{მ/წმ}$", "$9\\ \\text{მ/წმ}$", "$12\\ \\text{მ/წმ}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=1$ კგ, $m_2=3$ კგ, $E=54$ ჯ<br><strong>საძიებელია:</strong> $v_2$<br><br>იმპულსის შენახვა (თავიდან სისტემა უძრავია): $m_1v_1=m_2v_2$, $v_1=3v_2$.<br><br>ზამბარის ენერგია კინეტიკურად იქცევა: $\\frac{1\\cdot9v_2^2}{2}+\\frac{3v_2^2}{2}=6v_2^2=54$.<br><br>$v_2=3$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $3$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["momentum-conservation","energy-conservation"],
+    tagsReviewed: false
   },
   // 18
   {
     question: "მუდმივი ძალის მოქმედებით უძრავი სხეული იწყებს თანაბარაჩქარებულ მოძრაობას. გზის გარკვეულ მონაკვეთზე მისი იმპულსი გაიზარდა $\\triangle P$ სიდიდით, რა დროსაც მოქმედმა ძალამ შეასრულა $A$ მუშაობა. იპოვეთ სხეულის საშუალო სიჩქარე გზის ამ მონაკვეთზე.",
     options: ["$\\frac{A}{\\Delta P}$", "$\\frac{2A}{\\Delta P}$", "$\\frac{A}{2\\Delta P}$", "$\\frac{A\\sqrt{2}}{\\Delta P}$", "$\\frac{A\\sqrt{2}}{2\\Delta P}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=0$, $\\Delta P$, $A$<br><strong>საძიებელია:</strong> $v_{\\text{საშ}}$<br><br>უძრავიდან: $\\Delta P=mv$, $A=\\frac{mv^2}{2}$ (მუშაობა კინეტიკურ ენერგიად იქცა). აქედან $\\frac{A}{\\Delta P}=\\frac{v}{2}$.<br><br>თანაბარაჩქარებული მოძრაობისას $v_{\\text{საშ}}=\\frac{0+v}{2}=\\frac{A}{\\Delta P}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{A}{\\Delta P}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum","work-energy"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {image: "physics-quizzes/class-9/images/image-5.png",
     question: "ბურთულა $V$ სიჩქარით დაეცა გლუვ ჰორიზონტალურ ზედაპირს $45^{\\circ}$ კუთხით და აირეკლა მისგან $30^{\\circ}$ კუთხით. რა სიჩქარით აირეკლა ბურთულა?",
     options: ["$\\frac{V}{\\sqrt{3}}$", "$\\sqrt{\\frac{2}{3}}V$", "$\\frac{\\sqrt{3}}{4}V$", "$\\frac{\\sqrt{2}}{2}V$", "$\\frac{V}{2}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $V$, $45^\\circ$-ით დაცემა, $30^\\circ$-ით არეკვლა<br><strong>საძიებელია:</strong> $u$<br><br>ზედაპირი გლუვია, ამიტომ მასზე მოქმედებს მხოლოდ ვერტიკალური ძალა და სიჩქარის ჰორიზონტალური მდგენელი არ იცვლება:<br>$V\\cos45^\\circ=u\\cos30^\\circ$.<br><br>$u=V\\cdot\\frac{\\sqrt2/2}{\\sqrt3/2}=\\sqrt{\\frac{2}{3}}V$.<br><br><strong>პასუხი:</strong> ბ) $\\sqrt{\\frac{2}{3}}V$",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-9/images/image-6.png",
     question: "მცირე ზომის $m$ მასის სხეული $H=2{,}5R$ სიმაღლიდან იწყებს მოძრაობას $R$ რადიუსის გლუვ მკვდარ მარყუჟზე. განსაზღვრეთ მარყუჟის მხრიდან სხეულზე მოქმედი რეაქციის ძალა, როდესაც სხეული იმყოფება მარყუჟის წრიულ უბანზე $1{,}5R$ სიმაღლეზე",
    options: ["$0{,}5mg$", "$mg$", "$1{,}5mg$", "$2mg$", "$2{,}5mg$"],
   correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $H=2{,}5R$, სხეული $1{,}5R$ სიმაღლეზე<br><strong>საძიებელია:</strong> $N$<br><br>ენერგიის შენახვა: $v^2=2g(2{,}5R-1{,}5R)=2gR$.<br><br>$1{,}5R$ სიმაღლე ცენტრზე $0{,}5R$-ით მაღლაა. რადიუსი ვერტიკალთან ქმნის კუთხეს $\\theta$, სადაც $\\cos\\theta=\\frac{0{,}5R}{R}=\\frac{1}{2}$.<br><br>ცენტრისკენ: $N+mg\\cos\\theta=\\frac{mv^2}{R}$, $N=2mg-\\frac{mg}{2}=1{,}5mg$.<br><br><strong>პასუხი:</strong> გ) $1{,}5mg$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-newton"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula","diagram"],
+    method: ["energy-conservation","free-body"],
+    tagsReviewed: false
   },
   // 21
   {image: "physics-quizzes/class-9/images/image-7.png",
-    task:"უძრავ ჭოჭონაქზე გადაკიდებულ უჭიმვად ძაფზე ჩამოკიდებულია $m_1=0{,}1$ კგ მასისა და $m_2=0{,}2$ კგ მასის ცილინდრები, რომელთა სიმაღლეებია $h_1=60$ სმ და $h_2=20$ სმ. თავდაპირველად ცილინდრები უძრავია ნახატზე ნაჩვენებ მდებარეობებში. სისტემა გაათავისუფლეს და მან დაიწყო მოძრაობა. ჩათვალეთ, რომ $g\\approx10$მ/წმ$^2$ და უგულებელყავით ჭოჭონაქის და ძაფის მასები, აგრეთვე ხახუნის ძალები. უპასუხეთ $N21$ და $N22$ კითხვებს: ",
+    task:"უძრავ ჭოჭონაქზე გადაკიდებულ უჭიმვად ძაფზე ჩამოკიდებულია $m_1=0{,}6$ კგ მასისა და $m_2=0{,}2$ კგ მასის ცილინდრები, რომელთა სიმაღლეებია $h_1=60$ სმ და $h_2=20$ სმ. თავდაპირველად ცილინდრები უძრავია ნახატზე ნაჩვენებ მდებარეობებში. სისტემა გაათავისუფლეს და მან დაიწყო მოძრაობა. ჩათვალეთ, რომ $g\\approx10$მ/წმ$^2$ და უგულებელყავით ჭოჭონაქის და ძაფის მასები, აგრეთვე ხახუნის ძალები. უპასუხეთ $N21$ და $N22$ კითხვებს: ",
     question: "განსაზღვრეთ ძაფის დაჭიმულობის ძალა სისტემის გათავისუფლების შემდეგ",
      options: ["$3\\ \\text{ნ}$", "$3{,}5\\ \\text{ნ}$", "$4\\ \\text{ნ}$", "$4{,}5\\ \\text{ნ}$", "$5\\ \\text{ნ}$"],
 
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=0{,}6$ კგ, $m_2=0{,}2$ კგ, $g=10$ მ/წმ²<br><strong>საძიებელია:</strong> $T$<br><br>მძიმე $m_1$ ქვევით მოძრაობს, მსუბუქი $m_2$ — ზევით. სისტემის აჩქარება: $a=\\frac{(m_1-m_2)g}{m_1+m_2}=\\frac{0{,}4\\cdot10}{0{,}8}=5$ მ/წმ².<br><br>მსუბუქ ცილინდრზე: $T-m_2g=m_2a$, $T=0{,}2\\cdot(10+5)=3$ ნ.<br><br><strong>პასუხი:</strong> ა) $3$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 22
   {image: "physics-quizzes/class-9/images/image-7.png",
     question: "განსაზღვრეთ, რა დროში ჩაუვლიან ცილინდრები ერთმანეთს",
      options: ["$0{,}2\\ \\text{წმ}$", "$0{,}25\\ \\text{წმ}$", "$0{,}3\\ \\text{წმ}$", "$0{,}35\\ \\text{წმ}$", "$0{,}4\\ \\text{წმ}$"],
  correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h_1=60$ სმ, $h_2=20$ სმ<br><strong>საძიებელია:</strong> ჩავლის დრო<br><br>$a=5$ მ/წმ² (იხ. წინა ამოცანა). ცილინდრები საპირისპიროდ მოძრაობენ, მათი ფარდობითი აჩქარებაა $2a=10$ მ/წმ².<br><br>ნახაზზე თავიდან $m_1$-ის ქვედა ბოლო $m_2$-ის ზედა ბოლოს დონეზეა. ერთმანეთს რომ ჩაუარონ, ფარდობითი გადაადგილება უნდა იყოს $h_1+h_2=0{,}8$ მ.<br><br>$0{,}8=\\frac{10t^2}{2}$, $t=0{,}4$ წმ.<br><br><strong>პასუხი:</strong> ე) $0{,}4$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   // 23
   {task:"გლუვ ჰორიზონტალურ ზედაპირზე მოთავსებული $0{,}8$კგ მასის ძელაკი $100$ ნ/მ სიხისტის ზამბარით მიმაგრებულია კედელთან. თავიდან ძელაკი უძრავია, ხოლო ზამბარა არაა დეფორმირებული. ამ ძელაკს ეჯახება და ეწებება ზამბარის გასწვრივ $3$მ/წმ სიჩქარით მოძრავი $0{,}2$ კგ მასის მეორე ძელაკი. დაჯახების პროცესში ზამბარა ვერ ასწრებს შეკუმშვას. უპასუხეთ $N23, N24$ და $N25$ კითხვებს: ",
@@ -168,7 +344,15 @@ const quizData = [
     question: "განსაზღვრეთ ძელაკების სიჩქარე მათი შეწებების შემდეგ, სანამ ზამბარამ შეკუმშვა დაიწყო",
       options: ["$2{,}4\\ \\text{მ/წმ}$", "$1{,}2\\ \\text{მ/წმ}$", "$0{,}8\\ \\text{მ/წმ}$", "$0{,}6\\ \\text{მ/წმ}$", "$0{,}4\\ \\text{მ/წმ}$"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=0{,}8$ კგ, $m=0{,}2$ კგ, $v=3$ მ/წმ<br><strong>საძიებელია:</strong> $u$<br><br>დაჯახება მყისიერია, ზამბარა ვერ ასწრებს შეკუმშვას, ამიტომ იმპულსი ინახება: $mv=(M+m)u$.<br><br>$u=\\frac{0{,}2\\cdot3}{1}=0{,}6$ მ/წმ.<br><br><strong>პასუხი:</strong> დ) $0{,}6$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-9/images/image-8.png",
@@ -176,13 +360,29 @@ const quizData = [
     options: ["$4\\ \\text{სმ}$", "$6\\ \\text{სმ}$", "$8\\ \\text{სმ}$", "$10\\ \\text{სმ}$", "$12\\ \\text{სმ}$"],
 
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $u=0{,}6$ მ/წმ, $k=100$ ნ/მ<br><strong>საძიებელია:</strong> $x_{\\max}$<br><br>შეწებების შემდეგ მექანიკური ენერგია ინახება: $\\frac{mu^2}{2}=\\frac{kx^2}{2}$.<br><br>$x=u\\sqrt{\\frac{m}{k}}=0{,}6\\cdot0{,}1=0{,}06$ მ $=6$ სმ.<br><br><strong>პასუხი:</strong> ბ) $6$ სმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 25
   {image: "physics-quizzes/class-9/images/image-8.png",
     question: "განსაზღვრეთ შეწებებული ძელაკების სიჩქარე, როდესაც ზამბარა შეკუმშულია $2$სმ-ით",
      options: ["$0{,}2\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}3\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}4\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}5\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}6\\sqrt{2}\\ \\text{მ/წმ}$"],
   correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $u=0{,}6$ მ/წმ, $k=100$ ნ/მ, $x=2$ სმ<br><strong>საძიებელია:</strong> $v$<br><br>$\\frac{mu^2}{2}=\\frac{mv^2}{2}+\\frac{kx^2}{2}$: $v^2=0{,}36-\\frac{100\\cdot0{,}0004}{1}=0{,}32$.<br><br>$v=\\sqrt{0{,}32}=0{,}4\\sqrt2$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $0{,}4\\sqrt{2}$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   }
 ];

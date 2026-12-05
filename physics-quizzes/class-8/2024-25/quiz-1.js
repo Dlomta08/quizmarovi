@@ -4,174 +4,374 @@ const quizData = [
     question: "ჰორიზონტალურ გზაზე $15$ ნ ჰორიზონტალური ძალის მოქმედებით სხეულმა $5$ მ გაიარა (სხეულის მოძრაობის მიმართულება ემთხვეოდა მასზე მოქმედი ძალის მიმართულებას). განსაზღვრეთ ამ ძალის მიერ შესრულებული მუშაობა.",
     options: ["$3\\text{ჯ}$", "$37{,}5\\text{ჯ}$", "$10\\text{ჯ}$", "$75\\text{ჯ}$", "$10\\text{ჯ}$"],
      correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F=15$ ნ, $s=5$ მ<br><strong>საძიებელია:</strong> $A$<br><br>ძალა და გადაადგილება ერთნაირადაა მიმართული, ამიტომ $A=Fs=15\\cdot5=75$ ჯ.<br><br><strong>პასუხი:</strong> დ) $75$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "$50$ მ სიგრძის ჰორიზონტალურ გზაზე ციგის თანაბარი გადაადგილებისას წევის ძალამ შეასრულა $1000$ ჯ მუშაობა. განსაზღვრეთ ხახუნის ძალის მოდული, თუ ციგა გადაადგილდებოდა წევის ძალის მიმართულებით.",
      options: ["$10\\text{ნ}$", "$20\\text{ნ}$", "$40\\text{ნ}$", "$50\\text{კნ}$", "$100\\text{ნ}$"],
   correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $s=50$ მ, $A=1000$ ჯ, მოძრაობა თანაბარია<br><strong>საძიებელია:</strong> $F_{\\text{ხ}}$<br><br>წევის ძალა: $F=\\frac{A}{s}=\\frac{1000}{50}=20$ ნ.<br><br>მოძრაობა თანაბარია, ამიტომ ხახუნის ძალა წევის ძალას აწონასწორებს: $F_{\\text{ხ}}=F=20$ ნ.<br><br><strong>პასუხი:</strong> ბ) $20$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "$3$ კგ მასის სხეულმა $20$ ნ წევის ძალის მოქმედებით დახრილ ფიცარზე $5$ მ გაიარა. ამ დროს სხეულის დედამიწის ზედაპირამდე დაშორება $3$ მ-ით შემცირდა. (სხეული $3$ მ-ით დაუახლოვდა დედამიწის ზედაპირს) განსაზღვრეთ სიმძიმის ძალის მუშაობა.",
     options: ["$90\\text{ჯ}$", "$80\\text{ჯ}$", "$100\\text{ჯ}$", "$50\\text{ჯ}$", "$10\\text{ჯ}$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=3$ კგ, $h=3$ მ<br><strong>საძიებელია:</strong> სიმძიმის ძალის მუშაობა<br><br>სიმძიმის ძალის მუშაობა დამოკიდებულია მხოლოდ სიმაღლის ცვლილებაზე (გავლილი გზა $5$ მ და წევის ძალა არ გვჭირდება).<br><br>სხეული $3$ მ-ით დაეშვა, ამიტომ მუშაობა დადებითია: $A=mgh=3\\cdot10\\cdot3=90$ ჯ.<br><br><strong>პასუხი:</strong> ა) $90$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "ამწეს $5$ წმ-ში $3$ მ სიმაღლეზე თანაბრად ააქვს $200$ კგ მასის სხეული. განსაზღვრეთ ამწეს მიერ სხეულის ატანაზე განვითარებული სიმძლავრე.",
      options: ["$500\\text{ვტ}$", "$1000\\text{ვტ}$", "$600\\text{ვტ}$", "$3000\\text{ვტ}$", "$1200\\text{ვტ}$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=200$ კგ, $h=3$ მ, $t=5$ წმ<br><strong>საძიებელია:</strong> $N$<br><br>სხეული თანაბრად ადის, ამიტომ ამწე ასრულებს $A=mgh=200\\cdot10\\cdot3=6000$ ჯ მუშაობას.<br><br>$N=\\frac{A}{t}=\\frac{6000}{5}=1200$ ვტ.<br><br><strong>პასუხი:</strong> ე) $1200$ ვტ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ჰორიზონტალურ გზაზე თანაბრად მოძრავ ავტომობილზე მოქმედი წინააღმდეგობის ძალა მისი სიჩქარის კვადრატის პროპორციულია. ავტომობილის ძრავის მიერ განვითარებული სიმძლავრე $8$-ჯერ გაზარდეს. რამდენჯერ გაიზარდა მისი სიჩქარე?",
     options: ["$3$-ჯერ", "$2$-ჯერ", "$4$-ჯერ", "$16$-ჯერ", "$32$-ჯერ"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F\\sim v^2$, $N_2=8N_1$<br><strong>საძიებელია:</strong> $\\frac{v_2}{v_1}$<br><br>მოძრაობა თანაბარია, ამიტომ წევის ძალა წინააღმდეგობის ძალის ტოლია: $F\\sim v^2$.<br><br>სიმძლავრე: $N=Fv\\sim v^3$. სიმძლავრე 8-ჯერ გაიზარდა, ამიტომ $v^3$ გაიზარდა 8-ჯერ, ანუ სიჩქარე $\\sqrt[3]{8}=2$-ჯერ.<br><br><strong>პასუხი:</strong> ბ) $2$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 6
   {
     question: "რისი ტოლია $36$ კმ/სთ სიჩქარით მოძრავი $5$ კგ სხეულის კინეტიკური ენერგია?",
      options: ["$3240\\text{ჯ}$", "$250\\text{ჯ}$", "$90\\text{ჯ}$", "$2500\\text{ჯ}$", "$500\\text{ჯ}$"],
    correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v=36$ კმ/სთ $=10$ მ/წმ, $m=5$ კგ<br><strong>საძიებელია:</strong> $E_k$<br><br>$E_k=\\frac{mv^2}{2}=\\frac{5\\cdot10^2}{2}=250$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $250$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "ჰორიზონტალური ზედაპირიდან ვერტიკალურად მაღლა ასროლილი $1$ კგ მასის სხეული დაბრუნდა ასროლის წერტილში. ზედაპირზე დაცემის წინ სხეულის კინეტიკური ენერგია იყო $200$ ჯ. რა სიჩქარით აისროლეს სხეული? (ჰაერის წინააღმდეგობა არ გაითვალისწინოთ).",
       options: ["$10\\text{მ/წმ}$", "$40\\text{მ/წმ}$", "$25\\text{მ/წმ}$", "$20\\text{მ/წმ}$", "$50\\text{მ/წმ}$"],
    correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $E_k=200$ ჯ დაცემის წინ<br><strong>საძიებელია:</strong> $v_0$<br><br>ჰაერის წინააღმდეგობა არ არის, ამიტომ ასროლის წერტილში დაბრუნებისას სხეულს იგივე კინეტიკური ენერგია აქვს, რაც ასროლისას.<br><br>$\\frac{mv_0^2}{2}=200$ ჯ, $v_0=\\sqrt{\\frac{2\\cdot200}{1}}=20$ მ/წმ.<br><br><strong>პასუხი:</strong> დ) $20$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "პირველი ზამბარის სიხისტეა $20$ ნ/მ, მეორესი — $40$ ნ/მ. პირველი გაჭიმულია $1$ სმ-ით, მეორე — $2$ სმ-ით. რისი ტოლია მეორე ზამბარის პოტენციური ენერგიის შეფარდება პირველი ზამბარის პოტენციურ ენერგიასთან?",
     options: ["$8$", "$4$", "$2$", "$1$", "$16$"],
    correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $k_1=20$ ნ/მ, $x_1=1$ სმ, $k_2=40$ ნ/მ, $x_2=2$ სმ<br><strong>საძიებელია:</strong> $\\frac{E_2}{E_1}$<br><br>ზამბარის პოტენციური ენერგია: $E=\\frac{kx^2}{2}$.<br><br>$\\frac{E_2}{E_1}=\\frac{k_2}{k_1}\\cdot\\left(\\frac{x_2}{x_1}\\right)^2=2\\cdot2^2=8$.<br><br><strong>პასუხი:</strong> ა) $8$",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "$1$ კგ მასის სხეული $4$ მ/წმ საწყისი სიჩქარით ააგდეს ვერტიკალურად მაღლა. რამდენი ჯოულით იქნება გაზრდილი სხეულის პოტენციური ენერგია (საწყისთან შედარებით) იმ დროისათვის, როცა მისი სიჩქარე გახდება $2$ მ/წმ?",
       options: ["$2\\text{ჯ}$-ით", "$3\\text{ჯ}$-ით", "$4\\text{ჯ}$-ით", "$5\\text{ჯ}$-ით", "$6\\text{ჯ}$-ით"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $v_1=4$ მ/წმ, $v_2=2$ მ/წმ<br><strong>საძიებელია:</strong> $\\Delta E_p$<br><br>მექანიკური ენერგია ინახება, ამიტომ პოტენციური ენერგია იმდენით გაიზარდა, რამდენითაც კინეტიკური შემცირდა:<br>$\\Delta E_p=\\frac{mv_1^2}{2}-\\frac{mv_2^2}{2}=\\frac{1\\cdot16}{2}-\\frac{1\\cdot4}{2}=6$ ჯ.<br><br><strong>პასუხი:</strong> ე) $6$ ჯ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "ვერტიკალურად მაღლა ასროლილმა სხეულმა მიაღწია $20$ მ მაქსიმალურ სიმაღლეს. რა სიჩქარით იქნა სხეული ასროლილი? (ჰაერის წინააღმდეგობა უგულებელყავით).",
     options: ["$10\\text{მ/წმ}$", "$20\\text{მ/წმ}$", "$25\\text{მ/წმ}$", "$5\\text{მ/წმ}$", "$40\\text{მ/წმ}$"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=20$ მ<br><strong>საძიებელია:</strong> $v_0$<br><br>უმაღლეს წერტილში სიჩქარე ნულია, ამიტომ $\\frac{mv_0^2}{2}=mgh$.<br><br>$v_0=\\sqrt{2gh}=\\sqrt{2\\cdot10\\cdot20}=20$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $20$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 11
   {
     question: "$200$ გ მასის ბურთულა (საწყისი სიჩქარე ნულის ტოლია) ვარდება $20$ მ სიმაღლიდან. რისი ტოლია მისი კინეტიკური ენერგია მიწაზე დაცემის მომენტში, თუ მექანიკური ენერგიის დანაკარგი ჰაერის წინააღმდეგობის გამო $4$ ჯ-ია?",
      options: ["$40\\text{ჯ}$", "$45\\text{ჯ}$", "$56\\text{ჯ}$", "$36\\text{ჯ}$", "$60\\text{ჯ}$"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=200$ გ $=0{,}2$ კგ, $h=20$ მ, დანაკარგი $4$ ჯ<br><strong>საძიებელია:</strong> $E_k$<br><br>საწყისი პოტენციური ენერგია: $mgh=0{,}2\\cdot10\\cdot20=40$ ჯ.<br><br>ამ ენერგიიდან $4$ ჯ ჰაერის წინააღმდეგობამ წაიღო, დანარჩენი კინეტიკურ ენერგიად იქცა: $E_k=40-4=36$ ჯ.<br><br><strong>პასუხი:</strong> დ) $36$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 12
   {
     question: "$2$ სმ-ით გაჭიმულ ზამბარას აქვს $4$ ჯ პოტენციური ენერგია. რამდენით გაიზრდება ზამბარის პოტენციური ენერგია მისი კიდევ $2$ სმ-ით გაჭიმვისას?",
      options: ["$4\\text{ჯ}$-ით", "$12\\text{ჯ}$-ით", "$8\\text{ჯ}$-ით", "$16\\text{ჯ}$-ით", "$2\\text{ჯ}$-ით"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x_1=2$ სმ, $E_1=4$ ჯ, $x_2=4$ სმ<br><strong>საძიებელია:</strong> $E_2-E_1$<br><br>$E=\\frac{kx^2}{2}$ წაგრძელების კვადრატის პროპორციულია. წაგრძელება 2-ჯერ გაიზარდა ($2$ სმ-დან $4$ სმ-მდე), ამიტომ ენერგია 4-ჯერ: $E_2=16$ ჯ.<br><br>ზრდა: $16-4=12$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $12$ ჯ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 13
   {
     question: "$4$ კგ მასის სხეულს, რომელიც დევს ჰორიზონტალურ ზედაპირზე, მომენტალურად მიანიჭეს $10$ მ/წმ სიჩქარე. განსაზღვრეთ ხახუნის ძალის მუშაობის მოდული საწყისი მომენტიდან იმ მომენტამდე, როცა სხეულის სიჩქარე $2$-ჯერ შემცირდა.",
     options: ["$50\\text{ჯ}$", "$75\\text{ჯ}$", "$100\\text{ჯ}$", "$125\\text{ჯ}$", "$150\\text{ჯ}$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=4$ კგ, $v_1=10$ მ/წმ, $v_2=5$ მ/წმ<br><strong>საძიებელია:</strong> $|A_{\\text{ხ}}|$<br><br>ხახუნის ძალის მუშაობა კინეტიკური ენერგიის ცვლილების ტოლია:<br>$|A_{\\text{ხ}}|=\\frac{mv_1^2}{2}-\\frac{mv_2^2}{2}=\\frac{4\\cdot100}{2}-\\frac{4\\cdot25}{2}=200-50=150$ ჯ.<br><br><strong>პასუხი:</strong> ე) $150$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "ჰორიზონტალურ ზედაპირზე დადებული $1$ მ სიგრძისა და მცირე სისქის ერთგვაროვანი ღეროს ვერტიკალურად დასაყენებლად შესასრულებელი მინიმალური მუშაობა $100$ ჯ-ია. განსაზღვრეთ ღეროს მასა.",
      options: ["$10\\text{კგ}$", "$50\\text{კგ}$", "$20\\text{კგ}$", "$5\\text{კგ}$", "$100\\text{კგ}$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=1$ მ, $A=100$ ჯ<br><strong>საძიებელია:</strong> $m$<br><br>ღეროს ასაყენებლად უნდა ავწიოთ მისი სიმძიმის ცენტრი, რომელიც ღეროს შუაშია: ის $\\frac{L}{2}=0{,}5$ მ-ით მაღლა ადის.<br><br>მინიმალური მუშაობა: $A=mg\\frac{L}{2}$, აქედან $m=\\frac{A}{g\\cdot0{,}5}=\\frac{100}{10\\cdot0{,}5}=20$ კგ.<br><br><strong>პასუხი:</strong> გ) $20$ კგ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "$40$ ნ/მ სიხისტის ზამბარიანი დამბაჩით ჰორიზონტალურად $2$ მ/წმ საწყისი სიჩქარით გაისროლეს $100$ გ მასის ბურთულა. რამდენი სანტიმეტრით იყო დამბაჩას ზამბარა შეკუმშული?",
     options: ["$10\\text{სმ}$", "$15\\text{სმ}$", "$20\\text{სმ}$", "$5\\text{სმ}$", "$8\\text{სმ}$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $k=40$ ნ/მ, $v=2$ მ/წმ, $m=100$ გ $=0{,}1$ კგ<br><strong>საძიებელია:</strong> $x$<br><br>შეკუმშული ზამბარის ენერგია ბურთულას კინეტიკურ ენერგიად იქცევა: $\\frac{kx^2}{2}=\\frac{mv^2}{2}$.<br><br>$x=v\\sqrt{\\frac{m}{k}}=2\\cdot\\sqrt{\\frac{0{,}1}{40}}=2\\cdot0{,}05=0{,}1$ მ $=10$ სმ.<br><br><strong>პასუხი:</strong> ა) $10$ სმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation","kinetic-potential"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 16
   {
     question: "დედამიწის ზედაპირიდან უცნობ სიმაღლეზე მყოფ რეზინის ბურთს მიანიჭეს ვერტიკალურად ქვევით მიმართული $10\\text{მ/წმ}$ სიჩქარე. ბურთი დაეჯახა ზედაპირს, აირეკლა ვერტიკალურად და ავიდა დედამიწის ზედაპირიდან $37\\text{მ}$ სიმაღლეზე. დედამიწის ზედაპირიდან რა სიმაღლეზე იმყოფებოდა ბურთი სიჩქარის მინიჭებისას (საწყის მომენტში)? მექანიკური ენერგიის დანაკარგები არ გაითვალისწინოთ.",
     options: ["$32\\text{მ}$", "$27\\text{მ}$", "$5\\text{მ}$", "$17\\text{მ}$", "$15\\text{მ}$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=10$ მ/წმ (ქვევით), $H=37$ მ<br><strong>საძიებელია:</strong> $h$<br><br>დანაკარგები არ არის, ამიტომ საწყისი მექანიკური ენერგია უდრის ენერგიას უმაღლეს წერტილში, სადაც სიჩქარე ნულია:<br>$mgh+\\frac{mv_0^2}{2}=mgH$.<br><br>$h=H-\\frac{v_0^2}{2g}=37-\\frac{100}{20}=32$ მ.<br><br><strong>პასუხი:</strong> ა) $32$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 17
   {image: "physics-quizzes/class-8/images/image-1.png",
     question: "ნახაზზე მოცემულია გაწონასწორებული ბურთულას მდებარეობა სამ სხვადასხვა ზედაპირზე. რომელ შემთხვევაში (შემთხვევებში) არის ბურთულა მდგრად წონასწორობაში?",
    options: ["$2$", "$1$", "$1$ და $2$", "$1$ და $3$", "$3$"],
     correct: 1,
-    tags: []
+    solution: "წონასწორობა მდგრადია, თუ ბურთულა გადახრის შემდეგ თავისით ბრუნდება საწყის მდებარეობაში. ასეა მხოლოდ ჩაზნექილ ზედაპირზე (1): გადახრისას ბურთულა ზევით ადის და სიმძიმის ძალა უკან აბრუნებს.<br><br>2-ში (გამობერილი ზედაპირი) წონასწორობა არამდგრადია, 3-ში (ბრტყელი ზედაპირი) — განურჩეველი.<br><br><strong>პასუხი:</strong> ბ) $1$",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-gravity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "ერთგვაროვან ღეროს, რომლის სისქე ყველგან ერთი და იგივეა, ერთი ბოლოს მხრიდან $30$ სმ მოაჭრეს. რამდენით მიუახლოვდება სიმძიმის ცენტრი მეორე ბოლოს?",
       options: ["$10\\text{სმ}$-ით", "$20\\text{სმ}$-ით", "$30\\text{სმ}$-ით", "$15\\text{სმ}$-ით", "$5\\text{სმ}$-ით"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ერთგვაროვანი ღერო, მოჭრილი $30$ სმ<br><strong>საძიებელია:</strong> სიმძიმის ცენტრის გადაადგილება<br><br>ერთგვაროვანი ღეროს სიმძიმის ცენტრი მის შუაშია. თუ ღეროს სიგრძე $L$-ია, მეორე ბოლოდან ცენტრამდე მანძილი იყო $\\frac{L}{2}$, მოჭრის შემდეგ კი $\\frac{L-30}{2}=\\frac{L}{2}-15$ სმ.<br><br>სიმძიმის ცენტრი მეორე ბოლოს $15$ სმ-ით მიუახლოვდა.<br><br><strong>პასუხი:</strong> დ) $15$ სმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-gravity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "ბერკეტი ჰორიზონტალურ მდებარეობაშია, მის ბოლოებზე დაკიდებულია $0{,}3$ კგ და $0{,}8$ კგ მასის სხეულები. რა ძალით მოქმედებს ბერკეტი საყრდენზე? (ბერკეტის მასა არ გაითვალისწინოთ).",
       options: ["$5\\text{ნ}$", "$11\\text{ნ}$", "$8\\text{ნ}$", "$3\\text{ნ}$", "$10\\text{ნ}$"],
    correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=0{,}3$ კგ, $m_2=0{,}8$ კგ, ბერკეტი უმასოა<br><strong>საძიებელია:</strong> საყრდენზე მოქმედი ძალა<br><br>ბერკეტი წონასწორობაშია, ამიტომ საყრდენი მას აწვება ტვირთების წონათა ჯამის ტოლი ძალით. იმავე ძალით აწვება ბერკეტი საყრდენს:<br>$F=(m_1+m_2)g=(0{,}3+0{,}8)\\cdot10=11$ ნ.<br><br><strong>პასუხი:</strong> ბ) $11$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-8/images/image-2.png",
     question: "ჰორიზონტალური ღერო ბოლოებით დევს ორ საყრდენზე ($A$ და $B$). $O$ წერტილში ჩამოკიდებულია $10$ კგ მასის სხეული. $AO=4$ მ, $OB=1$ მ. განსაზღვრეთ ძალის მოდული, რომლითაც $B$ საყრდენი მოქმედებს ღეროზე. ღეროს მასა არ გაითვალისწინოთ.",
       options: ["$20\\text{ნ}$", "$50\\text{ნ}$", "$80\\text{ნ}$", "$40\\text{ნ}$", "$10\\text{ნ}$"],
   correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=10$ კგ, $AO=4$ მ, $OB=1$ მ<br><strong>საძიებელია:</strong> $N_B$<br><br>დავწეროთ ძალთა მომენტების ტოლობა $A$ წერტილის მიმართ (მაშინ $A$ საყრდენის ძალა მომენტს არ ქმნის):<br>$N_B\\cdot AB=mg\\cdot AO$.<br><br>$N_B=\\frac{100\\cdot4}{5}=80$ ნ.<br><br><strong>პასუხი:</strong> გ) $80$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 21
   {
     question: "გაწონასწორებულ ბერკეტზე მოქმედებს ორი ძალა. პირველი ძალის მომენტი $50$ ნ·მ-ია. რისი ტოლია მეორე ძალის მოდული, თუ მისი მხარი $0{,}5$ მ-ია?",
     options: ["$100\\text{ნ}$", "$25\\text{ნ}$", "$50\\text{ნ}$", "$250\\text{ნ}$", "$75\\text{ნ}$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M_1=50$ ნ·მ, $l_2=0{,}5$ მ<br><strong>საძიებელია:</strong> $F_2$<br><br>გაწონასწორებულ ბერკეტზე ძალთა მომენტები ტოლია: $F_2l_2=M_1$.<br><br>$F_2=\\frac{50}{0{,}5}=100$ ნ.<br><br><strong>პასუხი:</strong> ა) $100$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 22
   {image: "physics-quizzes/class-8/images/image-3.png",
    question: "$2\\text{მ}$ სიგრძის მსუბუქი ჰორიზონტალური ღერო ერთი ბოლოთი ეყრდნობა მაგიდის კიდეს $O$ წერტილში. $O$ წერტილიდან $50\\text{სმ}$-ის დაშორებით ღეროზე კიდია $50\\text{კგ}$ მასის ტვირთი. $O$ წერტილიდან რა დაშორებით უნდა მოვდოთ ბერკეტს $125\\text{ნ}$ ვერტიკალური ძალა, რათა ბერკეტი წონასწორობაში იყოს?",
     options: ["$1{,}75\\text{მ}$", "$0{,}75\\text{მ}$", "$1{,}5\\text{მ}$", "$1{,}25\\text{მ}$", "$2\\text{მ}$"],
    correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=50$ კგ, $l_1=0{,}5$ მ, $F=125$ ნ<br><strong>საძიებელია:</strong> $l_2$<br><br>ბრუნვის ღერძია $O$ წერტილი. ტვირთის წონის მომენტი: $mg\\cdot l_1=500\\cdot0{,}5=250$ ნ·მ.<br><br>ვერტიკალური ძალა $125$ ნ უნდა ქმნიდეს იგივე მომენტს: $125\\cdot l_2=250$, $l_2=2$ მ, ანუ ღეროს ბოლოში.<br><br><strong>პასუხი:</strong> ე) $2$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 23
   {
    question: "$2\\text{მ}$ სიგრძის უმასო ღეროს ერთ ბოლოზე დაკიდეს $3\\text{კგ}$, ხოლო მეორე ბოლოზე $27\\text{კგ}$ მასის ტვირთები. $3\\text{კგ}$ მასის ტვირთის დაკიდების წერტილიდან რა მანძილზე უნდა შევუყუდოთ საყრდენი ღეროს, რომ იგი წონასწორულ მდგომარეობაში აღმოჩნდეს?",
     options: ["$0{,}2\\text{მ}$", "$1{,}8\\text{მ}$", "$1{,}2\\text{მ}$", "$0{,}8\\text{მ}$", "$1{,}6\\text{მ}$"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=2$ მ, $m_1=3$ კგ, $m_2=27$ კგ<br><strong>საძიებელია:</strong> $x$ (საყრდენიდან $3$ კგ-მდე)<br><br>მომენტების ტოლობა საყრდენის მიმართ: $m_1g\\cdot x=m_2g\\cdot(L-x)$.<br><br>$3x=27(2-x)$, $30x=54$, $x=1{,}8$ მ.<br><br><strong>პასუხი:</strong> ბ) $1{,}8$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-8/images/image-4.png",
    question: "მსუბუქ ბერკეტზე გაწონასწორებულია ერთნაირი ზომის ორი ცილინდრი. საყრდენი ბერკეტს ყოფს შეფარდებით $2:3$, ხოლო ცილინდრები ჩაძირულია სითხეში: მარცხენა ცილინდრი ორი მესამედით, მარჯვენა ცილინდრი კი ერთი მესამედით. მარცხენა ცილინდრის სიმკვრივეა $4\\text{გ/სმ}^3$, ხოლო მარჯვენასი $2{,}5\\text{გ/სმ}^3.$ იპოვეთ სითხის სიმკვრივე. ნახაზზე ცილინდრებს გაკეთებული აქვს დანაყოფები, თუ სურათზე ეს დანაყოფები და სითხის ზედაპირი მკაფიოდ არ ჩანს, იხელმძღვანელეთ ამოცანის პირობით.",
      options: ["$3{,}25\\text{გ/სმ}^3$", "$0{,}5\\text{გ/სმ}^3$", "$4{,}5\\text{გ/სმ}^3$", "$1{,}5\\text{გ/სმ}^3$", "$3\\text{გ/სმ}^3$"],
    correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> მხრები $2l$ და $3l$, $\\rho_1=4$ გ/სმ³ ($\\frac{2}{3}$ ჩაძირული), $\\rho_2=2{,}5$ გ/სმ³ ($\\frac{1}{3}$ ჩაძირული)<br><strong>საძიებელია:</strong> $\\rho$<br><br>ცილინდრების მოცულობა ერთნაირია ($V$). თითოეულის ძაფის დაჭიმულობა წონას გამოკლებული ამომგდები ძალაა:<br>$T_1=\\rho_1Vg-\\rho\\cdot\\frac{2}{3}Vg$, $T_2=\\rho_2Vg-\\rho\\cdot\\frac{1}{3}Vg$.<br><br>მომენტების ტოლობა: $T_1\\cdot2l=T_2\\cdot3l$:<br>$2\\left(4-\\frac{2\\rho}{3}\\right)=3\\left(2{,}5-\\frac{\\rho}{3}\\right)$, $8-\\frac{4\\rho}{3}=7{,}5-\\rho$, $\\frac{\\rho}{3}=0{,}5$.<br><br>$\\rho=1{,}5$ გ/სმ³.<br><br><strong>პასუხი:</strong> დ) $1{,}5$ გ/სმ³",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","hydrostatics"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 25
   {image: "physics-quizzes/class-8/images/image-5.png",
   question: "$m$ მასისა და $L$ სიგრძის ერთგვაროვანი ღერო ჰორიზონტალურია $A$ და $B$ საყრდენების საშუალებით. საყრდენების წვეროებს (რომლებიც ღეროს ეხება) შორის მანძილია $L/6$. იპოვეთ რა ძალით მოქმედებს $A$ საყრდენი ღეროზე.",
     options: ["$3mg$", "$mg$", "$2mg$", "$2{,}5mg$", "$1{,}5mg$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m$, $L$, საყრდენებს შორის $\\frac{L}{6}$<br><strong>საძიებელია:</strong> $N_A$<br><br>ნახაზზე $B$ საყრდენი ღეროს მარჯვენა ბოლოს ზემოდან აწვება, $A$ კი ქვემოდან უჭერს მხარს $B$-დან $\\frac{L}{6}$ მანძილზე.<br><br>მომენტების ტოლობა $B$ წერტილის მიმართ: სიმძიმის ძალა მოდებულია ღეროს შუაში, $B$-დან $\\frac{L}{2}$ მანძილზე:<br>$N_A\\cdot\\frac{L}{6}=mg\\cdot\\frac{L}{2}$.<br><br>$N_A=3mg$.<br><br><strong>პასუხი:</strong> ა) $3mg$",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   }
 ];

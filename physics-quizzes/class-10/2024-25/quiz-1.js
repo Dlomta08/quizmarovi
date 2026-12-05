@@ -4,174 +4,374 @@ const quizData = [
     question: "მოცემულია ერთმანეთისგან დიდი მანძილით დაშორებული $R$, $2R$ და $3R$ რადიუსის გამტარი ბირთვები, რომელთა მუხტებია შესაბამისად: $64$ნკ, $-16$ნკ და $0$. $R$ რადიუსის ბირთვი წვრილი მავთულით შეაერთეს $2R$ რადიუსის ბირთვთან. მუხტების გადანაწილების შემდეგ ეს მავთული ჩახსნეს. შემდეგ $R$ რადიუსის ბირთვი ასევე წვრილი მავთულით შეაერთეს $3R$ რადიუსის ბირთვთან და მუხტების გადანაწილების შემდეგ მავთული კვლავ ჩახსნეს. განსაზღვრეთ რა მუხტი აღმოჩნდება $3R$ რადიუსის ბირთვზე? მავთულზე მუხტი არ რჩება.",
     options: ["$12$ნკ", "$8$ნკ", "$16$ნკ", "$24$ნკ", "$64$ნკ"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R$: $64$ ნკ, $2R$: $-16$ ნკ, $3R$: $0$<br><strong>საძიებელია:</strong> $3R$ ბირთვის მუხტი<br><br>შეერთებული ბირთვების პოტენციალები ტოლდება: $\\frac{kq_1}{R_1}=\\frac{kq_2}{R_2}$, ანუ მუხტი რადიუსების პროპორციულად ნაწილდება, ჯამი კი ინახება.<br><br>$R$ და $2R$: ჯამი $48$ ნკ, $1:2$ ფარდობით — $16$ ნკ და $32$ ნკ.<br><br>$R$ ($16$ ნკ) და $3R$ ($0$): $1:3$ ფარდობით — $3R$ ბირთვზე $12$ ნკ.<br><br><strong>პასუხი:</strong> ა) $12$ ნკ",
+    tags: [],
+    area: "electricity",
+    topics: ["charge-conservation","potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 2
   {
     question: "მოცემულია ერთმანეთისგან დიდი მანძილით დაშორებული $R$, $2R$ და $3R$ რადიუსის გამტარი ბირთვები, რომელთა მუხტებია შესაბამისად: $64$ნკ, $-16$ნკ და $0$. $R$ რადიუსის ბირთვი წვრილი მავთულით შეაერთეს $3R$ რადიუსის ბირთვს. მუხტების გადანაწილების შემდეგ მავთული ჩახსნეს. შემდეგ $R$ რადიუსის ბირთვი კვლავ წვრილი მავთულით შეაერთეს $2R$ რადიუსის ბითვთან და მუხტების გადანაწილების შემდეგ მავთული ჩახსნეს. რამდენი ელექტრონი დაკარგა $2R$ რადიუსის ბირთვმა? მავთულზე მუხტი არ რჩება.",
     options: ["$10^{10}$", "$0$", "$10^{9}$", "$10^{11}$", "$10^{8}$"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R$: $64$ ნკ, $2R$: $-16$ ნკ, $3R$: $0$, $e=1{,}6\\cdot10^{-19}$ კ<br><strong>საძიებელია:</strong> $2R$ ბირთვის დაკარგული ელექტრონები<br><br>მუხტი რადიუსების პროპორციულად ნაწილდება.<br><br>$R$ და $3R$: $64$ ნკ $1:3$-ზე — $R$-ზე რჩება $16$ ნკ.<br><br>$R$ ($16$ ნკ) და $2R$ ($-16$ ნკ): ჯამი $0$, ორივე ნეიტრალური ხდება.<br><br>$2R$ ბირთვის მუხტი $-16$ ნკ-დან $0$-მდე გაიზარდა, ანუ დაკარგა $N=\\frac{16\\cdot10^{-9}}{1{,}6\\cdot10^{-19}}=10^{11}$ ელექტრონი.<br><br><strong>პასუხი:</strong> დ) $10^{11}$",
+    tags: [],
+    area: "electricity",
+    topics: ["charge-conservation","potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 3
   {image: "physics-quizzes/class-10/images/image..1.png",
     question: "ნახაზზე მოცემულ $ABC$ მართხკუთხა სამკუთხედის $A,C,D$ და $F$ წერტილებში შესაბამისად დამაგრებულია $32$ნკ, $12$ნკ, $-8$ნკ და $-12$ნკ წერტილოვანი მუხტები. $AD=DC=4$სმ, $CF=FB=3$სმ. გასნაზღვრეთ $C$ წერტილში დამაგრებულ მუხტზე მოქმედი ელექტრული ძალების ტოლქმედი.",
     options: ["$12 \\cdot 10^{-5}ნ$", "$144 \\cdot 10^{-5}ნ$", "$1{,}44 \\cdot 10^{-5}ნ$", "$0$", "$1{,}2 \\cdot 10^{-5}ნ$"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_A=32$ ნკ, $q_C=12$ ნკ, $q_D=-8$ ნკ, $q_F=-12$ ნკ; $AC=8$ სმ, $DC=4$ სმ, $CF=3$ სმ<br><strong>საძიებელია:</strong> $C$ მუხტზე მოქმედი ტოლქმედი<br><br>$A$-დან (განზიდვა, $A$-დან მოშორებით): $F_A=\\frac{9\\cdot10^9\\cdot32\\cdot12\\cdot10^{-18}}{0{,}08^2}=5{,}4\\cdot10^{-4}$ ნ.<br><br>$D$-დან (მიზიდვა, $A$-სკენ): $F_D=\\frac{9\\cdot10^9\\cdot8\\cdot12\\cdot10^{-18}}{0{,}04^2}=5{,}4\\cdot10^{-4}$ ნ.<br><br>ეს ორი ძალა ერთ წრფეზეა და საპირისპიროა — აბათილებენ ერთმანეთს.<br><br>რჩება $F$-დან (მიზიდვა): $F_F=\\frac{9\\cdot10^9\\cdot12\\cdot12\\cdot10^{-18}}{0{,}03^2}=1{,}44\\cdot10^{-3}=144\\cdot10^{-5}$ ნ.<br><br><strong>პასუხი:</strong> ბ) $144\\cdot10^{-5}$ ნ",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","superposition"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 4
   {
     question: "მანძილი, ორ დამაგრებულ $9q$ და $4q$ წერტილოვან მუხტებს შორის $3$ მეტრია. $4q$ მუხტიდან რა მანძილზე უნდა მოვათავსოთ მესამე წერტილოვანი მუხტი, რომ ის წონასწორობაში იყოს?",
     options: ["$0{,}8მ$", "$0{,}4მ$", "$1მ$", "$1{,}6მ$", "$1{,}2მ$"],
       correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $9q$ და $4q$, $d=3$ მ<br><strong>საძიებელია:</strong> მანძილი $4q$-დან<br><br>ერთნაირი ნიშნის მუხტებისას წონასწორობის წერტილი მათ შორისაა. $x$ — მანძილი $4q$-დან:<br>$\\frac{k\\cdot9q}{(3-x)^2}=\\frac{k\\cdot4q}{x^2}$, $\\frac{3}{3-x}=\\frac{2}{x}$.<br><br>$3x=6-2x$, $x=1{,}2$ მ.<br><br><strong>პასუხი:</strong> ე) $1{,}2$ მ",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "გამოსახეთ ელექტრული ველის დაძაბულობის ერთეული „$SI$“_ის (კგ, მ, წმ, კ) ერთეულიებით.",
     options: ["$კგ \\cdot მ/(წმ \\cdot კ^{2})$", "$კგ \\cdot კ/(მ \\cdot წმ^{2})$", "$კგ \\cdot მ/(კ \\cdot წმ^{2})$", "$კგ \\cdot მ^{2}/(კ \\cdot წმ)$", "$კგ \\cdot მ^{2}/(კ \\cdot წმ^{3})$"],
     correct: 2,
-    tags: []
+    solution: "<strong>საძიებელია:</strong> დაძაბულობის ერთეული<br><br>$E=\\frac{F}{q}$: $[E]=\\frac{\\text{ნ}}{\\text{კ}}=\\frac{\\text{კგ}\\cdot\\text{მ}/\\text{წმ}^2}{\\text{კ}}=\\text{კგ}\\cdot\\text{მ}/(\\text{კ}\\cdot\\text{წმ}^2)$.<br><br><strong>პასუხი:</strong> გ) $კგ\\cdot მ/(კ\\cdot წმ^2)$",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
   // 6
   {
     question: "ელეტრული ველის შემქნელი წერტილოვანი მუხტიდან $1$ მ მანძილზე მოთვსებულ $1$ნკ საცდელ მუხტზე მოქმედი ელექტრული ძალა $9$ მკნ-ია. განსაზღვრეთ ველის შემქნელი მუხტის მოდული.",
      options: ["$1მკკ$", "$32მკკ$", "$1ნკ$", "$1{,}6ნკ$", "$48მკ$"],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $r=1$ მ, $q=1$ ნკ, $F=9$ მკნ<br><strong>საძიებელია:</strong> $Q$<br><br>$F=\\frac{kQq}{r^2}$, $Q=\\frac{Fr^2}{kq}=\\frac{9\\cdot10^{-6}\\cdot1}{9\\cdot10^9\\cdot10^{-9}}=10^{-6}$ კ $=1$ მკკ.<br><br><strong>პასუხი:</strong> ა) $1$ მკკ",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength","coulomb"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "წერტილოვანი მუხტის ველის ძალწირის $A$ და $B$ წეტილებში დაძაბულობა $1600$ნ/კ და $100$ნ/კ-ია. განსაზღვეთ რა სიდიდის ელექტრული ძალა იმოქმედებს $0{,}25$ მკკ საცდელ მუხტზე, თუ მას მოვათავსებთ $AB$ მონაკვეთის შუაწერტილში.",
      options: ["$24მკნ$", "$20მკნ$", "$64მკნ$", "$256მკნ$", "$144მკნ$"],
    correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E_A=1600$ ნ/კ, $E_B=100$ ნ/კ, $q=0{,}25$ მკკ<br><strong>საძიებელია:</strong> ძალა $AB$-ს შუაწერტილში<br><br>$E=\\frac{kQ}{r^2}$, ანუ $r\\sim\\frac{1}{\\sqrt E}$: $r_A\\sim\\frac{1}{40}$, $r_B\\sim\\frac{1}{10}$.<br><br>შუაწერტილი: $r\\sim\\frac12\\left(\\frac{1}{40}+\\frac{1}{10}\\right)=\\frac{1}{16}$, ამიტომ $E=16^2=256$ ნ/კ.<br><br>$F=qE=0{,}25\\cdot10^{-6}\\cdot256=64\\cdot10^{-6}$ ნ $=64$ მკნ.<br><br><strong>პასუხი:</strong> გ) $64$ მკნ",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 8
   {image: "physics-quizzes/class-10/images/image..2.png",
     question: "რა $q$ მუხტი უნდა დავამაგროთ $ABCD$ კვადრატის $B$ წვეროში, რომ $D$ წვეროში ელექტრული ველის დაძაბულობა ნული იყოს, თუ $A$ და $C$ წვეროებში დამაგრებულია $q_{1}=q_{2}=10^{-13}$კ წერტილოვანი მუხტები?",
     options: ["$-10^{-13}კ$", "$5 \\cdot 10^{-13}კ$", "$-\\sqrt{3} \\cdot 10^{-13}კ$", "$4\\sqrt{3} \\cdot 10^{-13}კ$", "$-2\\sqrt{2} \\cdot 10^{-13}კ$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_A=q_C=10^{-13}$ კ, კვადრატის გვერდი $a$<br><strong>საძიებელია:</strong> $q_B$, რომ $E_D=0$<br><br>$A$ და $C$ მუხტების ველები $D$-ში ტოლია ($\\frac{kq}{a^2}$) და ურთიერთმართობულია; მათი ჯამი $\\sqrt2\\frac{kq}{a^2}$ მიმართულია დიაგონალის გასწვრივ $B$-დან მოშორებით.<br><br>$B$ მუხტი $a\\sqrt2$ მანძილზეა; ველების გასაბათილებლად ის $D$-ს უნდა იზიდავდეს, ანუ უარყოფითი უნდა იყოს: $\\frac{k|q_B|}{2a^2}=\\sqrt2\\frac{kq}{a^2}$.<br><br>$q_B=-2\\sqrt2\\cdot10^{-13}$ კ.<br><br><strong>პასუხი:</strong> ე) $-2\\sqrt{2}\\cdot10^{-13}$ კ",
+    tags: [],
+    area: "electricity",
+    topics: ["superposition"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "იზოლირებულ სადგამზე დამაგრებულია $0{,}4$ დმ რადიუსის გამტარი სფერო, რომელზეც გადანაწილებულია $1{,}6$ნკ მუხტი. სფეროს ცენტრიდან $4$დმ მანძილზე მოთვსებულია $16$ ნკ წერტილოვანი მუხტი. განსაზღვრეთ სფეროს ცენტრში ელექტრული ველის პოტენციალი.",
    options: ["$720ვ$", "$0ვ$", "$160ვ$", "$320ვ$", "$250ვ$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=0{,}04$ მ, $Q=1{,}6$ ნკ, $q=16$ ნკ, $d=0{,}4$ მ<br><strong>საძიებელია:</strong> $\\varphi$ ცენტრში<br><br>პოტენციალი ცენტრში = სფეროს მუხტების + გარე მუხტის პოტენციალი. სფეროს ყველა მუხტი (გაინდუცირებულის ჩათვლით) ცენტრიდან $R$ მანძილზეა, მათი ჯამი კი $Q$-ს უდრის.<br><br>$\\varphi=\\frac{kQ}{R}+\\frac{kq}{d}=\\frac{9\\cdot10^9\\cdot1{,}6\\cdot10^{-9}}{0{,}04}+\\frac{9\\cdot10^9\\cdot16\\cdot10^{-9}}{0{,}4}=360+360=720$ ვ.<br><br><strong>პასუხი:</strong> ა) $720$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["potential","superposition"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "წერტილი მოძრაობს თანაბრად დამუხტული უსასრულოდ დიდი სიბრტყის ველის ძალწირის გასწვრივ, ძალწირის მიმართულებით, როგორ იცვლება ამ წერტილში ელექტრული ველის დაძაბულობა და პოტენციალი?",
-    options: ["დაძაბულობა მცირდება, პოტენციალი მცირდება;", "დაძაბულობა არ იცვლება, პოტეცნიალი მცირდება;", "დაძაბულობა იზრდება, პოტენციალი მცირდება;", "დაძაბულობა არ იცვლება, პოტენციალი იზრდება;", "დაძაბულობა მცირდება, პოტენციალი იზრდება;"],
+    options: ["დაძაბულობა მცირდება, პოტენციალი მცირდება;", "დაძაბულობა არ იცვლება, პოტენციალი მცირდება;", "დაძაბულობა იზრდება, პოტენციალი მცირდება;", "დაძაბულობა არ იცვლება, პოტენციალი იზრდება;", "დაძაბულობა მცირდება, პოტენციალი იზრდება;"],
     correct: 1,
-    tags: []
+    solution: "უსასრულო სიბრტყის ველი ერთგვაროვანია: $E=\\frac{\\sigma}{2\\varepsilon_0}$ მანძილზე არ არის დამოკიდებული.<br><br>ძალწირის მიმართულებით პოტენციალი ყოველთვის მცირდება.<br><br><strong>პასუხი:</strong> ბ) დაძაბულობა არ იცვლება, პოტენციალი მცირდება",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength","potential"],
+    grade: 10,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-10/images/image..3.png",
     question: "იპოვეთ $\\vec{E}$ და $\\vec{E}$ დაძაბულობების მქონე ერთგვაროვანი ელექტრული ველების გამყოფ სიბრტყეზე $\\sigma$ მუხტის ზედაპირული სიმკვივე.",
    options: ["$4E\\varepsilon_0$", "$E\\varepsilon_0$", "$3E\\varepsilon_0$", "$0$", "$-2E\\varepsilon_0$"],
     correct: 3,
-    tags: []
+    solution: "ზედაპირული მუხტი ველს ნახტომით ცვლის: $\\frac{\\sigma}{\\varepsilon_0}=E_2-E_1$ (ნორმალური მდგენელების სხვაობა).<br><br>ორივე მხარეს ველი ერთნაირია, ამიტომ $\\sigma=\\varepsilon_0(E-E)=0$.<br><br><strong>პასუხი:</strong> დ) $0$",
+    tags: [],
+    area: "electricity",
+    topics: ["gauss"],
+    grade: 10,
+    difficulty: 1,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {
     question: "რა ელექტრული ძალით მოქმედებს $\\sigma$ ზედაპირული სიმკვრივით თანაბრად დამუხტულ უსასრულო სიბრტყეზე მასთან ახლოს მყოფი $q$ წერტილოვანი მუხტი.",
       options: ["$\\frac{\\sigma \\varepsilon_0}{2q}$", "$\\frac{q\\sigma}{2\\varepsilon_0}$", "$\\frac{q\\sigma}{\\varepsilon_0}$", "$\\frac{q\\varepsilon_0}{\\sigma}$", "$\\frac{2q\\varepsilon_0}{\\sigma}$"],
    correct: 1,
-    tags: []
+    solution: "სიბრტყის ველი: $E=\\frac{\\sigma}{2\\varepsilon_0}$. ის $q$ მუხტზე მოქმედებს ძალით $qE$.<br><br>ნიუტონის მესამე კანონით მუხტი სიბრტყეზე იმავე სიდიდის ძალით მოქმედებს: $F=\\frac{q\\sigma}{2\\varepsilon_0}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{q\\sigma}{2\\varepsilon_0}$",
+    tags: [],
+    area: "electricity",
+    topics: ["gauss","field-strength"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "თანაბრად დამუხტული დიელექტრიკის ბირთვის რადიუსია $R$. ბირთვის ცენტრიდან $2R$ მანძილზე ელექტრული ველის დაძაბულობაა $10$კნ/კ. რისი ტოლი იქნება ელექტრული ველის დაძაბულობა ბირთვის ცენტრიდან $\\frac{R}{2}$ მანძილზე?",
     options: ["$90ნ/კ$", "$20ნ/კ$", "$20კნ/კ$", "$5კნ/კ$", "$0$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E(2R)=10$ კნ/კ<br><strong>საძიებელია:</strong> $E\\left(\\frac R2\\right)$<br><br>გარეთ: $E=\\frac{kQ}{r^2}$, $E(2R)=\\frac{kQ}{4R^2}=10$ კნ/კ, ანუ $\\frac{kQ}{R^2}=40$ კნ/კ.<br><br>შიგნით (თანაბრად დამუხტული ბირთვი): $E=\\frac{kQr}{R^3}$, $E\\left(\\frac R2\\right)=\\frac12\\cdot\\frac{kQ}{R^2}=20$ კნ/კ.<br><br><strong>პასუხი:</strong> გ) $20$ კნ/კ",
+    tags: [],
+    area: "electricity",
+    topics: ["gauss"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "გამტარი სფეროს რადიუსი $2$სმ-ია, ხოლო მუხტი $32$ პკკ. განსაზღვრეთ რამდენით განსხვავდება იმ ორ წერტილს შორის დაძაბულობის მოდეულები, რომლებიც სფეროს ცენტრიდან დაშორებულნი არიან $3$სმ და $1$სმ მანძილებით.",
     options: ["$320ნ/კ$", "$0$", "$100ნ/კ$", "$480ნ/კ$", "$160ნ/კ$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=2$ სმ, $Q=32$ პკკ, $r_1=3$ სმ, $r_2=1$ სმ<br><strong>საძიებელია:</strong> $E_1-E_2$<br><br>გამტარის შიგნით ($1$ სმ) ველი ნულია.<br><br>$3$ სმ-ზე: $E=\\frac{9\\cdot10^9\\cdot32\\cdot10^{-12}}{9\\cdot10^{-4}}=320$ ნ/კ.<br><br>სხვაობა: $320$ ნ/კ.<br><br><strong>პასუხი:</strong> ა) $320$ ნ/კ",
+    tags: [],
+    area: "electricity",
+    topics: ["gauss","field-strength"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-10/images/image..4.png",
     question: "$ACBD$ კვადრატის სიბრტყე მართობულია მის გვერდებს შორის მოთავსებული უსასრულოდ გრძელი $R$ რადიუსის ცილინდრის სიმეტრიის ღერძის. $A$ და $B$ წვეროებში დაამაგრეს შესაბამისად $3q$ და $q$ მუხტები. ცილინდრი თანაბრად არის დამუხტული $\\tau$ წირითი სიმკვრივით. განსაზღვეთ ცილინდრზე, ამ მუხტების მხრიდან მოქმედი ელექტრული ძალების ტოლქმედი, თუ კვადრატის გვერდია $4\\sqrt{2}R.$",
    options: ["$\\frac{3q\\tau}{\\sqrt{2}\\pi \\varepsilon_0 R}$", "$\\frac{q\\tau}{\\pi \\varepsilon_0 R^2}$", "$\\frac{\\sqrt{2}q\\tau}{\\pi R\\varepsilon_0}$", "$\\frac{q\\tau}{2\\pi R \\varepsilon_0}$", "$\\frac{q\\tau}{4\\pi R\\varepsilon_0}$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $3q$ (A) და $q$ (B), გვერდი $4\\sqrt2R$, $\\tau$<br><strong>საძიებელია:</strong> ცილინდრზე მოქმედი ძალა<br><br>კვადრატის დიაგონალია $8R$, ცილინდრის ღერძიდან თითოეულ წვერომდე $4R$; $A$ და $B$ მოპირდაპირე წვეროებია.<br><br>დამუხტული ცილინდრის ველი გარეთ: $E=\\frac{\\tau}{2\\pi\\varepsilon_0r}$, $r=4R$-ზე $E=\\frac{\\tau}{8\\pi\\varepsilon_0R}$.<br><br>ცილინდრი მუხტებზე მოქმედებს $3qE$ და $qE$ ძალებით საპირისპირო მიმართულებით; ჯამი $2qE=\\frac{q\\tau}{4\\pi\\varepsilon_0R}$.<br><br>მესამე კანონით მუხტები ცილინდრზე იმავე სიდიდით მოქმედებენ: $F=\\frac{q\\tau}{4\\pi R\\varepsilon_0}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{q\\tau}{4\\pi R\\varepsilon_0}$",
+    tags: [],
+    area: "electricity",
+    topics: ["gauss","superposition"],
+    grade: 10,
+    difficulty: 3,
+    type: ["formula","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 16
   {
     question: "$E$ დაძაბულობის ერთგვაროვან ელექტრულ ველში მოთავსებულია სითხით სავსე ჭურჭელი. განსაზღვრეთ სითხეში ელექტრული ველის დაძაბულობა, თუ ჭურჭლის ნივთიერების დიელექტრიკული შეღწევადობაა $\\epsilon_{1}=4,$ ხოლო სითხის - $\\epsilon_{2}=81$",
       options: ["$E/324$", "$E/81$", "$E/4$", "$E/85$", "$81E$"],
    correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\varepsilon_1=4$ (ჭურჭელი), $\\varepsilon_2=81$ (სითხე)<br><strong>საძიებელია:</strong> $E$ სითხეში<br><br>დიელექტრიკში ველი $\\varepsilon$-ჯერ სუსტდება ვაკუუმთან შედარებით: $E_2=\\frac{E}{\\varepsilon_2}$.<br><br>ჭურჭლის კედელი მხოლოდ შუალედური ფენაა; სითხეში ველი მის დიელექტრიკულ შეღწევადობაზეა დამოკიდებული: $\\frac{E}{81}$.<br><br><strong>პასუხი:</strong> ბ) $E/81$",
+    tags: [],
+    area: "electricity",
+    topics: ["dielectrics"],
+    grade: 10,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "მოცემულია გამტარი, რომელიც დიდი ხანია მოთავსებულია $10$კნ/კ დაძაბულობის გარეშე ველში. განსაზღვრეთ გამტარის შიგით მყოფ ერთ თავისუფალ ელექტრონზე მოქმედი ელექტრული ძალების ტოლქმედის მოდული.",
       options: ["$16\\cdot 10^{-16}ნ$", "$32\\cdot 10^{-16}ნ$", "$4\\cdot 10^{-16}ნ$", "$1{,}6\\cdot 10^{-16}ნ$", "$0$"],
    correct: 4,
-    tags: []
+    solution: "გარე ველში გამტარის თავისუფალი მუხტები ისე გადანაწილდება, რომ შიგნით ველი ნული გახდეს (წონასწორობა).<br><br>ამიტომ შიგნით მყოფ ელექტრონზე ტოლქმედი ძალა ნულია.<br><br><strong>პასუხი:</strong> ე) $0$",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength"],
+    grade: 10,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {warning:"ყველა პასუხი ჩათვლილია",
     question: "დამაგრებული $-16$მკკ მუხტისგან $9$სმ-ით დაშორებული წერტილიდან უსასრულობაში გადავიდა მეორე $-16$მკკ მუხტი. რა მუშაობა შეასრულა ელექტრულმა ველმა?",
     options: ["$-256ჯ$", "$14ჯ$", "$-8ჯ$", "$25{,}6ჯ$", "$50ჯ$"],
-    correct: [0,1,2,3,4],
-    tags: []
+    correct: 3,
+    solution: "<strong>მოცემულია:</strong> $q_1=q_2=-16$ მკკ, $r=0{,}09$ მ<br><strong>საძიებელია:</strong> ველის მუშაობა $A$<br><br>ველის მუშაობა პოტენციური ენერგიის კლებაა: $A=W_1-W_\\infty=\\frac{kq_1q_2}{r}-0$.<br><br>$A=\\frac{9\\cdot10^9\\cdot256\\cdot10^{-12}}{0{,}09}=25{,}6$ ჯ (ერთნაირი მუხტები განიზიდებიან, ველი დადებით მუშაობას ასრულებს).<br><br><strong>პასუხი:</strong> დ) $25{,}6$ ჯ",
+    tags: [],
+    area: "electricity",
+    topics: ["field-work"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "$1$მგნ/კ დაძაბულობის ერთგვაროვან ელექტრულ ველში $A$ წერტილიდან $B$-ში გაადგილეს $16$ნკ მუხტი. განსაზღვრეთ ველის მუშაობის მოდული, თუ $AB = 2$ მ, ხოლო კუთხე $AB$ მონაკვეთსა და ველის ძალწირებს შორის $\\alpha=45^{0}.$",
      options: ["$32\\sqrt{2}მჯ$", "$4მჯ$", "$16\\sqrt{2}მჯ$", "$18მჯ$", "$\\sqrt{3}მჯ$"],
    correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E=10^6$ ნ/კ, $q=16$ ნკ, $AB=2$ მ, $\\alpha=45^\\circ$<br><strong>საძიებელია:</strong> $|A|$<br><br>$A=qEd\\cos\\alpha=16\\cdot10^{-9}\\cdot10^6\\cdot2\\cdot\\frac{\\sqrt2}{2}=16\\sqrt2\\cdot10^{-3}$ ჯ $=16\\sqrt2$ მჯ.<br><br><strong>პასუხი:</strong> გ) $16\\sqrt{2}$ მჯ",
+    tags: [],
+    area: "electricity",
+    topics: ["field-work"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
     question: "ლითონის დამუხტული ბურთულას ცენტრიდან $1$სმ მანძილზე ელექტრული ველის პოტენციალი $12$ვ-ია, ხოლო $6$სმ მანძილზე კი $6$ვ. განსაზღვრეთ ბურთულას პოტენციალი ცენტრიდან $4$ სმ მანძილზე.",
    options: ["$9ვ$", "$1ვ$", "$4ვ$", "$5ვ$", "$2ვ$"],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\varphi(1\\text{ სმ})=12$ ვ, $\\varphi(6\\text{ სმ})=6$ ვ<br><strong>საძიებელია:</strong> $\\varphi(4\\text{ სმ})$<br><br>გამტარი ბურთულის შიგნით პოტენციალი მუდმივია და ზედაპირის პოტენციალს უდრის: $\\frac{kQ}{R}=12$ ვ.<br><br>გარეთ: $\\frac{kQ}{0{,}06}=6$, $kQ=0{,}36$ ვ·მ, აქედან $R=3$ სმ.<br><br>$4$ სმ გარეთაა: $\\varphi=\\frac{0{,}36}{0{,}04}=9$ ვ.<br><br><strong>პასუხი:</strong> ა) $9$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {
     question: "წერტილოვანი მუხტის ველის ძალწირის $A$ და $B$ წერტილებში პოტენციალები $100$ვ და $60$ ვ-ია. განსაზღვრეთ $AB$ მონაკვეთის შუაწერტილში მოთავსებული $-4$ნკ მუხტის ელექტრულ ველთან ურთიერთქმედების პოტენცური ენერგია.",
    options: ["$40ნჯ$", "$-75ნჯ$", "$-150ნჯ$", "$-300ნჯ$", "$400ნჯ$"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\varphi_A=100$ ვ, $\\varphi_B=60$ ვ, $q=-4$ ნკ<br><strong>საძიებელია:</strong> $W$ შუაწერტილში<br><br>$\\varphi=\\frac{kQ}{r}$, ანუ $r\\sim\\frac1\\varphi$: $r_A\\sim\\frac{1}{100}$, $r_B\\sim\\frac{1}{60}$.<br><br>შუაწერტილი: $r\\sim\\frac12\\left(\\frac{1}{100}+\\frac{1}{60}\\right)=\\frac{1}{75}$, $\\varphi=75$ ვ.<br><br>$W=q\\varphi=-4\\cdot10^{-9}\\cdot75=-300$ ნჯ.<br><br><strong>პასუხი:</strong> დ) $-300$ ნჯ",
+    tags: [],
+    area: "electricity",
+    topics: ["potential","charge-energy"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 22
   {
     question: "განსაზღვრეთ ერთგვაროვანი ელექტრული ველის იმ ორ წერტილს შორის პოტენციალთა სხვაობა, რომელთა შორის გავლისაც $64$მკგ მასის და $16$ნკ მუხტის სიჩქარე $10$მ/წმ-დან გაიზდება $20$მ/წმ-მდე.",
     options: ["$50ვ$", "$200ვ$", "$500ვ$", "$300ვ$", "$600ვ$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=64\\cdot10^{-9}$ კგ, $q=16$ ნკ, $v_1=10$ მ/წმ, $v_2=20$ მ/წმ<br><strong>საძიებელია:</strong> $U$<br><br>ველის მუშაობა კინეტიკური ენერგიის ზრდაა: $qU=\\frac{m(v_2^2-v_1^2)}{2}=\\frac{64\\cdot10^{-9}\\cdot300}{2}=9{,}6\\cdot10^{-6}$ ჯ.<br><br>$U=\\frac{9{,}6\\cdot10^{-6}}{16\\cdot10^{-9}}=600$ ვ.<br><br><strong>პასუხი:</strong> ე) $600$ ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["field-work"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 23
   {
     question: "$B$ წერტილში დამაგრებულია $-8$მკკ, ხოლო $A$ წერტილში $+12$ მკკ წერტილოვანი მუხტები. ჩამოთვლილთაგან, რა მანძილით შეიძლება იყოს დაშორებული $B$ წერტილისგან $C$ წერტილი, რომელშიც ელექტრული ველის ჯამური პოტენციალი ნულის ტოლი იქნება? $AB=5$მ. $C$ წერტილი ეკუთვნის $AB$ წრფეს.",
   options: ["$3მ$", "$4მ$", "$5მ$", "$6მ$", "$10მ$"],
       correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $q_A=12$ მკკ, $q_B=-8$ მკკ, $AB=5$ მ<br><strong>საძიებელია:</strong> $BC$, როცა $\\varphi_C=0$<br><br>$\\frac{k\\cdot12}{r_A}=\\frac{k\\cdot8}{r_B}$, ანუ $r_A=1{,}5\\,r_B$.<br><br>$A$-სა და $B$-ს შორის: $r_A+r_B=5$, $r_B=2$ მ (პასუხებში არ არის).<br><br>$B$-ს მიღმა: $r_A=r_B+5=1{,}5r_B$, $r_B=10$ მ.<br><br><strong>პასუხი:</strong> ე) $10$ მ",
+    tags: [],
+    area: "electricity",
+    topics: ["potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-10/images/image..5.png",
     question: "მოცემულია $R_{1}=18$სმ და $R_{2}=9$სმ რადიუსების მქონე დამუხტული, კონცენტრული გამტარი სფეროები, რომელთა მუხტები შესაბამისად $q_{1}=40$ ნკ და $q_{2}=-8$ ნკ იყო (ვიდრე სფეროებს შეაერთებდნენ). სფეროები შეაერთეს გამტარი ძაფით, მუხტების გადანაწილების შემდეგ ძაფი გადაჭრეს და სფეორების ცენტრიდან $R_{3}=27$ სმ მანძილზე მოათავსეს $q_{3}=-48$ნკ წერტილოვანი მუხტი. რისი ტოლი გახდა სფეროების ცენტრში პოტენციალი? (ჩათვალეთ, რომ ძაფზე მუხტი არ გროვდება).",
      options: ["$0$", "$32\\cdot 10^{4}ვ$", "$16\\cdot 10^{4}ვ$", "$4\\cdot 10^{4}ვ$", "$48\\cdot 10^{4}ვ$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R_1=0{,}18$ მ: $40$ ნკ; $R_2=0{,}09$ მ: $-8$ ნკ; $q_3=-48$ ნკ, $R_3=0{,}27$ მ<br><strong>საძიებელია:</strong> $\\varphi$ ცენტრში<br><br>შეერთებისას მთელი მუხტი ($32$ ნკ) გარე სფეროზე გადადის — გამტარის მუხტი მის გარე ზედაპირზე ნაწილდება; შიგა სფერო ნეიტრალური ხდება.<br><br>$q_3$-ის მოთავსების შემდეგ გარე სფეროზე მუხტი გადანაწილდება, მაგრამ ყველა მუხტი ისევ ცენტრიდან $R_1$ მანძილზეა.<br><br>$\\varphi=\\frac{k\\cdot32\\cdot10^{-9}}{0{,}18}+\\frac{k\\cdot(-48\\cdot10^{-9})}{0{,}27}=1600-1600=0$.<br><br><strong>პასუხი:</strong> ა) $0$",
+    tags: [],
+    area: "electricity",
+    topics: ["potential","superposition"],
+    grade: 10,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 25
   {
     question: "საწყის მომენტში ორ პროტონს შორის ურთიერთქმედების ძალაა $F$, ხოლო მათ შორის მანძილი $r$. ამ დროს ერთი პროტონი ჯერ-ჯერობით უძრავია და მეორე მოძრაობს მათი შემაერთებელ წრფეზე პირველისკენ $v$ სიჩქარით. განსაზღვრეთ პროტონებს შორის მინიმალური მანძილი. პროტონის მასაა $m$.",
    options: ["$\\frac{F}{mv^2+4Fr}$", "$\\frac{2Fv^2}{mv^2+4Fr}$", "$\\frac{4Fr^2}{mv^2+4Fr}$", "$\\frac{8Fr^2}{3m^2v^2+4Fr}$", "$\\frac{2r^2}{mv^2+4Fr}$"],
       correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> საწყისი ძალა $F$, მანძილი $r$, სიჩქარე $v$, მასა $m$<br><strong>საძიებელია:</strong> $r_{\\min}$<br><br>უმცირეს მანძილზე პროტონების სიჩქარეები ტოლია; იმპულსის შენახვით $u=\\frac v2$.<br><br>კინეტიკური ენერგიის დანაკარგი: $\\frac{mv^2}{2}-2\\cdot\\frac{m(v/2)^2}{2}=\\frac{mv^2}{4}$ — ის ურთიერთქმედების ენერგიად იქცევა.<br><br>$ke^2=Fr^2$, ამიტომ $\\frac{mv^2}{4}=Fr^2\\left(\\frac{1}{r_{\\min}}-\\frac1r\\right)$.<br><br>$r_{\\min}=\\frac{Fr^2}{\\frac{mv^2}{4}+Fr}=\\frac{4Fr^2}{mv^2+4Fr}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{4Fr^2}{mv^2+4Fr}$",
+    tags: [],
+    area: "electricity",
+    topics: ["charge-energy","energy-momentum"],
+    grade: 10,
+    difficulty: 3,
+    type: ["formula"],
+    method: ["momentum-conservation","energy-conservation"],
+    tagsReviewed: false
   }
 ];
