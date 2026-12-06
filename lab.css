@@ -1,0 +1,161 @@
+/* Physics lab (lab.html): like the board, the experiment fills the window (.lab-stage canvas) and everything floats
+   on it: back link + title pill (top left), readouts on a sticky note, controls column (right), play bar (bottom).
+   .lab-safe marks the part of the canvas the cards leave free; lab.js fits the experiment into it.
+   On phones the controls column becomes a sheet at the bottom that folds. Notebook tokens come from theme.css. */
+
+html:has(body.lab-page), body.lab-page { height: 100%; overflow: hidden; }
+body.lab-page { margin: 0; padding: 0 !important; color: var(--text-primary); }
+.lab-page button, .lab-page select { font: inherit; color: var(--text-primary); cursor: pointer; }
+.lab-page :is(button, a, select, input):focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+
+/* ---- the sheet */
+.lab-stage { position: fixed; inset: 0; }
+#labCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background-color: var(--card-bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+.lab-safe { position: absolute; left: 70px; top: 230px; right: 430px; bottom: 110px; pointer-events: none; }
+
+/* ---- floating pieces */
+.lab-back { position: fixed; left: 20px; top: 20px; z-index: 10; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; box-sizing: border-box; padding: 0 1rem;
+  font-weight: 600; text-decoration: none; color: var(--primary-color); background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.lab-head { position: fixed; left: 158px; top: 20px; z-index: 10; max-width: calc(100vw - 260px); box-sizing: border-box; display: flex; align-items: center; gap: 1rem; padding: .4rem .45rem .4rem 1rem;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.lab-head h1 { margin: 0; min-width: 0; display: flex; align-items: center; gap: .6rem; font: 700 1.15rem/1.25 var(--heading-font); color: var(--text-primary); }
+.lab-head h1 span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-head h1 i { color: var(--primary-color); font-size: 1rem; }
+.lab-corner { position: fixed; right: 20px; top: 20px; z-index: 10; }
+.lab-round, .lab-page #toggle-dark { width: 48px; height: 48px; padding: 0; display: inline-grid; place-items: center; background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.lab-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 42px; padding: 0 .9rem; font-size: .88rem; font-weight: 600; white-space: nowrap;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--ink-2); }
+.lab-btn:hover, .lab-back:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.lab-btn i { color: var(--primary-color); }
+.lab-ib { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 9px; background: none; }
+.lab-ib:hover { background: var(--hl-band); }
+
+/* readouts and the law with the numbers: a sticky note at the top left */
+.lab-note { position: absolute; left: 20px; top: 92px; z-index: 5; max-width: min(460px, calc(100vw - 480px)); padding: .6rem .95rem .7rem;
+  background: var(--note-1); color: var(--note-ink); border-radius: var(--r-note); box-shadow: 3px 4px 0 rgba(0, 0, 0, .18); transform: rotate(-.6deg); }
+.lab-read { margin: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: .2rem 1.2rem; font-size: .9rem; }
+.lab-read[hidden] { display: none; }
+.lab-read div { display: flex; gap: .45rem; align-items: baseline; }
+.lab-read dt { font: italic 600 1rem "Cambria Math", "Times New Roman", serif; min-width: 2.3em; }
+.lab-read dt sub { font-size: .7em; }
+.lab-read dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lab-read small { font-weight: 500; opacity: .75; }
+.lab-formula { margin: .45rem 0 0; padding-top: .4rem; border-top: 1.5px dashed color-mix(in srgb, var(--note-ink) 25%, transparent); font: italic 500 .95rem/1.4 "Cambria Math", "Times New Roman", serif; opacity: .85; }
+.lab-formula:empty { display: none; }
+.lab-result { position: absolute; left: calc((100% - 400px) / 2); top: 96px; transform: translateX(-50%); z-index: 6; max-width: min(560px, calc(100vw - 480px)); margin: 0;
+  padding: .5rem 1rem; border-radius: var(--r-sheet); font-weight: 600; font-size: .9rem; line-height: 1.45; text-align: center;
+  background: var(--card-bg); border: 2px solid var(--line); box-shadow: var(--ink-2); }
+.lab-result.is-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.lab-result.is-bad { background: var(--bad-bg); color: var(--bad-fg); }
+.lab-result[hidden] { display: none; }
+
+/* play bar */
+.lab-time { position: absolute; left: calc((100% - 400px) / 2); bottom: 20px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 4px; padding: 5px 6px;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.lab-play { min-width: 148px; height: 44px; display: inline-flex; gap: .5rem; align-items: center; justify-content: center; padding: 0 1rem; font-weight: 700;
+  border: 2px solid var(--line); border-radius: 9px; background: var(--hl); color: var(--on-hl) !important; }
+.lab-play.is-on { background: var(--card-bg); color: var(--text-primary) !important; }
+.lab-speed { display: inline-flex; align-items: center; gap: .35rem; padding: 0 .3rem 0 .45rem; color: var(--text-secondary); }
+.lab-speed select { height: 36px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--paper); padding: 0 .3rem; }
+
+/* ---- the controls column */
+.lab-side { position: fixed; right: 20px; top: 84px; bottom: 20px; width: 370px; z-index: 10; display: flex; flex-direction: column; gap: 12px; overflow: auto; padding: 0 5px 5px 0;
+  scrollbar-width: thin; }
+.lab-fold { display: none; }
+.lab-card { background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); padding: .8rem 1rem .9rem; }
+.lab-card[hidden] { display: none; }
+.lab-card h2 { margin: 0 0 .55rem; font: 700 1rem var(--heading-font); color: var(--primary-color); display: flex; align-items: baseline; gap: .5rem; }
+.lab-card h2 small { font: 500 .78rem var(--body-font, inherit); color: var(--text-secondary); }
+.lab-about p { margin: 0; font-size: .88rem; line-height: 1.55; }
+.lab-about .lab-try { margin-top: .6rem; padding: .45rem .6rem; background: var(--hl-band); border-radius: 6px; font-size: .84rem; }
+.lab-about .lab-try[hidden] { display: none; }
+.lab-params { display: grid; gap: .75rem; }
+.lab-param { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .15rem .5rem; font-size: .86rem; }
+.lab-param[hidden] { display: none; }
+.lab-param label { color: var(--text-secondary); font-weight: 500; }
+.lab-param output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lab-param output small { font-weight: 500; color: var(--text-secondary); }
+.lab-param input[type=range] { grid-column: 1 / -1; width: 100%; margin: .1rem 0 0; accent-color: var(--primary-color); }
+.lab-param select { grid-column: 1 / -1; width: 100%; height: 38px; padding: 0 .5rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--paper); }
+.lab-param.is-check label { color: var(--text-primary); display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.lab-param.is-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary-color); }
+/* tool palette (the circuit builder): icon over a short name, the chosen one highlighted */
+.lab-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: .35rem; margin-bottom: .9rem; }
+.lab-tools[hidden] { display: none; }
+.lab-tool { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .4rem .1rem .35rem; font-size: .68rem; font-weight: 600; line-height: 1.2;
+  background: var(--card-bg); border: 2px solid var(--border-color); border-radius: var(--r-btn); }
+.lab-tool span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-tool i { font-size: 1rem; color: var(--primary-color); }
+.lab-tool:hover { background: var(--hl-band); }
+.lab-tool[aria-pressed=true] { background: var(--hl); color: var(--on-hl) !important; border-color: var(--line); box-shadow: var(--ink-1); }
+.lab-tool[aria-pressed=true] i { color: var(--on-hl); }
+.lab-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.lab-actions[hidden] { display: none; }
+.lab-actions .lab-btn { flex: 1 1 140px; }
+.lab-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+.lab-chip { padding: .2rem .65rem; border: 1.5px solid var(--border-color); border-radius: 999px; background: none; font: italic 600 .92rem "Cambria Math", "Times New Roman", serif !important; }
+.lab-chip sub { font-size: .7em; }
+.lab-chip[aria-pressed=true] { background: var(--hl); color: var(--on-hl) !important; border-color: var(--line); }
+#labGraph { display: block; width: 100%; height: 180px; }
+
+/* ---- the experiment picker */
+.lab-pick { width: min(880px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 1.1rem 1.3rem 1.3rem; box-sizing: border-box;
+  background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.lab-pick::backdrop { background: rgba(20, 20, 24, .35); }
+.lab-pick-top { display: flex; align-items: center; justify-content: space-between; }
+.lab-pick-top h2 { margin: 0; font: 700 1.3rem var(--heading-font); }
+.lab-pick-top h2 i { color: var(--primary-color); }
+.lab-pick-area h3 { margin: 1rem 0 .45rem; font: 700 .95rem var(--heading-font); color: var(--primary-color); }
+.lab-pick-area h3 small { font: 500 .78rem var(--body-font, inherit); color: var(--text-secondary); margin-left: .4rem; }
+.lab-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .45rem; }
+.lab-pick-item { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; text-align: left; font-size: .88rem; line-height: 1.35;
+  border: 2px solid var(--line); border-radius: var(--r-card); background: var(--card-bg); box-shadow: var(--ink-2); }
+.lab-pick-item i { width: 20px; flex: none; text-align: center; color: var(--primary-color); }
+button.lab-pick-item:hover { background: var(--hl-band); }
+.lab-pick-item.is-on { background: var(--hl); color: var(--on-hl) !important; }
+.lab-pick-item.is-soon { border-style: dashed; box-shadow: none; color: var(--text-secondary); }
+.lab-pick-item.is-soon i { color: var(--text-secondary); }
+.lab-pick-item small { margin-left: auto; font-size: .72rem; }
+
+/* ---- smaller computers: narrower column */
+@media (max-width: 1100px) {
+  .lab-side { width: 320px; }
+  .lab-safe { right: 370px; }
+  .lab-time, .lab-result { left: calc((100% - 340px) / 2); }
+  .lab-note { max-width: calc(100vw - 400px); }
+}
+
+/* ---- phones and tablets standing up: experiment on top, controls in a sheet at the bottom that folds */
+@media (max-width: 800px) {
+  .lab-back { left: 10px; top: 10px; width: 46px; min-height: 46px; padding: 0; justify-content: center; }
+  .lab-back span { display: none; }
+  .lab-head { left: 64px; right: 66px; top: 10px; max-width: none; padding: .3rem .3rem .3rem .7rem; gap: .5rem; }
+  .lab-head h1 { flex: 1; font-size: .98rem; }
+  .lab-head .lab-btn { width: 40px; min-height: 40px; padding: 0; }
+  .lab-head .lab-btn span { display: none; }
+  .lab-corner { right: 10px; top: 10px; }
+  .lab-page #toggle-dark { width: 46px; height: 46px; }
+  .lab-note { left: 10px; top: 70px; max-width: calc(100vw - 20px); padding: .35rem .65rem .45rem; transform: none; }
+  .lab-read { font-size: .8rem; gap: .05rem .8rem; grid-template-columns: repeat(3, auto); }
+  .lab-formula { display: none; }
+  .lab-read dt { font-size: .9rem; }
+  .lab-side { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 44vh; height: 44dvh; padding: 0 10px 12px; gap: 10px;
+    background: var(--paper); border-top: 2px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, .12); }
+  .lab-fold { display: block; position: sticky; top: 0; z-index: 2; flex: none; height: 26px; margin: 0 -10px; padding: 0; border: 0; background: var(--paper); }
+  .lab-fold span { display: block; width: 44px; height: 5px; margin: auto; border-radius: 3px; background: var(--text-secondary); opacity: .5; }
+  .lab-card { box-shadow: var(--ink-2); padding: .65rem .8rem .75rem; }
+  .lab-safe { left: 16px; right: 16px; top: 150px; bottom: calc(44vh + 76px); bottom: calc(44dvh + 76px); }
+  .lab-time { left: 50%; bottom: calc(44vh + 10px); bottom: calc(44dvh + 10px); }
+  .lab-result { left: 50%; top: auto; bottom: calc(44vh + 70px); bottom: calc(44dvh + 70px); max-width: calc(100vw - 24px); font-size: .82rem; }
+  .lab-play { min-width: 0; }
+  body.side-folded .lab-side { height: 30px; overflow: hidden; }
+  body.side-folded .lab-safe { bottom: 100px; }
+  body.side-folded .lab-time { bottom: 40px; }
+  body.side-folded .lab-result { bottom: 100px; }
+  #labGraph { height: 160px; }
+  .lab-tools { grid-template-columns: repeat(3, 1fr); gap: .3rem; margin-bottom: .7rem; }
+  .lab-tool { padding: .3rem .1rem .25rem; }
+  .lab-pick { width: 100vw; max-width: none; max-height: 92dvh; margin: auto 0 0; border-width: 2px 0 0; border-radius: 18px 18px 0 0; }
+  .lab-pick-grid { grid-template-columns: 1fr; }
+}
