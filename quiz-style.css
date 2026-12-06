@@ -800,3 +800,7 @@ body.qnav-on .quiz-view-container { padding-top: calc(6rem + 52px) !important; }
     body.qnav-on #floating-timer { display: none !important; }
 }
 @media print { .qnav { display: none !important; } }
+
+/* Hints and solutions need a login: guests see a small lock on them (quiz.js helpGate sets html.quiz-guest). */
+.help-lock { display: none; font-size: .78em; margin-left: .35em; opacity: .7; }
+html.quiz-guest .help-lock { display: inline-block; }

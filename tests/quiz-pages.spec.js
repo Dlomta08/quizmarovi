@@ -62,6 +62,38 @@ test('a quiz page shows its quiz, keeps its title and saves answers like quiz.ht
   expect(errors).toEqual([]);
 });
 
+test('guests answer, but hints and solutions ask for a login (lock shown); with the switch off they open', async ({ page }) => {
+  await page.goto(`${base}/quiz/9/2024-25/3.html`);
+  await page.locator('#mode-selection .mode-btn').first().click();
+  const first = page.locator('#quizForm fieldset').first();
+  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('quiz-guest')), { timeout: 20000 }).toBe(true);
+  await expect(first.locator('.tag-hint-btn .help-lock')).toBeVisible();
+  // count login requests instead of going to Google
+  await page.evaluate(() => { window.__signIns = 0; window.QuizAuth.signIn = () => { window.__signIns++; }; });
+  const signIns = () => page.evaluate(() => window.__signIns);
+  // the hint: login window, no chips
+  await first.locator('.tag-hint-btn:not(.board-btn)').click();
+  await expect.poll(signIns).toBe(1);
+  await expect(first.locator('.tag-hint')).toHaveAttribute('data-level', '0');
+  // answering still works; the solution stays closed
+  await first.locator('label').first().click();
+  await first.locator('.solution summary').click();
+  await expect.poll(signIns).toBe(2);
+  expect(await first.locator('.solution').evaluate(d => d.open)).toBe(false);
+
+  // tests' switch (localhost only): no lock, hint and solution open
+  await page.evaluate(() => localStorage.setItem('login-gate', 'off'));
+  await page.reload();
+  await page.locator('#mode-selection .mode-btn').first().click();
+  const f = page.locator('#quizForm fieldset').first();
+  await expect(f.locator('.help-lock').first()).toBeHidden();
+  await f.locator('.tag-hint-btn:not(.board-btn)').click();
+  await expect(f.locator('.tag-hint')).toHaveAttribute('data-level', '1');
+  await f.locator('label').first().click();
+  await f.locator('.solution summary').click();
+  expect(await f.locator('.solution').evaluate(d => d.open)).toBe(true);
+});
+
 test('a grade page keeps its title and links to the quiz pages', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto(`${base}/quiz/9.html`);

@@ -634,6 +634,44 @@ function saveResult(q, i, idx, isCorrect, seconds) {
   return pid;
 }
 
+// Hints and solutions need a login (guests can still answer). Guests see them with a lock
+// (html.quiz-guest, quiz-style.css); a click opens the Google login, and after it the hint / solution opens.
+// Off on localhost with localStorage "login-gate" = "off", like gate.js (the tests use it).
+const helpGate = (() => {
+  let off = false;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    try { off = localStorage.getItem("login-gate") === "off"; } catch (e) { /* storage blocked */ }
+  }
+  let known = off, guest = !off, pending = null;
+  const update = () => {
+    const A = window.QuizAuth;
+    known = true;
+    guest = !(A && A.isLoggedIn());
+    document.documentElement.classList.toggle("quiz-guest", guest);
+    if (!guest && pending) { const fn = pending; pending = null; fn(); }
+  };
+  if (!off) {
+    const start = () => {
+      const A = window.QuizAuth;
+      if (!A) return update();             // accounts didn't load: stays locked
+      A.ready.then(update);
+      A.onChange(update);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  }
+  return {
+    /** Runs `action` now if logged in; otherwise asks for a login and runs it after a successful one. */
+    run(action) {
+      if (known && !guest) return action();
+      pending = action;
+      const A = window.QuizAuth;
+      if (A) A.ready.then(() => { if (!A.isLoggedIn()) A.signIn(); else update(); });
+    },
+    get open() { return known && !guest; }
+  };
+})();
+
 // Small note for guests after a wrong answer: "log in to save this to your mistakes notebook".
 // Answers given before logging in are kept in this tab and saved after login (cloud.js).
 // Returns null when accounts are unavailable or the student is already logged in.
@@ -846,7 +884,7 @@ function renderQuiz(){
       };
       show(0);
 
-      hintBtn.addEventListener("click", () => {
+      hintBtn.addEventListener("click", () => helpGate.run(() => {
         const next = level >= maxLevel ? 0 : level + 1;
         show(next);
         const finished = form.classList.contains("finished") || fieldset.classList.contains("answered");
@@ -857,7 +895,9 @@ function renderQuiz(){
             saveSimState();
           }
         }
-      });
+      }));
+      // a lock for guests (shown by html.quiz-guest)
+      hintBtn.insertAdjacentHTML("beforeend", '<i class="fas fa-lock help-lock" aria-label="საჭიროა შესვლა"></i>');
       hintControls[i] = { restore: l => { markUsed(l); show(Math.min(l, maxLevel)); } };
 
       hint.append(hintBtn, chips);
@@ -1048,6 +1088,13 @@ function renderQuiz(){
       if (q.options && q.options.length) sol.dataset.afterAnswer = "";
       const summary = document.createElement("summary");
       summary.textContent = "ამოხსნა";
+      summary.insertAdjacentHTML("beforeend", ' <i class="fas fa-lock help-lock" aria-label="საჭიროა შესვლა"></i>');
+      // guests: no solution without a login (opens after it)
+      summary.addEventListener("click", e => {
+        if (helpGate.open || sol.open) return;
+        e.preventDefault();
+        helpGate.run(() => { sol.open = true; });
+      });
       const body = document.createElement("div");
       body.className = "solution-body";
       body.innerHTML = q.solution;
