@@ -4,7 +4,7 @@
    need !important to beat them. One block per component, in page order:
      tokens · page · top bar & tab bar · headings · buttons · footer · home · grade page · class page ·
      quiz page · random quiz generator · problem bank & tag chips · theory · training · account pages · duels ·
-     site notice · desk lamp · reduced motion & print
+     site notice · desk lamp · festive season · reduced motion & print
    Values that repeat come from the tokens: --r-* corner radii, --ink-* hard ink shadows, --page-l / --page-r
    the page margins (also used by quiz-style.css). Fonts come from the <link> in each page's <head>. */
 
@@ -874,13 +874,64 @@ a.tr-card:focus-visible { outline: 3px solid var(--primary-color); outline-offse
 @keyframes lamp-on { from { opacity: 0; } 35% { opacity: .35; } to { opacity: 1; } }
 
 /* =====================================================================
+   Festive season (festive.js, 1 December – 14 January): lights under the top bar, snow on the paper,
+   a Santa hat on the logo. All pointer-events: none. The lights are glass bulbs on a twisted green wire
+   whose halos breathe slowly, one after another; in dark mode they glow like the lamp.
+   ===================================================================== */
+:root.festive {
+  --fx-red: #d0303a; --fx-gold: #f0b43a; --fx-green: #22975a; --fx-blue: #2f6bd8;
+  --fx-wire: #1f3b29; --fx-socket-a: #1a3022; --fx-socket-b: #4a6b55;
+  --fx-halo: .3; --fx-halo-hi: .55;
+  --fx-fur: #ffffff; --fx-snow: rgba(var(--primary-rgb), .28);
+}
+:root.festive[data-theme="dark"] {
+  --fx-red: #ff5a5f; --fx-gold: #ffcf5c; --fx-green: #4fe08f; --fx-blue: #6ea8ff;
+  --fx-wire: #5a8466; --fx-socket-a: #2c4535; --fx-socket-b: #6f927a;
+  --fx-halo: .55; --fx-halo-hi: .95;
+  --fx-fur: #f3eee4; --fx-snow: rgba(255, 255, 255, .55);
+}
+/* the string of lights hangs from the top bar's bottom line, over whatever is under it */
+.fx-garland {
+  position: absolute; left: 0; top: calc(100% - 3px); width: 100%; height: 36px;
+  overflow: visible; pointer-events: none;
+}
+.fx-wire { fill: none; stroke: var(--fx-wire); stroke-width: 2; stroke-linecap: round; }
+.fx-wire-twist { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: .9; stroke-dasharray: 2.2 2.8; }
+.fx-socket { fill: url(#fx-socket); }
+.fx-socket-a { stop-color: var(--fx-socket-a); } .fx-socket-b { stop-color: var(--fx-socket-b); }
+.fx-ridge { stroke: rgba(0, 0, 0, .35); stroke-width: .6; }
+.fx-red { color: var(--fx-red); } .fx-gold { color: var(--fx-gold); }
+.fx-green { color: var(--fx-green); } .fx-blue { color: var(--fx-blue); }
+.fx-glass { fill: currentColor; }
+.fx-glint { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1; stroke-linecap: round; }
+.fx-halo { fill: currentColor; opacity: var(--fx-halo); animation: fx-glow 5s ease-in-out infinite; }
+@keyframes fx-glow { 0%, 100% { opacity: var(--fx-halo); } 50% { opacity: var(--fx-halo-hi); } }
+
+/* snow: on the paper under every card and text (body is its own stacking context, like the lamp) */
+.fx-snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fx-snow i {
+  position: absolute; top: -12px; border-radius: 50%; background: var(--fx-snow);
+  animation-name: fx-fall, fx-sway; animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite; animation-direction: normal, alternate;
+}
+@keyframes fx-fall { to { top: calc(100% + 12px); } }
+@keyframes fx-sway { from { translate: calc(var(--fx-drift) * -.5) 0; } to { translate: calc(var(--fx-drift) * .5) 0; } }
+
+/* a Santa hat tilted on the first letters of the logo */
+.main-nav .logo span:has(.fx-hat) { position: relative; }
+.fx-hat { position: absolute; left: -.45em; top: -.62em; width: 1.25em; height: auto; rotate: -16deg; pointer-events: none; }
+.fx-hat-red { fill: var(--fx-red); stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; }
+.fx-hat-fur { fill: var(--fx-fur); stroke: var(--line); stroke-width: 1.4; }
+
+/* =====================================================================
    Reduced motion and print
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .dp, :root.lamp-turning-on[data-theme="dark"] body::after { animation: none; }
+  .dp, :root.lamp-turning-on[data-theme="dark"] body::after, .fx-halo { animation: none; }
+  .fx-snow { display: none; }
   .cover, .grade-card, .quiz-card, .button, .side-card, .main-button { transition: none !important; }
 }
 @media print {
   body::after { display: none !important; }
-  .tabbar { display: none !important; }
+  .tabbar, .fx-garland, .fx-snow, .fx-hat { display: none !important; }
 }
