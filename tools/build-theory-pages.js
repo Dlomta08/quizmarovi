@@ -117,6 +117,20 @@ function pageFor(template, row, doc) {
     `$1\n        <article class="th-static">\n          <h1 class="th-title">${esc(title)}</h1>\n` +
     (idea ? `          <p>${paragraphHtml(idea)}</p>\n` : "") +
     `          <p class="th-loading">იტვირთება...</p>\n        </article>\n    $2`, "<main id=app>");
+  // The page needs a login (gate.js hides <main> from guests). Google's markup for login-only content says so,
+  // so the hidden text counts as normal content, not as a trick.
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: desc,
+    url,
+    inLanguage: "ka",
+    isAccessibleForFree: false,
+    hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".th-wrap" }
+  };
+  replaceOnce(/(\n\s*<\/head>)/i,
+    `\n    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>$1`, "</head>");
   return html;
 }
 

@@ -34,6 +34,8 @@ test.beforeAll(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
 });
 test.afterAll(() => server && server.close());
+// the training pages need a login (gate.js); the tests switch that wall off (localhost only)
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('login-gate', 'off')); });
 
 function watchErrors(page) {
   const errors = [];

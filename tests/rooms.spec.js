@@ -190,6 +190,8 @@ test('two people in a room share the problem, drawing, graphs and geometry', asy
 });
 
 test('joining without a login asks to log in; a wrong code says so', async ({ page }) => {
+  // the board's own login wall (gate.js) would cover the room dialog; this test is about the dialog
+  await page.addInitScript(() => localStorage.setItem('login-gate', 'off'));
   await page.goto(`${base}/board.html?room=ABCDEF`);
   await page.waitForSelector('body[data-board-ready]');
   await expect(page.locator('#rmDlg')).toBeVisible();

@@ -39,6 +39,8 @@ test.beforeAll(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
 });
 test.afterAll(() => server && server.close());
+// theory needs a login (gate.js); the tests switch that wall off (localhost only)
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('login-gate', 'off')); });
 
 /** Console errors, ignoring things that only fail because this is not the real site (analytics, login). */
 function watchErrors(page) {

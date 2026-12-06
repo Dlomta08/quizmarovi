@@ -40,6 +40,8 @@ test.beforeAll(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
 });
 test.afterAll(() => server && server.close());
+// the training pages need a login (gate.js); the tests switch that wall off (localhost only)
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('login-gate', 'off')); });
 
 /** Console errors, ignoring things that only fail because this is not the real site (analytics, login). */
 function watchErrors(page) {
@@ -164,6 +166,30 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await page.goto(`${base}/problems.html`, { referer: `${base}/train.html` });   // as if a link on the hub was clicked
       await page.locator('.main-nav a.logo').click();
       await expect(page).toHaveURL(/train\.html$/);
+    });
+
+    test('login wall: a guest sees the sign-in card everywhere but the quizzes', async ({ browser }) => {
+      // a fresh page without the "login-gate = off" switch
+      const page = await browser.newPage({ viewport: { width, height } });
+      for (const url of ['train.html', 'board.html', 'lab.html', 'drills.html', 'formulas.html', 'problems.html',
+                         'theory.html', 'random-quiz-generator.html', 'mistakes.html', 'my-progress.html', 'mastery.html', 'duel.html']) {
+        await page.goto(`${base}/${url}`);
+        await expect(page.locator('.gate-card'), url).toBeVisible({ timeout: 20000 });
+        await expect(page.locator('.gate-go')).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.classList.contains('gate-on'))).toBe(true);
+      }
+      // quizzes stay open
+      for (const url of ['index.html', 'classes.html', 'quiz/9.html']) {
+        await page.goto(`${base}/${url}`);
+        await page.waitForTimeout(1500);
+        await expect(page.locator('.gate-card'), url).toHaveCount(0);
+      }
+      // the top bar stays usable on the hub
+      await page.goto(`${base}/train.html`);
+      await expect(page.locator('.gate-card')).toBeVisible({ timeout: 20000 });
+      await page.locator('.main-nav a.logo').click();
+      await expect(page).toHaveURL(/index\.html$/);
+      await page.close();
     });
 
     test('hub', async ({ page }) => {
