@@ -454,6 +454,10 @@
     align-items: start;
 }
 
+.duel-col {
+    min-width: 0;
+}
+
 .duel-field {
     margin-bottom: 0.9rem;
 }
@@ -643,6 +647,94 @@
 .duel-pill.win { background: var(--ok-bg); color: var(--ok-fg); }
 .duel-pill.loss { background: var(--bad-bg); color: var(--bad-fg); }
 .duel-pill.turn { background: rgba(var(--primary-rgb), 0.14); color: var(--primary-color); }
+
+/* leaderboard (duel_leaderboard()) */
+.duel-lb-box .duel-chips {
+    margin-bottom: 0.8rem;
+}
+
+.duel-lb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.duel-lb li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 10px;
+}
+
+.duel-lb .duel-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+}
+
+.duel-lb li.me {
+    background: rgba(var(--primary-rgb), 0.12);
+}
+
+.duel-lb li.duel-lb-gap {
+    justify-content: center;
+    padding: 0.1rem;
+    color: var(--text-secondary);
+}
+
+.duel-lb-rank {
+    flex: none;
+    width: 2rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+}
+
+.duel-lb-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.duel-lb-name b,
+.duel-lb-name small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.duel-lb-name small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.duel-lb li.me .duel-lb-name b {
+    color: var(--primary-color);
+}
+
+.duel-lb-pts {
+    flex: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.duel-lb-more {
+    display: block;
+    margin: 0.5rem auto 0;
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--primary-color);
+    font: 600 0.88rem 'Noto Sans Georgian', sans-serif;
+    cursor: pointer;
+}
+
+.duel-lb-more:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+}
 
 /* invitation / ready / result */
 .duel-invite-who {
@@ -916,8 +1008,17 @@
         flex-wrap: wrap;
     }
     .duel-top {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;                        /* the boxes' own margin-bottom spaces them */
     }
+    /* one column: new duel, join by code, my duels, leaderboard */
+    .duel-col { display: contents; }
+    .duel-o1 { order: 1; }
+    .duel-o2 { order: 2; }
+    .duel-o3 { order: 3; }
+    .duel-o4 { order: 4; }
     .duel-options {
         grid-template-columns: 1fr;
     }
