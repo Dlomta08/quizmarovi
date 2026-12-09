@@ -133,7 +133,8 @@ async function generateQuiz() {
         sessionStorage.setItem('randomQuizData', JSON.stringify(selectedProblems));
         const config = { subject: RANDOM_SUBJECT, classes, quizNumbers, totalAvailable: allProblems.length };
         sessionStorage.setItem('randomQuizConfig', JSON.stringify(config));
-        window.location.href = 'random-quiz.html';
+        // the subject in the URL too: subjects.js then loads physics tags, and quiz.js saves no physics answers
+        window.location.href = RANDOM_SUBJECT === 'math' ? 'random-quiz.html' : `random-quiz.html?subject=${RANDOM_SUBJECT}`;
     } catch (e) {
         errorDiv.textContent = 'მონაცემების შენახვისას მოხდა შეცდომა.';
         errorDiv.style.display = 'block';

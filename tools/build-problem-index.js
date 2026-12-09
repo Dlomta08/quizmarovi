@@ -11,11 +11,16 @@
  *   { g: grade, y: "2025-26", q: quiz number, n: problem number (1-based),
  *     a: area, t: [topics], d: difficulty, ty: [types], m: [methods], r: reviewed (0/1),
  *     x: question HTML, o: [options] (multiple choice only), i: image path, in: intro/task HTML }
+ *
+ * It also writes data/physics-problems.json — the physics multiple-choice problems with their topics, which the
+ * physics theory pages use for their problem counts and the "ივარჯიშე" practice quiz (QuizPractice.start loads
+ * texts, answers and solutions from the quiz files):
+ *   { g, y, q, n, a: area, t: [topics] }
  */
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { ROOT, listMathQuizzes } = require("./tags-lib");
+const { ROOT, listMathQuizzes, listPhysicsQuizzes } = require("./tags-lib");
 
 /** The question that holds the shared statement (`task`) of problem k's group, or null. */
 function groupHead(problems, k) {
@@ -56,8 +61,25 @@ function build() {
   return { count: out.length, bytes: fs.statSync(file).size };
 }
 
+/** data/physics-problems.json: tagged physics problems that can be answered (multiple choice). */
+function buildPhysics() {
+  const out = [];
+  for (const q of listPhysicsQuizzes()) {
+    q.problems.forEach((p, k) => {
+      if (!p.area || !p.options || !p.options.length) return;
+      out.push({ g: q.grade, y: q.year, q: q.quiz, n: k + 1, a: p.area, t: p.topics || [] });
+    });
+  }
+  out.sort((a, b) => b.y.localeCompare(a.y) || a.g - b.g || a.q - b.q || a.n - b.n);
+  const file = path.join(ROOT, "data", "physics-problems.json");
+  fs.writeFileSync(file, "[\n" + out.map(e => JSON.stringify(e)).join(",\n") + "\n]\n", "utf8");
+  return { count: out.length, bytes: fs.statSync(file).size };
+}
+
 if (require.main === module) {
   const { count, bytes } = build();
   console.log(`data/problems.json: ${count} problems, ${(bytes / 1024).toFixed(0)} KB`);
+  const ph = buildPhysics();
+  console.log(`data/physics-problems.json: ${ph.count} problems, ${(ph.bytes / 1024).toFixed(0)} KB`);
 }
-module.exports = { build };
+module.exports = { build, buildPhysics };
