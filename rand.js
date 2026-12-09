@@ -95,12 +95,11 @@ async function generateQuiz() {
                 const data = await loadQuizScript(path);
                 if (data) {
                     return data.map((p, k) => ({
-                        ...p,
+                        // with its group's shared statement (and picture), see practice.js
+                        ...window.QuizPractice.standalone(data, k),
                         // original grade/year/quiz/number, for saved results (progress.js).
                         // (`source` stays the problem's own textbook reference.)
-                        origin: { ...meta, n: k + 1 },
-                        intro: p.random == 1 ? "" : p.intro,
-                        task: p.random == 1 ? "" : p.task
+                        origin: { ...meta, n: k + 1 }
                     })).filter(p => p.options && p.options.length);
                 }
                 return [];

@@ -17,6 +17,15 @@ const fs = require("fs");
 const path = require("path");
 const { ROOT, listMathQuizzes } = require("./tags-lib");
 
+/** The question that holds the shared statement (`task`) of problem k's group, or null. */
+function groupHead(problems, k) {
+  for (let j = k; j >= 0 && j > k - 15; j--) {
+    const t = problems[j] && problems[j].task;
+    if (typeof t === "string" && t.trim()) return k - j < (problems[j].taskCount || 1) ? problems[j] : null;
+  }
+  return null;
+}
+
 function build() {
   const out = [];
   for (const q of listMathQuizzes()) {
@@ -29,8 +38,13 @@ function build() {
         x: p.question || "",
       };
       if (p.options && p.options.length) e.o = p.options;
-      if (p.image) e.i = p.image;
-      const intro = [p.intro, p.task].filter(s => typeof s === "string" && s.trim()).join("<br>");
+      // a statement shared by several questions sits on the first one, `taskCount` = how many
+      // it covers; each of them gets it here (and the group's picture). Same rule as practice.js.
+      const head = groupHead(q.problems, k);
+      const image = p.image || (head && head.image);
+      if (image) e.i = image;
+      const task = head && (head.randomTask || head.task);
+      const intro = [p.intro, task].filter(s => typeof s === "string" && s.trim()).join("<br>");
       if (intro) e.in = intro;
       out.push(e);
     });

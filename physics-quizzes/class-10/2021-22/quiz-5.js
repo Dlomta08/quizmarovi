@@ -241,6 +241,7 @@ const quizData = [
   },
 // 17
 {image: "physics-quizzes/class-10/images/image--12.png",
+    taskCount: 4,
     task:"სურათზე მოცემულია ელექტრული წრედი, რომელიც ჩართულია $\\epsilon=36$ $ვ$ ემ ძალისა და $r=1$ $ომი$ შიდა წინაღობის მქონე დენის წყაროში. იპოვეთ: (უპასუხეთ $17, 18, 19, 20$ კითხვებს)",
   question: "გარე წრედის წინაღობა",
   options: ["$9$ $ომი$", "$10$ $ომი$", "$11$ $ომი$", "$12$ $ომი$", "$37$ $ომი$"],
@@ -302,6 +303,7 @@ const quizData = [
   },
 // 21
 {image: "physics-quizzes/class-10/images/image--13.png",
+taskCount: 2,
 task:"სურათზე მოცემულ წრედზე ყველა დენის წყაროს შიდა წინაღობა $0$-ის ტოლია. (უპასუხეთ $21, 22$ კითხვებს)",
   question: "განსაზღვრეთ დენის ძალა $R$ წინაღობაში",
   options: ["$\\frac{\\varepsilon}{R}$", "$\\frac{\\varepsilon}{2R}$", "$\\frac{5\\varepsilon}{2R}$", "$\\frac{2\\varepsilon}{R}$", "$\\frac{4\\varepsilon}{R}$"],

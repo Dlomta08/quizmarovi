@@ -28,6 +28,27 @@
     }
   }
 
+  /**
+   * Problem k (0-based) of a quiz file as it must look on its own, out of its quiz.
+   * A statement shared by several questions (`task`) is written once, on the first question of
+   * its group, and `taskCount` says how many questions it covers. Every question of the group
+   * gets the statement, and the group's picture when it has none of its own. `randomTask` is the
+   * statement without "answer questions 4–9"; `random: 1` drops the intro and the statement.
+   * (tools/build-problem-index.js has the same rule for data/problems.json.)
+   */
+  function standalone(data, k) {
+    const p = data[k];
+    let head = null;
+    for (let j = k; j >= 0 && j > k - 15; j--) {
+      const t = data[j] && data[j].task;
+      if (typeof t === "string" && t.trim()) { if (k - j < (data[j].taskCount || 1)) head = data[j]; break; }
+    }
+    const out = { ...p, intro: p.random == 1 ? "" : p.intro, task: "" };
+    if (head) out.task = head.randomTask || (head.random == 1 ? "" : head.task);
+    if (!p.image && head && head.image) out.image = head.image;
+    return out;
+  }
+
   /** Builds the quiz and goes to random-quiz.html. Throws if no problem could be loaded. */
   async function start(list, opts) {
     opts = opts || {};
@@ -35,13 +56,12 @@
     const files = new Map(list.map(p => [pathOf(p), null]));
     await Promise.all([...files.keys()].map(async path => files.set(path, await loadQuizScript(path))));
     const quiz = list.map(p => {
-      const src = (files.get(pathOf(p)) || [])[p.n - 1];
+      const data = files.get(pathOf(p)) || [];
+      const src = data[p.n - 1];
       if (!src || !src.options || !src.options.length) return null;
       return {
-        ...src,
+        ...standalone(data, p.n - 1),
         origin: { class: String(p.g), year: p.y, quiz: String(p.q), n: p.n },
-        intro: src.random == 1 ? "" : src.intro,
-        task: src.random == 1 ? "" : src.task,
       };
     }).filter(Boolean);
     if (!quiz.length) throw new Error("no problems loaded");
@@ -61,5 +81,5 @@
     location.href = "random-quiz.html";
   }
 
-  window.QuizPractice = { start, loadQuizScript };
+  window.QuizPractice = { start, loadQuizScript, standalone };
 })();
