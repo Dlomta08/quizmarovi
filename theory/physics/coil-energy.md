@@ -6,7 +6,7 @@ group: em-induction
 grades: [10, 11]
 prerequisites: [self-induction, capacitor-energy]
 next: [lc-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

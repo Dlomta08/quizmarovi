@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10, 11]
 prerequisites: [shadow]
 next: [refraction, spherical-mirror]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

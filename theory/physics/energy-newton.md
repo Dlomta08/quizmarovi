@@ -6,7 +6,7 @@ group: conservation
 grades: [9]
 prerequisites: [energy-conservation, circular-dynamics]
 next: [energy-momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

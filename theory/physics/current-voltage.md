@@ -6,7 +6,7 @@ group: dc
 grades: [8, 10]
 prerequisites: [electrification, potential]
 next: [resistance, ohm-section]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

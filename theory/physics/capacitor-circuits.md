@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10, 11]
 prerequisites: [capacitance, capacitor-energy]
 next: [emf-full-circuit, kirchhoff]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

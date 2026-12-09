@@ -6,7 +6,7 @@ group: em-induction
 grades: [10, 11]
 prerequisites: [faraday-law, lenz, field-straight]
 next: [coil-energy, lc-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

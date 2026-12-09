@@ -6,7 +6,7 @@ group: current-media
 grades: [10]
 prerequisites: [current-liquid, field-strength]
 next: [semiconductors]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

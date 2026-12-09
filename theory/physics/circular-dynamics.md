@@ -6,7 +6,7 @@ group: dynamics
 grades: [9, 11]
 prerequisites: [circular-uniform, newton-2, friction]
 next: [inertial-forces, satellites, energy-newton]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

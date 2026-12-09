@@ -6,7 +6,7 @@ group: dc
 grades: [8, 10]
 prerequisites: [ohm-section, resistance]
 next: [mixed-bridge, meter-resistors, current-work-power]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

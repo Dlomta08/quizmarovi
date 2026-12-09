@@ -6,7 +6,7 @@ group: dynamics
 grades: [9]
 prerequisites: [vector-ops]
 next: [newton-2, newton-3]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

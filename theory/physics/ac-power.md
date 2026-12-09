@@ -6,7 +6,7 @@ group: ac
 grades: [11]
 prerequisites: [ac-circuit, current-work-power]
 next: [transformer]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

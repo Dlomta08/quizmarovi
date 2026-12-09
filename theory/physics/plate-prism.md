@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10]
 prerequisites: [refraction]
 next: [thin-lens]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

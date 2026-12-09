@@ -6,7 +6,7 @@ group: statics
 grades: [8, 9, 10, 11]
 prerequisites: [torque, newton-1, friction]
 next: [center-of-gravity, lever]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: current-media
 grades: [10]
 prerequisites: [current-density, potential]
 next: [semiconductors, photoeffect]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: quantum
 grades: [11]
 prerequisites: [photoeffect, momentum]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

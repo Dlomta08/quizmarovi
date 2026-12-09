@@ -6,7 +6,7 @@ group: waves
 grades: [11]
 prerequisites: [sound, relative-motion]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

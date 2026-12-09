@@ -6,7 +6,7 @@ group: conservation
 grades: [8, 9, 10, 11]
 prerequisites: [kinetic-potential, free-fall]
 next: [work-energy, energy-newton, energy-momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

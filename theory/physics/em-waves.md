@@ -6,7 +6,7 @@ group: waves
 grades: [11]
 prerequisites: [mech-waves, faraday-law]
 next: [lc-circuit, speed-of-light, photoeffect]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

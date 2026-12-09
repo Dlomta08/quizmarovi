@@ -6,7 +6,7 @@ group: heat
 grades: [8]
 prerequisites: [thermal-expansion, kinetic-potential]
 next: [heat-capacity, mech-to-heat]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

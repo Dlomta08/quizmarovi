@@ -6,7 +6,7 @@ group: waves
 grades: [11]
 prerequisites: [osc-basics, resonance]
 next: [sound, wave-addition, em-waves]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

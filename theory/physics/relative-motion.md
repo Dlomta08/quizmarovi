@@ -6,7 +6,7 @@ group: kinematics
 grades: [9, 10, 11]
 prerequisites: [vector-ops, uniform-motion]
 next: [horizontal-launch, momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

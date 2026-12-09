@@ -6,7 +6,7 @@ group: thermodynamics
 grades: [11]
 prerequisites: [gas-laws, work]
 next: [first-law, heat-engines]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: nuclear
 grades: [11]
 prerequisites: [radioactivity, bohr]
 next: [binding-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

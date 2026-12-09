@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10, 11]
 prerequisites: [field-strength, work]
 next: [potential, charge-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

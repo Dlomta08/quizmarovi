@@ -6,7 +6,7 @@ group: molecular
 grades: [8, 11]
 prerequisites: [surface-tension]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

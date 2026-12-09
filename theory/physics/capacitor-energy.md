@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10, 11]
 prerequisites: [capacitance, charge-energy]
 next: [capacitor-circuits, coil-energy, lc-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

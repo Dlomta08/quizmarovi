@@ -6,7 +6,7 @@ group: waves
 grades: [11]
 prerequisites: [mech-waves, osc-basics, vector-ops]
 next: [interference, ac-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

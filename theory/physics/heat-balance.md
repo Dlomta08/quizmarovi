@@ -6,7 +6,7 @@ group: heat
 grades: [8]
 prerequisites: [heat-capacity]
 next: [phase-balance, melting, combustion]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: molecular
 grades: [8, 11]
 prerequisites: [mkt-basics, hydrostatics]
 next: [capillarity]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

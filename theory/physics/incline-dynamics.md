@@ -6,7 +6,7 @@ group: dynamics
 grades: [9]
 prerequisites: [newton-2, friction, vector-ops]
 next: [connected-bodies, energy-conservation, inclined-plane]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

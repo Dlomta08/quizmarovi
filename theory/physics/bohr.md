@@ -6,7 +6,7 @@ group: quantum
 grades: [11]
 prerequisites: [photoeffect, coulomb, circular-uniform]
 next: [nucleus]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

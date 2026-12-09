@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10, 11]
 prerequisites: [potential, gauss, dielectrics]
 next: [capacitor-energy, capacitor-circuits]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

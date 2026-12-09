@@ -6,7 +6,7 @@ group: dynamics
 grades: [9]
 prerequisites: [elastic-force]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

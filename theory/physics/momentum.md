@@ -6,7 +6,7 @@ group: conservation
 grades: [9, 10, 11]
 prerequisites: [newton-2, newton-3, vector-ops]
 next: [energy-momentum, center-of-mass, angular-momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

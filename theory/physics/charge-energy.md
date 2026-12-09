@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10]
 prerequisites: [potential, energy-conservation]
 next: [capacitor-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

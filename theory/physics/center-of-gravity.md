@@ -6,7 +6,7 @@ group: statics
 grades: [8, 9]
 prerequisites: [torque, equilibrium]
 next: [lever]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: electrostatics
 grades: [8, 10]
 prerequisites: [charge-conservation, vector-ops]
 next: [field-strength, superposition, charge-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

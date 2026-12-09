@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [uniform-motion]
 next: [uniform-accel, relative-motion]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: statics
 grades: [8, 9]
 prerequisites: [newton-1, vector-ops]
 next: [equilibrium, lever, center-of-gravity]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

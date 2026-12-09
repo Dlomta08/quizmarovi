@@ -6,7 +6,7 @@ group: heat
 grades: [8]
 prerequisites: []
 next: [heat-transfer, heat-capacity]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

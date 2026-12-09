@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10]
 prerequisites: [refraction, plate-prism]
 next: [spherical-mirror]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

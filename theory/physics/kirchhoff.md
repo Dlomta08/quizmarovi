@@ -6,7 +6,7 @@ group: dc
 grades: [10]
 prerequisites: [emf-full-circuit, mixed-bridge]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

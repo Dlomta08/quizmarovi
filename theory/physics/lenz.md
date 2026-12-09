@@ -6,7 +6,7 @@ group: em-induction
 grades: [10]
 prerequisites: [faraday-law, field-circular]
 next: [self-induction, motor-generator]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

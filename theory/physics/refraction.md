@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10, 11]
 prerequisites: [plane-mirror, speed-of-light]
 next: [plate-prism, thin-lens]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

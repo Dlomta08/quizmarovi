@@ -6,7 +6,7 @@ group: statics
 grades: [8, 9]
 prerequisites: [lever, connected-bodies]
 next: [inclined-plane, machine-efficiency]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

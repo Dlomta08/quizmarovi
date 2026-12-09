@@ -6,7 +6,7 @@ group: current-media
 grades: [8, 10]
 prerequisites: [current-voltage, mkt-basics]
 next: [current-gas]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

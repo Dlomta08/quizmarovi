@@ -6,7 +6,7 @@ group: waves
 grades: [11]
 prerequisites: [mech-waves]
 next: [doppler, wave-addition]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

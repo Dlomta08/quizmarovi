@@ -6,7 +6,7 @@ group: dc
 grades: [8, 10, 11]
 prerequisites: [ohm-section, series-parallel, power]
 next: [emf-full-circuit, ac-power]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: conservation
 grades: [9, 10, 11]
 prerequisites: [momentum, energy-conservation]
 next: [center-of-mass]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

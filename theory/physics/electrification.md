@@ -6,7 +6,7 @@ group: electrostatics
 grades: [8, 10]
 prerequisites: []
 next: [charge-conservation, coulomb, dielectrics]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

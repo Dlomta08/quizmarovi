@@ -6,7 +6,7 @@ group: gravitation
 grades: [9]
 prerequisites: [universal-gravitation, satellites, kinetic-potential]
 next: [kepler]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

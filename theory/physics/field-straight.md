@@ -6,7 +6,7 @@ group: magnetic-field
 grades: [10]
 prerequisites: [field-circular]
 next: [ampere-force, self-induction]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

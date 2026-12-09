@@ -2,52 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
   <loc>https://www.komaroviqvizebi.ge/</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/classes</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/classes?subject=physics</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/problems</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/train</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/formulas</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/drills</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/random-quiz-generator</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/random-quiz-generator?subject=physics</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/theory</loc>
-  <lastmod>2026-12-09</lastmod>
+  <lastmod>2026-12-10</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
@@ -648,6 +648,696 @@
 <url>
   <loc>https://www.komaroviqvizebi.ge/theory/volume-surface</loc>
   <lastmod>2026-11-27</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory?subject=physics</loc>
+  <lastmod>2026-12-10</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/formulas?subject=physics</loc>
+  <lastmod>2026-12-10</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/vector-ops</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/uniform-motion</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/average-speed</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/relative-motion</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/uniform-accel</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/free-fall</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/horizontal-launch</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/angled-launch</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/circular-uniform</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/belt-gears</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/circular-nonuniform</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/newton-1</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/newton-2</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/newton-3</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/elastic-force</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/young-modulus</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/weight</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/friction</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/incline-dynamics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/connected-bodies</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/circular-dynamics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/inertial-forces</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/universal-gravitation</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/satellites</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/gravitational-energy</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/kepler</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/work</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/power</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/kinetic-potential</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/energy-conservation</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/work-energy</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/energy-newton</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/momentum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/energy-momentum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/center-of-mass</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/angular-momentum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/moment-of-inertia</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/rotation-dynamics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/torque</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/equilibrium</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/center-of-gravity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/lever</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/pulley</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/inclined-plane</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/machine-efficiency</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/hydrostatics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/bernoulli</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/torricelli</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/thermal-expansion</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/heat-transfer</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/heat-capacity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/heat-balance</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/combustion</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/mech-to-heat</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/melting</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/vaporization</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/boiling-pressure</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/phase-balance</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/mkt-basics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/mkt-equation</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/gas-laws</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/surface-tension</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/capillarity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/humidity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/thermo-work</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/first-law</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/gas-heat-capacity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/adiabatic</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/heat-engines</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/electrification</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/charge-conservation</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/coulomb</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/field-strength</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/superposition</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/gauss</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/dielectrics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/field-work</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/potential</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/charge-energy</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/capacitance</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/capacitor-energy</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/capacitor-circuits</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-voltage</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/resistance</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/resistance-temp</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/ohm-section</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/series-parallel</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/mixed-bridge</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/meter-resistors</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-work-power</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-density</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/emf-full-circuit</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/kirchhoff</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-vacuum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-liquid</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/current-gas</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/semiconductors</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/field-circular</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/field-straight</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/ampere-force</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/loop-torque</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/lorentz</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/faraday-law</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/lenz</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/motor-generator</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/self-induction</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/coil-energy</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/osc-basics</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/pendulum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/spring-pendulum</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/osc-frequency</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/resonance</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/mech-waves</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/sound</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/wave-addition</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/doppler</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/em-waves</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/lc-circuit</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/ac-circuit</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/ac-power</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/transformer</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/shadow</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/speed-of-light</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/plane-mirror</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/refraction</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/plate-prism</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/thin-lens</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/spherical-mirror</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/interference</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/photoeffect</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/light-pressure</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/bohr</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/radioactivity</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/half-life</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/nucleus</loc>
+  <lastmod>2026-12-09</lastmod>
+  <priority>0.60</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/theory/physics/binding-energy</loc>
+  <lastmod>2026-12-09</lastmod>
   <priority>0.60</priority>
 </url>
 <url>

@@ -6,7 +6,7 @@ group: conservation
 grades: [8, 9, 10, 11]
 prerequisites: [vector-ops, newton-2]
 next: [power, kinetic-potential, work-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

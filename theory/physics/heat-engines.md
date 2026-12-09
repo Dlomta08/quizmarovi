@@ -6,7 +6,7 @@ group: thermodynamics
 grades: [8, 11]
 prerequisites: [first-law, combustion, thermo-work]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

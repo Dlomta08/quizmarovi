@@ -6,7 +6,7 @@ group: statics
 grades: [8, 9]
 prerequisites: [work, lever, pulley, inclined-plane]
 next: [heat-engines]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

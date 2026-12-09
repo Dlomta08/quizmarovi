@@ -6,7 +6,7 @@ group: thermodynamics
 grades: [11]
 prerequisites: [first-law]
 next: [adiabatic]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

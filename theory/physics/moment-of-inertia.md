@@ -6,7 +6,7 @@ group: rotation
 grades: [9]
 prerequisites: [angular-momentum, center-of-mass]
 next: [rotation-dynamics]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

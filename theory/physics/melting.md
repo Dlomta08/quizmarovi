@@ -6,7 +6,7 @@ group: phase
 grades: [8]
 prerequisites: [heat-capacity, heat-balance]
 next: [vaporization, phase-balance]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

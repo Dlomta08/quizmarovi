@@ -6,7 +6,7 @@ group: dynamics
 grades: [9]
 prerequisites: [newton-2, newton-3, friction]
 next: [incline-dynamics, pulley, energy-conservation]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

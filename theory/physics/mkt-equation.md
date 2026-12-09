@@ -6,7 +6,7 @@ group: molecular
 grades: [11]
 prerequisites: [mkt-basics, momentum]
 next: [gas-laws, first-law]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

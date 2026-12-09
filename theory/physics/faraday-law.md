@@ -6,7 +6,7 @@ group: em-induction
 grades: [10, 11]
 prerequisites: [lorentz, emf-full-circuit]
 next: [lenz, motor-generator, self-induction]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

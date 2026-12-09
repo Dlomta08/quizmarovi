@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [10]
 prerequisites: [shadow, uniform-motion]
 next: [refraction]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

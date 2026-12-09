@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10]
 prerequisites: []
 next: [speed-of-light, plane-mirror]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

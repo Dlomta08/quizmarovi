@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [circular-uniform, uniform-accel]
 next: [circular-dynamics, rotation-dynamics]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

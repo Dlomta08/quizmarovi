@@ -6,7 +6,7 @@ group: wave-optics
 grades: [11]
 prerequisites: [wave-addition, em-waves, refraction]
 next: [photoeffect]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

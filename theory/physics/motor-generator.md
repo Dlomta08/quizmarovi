@@ -6,7 +6,7 @@ group: em-induction
 grades: [10, 11]
 prerequisites: [loop-torque, faraday-law, lenz]
 next: [ac-circuit, transformer]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

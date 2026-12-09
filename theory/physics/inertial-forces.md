@@ -6,7 +6,7 @@ group: dynamics
 grades: [11]
 prerequisites: [newton-1, newton-2, circular-dynamics]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

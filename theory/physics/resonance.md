@@ -6,7 +6,7 @@ group: mech-oscillations
 grades: [11]
 prerequisites: [osc-frequency]
 next: [mech-waves, lc-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: molecular
 grades: [8, 11]
 prerequisites: []
 next: [mkt-equation, gas-laws]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

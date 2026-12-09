@@ -6,7 +6,7 @@ group: ac
 grades: [11]
 prerequisites: [lc-circuit, wave-addition, motor-generator]
 next: [ac-power, transformer]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

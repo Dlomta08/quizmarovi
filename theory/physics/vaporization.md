@@ -6,7 +6,7 @@ group: phase
 grades: [8]
 prerequisites: [melting]
 next: [boiling-pressure, phase-balance, humidity]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

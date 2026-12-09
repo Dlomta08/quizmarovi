@@ -6,7 +6,7 @@ group: dc
 grades: [8, 10]
 prerequisites: [series-parallel, ohm-section]
 next: [kirchhoff]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

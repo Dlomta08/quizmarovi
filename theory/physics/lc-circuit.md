@@ -6,7 +6,7 @@ group: ac
 grades: [11]
 prerequisites: [capacitor-energy, coil-energy, spring-pendulum]
 next: [ac-circuit]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

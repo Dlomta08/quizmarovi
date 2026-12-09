@@ -6,7 +6,7 @@ group: current-media
 grades: [10]
 prerequisites: [resistance-temp, current-vacuum]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

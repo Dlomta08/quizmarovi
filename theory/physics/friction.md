@@ -6,7 +6,7 @@ group: dynamics
 grades: [8, 9, 11]
 prerequisites: [newton-2]
 next: [incline-dynamics, connected-bodies, work-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

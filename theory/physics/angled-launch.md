@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [horizontal-launch, vector-ops]
 next: [energy-conservation]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: conservation
 grades: [8, 9]
 prerequisites: [work, kinetic-potential, energy-conservation, friction]
 next: [energy-newton, mech-to-heat]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

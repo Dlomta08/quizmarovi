@@ -6,7 +6,7 @@ group: thermodynamics
 grades: [11]
 prerequisites: [first-law, gas-heat-capacity]
 next: [heat-engines]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

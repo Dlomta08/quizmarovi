@@ -6,7 +6,7 @@ group: rotation
 grades: [9]
 prerequisites: [momentum, circular-uniform, kepler]
 next: [moment-of-inertia, rotation-dynamics]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

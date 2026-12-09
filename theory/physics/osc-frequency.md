@@ -6,7 +6,7 @@ group: mech-oscillations
 grades: [11]
 prerequisites: [pendulum, spring-pendulum, hydrostatics]
 next: [resonance]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

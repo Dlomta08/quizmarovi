@@ -6,7 +6,7 @@ group: dynamics
 grades: [8, 9, 11]
 prerequisites: [newton-1]
 next: [young-modulus, friction, kinetic-potential, spring-pendulum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

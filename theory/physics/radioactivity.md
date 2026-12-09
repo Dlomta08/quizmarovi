@@ -6,7 +6,7 @@ group: nuclear
 grades: [11]
 prerequisites: [bohr]
 next: [half-life, nucleus]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

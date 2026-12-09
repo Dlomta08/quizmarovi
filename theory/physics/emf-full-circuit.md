@@ -6,7 +6,7 @@ group: dc
 grades: [10, 11]
 prerequisites: [ohm-section, current-work-power]
 next: [kirchhoff, faraday-law]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

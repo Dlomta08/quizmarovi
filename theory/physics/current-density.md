@@ -6,7 +6,7 @@ group: dc
 grades: [10]
 prerequisites: [ohm-section, resistance-temp, field-strength]
 next: [current-vacuum, current-liquid]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

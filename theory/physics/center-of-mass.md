@@ -6,7 +6,7 @@ group: conservation
 grades: [9, 11]
 prerequisites: [momentum]
 next: [center-of-gravity, moment-of-inertia]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

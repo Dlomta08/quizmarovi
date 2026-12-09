@@ -6,7 +6,7 @@ group: heat
 grades: [8, 11]
 prerequisites: [heat-transfer]
 next: [heat-balance, combustion, melting]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

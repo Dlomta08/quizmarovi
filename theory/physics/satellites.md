@@ -6,7 +6,7 @@ group: gravitation
 grades: [8, 9]
 prerequisites: [universal-gravitation, circular-dynamics]
 next: [gravitational-energy, kepler]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

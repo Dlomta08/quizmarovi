@@ -6,7 +6,7 @@ group: thermodynamics
 grades: [11]
 prerequisites: [thermo-work, mkt-equation, mech-to-heat]
 next: [gas-heat-capacity, adiabatic, heat-engines]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

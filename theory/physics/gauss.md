@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10]
 prerequisites: [field-strength, superposition]
 next: [dielectrics, potential, capacitance]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: quantum
 grades: [11]
 prerequisites: [em-waves, current-vacuum, kinetic-potential]
 next: [light-pressure, bohr]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

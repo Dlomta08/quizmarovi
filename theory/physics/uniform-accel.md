@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [uniform-motion, average-speed]
 next: [free-fall, newton-2, horizontal-launch]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

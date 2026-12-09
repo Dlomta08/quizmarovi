@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10]
 prerequisites: [electrification, gauss]
 next: [capacitance]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: ac
 grades: [11]
 prerequisites: [ac-power, faraday-law]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: molecular
 grades: [11]
 prerequisites: [vaporization, boiling-pressure, gas-laws]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

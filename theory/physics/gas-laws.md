@@ -6,7 +6,7 @@ group: molecular
 grades: [11]
 prerequisites: [mkt-equation]
 next: [humidity, thermo-work, first-law]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

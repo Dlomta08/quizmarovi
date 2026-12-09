@@ -6,7 +6,7 @@ group: heat
 grades: [8]
 prerequisites: [heat-capacity, work-energy]
 next: [melting, first-law]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

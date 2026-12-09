@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [vector-ops]
 next: [average-speed, relative-motion, uniform-accel]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

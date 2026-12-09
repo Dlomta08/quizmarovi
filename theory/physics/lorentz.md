@@ -6,7 +6,7 @@ group: magnetic-field
 grades: [10]
 prerequisites: [ampere-force, circular-dynamics]
 next: [faraday-law]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

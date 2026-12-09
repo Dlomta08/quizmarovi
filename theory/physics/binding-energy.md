@@ -6,7 +6,7 @@ group: nuclear
 grades: [11]
 prerequisites: [nucleus]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

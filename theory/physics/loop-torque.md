@@ -6,7 +6,7 @@ group: magnetic-field
 grades: [10]
 prerequisites: [ampere-force, torque]
 next: [motor-generator]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

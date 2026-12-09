@@ -6,7 +6,7 @@ group: magnetic-field
 grades: [10]
 prerequisites: [current-voltage, vector-ops]
 next: [field-straight, loop-torque]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: gravitation
 grades: [9]
 prerequisites: [universal-gravitation, satellites]
 next: [angular-momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

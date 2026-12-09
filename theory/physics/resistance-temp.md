@@ -6,7 +6,7 @@ group: dc
 grades: [10]
 prerequisites: [resistance]
 next: [current-density, semiconductors]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

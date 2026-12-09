@@ -6,7 +6,7 @@ group: fluids
 grades: [9, 10, 11]
 prerequisites: [bernoulli, horizontal-launch]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

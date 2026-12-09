@@ -6,7 +6,7 @@ group: conservation
 grades: [8, 9, 11]
 prerequisites: [work]
 next: [energy-conservation, work-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: nuclear
 grades: [11]
 prerequisites: [radioactivity]
 next: [nucleus]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

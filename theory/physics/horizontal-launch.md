@@ -6,7 +6,7 @@ group: kinematics
 grades: [9, 10, 11]
 prerequisites: [free-fall, vector-ops]
 next: [angled-launch]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

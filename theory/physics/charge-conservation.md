@@ -6,7 +6,7 @@ group: electrostatics
 grades: [8, 10]
 prerequisites: [electrification]
 next: [coulomb]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

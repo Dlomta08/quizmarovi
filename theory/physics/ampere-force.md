@@ -6,7 +6,7 @@ group: magnetic-field
 grades: [10]
 prerequisites: [field-straight, newton-3]
 next: [loop-torque, lorentz, motor-generator]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

@@ -6,7 +6,7 @@ group: kinematics
 grades: [8, 9, 11]
 prerequisites: [uniform-accel]
 next: [horizontal-launch, angled-launch, energy-conservation]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

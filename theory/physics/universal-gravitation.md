@@ -6,7 +6,7 @@ group: gravitation
 grades: [9, 11]
 prerequisites: [newton-2, newton-3]
 next: [satellites, kepler, gravitational-energy]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

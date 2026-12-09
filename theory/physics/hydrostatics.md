@@ -6,7 +6,7 @@ group: fluids
 grades: [8, 9, 11]
 prerequisites: [weight, equilibrium]
 next: [bernoulli, torricelli, surface-tension]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

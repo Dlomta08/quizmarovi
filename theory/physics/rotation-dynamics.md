@@ -6,7 +6,7 @@ group: rotation
 grades: [9]
 prerequisites: [moment-of-inertia, newton-2, circular-nonuniform]
 next: [torque, equilibrium]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

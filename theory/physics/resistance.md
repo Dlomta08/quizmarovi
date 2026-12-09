@@ -6,7 +6,7 @@ group: dc
 grades: [8, 10, 11]
 prerequisites: [current-voltage]
 next: [resistance-temp, ohm-section, series-parallel]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

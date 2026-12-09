@@ -6,7 +6,7 @@ group: phase
 grades: [8]
 prerequisites: [vaporization, hydrostatics]
 next: [humidity]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

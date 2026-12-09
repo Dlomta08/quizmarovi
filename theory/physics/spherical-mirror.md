@@ -6,7 +6,7 @@ group: geometric-optics
 grades: [9, 10]
 prerequisites: [plane-mirror, thin-lens]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

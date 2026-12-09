@@ -6,7 +6,7 @@ group: fluids
 grades: [9, 10, 11]
 prerequisites: [hydrostatics, energy-conservation]
 next: [torricelli]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

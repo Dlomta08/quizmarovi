@@ -6,7 +6,7 @@ group: dynamics
 grades: [9]
 prerequisites: [newton-2]
 next: [weight, connected-bodies, momentum]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

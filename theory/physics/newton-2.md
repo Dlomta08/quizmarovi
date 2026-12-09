@@ -6,7 +6,7 @@ group: dynamics
 grades: [9, 10]
 prerequisites: [newton-1, uniform-accel, vector-ops]
 next: [newton-3, friction, incline-dynamics, connected-bodies]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

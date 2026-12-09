@@ -6,7 +6,7 @@ group: phase
 grades: [8]
 prerequisites: [heat-balance, melting, vaporization]
 next: []
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

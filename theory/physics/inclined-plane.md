@@ -6,7 +6,7 @@ group: statics
 grades: [8]
 prerequisites: [work, equilibrium]
 next: [machine-efficiency]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

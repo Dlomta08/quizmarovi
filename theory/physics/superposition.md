@@ -6,7 +6,7 @@ group: electrostatics
 grades: [8, 10]
 prerequisites: [field-strength, vector-ops]
 next: [gauss, potential]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

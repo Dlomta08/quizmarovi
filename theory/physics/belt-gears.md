@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [circular-uniform]
 next: [circular-nonuniform]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

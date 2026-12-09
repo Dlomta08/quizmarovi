@@ -6,7 +6,7 @@ group: electrostatics
 grades: [10, 11]
 prerequisites: [coulomb, newton-2]
 next: [superposition, gauss, field-work]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

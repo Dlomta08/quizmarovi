@@ -6,7 +6,7 @@ group: mech-oscillations
 grades: [11]
 prerequisites: [osc-basics, elastic-force, kinetic-potential]
 next: [osc-frequency, resonance]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

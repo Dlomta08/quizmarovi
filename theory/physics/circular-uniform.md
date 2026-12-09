@@ -6,7 +6,7 @@ group: kinematics
 grades: [9]
 prerequisites: [vector-ops, uniform-motion]
 next: [belt-gears, circular-nonuniform, circular-dynamics]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

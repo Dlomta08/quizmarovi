@@ -6,7 +6,7 @@ group: heat
 grades: [8]
 prerequisites: [heat-capacity, heat-balance]
 next: [heat-engines]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

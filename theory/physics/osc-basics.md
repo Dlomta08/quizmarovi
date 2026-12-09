@@ -6,7 +6,7 @@ group: mech-oscillations
 grades: [11]
 prerequisites: [circular-uniform]
 next: [pendulum, spring-pendulum, osc-frequency]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა
