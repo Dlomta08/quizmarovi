@@ -4,8 +4,18 @@
     "redirects": [
         {
             "source": "/theory",
-            "has": [{ "type": "query", "key": "topic", "value": "(?<topic>[a-z0-9-]+)" }],
+            "has": [
+                { "type": "query", "key": "subject", "value": "physics" },
+                { "type": "query", "key": "topic", "value": "(?<topic>[a-z0-9-]+)" }
+            ],
             "missing": [{ "type": "query", "key": "drafts" }],
+            "destination": "/theory/physics/:topic",
+            "permanent": true
+        },
+        {
+            "source": "/theory",
+            "has": [{ "type": "query", "key": "topic", "value": "(?<topic>[a-z0-9-]+)" }],
+            "missing": [{ "type": "query", "key": "drafts" }, { "type": "query", "key": "subject" }],
             "destination": "/theory/:topic",
             "permanent": true
         },

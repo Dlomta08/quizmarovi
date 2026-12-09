@@ -8,6 +8,7 @@
  *   /quiz/9 (grade 9), /quiz/9/2024-25/3 (one quiz), /quiz/physics/9/... for physics.
  * Those pages set window.QUIZ_PAGE = { subject?, class, year?, number? } instead of using a query string;
  * QuizSite.params reads either, so the page scripts don't need to know which kind of page they are on.
+ * Other generated pages of one subject (physics theory pages, /theory/physics/<id>) set window.SITE_SUBJECT instead.
  */
 (function () {
   "use strict";
@@ -33,7 +34,7 @@
 
   // The page's parameters: from a generated page (window.QUIZ_PAGE) or from the query string.
   const params = new URLSearchParams(window.QUIZ_PAGE || location.search);
-  const subject = SUBJECTS[params.get("subject")] || SUBJECTS.math;
+  const subject = SUBJECTS[window.SITE_SUBJECT || params.get("subject")] || SUBJECTS.math;
 
   // theme.css switches the ink colour (blue maths, green physics) from this attribute.
   document.documentElement.dataset.subject = subject.id;

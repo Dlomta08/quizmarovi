@@ -7,7 +7,8 @@
  * Run it after adding, removing or emptying a quiz file, or after changing tags:
  *     node tools/build-quiz-index.js
  * It also rebuilds data/problems.json (the problem browser's data), supabase/answer-key.sql,
- * (the duel answer key), data/theory.json (theory pages + problem counts) and sitemap.xml.
+ * (the duel answer key), data/physics-problems.json, the theory indexes, formula sheets and static pages
+ * (math and physics) and sitemap.xml.
  *
  * Output shape:
  * {
@@ -91,22 +92,27 @@ if (skipped.length) console.log(`  skipped (empty): ${skipped.join(", ")}`);
 // Also rebuild the problem browser's data (data/problems.json) from the same quiz files.
 const problems = require("./build-problem-index").build();
 console.log(`data/problems.json: ${problems.count} problems, ${(problems.bytes / 1024).toFixed(0)} KB`);
+// and the physics problems with their topics (physics theory: problem counts and practice quizzes)
+const physicsProblems = require("./build-problem-index").buildPhysics();
+console.log(`data/physics-problems.json: ${physicsProblems.count} problems, ${(physicsProblems.bytes / 1024).toFixed(0)} KB`);
 
 // The duel answer key (supabase/answer-key.sql), which must be re-run in Supabase after quiz changes.
 const keys = require("./build-answer-key").build();
 console.log(`supabase/answer-key.sql: ${keys.count} problems (re-run it in the Supabase SQL Editor if it changed)`);
 
-// The theory list (data/theory.json), whose problem counts come from data/problems.json.
-const theory = require("./build-theory-index").build();
-console.log(`data/theory.json: ${theory.count} theory pages (${theory.reviewed} reviewed)`);
-
-// The formula sheet (data/formulas.json), taken from the theory pages' formula and theorem boxes.
-const formulas = require("./build-formulas-index").build();
-console.log(`data/formulas.json: ${formulas.count} boxes from ${formulas.topics} theory pages`);
-
-// One static page per reviewed topic (theory/<id>.html → /theory/<id>), so search engines see each topic.
-const theoryPages = require("./build-theory-pages").build();
-console.log(`theory/*.html: ${theoryPages.count} pages (${theoryPages.written} written, ${theoryPages.removed} removed)`);
+// Per subject (math: theory/, physics: theory/physics/):
+// the theory list (data/theory.json, data/physics-theory.json), whose problem counts come from the problem index;
+// the formula sheet (data/formulas.json, data/physics-formulas.json), from the pages' formula and theorem boxes;
+// one static page per reviewed topic (theory/<id>.html → /theory/<id>, theory/physics/<id>.html → /theory/physics/<id>).
+const { SUBJECTS } = require("./build-theory-index");
+for (const s of Object.values(SUBJECTS)) {
+  const theory = require("./build-theory-index").build(s.id);
+  console.log(`${s.index}: ${theory.count} theory pages (${theory.reviewed} reviewed)`);
+  const formulas = require("./build-formulas-index").build(s.id);
+  console.log(`${s.formulas}: ${formulas.count} boxes from ${formulas.topics} theory pages`);
+  const theoryPages = require("./build-theory-pages").build(s.id);
+  console.log(`${s.dir}/*.html: ${theoryPages.count} pages (${theoryPages.written} written, ${theoryPages.removed} removed)`);
+}
 
 // One static page per grade and per quiz (quiz/9.html → /quiz/9, quiz/9/2024-25/3.html → /quiz/9/2024-25/3).
 const quizPages = require("./build-quiz-pages").build();

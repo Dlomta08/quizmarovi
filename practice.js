@@ -2,8 +2,9 @@
  * practice.js — builds a practice quiz from a list of problems and opens it in random-quiz.html.
  * Shared by problems.js ("ქვიზის შედგენა") and mistakes.js ("თავიდან ცდა").
  *
- *   QuizPractice.start(list, { back, totalAvailable, title, topic })
- *   list = rows from data/problems.json ({ g, y, q, n, ... })
+ *   QuizPractice.start(list, { back, totalAvailable, title, topic, subject })
+ *   list = rows from data/problems.json ({ g, y, q, n, ... }), or data/physics-problems.json with subject: "physics"
+ *   (physics opens random-quiz.html?subject=physics; physics answers are not saved anywhere)
  *
  * data/problems.json has no answers or solutions, so the original quiz files are loaded to
  * get them. Each problem keeps `origin` (its original grade/year/quiz/number), so answers in
@@ -52,7 +53,8 @@
   /** Builds the quiz and goes to random-quiz.html. Throws if no problem could be loaded. */
   async function start(list, opts) {
     opts = opts || {};
-    const pathOf = p => `quizzes/class-${p.g}/${p.y}/quiz-${p.q}.js`;
+    const physics = opts.subject === "physics";
+    const pathOf = p => `${physics ? "physics-quizzes" : "quizzes"}/class-${p.g}/${p.y}/quiz-${p.q}.js`;
     const files = new Map(list.map(p => [pathOf(p), null]));
     await Promise.all([...files.keys()].map(async path => files.set(path, await loadQuizScript(path))));
     const quiz = list.map(p => {
@@ -70,7 +72,7 @@
     Object.keys(sessionStorage).filter(k => k.startsWith("sim-state:/random-quiz")).forEach(k => sessionStorage.removeItem(k));
     sessionStorage.setItem("randomQuizData", JSON.stringify(quiz));
     sessionStorage.setItem("randomQuizConfig", JSON.stringify({
-      subject: "math",
+      subject: physics ? "physics" : "math",
       classes: [...new Set(quiz.map(q => Number(q.origin.class)))].sort((a, b) => a - b),
       totalAvailable: opts.totalAvailable || quiz.length,
       back: opts.back || "index.html",
@@ -78,7 +80,8 @@
       topic: opts.topic,                 // topic map practice: answers count only for this topic
       daily: opts.daily === true,        // daily problem: the first answer of the day is kept (progress.js)
     }));
-    location.href = "random-quiz.html";
+    // subjects.js reads the subject from the URL: physics tags, and no saving under math problem ids
+    location.href = physics ? "random-quiz.html?subject=physics" : "random-quiz.html";
   }
 
   window.QuizPractice = { start, loadQuizScript, standalone };

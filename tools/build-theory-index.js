@@ -1,19 +1,38 @@
 #!/usr/bin/env node
 /*
- * Builds data/theory.json — one row per theory page (theory/<topic-id>.md), in tags.json order:
+ * Builds the theory index of each subject — one row per theory page, in taxonomy order:
+ *   math:    theory/<topic-id>.md          → data/theory.json          (topics from data/tags.json)
+ *   physics: theory/physics/<topic-id>.md  → data/physics-theory.json  (topics from data/physics-tags.json)
  *   { id, title, area, group, grades, reviewed, words, n }
- * n = number of math problems tagged with this topic (the "ივარჯიშე" button and the index page show it).
+ * n = number of problems tagged with this topic (math: data/problems.json; physics: data/physics-problems.json,
+ * multiple choice only) — the "ივარჯიშე" button and the index page show it.
  * The theory index page, the theory page and the 📖 links on problems all read this file,
  * so a theory file that isn't in it won't appear. build-quiz-index.js runs this too.
  *
- *     node tools/build-theory-index.js
+ *     node tools/build-theory-index.js          (both subjects)
  */
 const fs = require("fs");
 const path = require("path");
 const TheoryLib = require("../theory-lib.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const DIR = path.join(ROOT, "theory");
+
+/** Where each subject's theory lives. Shared by the other theory tools (pages, formulas, validator, sitemap). */
+const SUBJECTS = {
+  math: {
+    id: "math", tags: "data/tags.json", problems: "data/problems.json",
+    dir: "theory", index: "data/theory.json", formulas: "data/formulas.json", urlPath: "/theory/",
+  },
+  physics: {
+    id: "physics", tags: "data/physics-tags.json", problems: "data/physics-problems.json",
+    dir: "theory/physics", index: "data/physics-theory.json", formulas: "data/physics-formulas.json", urlPath: "/theory/physics/",
+  },
+};
+function subjectOf(id) {
+  const s = SUBJECTS[id || "math"];
+  if (!s) throw new Error(`unknown subject: ${id}`);
+  return s;
+}
 
 /** Topics in tags.json order: leaf topics, plus groups without children (they are tagged directly). */
 function topicList(tags) {
@@ -26,9 +45,12 @@ function topicList(tags) {
   return out;
 }
 
-function build() {
-  const tags = JSON.parse(fs.readFileSync(path.join(ROOT, "data/tags.json"), "utf8"));
-  const problems = JSON.parse(fs.readFileSync(path.join(ROOT, "data/problems.json"), "utf8"));
+function build(subjectId) {
+  const S = subjectOf(subjectId);
+  const DIR = path.join(ROOT, S.dir);
+  const tags = JSON.parse(fs.readFileSync(path.join(ROOT, S.tags), "utf8"));
+  const problemsFile = path.join(ROOT, S.problems);
+  const problems = fs.existsSync(problemsFile) ? JSON.parse(fs.readFileSync(problemsFile, "utf8")) : [];
   const count = {};
   problems.forEach(p => (p.t || []).forEach(t => { count[t] = (count[t] || 0) + 1; }));
 
@@ -51,13 +73,15 @@ function build() {
   });
 
   const json = "[\n" + rows.map(r => "  " + JSON.stringify(r)).join(",\n") + "\n]\n";
-  fs.writeFileSync(path.join(ROOT, "data/theory.json"), json, "utf8");
+  fs.writeFileSync(path.join(ROOT, S.index), json, "utf8");
   return { count: rows.length, reviewed: rows.filter(r => r.reviewed).length, rows };
 }
 
-module.exports = { build, topicList };
+module.exports = { build, topicList, SUBJECTS, subjectOf };
 
 if (require.main === module) {
-  const r = build();
-  console.log(`data/theory.json: ${r.count} pages (${r.reviewed} reviewed)`);
+  for (const s of Object.values(SUBJECTS)) {
+    const r = build(s.id);
+    console.log(`${s.index}: ${r.count} pages (${r.reviewed} reviewed)`);
+  }
 }
