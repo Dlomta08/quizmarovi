@@ -10,43 +10,91 @@ const quizData = [
     "$0{,}2^{\\circ} C$"
   ],
   correct: 3,
-  tags: []
-},
+    solution: "$mgh=cm\\Delta t$ ⇒ $\\Delta t=\\frac{gh}{c}=\\frac{10\\cdot21}{4200}=0{,}05^\\circ C$.<br><br><strong>პასუხი:</strong> დ) $0{,}05^{\\circ} C$",
+  tags: [],
+    area: "thermal",
+    topics: ["mech-to-heat"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 2
 {
   question: "$10^{\\circ}\\text{C}$ ტემპერატურისა და $48\\text{ჯ}/^{\\circ}\\text{C}$ სითბოტევადობის წყლის $110^{\\circ}\\text{C}$ ტემპერატურის და $2\\text{ჯ}/^{\\circ}\\text{C}$ სითბოტევადობის ლითონის ჭურჭელში ჩასმის შემდეგ დამყარებული ტემპერატურაა:",
   options: ["$96^{\\circ}\\text{C}$", "$72^{\\circ}\\text{C}$", "$60^{\\circ}\\text{C}$", "$24^{\\circ}\\text{C}$", "$14^{\\circ}\\text{C}$"],
   correct: 4,
-  tags: []
-},
+    solution: "$48(t-10)=2(110-t)$ ⇒ $50t=700$ ⇒ $t=14^\\circ C$.<br><br><strong>პასუხი:</strong> ე) $14^{\\circ}\\text{C}$",
+  tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 3
 {
-  question: "როდესაც $4\\cdot10^{7}\\text{ჯ}/\\text{კგ}$ წვის კუთრი სითბოს $200$გ საწვავის სრული დაწვისას გამოყოფილი სითბო მთლიანად მიეწოდება $20^{\\circ}\\text{C}$ ტემპერატურისა და $160\\text{ჯ}/^{\\circ}\\text{C}$ სითბოტევადობის წყალს, მაშინ წყლის საბოლოო ტემპერატურაა:",
+  question: "როდესაც $4\\cdot10^{7}\\text{ჯ}/\\text{კგ}$ წვის კუთრი სითბოს $200$გ საწვავის სრული დაწვისას გამოყოფილი სითბო მთლიანად მიეწოდება $20^{\\circ}\\text{C}$ ტემპერატურისა და $160\\text{კჯ}/^{\\circ}\\text{C}$ სითბოტევადობის წყალს, მაშინ წყლის საბოლოო ტემპერატურაა:",
   options: ["$30^{\\circ}\\text{C}$", "$40^{\\circ}\\text{C}$", "$70^{\\circ}\\text{C}$", "$60^{\\circ}\\text{C}$", "$50^{\\circ}\\text{C}$"],
   correct: 2,
-  tags: []
-},
+    solution: "$Q=qm=4\\cdot10^7\\cdot0{,}2=8\\cdot10^6$ ჯ.<br><br>$\\Delta t=\\frac{Q}{C}=\\frac{8\\cdot10^6}{1{,}6\\cdot10^5}=50^\\circ C$ ⇒ $t=70^\\circ C$.<br><br><strong>პასუხი:</strong> გ) $70^{\\circ}\\text{C}$",
+  tags: [],
+    area: "thermal",
+    topics: ["combustion","heat-capacity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 4
 {
   question: "$20^{\\circ}\\text{C}$ ტემპერატურის წყალში $100^{\\circ}\\text{C}$ ტემპერატურის ბურთულას ჩაშვების შემდეგ დამყარდა $28^{\\circ}\\text{C}$ ტემპერატურა. თუ ამ წყალში ერთის ნაცვლად ჩაუშვებდნენ $100^{\\circ}\\text{C}$ ტემპერატურის სამ ასეთ ბურთულას, მაშინ დამყარდებოდა ტემპერატურა:",
   options: ["$40^{\\circ}\\text{C}$", "$44^{\\circ}\\text{C}$", "$52^{\\circ}\\text{C}$", "$50^{\\circ}\\text{C}$", "$60^{\\circ}\\text{C}$"],
   correct: 0,
-  tags: []
-},
+    solution: "ერთი ბურთულა: $C_წ\\cdot8=C_ბ\\cdot72$ ⇒ $C_ბ=\\frac{C_წ}{9}$.<br><br>სამი ბურთულა: $C_წ(t-20)=\\frac{3C_წ}{9}(100-t)$ ⇒ $3t-60=100-t$ ⇒ $t=40^\\circ C$.<br><br><strong>პასუხი:</strong> ა) $40^{\\circ}\\text{C}$",
+  tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 5
 {
   question: "ძლიერ ყინვაში საციგურაო მოედნის გლუვი ზედაპირის აღსადგენად:",
   options: ["მას რწყავენ ცივი წყლით", "მას რწყავენ ცხელი წყლით", "მას ზეთს ასხამენ", "მნიშვნელობა არ აქვს როგორი წყლით მორწყავენ", "მას აპრიალებენ"],
   correct: 1,
-  tags: []
-},
+    solution: "ცხელი წყალი ყინულის ზედა ფენას ადნობს და უსწორმასწორობებს ავსებს; შემდეგ ერთიან, გლუვ ფენად იყინება.<br><br><strong>პასუხი:</strong> ბ) მას რწყავენ ცხელი წყლით",
+  tags: [],
+    area: "thermal",
+    topics: ["melting"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 6
 {
   question: "დნობისას სხეულის მოლეკულების ურთიერთქმედების პოტენციური ენერგია:",
   options: ["იზრდება", "მცირდება", "არ იცვლება", "ნული ხდება", "ჯერ იზრდება, შემდეგ მცირდება."],
   correct: 0,
-  tags: []
-},
+    solution: "დნობისას მიღებული სითბო ტემპერატურას არ ზრდის — ის კრისტალური მესრის დაშლაზე, ანუ ნაწილაკების ურთიერთქმედების პოტენციური ენერგიის გაზრდაზე იხარჯება.<br><br><strong>პასუხი:</strong> ა) იზრდება",
+  tags: [],
+    area: "thermal",
+    topics: ["melting","mkt-basics"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 7
 {
   question: "როდესაც $0^{\\circ}\\text{C}$ ტემპერატურის $4$კგ ყინულს $1480$კჯ სითბო გადასცეს:",
@@ -58,8 +106,16 @@ const quizData = [
     "ყინული მთლიანად გადნა და მიღებული წყალი ადუღდა"
   ],
   correct: 2,
-  tags: []
-},
+    solution: "გასადნობად საჭიროა $\\lambda m=3{,}4\\cdot10^5\\cdot4=1360$ კჯ $<1480$ კჯ — ყინული მთლიანად დნება.<br><br>დარჩენილი $120$ კჯ წყალს ათბობს: $\\Delta t=\\frac{1{,}2\\cdot10^5}{4200\\cdot4}\\approx7^\\circ C$.<br><br><strong>პასუხი:</strong> გ) ყინული მთლიანად გადნა და მიღებული წყალი გათბა",
+  tags: [],
+    area: "thermal",
+    topics: ["melting","phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 8
 {
   question: "მდუღარე წყალში ხორცის ხარშვისას ცეცხლი ორჯერ უფრო გააძლიერეს. რის შედეგადაც ხორცის მოხარშვის დროის შუალედი",
@@ -71,8 +127,16 @@ const quizData = [
     "არ შეიცვალა"
   ],
  correct: 4,
-  tags: []
-},
+    solution: "დუღილისას წყლის ტემპერატურა მუდმივია ($100^\\circ C$); მეტი სითბო მხოლოდ აორთქლებას აჩქარებს. ხარშვის დრო არ იცვლება.<br><br><strong>პასუხი:</strong> ე) არ შეიცვალა",
+  tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 9
 {
   question: "თუ $40\\%$ მქ კოეფიციენტის ძრავას მუშაობისას საწვავმა დაწვისას გამოყო $5$ კჯ სითბო, მაშინ სითბოს დანაკარგია:",
@@ -84,8 +148,16 @@ const quizData = [
     "$6\\text{კჯ}$"
   ],
  correct: 1,
-  tags: []
-},
+    solution: "სასარგებლოდ გამოიყენება $40\\%$, იკარგება $60\\%$: $0{,}6\\cdot5=3$ კჯ.<br><br><strong>პასუხი:</strong> ბ) $3\\text{კჯ}$",
+  tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 10
 {
   question: "წყლის ორთქლის მოლეკულების ურთიერთქმედების საშუალო პოტენციური ენერგია იმავე მასისა და ტემპერატურის წყლის მოლეკულების საშუალო პოტენციურ:",
@@ -97,15 +169,31 @@ const quizData = [
     "ენერგიაზე ზოგჯერ ნაკლებია, ზოგჯერ მეტი"
   ],
  correct: 0,
-  tags: []
-},
+    solution: "აორთქლებისას მიღებული სითბო მოლეკულების დაშორებაზე, ანუ ურთიერთქმედების პოტენციური ენერგიის გაზრდაზე იხარჯება — ორთქლში ის მეტია.<br><br><strong>პასუხი:</strong> ა) ენერგიაზე მეტია",
+  tags: [],
+    area: "thermal",
+    topics: ["vaporization","mkt-basics"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 11
 {
   question: "სითხის აორთქლებისას წარმოქმნილ ორთქლს აქვს:",
   options: ["სითხეზე მაღალი ტემპერატურა", "სითხეზე დაბალი ტემპერატურა", "სითხის ტემპერატურა", "ზოგჯერ სითხეზე მაღალი ტემპერატურა, ზოგჯერ დაბალი;", "ყოველთვის $100^{\\circ}\\text{C}$ ტემპერატურა"],
   correct: 2,
-  tags: []
-},
+    solution: "ორთქლი სითხის ზედაპირიდან გამოსული მოლეკულებისგან შედგება და სითხესთან სითბურ წონასწორობაშია — მას სითხის ტემპერატურა აქვს.<br><br><strong>პასუხი:</strong> გ) სითხის ტემპერატურა",
+  tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 12
 {
   question: "სითხის ორთქლს",
@@ -117,35 +205,75 @@ const quizData = [
     "შინაგანი ენერგია არ აქვს"
   ],
  correct: 0,
-  tags: []
-},
+    solution: "ორთქლის მისაღებად სითხეს აორთქლების სითბო უნდა მივაწოდოთ — იმავე ტემპერატურისას ორთქლის შინაგანი ენერგია მეტია.<br><br><strong>პასუხი:</strong> ა) იმავე მასის და ტემპერატურის სითხეზე მეტი შინაგანი ენერგია აქვს",
+  tags: [],
+    area: "thermal",
+    topics: ["vaporization"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 13
 {
   question: "დნობის პროცესში სხეულის შემადგენელი ნაწილაკების საშუალო კინეტიკური ენერგია",
   options: ["იზრდება", "მცირდება", "არ იცვლება", "ჯერ იზრდება, შემდეგ მცირდება", "ჯერ მცირდება, შემდეგ იზრდება"],
   correct: 2,
-  tags: []
-},
+    solution: "დნობისას ტემპერატურა მუდმივია, ამიტომ ნაწილაკების საშუალო კინეტიკური ენერგია არ იცვლება.<br><br><strong>პასუხი:</strong> გ) არ იცვლება",
+  tags: [],
+    area: "thermal",
+    topics: ["melting"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 14_a
 {
   question: "$2{,}5$კგ მასისა და $5^{\\circ}\\text{C}$ ტემპერატურის წყალში ჩაყარეს $700$გ მასის ყინული. სითბური წონასწორობის დამყარებისას აღმოაჩნდა, რომ ყინულის მასა $64$გ-ით გაიზარდა. განსაზღვრეთ <br><br>  ა) წყლის საბოლოო ტემპერატურა <br><br> ბ) ყინულის საწყისი ტემპერატურა <br><br> გ) წყლის მასის ცვლილება <br><br> დ) ყინულის შინაგანი ენერგიის ცვლილება",
   options: [],
   correct: 0,
-  tags: []
-},
+    solution: "ა) ყინულიც და წყალიც დარჩა — საბოლოო ტემპერატურა $0^\\circ C$-ია.<br><br>ბ) წყალმა გასცა: გაცივება $2{,}5\\cdot4200\\cdot5=52500$ ჯ და $64$ გ-ის გაყინვა $0{,}064\\cdot3{,}4\\cdot10^5=21760$ ჯ; სულ $74260$ ჯ.<br><br>ყინული გათბა $0^\\circ C$-მდე: $0{,}7\\cdot2100\\cdot(0-t_0)=74260$ ⇒ $t_0\\approx-50{,}5^\\circ C$.<br><br>გ) წყლის მასა $64$ გ-ით შემცირდა.<br><br>დ) საწყისმა ყინულმა მიიღო $Q\\approx74{,}3$ კჯ — მისი შინაგანი ენერგია ამდენით გაიზარდა.<br><br><strong>პასუხი:</strong> ა) $0^\\circ C$; ბ) $\\approx-50{,}5^\\circ C$; გ) $64$ გ-ით შემცირდა; დ) $\\approx74{,}3$ კჯ-ით გაიზარდა.",
+  tags: [],
+    area: "thermal",
+    topics: ["phase-balance","heat-balance"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 15_a
 {
   question: "$110$კმ მანძილზე ავტომობილი საშუალოდ $75$კმ/სთ სიჩქარით მოძრაობს, $13$კვტ სიმძლავრეს ავითარებს და $6{,}9$კგ ბენზინს ხარჯავს. განსაზღვრეთ: <br><br> ა) ბენზინის დაწვისას გამოყოფილი სითბოს რაოდენობა <br><br> ბ) მოძრაობისას ავტომობილზე მოქმედი საშუალო წინააღმდეგობის ძალები <br><br> გ) ძრავას მქ კოეფიციენტი <br><br> დ) ძრავას მუშაობა მთელ გზაზე.",
   options: [],
   correct: 0,
-  tags: []
-},
+    solution: "ა) $Q=qm=4{,}6\\cdot10^7\\cdot6{,}9\\approx3{,}17\\cdot10^8$ ჯ.<br><br>დ) მოძრაობის დრო $t=\\frac{110}{75}$ სთ $=5280$ წმ; $A=Pt=13000\\cdot5280\\approx6{,}86\\cdot10^7$ ჯ.<br><br>ბ) თანაბარი მოძრაობისას წევის ძალა წინააღმდეგობას აწონასწორებს: $F=\\frac As=\\frac{6{,}86\\cdot10^7}{1{,}1\\cdot10^5}\\approx624$ ნ.<br><br>გ) $\\eta=\\frac AQ=\\frac{6{,}86\\cdot10^7}{3{,}17\\cdot10^8}\\approx22\\%$.<br><br><strong>პასუხი:</strong> ა) $\\approx3{,}2\\cdot10^8$ ჯ; ბ) $\\approx624$ ნ; გ) $\\approx22\\%$; დ) $\\approx6{,}9\\cdot10^7$ ჯ.",
+  tags: [],
+    area: "thermal",
+    topics: ["combustion","heat-engines","power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 
 // 16_a
 {
   question: "ქვაბში რომელშიც წყალი განუწყვეტლივ დუღს წყლიანი ჭურჭელი ტივტივებს <br><br> ა) განსაზღვრეთ ქვაბში წყლის ტემპერატურა <br><br> ბ) განსაზღვრეთ ჭურჭელში წყლის ტემპერატურა <br><br> გ) ადუღდება თუ არა ჭურჭელში წყალი <br><br> დ) როგორ შეიძლება ჭურჭელში წყლის ადუღება",
 options: [],
   correct: 0,
-  tags: []
-}
+    solution: "ა) ნორმალური წნევისას ქვაბში წყლის ტემპერატურა $100^\\circ C$-ია.<br><br>ბ) ჭურჭელში წყალი ქვაბის წყლამდე, ანუ $100^\\circ C$-მდე გათბება.<br><br>გ) არ ადუღდება: დუღილისთვის სითბოს მიწოდება აუცილებელია, ტემპერატურათა სხვაობა კი აღარ არის.<br><br>დ) ქვაბის წყლის დუღილის ტემპერატურა უნდა გავზარდოთ (მაგ. მარილის დამატებით ან თავსახურით წნევის გაზრდით), ან ჭურჭელში წნევა შევამციროთ.<br><br><strong>პასუხი:</strong> ა) $100^\\circ C$; ბ) $100^\\circ C$; გ) არა — სითბო აღარ გადაეცემა; დ) ქვაბის წყალში მარილი დავამატოთ (ან ქვაბში წნევა გავზარდოთ, ჭურჭელში — შევამციროთ).",
+  tags: [],
+    area: "thermal",
+    topics: ["vaporization","heat-transfer"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  }
 ]

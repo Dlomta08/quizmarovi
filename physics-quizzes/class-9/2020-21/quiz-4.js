@@ -4,126 +4,270 @@ const quizData = [
     question: "როგორ შეიცვლება პლანეტისა და მისი ხელოვნური თანამგზავრის გრავიტაციული ურთიერთქმედების ძალა, თუ მათ ცენტრებს შორის მანძილი $2$-ჯერ გაიზრდება",
     options: ["$2$-ჯერ გაიზრდება", "$2$-ჯერ შემცირდება", "$4$-ჯერ გაიზრდება", "$4$-ჯერ შემცირდება", "არ შეიცვლება"],
     correct: 3,
-    tags: []
+    solution: "$F=G\\frac{Mm}{r^2}$ — მანძილის $2$-ჯერ გაზრდა ძალას $2^2=4$-ჯერ ამცირებს.<br><br><strong>პასუხი:</strong> დ) $4$-ჯერ შემცირდება",
+    tags: [],
+    area: "mechanics",
+    topics: ["universal-gravitation"],
+    grade: 9,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 2
   {
     question: "$M$ მასის პლანეტის გარშემო $R$ რადიუსის წრიულ ორბიტაზე მოძრავი $m$ მასის ხელოვნური თანამგზავრის კინეტიკური ენერგია არის:",
     options: ["$GMm/R$", "$GMm/2R$", "$-GMm/R$", "$-GMm/2R$", "$GMm/4R$"],
     correct: 1,
-    tags: []
+    solution: "მიზიდულობა ცენტრისკენული ძალაა: $\\frac{mv^2}{R}=\\frac{GMm}{R^2}$ ⇒ $mv^2=\\frac{GMm}{R}$.<br><br>$E_კ=\\frac{mv^2}{2}=\\frac{GMm}{2R}$.<br><br><strong>პასუხი:</strong> ბ) $GMm/2R$",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites","gravitational-energy"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {task:"ერთი ვარსკვლავის გარშემო მოძრაობს ორი პლანეტა $R$ და $9R$ რადიუსის წრიულ ორბიტებზე. პირველი პლანეტის გარშემოვლის პერიოდია $T$. ამ პირობით უპასუხეთ $3$ - $4$ კითხვებს: ",
     question: "იპოვეთ მეორე პლანეტის გარშემოვლის პერიოდი.",
     options: ["$9T$", "$T/9$", "$3T$", "$T/3$", "$27T$"],
     correct: 4,
-    tags: []
+    solution: "კეპლერის მესამე კანონი: $\\frac{T^2}{R^3}=$ const ⇒ $T_2=T\\left(\\frac{9R}{R}\\right)^{3/2}=T\\cdot27$.<br><br><strong>პასუხი:</strong> ე) $27T$",
+    tags: [],
+    area: "mechanics",
+    topics: ["kepler"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 4
   {
     question: "იპოვეთ ვარსკვლავის $M$ მასა.",
     options: ["$\\pi^{2}R^{2}/(GT^{2})$", "$4\\pi R^{3}/(3GT^{2})$", "$2\\pi R^{3}/(GT)$", "$4\\pi^{2}R^{3}/(GT^{2})$", "$2R^{3}/(GT^{2})$"],
     correct: 3,
-    tags: []
+    solution: "$\\frac{mv^2}{R}=\\frac{GMm}{R^2}$ და $v=\\frac{2\\pi R}{T}$ ⇒ $\\frac{4\\pi^2R}{T^2}=\\frac{GM}{R^2}$.<br><br>$M=\\frac{4\\pi^2R^3}{GT^2}$.<br><br><strong>პასუხი:</strong> დ) $4\\pi^{2}R^{3}/(GT^{2})$",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites","universal-gravitation"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "იპოვეთ პირველი პლანეტის წირითი სიჩქარე.",
     options: ["$2\\pi R/T$", "$4\\pi^{2}R/T$", "$4\\pi^{2}R/(GT)$", "$4\\pi R/T$", "$2\\pi R/(GT)$"],
     correct: 0,
-    tags: []
+    solution: "ერთ პერიოდში პლანეტა წრეწირის სიგრძეს გადის: $v=\\frac{2\\pi R}{T}$.<br><br><strong>პასუხი:</strong> ა) $2\\pi R/T$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "ვარსკვლავის ირგვლივ გაწელილ ელიფსზე ბრუნავს პლანეტა, რომელიც ვარსკვლავის ცენტრს შორდება მაქსიმალური $2R$ მანძილით, ხოლო უახლოვდება მინიმალურ $R$ მანძილზე. რისი ტოლია პლანეტის ვარსკვლავთან ურთიერთქმედების პოტენციალური ენერგია მისგან მაქსიმალურად დაშორებულ მდებარეობაში, თუ ვარსკვლავთან ყველაზე ახლო მანძილზე მათი ურთიერთქმედების პოტენციალური ენერგია $E$-ს ტოლია?",
     options: ["$2E$", "$4E$", "$3E/2$", "$E/2$", "$E$"],
     correct: 3,
-    tags: []
+    solution: "გრავიტაციული ურთიერთქმედების პოტენციური ენერგია $E_პ=-\\frac{GMm}{r}$ — მანძილის უკუპროპორციულია.<br><br>$R$-ზე $E$, $2R$-ზე $\\frac E2$ (ორივე უარყოფითია, ასე რომ შორს ენერგია უფრო დიდია).<br><br><strong>პასუხი:</strong> დ) $E/2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["gravitational-energy"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 7
   {
     question: "$2$ კგ მასის ერთგვაროვან ჰორიზონტალურ ბერკეტს საყრდენი ერთ-ერთ ბოლოში აქვს. მის მეორე ბოლოზე ჰკიდია $3$ კგ მასის სხეული. რა მინიმალური ძალა უნდა მოვდოთ ბერკეტს ამ მეორე ბოლოზე, რომ იგი გავაწონასწოროთ.",
     options: ["$50$ ნ", "$45$ ნ", "$40$ ნ", "$35$ ნ", "$30$ ნ"],
     correct: 2,
-    tags: []
+    solution: "ბერკეტის სიგრძე $l$, საყრდენი ერთ ბოლოშია. მინიმალური ძალა მეორე ბოლოზე ვერტიკალურად ზევით უნდა მოვდოთ (მხარი მაქსიმალურია).<br><br>მომენტები საყრდენის მიმართ: $F\\cdot l=m_ბg\\frac l2+mgl=20\\cdot\\frac l2+30l=40l$ ⇒ $F=40$ ნ.<br><br><strong>პასუხი:</strong> გ) $40$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","torque"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 8
   {image: "physics-quizzes/class-9/images/image.17.png",
     question: "$18$ სმ რადიუსის მქონე ერთგვაროვანი თხელი დისკოდან ამოჭრეს $6$ სმ რადიუსის დისკო ისე, როგორც ნაჩვენებია სურათზე. განსაზღვრეთ დარჩენილი ნაწილის მასათა ცენტრის დაშორება დიდი დისკოს ცენტრიდან.",
     options: ["$0{,}5$ სმ", "$1$ სმ", "$1{,}5$ სმ", "$2$ სმ", "$3$ სმ"],
     correct: 2,
-    tags: []
+    solution: "ფართობები: დიდი დისკო $\\pi\\cdot18^2$, ამოჭრილი $\\pi\\cdot6^2$ — მასების შეფარდება $9:1$, დარჩა $8$ ნაწილი.<br><br>ამოჭრილი დისკო კიდეს ეხება: მისი ცენტრი დიდის ცენტრიდან $18-6=12$ სმ-ზეა.<br><br>მთელი დისკოს მასათა ცენტრი ცენტრშია: $8m\\cdot x=1m\\cdot12$ ⇒ $x=1{,}5$ სმ (ამოჭრილის საპირისპირო მხარეს).<br><br><strong>პასუხი:</strong> გ) $1{,}5$ სმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-gravity"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {image: "physics-quizzes/class-9/images/image.18.png",
     question: "$10$ კგ მასის ერთგვაროვანი ფიცარი გაწონასწორებულია მის ბოლოზე მართობულად მოქმედი $F$ ძალით ისე, რომ ფიცარი ჰორიზონტალურ ზედაპირთან $60$ გრადუსიან კუთხეს ქმნის. განსაზღვრეთ $F$ ძალის მოდული.",
     options: ["$50\\sqrt{3}$ნ", "$25\\sqrt{3}$ნ", "$50$ ნ", "$25$ნ", "$100\\sqrt{3}$ ნ"],
     correct: 3,
-    tags: []
+    solution: "მომენტები ფიცრის ქვედა ბოლოს მიმართ. სიმძიმის ძალა ცენტრზეა მოდებული, მისი მხარი $\\frac l2\\cos60^\\circ$; $F$ ფიცრის მართობულია, მისი მხარი $l$.<br><br>$F\\cdot l=mg\\cdot\\frac l2\\cos60^\\circ$ ⇒ $F=\\frac{100\\cdot0{,}5}{2}=25$ ნ.<br><br><strong>პასუხი:</strong> დ) $25$ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium","torque"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "განსაზღვრეთ მინიმალური ჰორიზონტალური ძალა, რომელიც საჭიროა ჰორიზონტალურ ზედაპირზე მოთავსებული $3$ კგ მასის ერთგვაროვანი კუბის მისი ერთ-ერთი წიბოს ირგვლივ გადასაბრუნებლად. ჩათვალეთ, რომ კუბი იატაკზე არ სრიალებს.",
     options: ["$15\\sqrt{2}$ ნ", "$60$ ნ", "$7,5$ ნ", "$30$ ნ", "$15$ ნ"],
     correct: 4,
-    tags: []
+    solution: "ჰორიზონტალური ძალა ზედა წიბოზე უნდა მოვდოთ (მაქსიმალური მხარი $a$) და კუბი ქვედა წიბოს ირგვლივ გადაბრუნდება.<br><br>$F\\cdot a=mg\\frac a2$ ⇒ $F=\\frac{30}{2}=15$ ნ.<br><br><strong>პასუხი:</strong> ე) $15$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium","torque"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 11
   {task:"ველოსიპედისტი მოძრაობს $50$ მ სიმრუდის რადიუსის მქონე ჰორიზონტალურ მოსახვევში მუდმივი $10$ მ/წმ სიჩქარით. წონასწორობის შესანარჩუნებლად იგი გადახრილია ჰორიზონტისადმი $\\alpha$ კუთხით. ამ პირობით უპასუხეთ $11$-$12$ კითხვებს: ",
     question: "განსაზღვრეთ $\\alpha$ კუთხის ტანგენსი ($tg\\alpha$)",
     options: ["$3$", "$5$", "$2$", "$4$", "$10$"],
     correct: 1,
-    tags: []
+    solution: "ხახუნი ცენტრისკენულ აჩქარებას ქმნის: $F_{ხ}=\\frac{mv^2}{R}$, საყრდენის რეაქცია $N=mg$.<br><br>ველოსიპედისტი ისე იხრება, რომ ჯამური ძალა მასათა ცენტრზე გადიოდეს: $\\tan\\alpha=\\frac{N}{F_{ხ}}=\\frac{gR}{v^2}=\\frac{10\\cdot50}{100}=5$.<br><br><strong>პასუხი:</strong> ბ) $5$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-dynamics","friction"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 12
   {
     question: "განსაზღვრეთ მინიმალური ხახუნის კოეფიციენტი, რომლის დროსაც შესაძლებელია მოცემული სიჩქარით მოძრაობა (რომ არ მოცურდეს).",
     options: ["$0{,}2$", "$0{,}4$", "$0{,}5$", "$0{,}6$", "$0{,}8$"],
     correct: 0,
-    tags: []
+    solution: "საჭიროა $\\frac{mv^2}{R}\\le\\mu mg$ ⇒ $\\mu\\ge\\frac{v^2}{gR}=\\frac{100}{500}=0{,}2$.<br><br><strong>პასუხი:</strong> ა) $0{,}2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 13
   {
     question: "$3$ მ სიმაღლის ოთახის ჭერზე მოთავსებულია $20$ სმ რადიუსის ბრტყელი ჭაღი. იატაკიდან $1$ მ სიმაღლეზე მოთავსებულია $10$ სმ რადიუსის თხელი დისკო ისე, რომ მათი ცენტრები ერთ ვერტიკალურ ღერძზე მდებარეობს, ხოლო მათი სიბრტყეები კი - ჰორიზონტალურია. განსაზღვრეთ დისკოს ჩრდილის რადიუსი იატაკზე.",
     options: ["$0$ სმ", "$3$ სმ", "$5$ სმ", "$15$ სმ", "$20$ სმ"],
     correct: 2,
-    tags: []
+    solution: "სრული ჩრდილის კიდეს ქმნის სხივი, რომელიც ჭაღის კიდიდან დისკოს იმავე მხარის კიდეზე გადის.<br><br>ეს სხივი $3$ მ-დან $1$ მ-მდე ($2$ მ ვარდნა) ღერძს $20$ სმ-დან $10$ სმ-მდე უახლოვდება — ყოველ მეტრზე $5$ სმ-ით. იატაკამდე კიდევ $1$ მ: $10-5=5$ სმ.<br><br><strong>პასუხი:</strong> გ) $5$ სმ",
+    tags: [],
+    area: "optics",
+    topics: ["shadow"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "ბრტყელ სარკეზე დაცემულ სხივსა და სარკის ზედაპირს შორის კუთხე $100^\\circ$-ის ტოლია. განსაზღვრეთ არეკვლის კუთხე.",
     options: ["$80^\\circ$", "$40^\\circ$", "$20^\\circ$", "$10^\\circ$", "$5^\\circ$"],
     correct: 3,
-    tags: []
+    solution: "სხივსა და სარკის სიბრტყეს შორის მახვილი კუთხე $180^\\circ-100^\\circ=80^\\circ$-ია, ამიტომ დაცემის კუთხე (ნორმალიდან) $90^\\circ-80^\\circ=10^\\circ$.<br><br>არეკვლის კუთხე დაცემისას ტოლია: $10^\\circ$.<br><br><strong>პასუხი:</strong> დ) $10^\\circ$",
+    tags: [],
+    area: "optics",
+    topics: ["plane-mirror"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-9/images/image.19.png",
     question: "$CD$ ბრტყელ სარკეში ღეროს გამოსახულების რა ნაწილს ხედავს დამკვირვებელი, თუ მისი თვალი $A$ წერტილშია?",
     options: ["საერთოდ ვერ ხედავს", "$1/4$-ს", "$1/2$-ს", "$3/4$-ს", "მთლიანად ხედავს."],
     correct: 3,
-    tags: []
+    solution: "ბადის უჯრებით: სარკე $C$-დან $D$-მდე $x=0$-ზეა, $2\\le y\\le4$ (y ზემოდან ქვევით); თვალი $A=(8;0)$; ღერო $y=3$-ზეა, $x=1$-დან $5$-მდე. ღეროს გამოსახულება სარკის მიღმაა: $x=-1$-დან $-5$-მდე, $y=3$.<br><br>გამოსახულების წერტილს $(-x;3)$ თვალი დაინახავს, თუ $A$-სთან შემაერთებელი წრფე სარკეს კვეთს: სარკის სიბრტყეზე $y=\\frac{3\\cdot8}{8+x}\\ge2$ ⇒ $x\\le4$.<br><br>ჩანს $x=1$-დან $4$-მდე — $4$-დან $3$ ერთეული, ანუ $\\frac34$.<br><br><strong>პასუხი:</strong> დ) $3/4$-ს",
+    tags: [],
+    area: "optics",
+    topics: ["plane-mirror"],
+    grade: 9,
+    difficulty: 3,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "უძრავი ბრტყელი სარკის სიბრტყისადმი $30^\\circ$-იანი კუთხით მოძრაობს სინათლის წერტილოვანი წყარო, რომლის სიჩქარეა $2$ მ/წმ. რისი ტოლია სარკეში წყაროს წარმოსახვითი გამოსახულებისა და წყაროს ფარდობითი სიჩქარე.",
     options: ["$1$ მ/წმ", "$1{,}5$ მ/წმ", "$2$ მ/წმ", "$2\\sqrt{3}$ მ/წმ", "$4$ მ/წმ"],
     correct: 2,
-    tags: []
+    solution: "სარკის მართობი სიჩქარის მდგენელი $v_\\perp=2\\sin30^\\circ=1$ მ/წმ; პარალელური მდგენელი წყაროსა და გამოსახულებას ერთნაირი აქვს.<br><br>გამოსახულების მართობი მდგენელი საპირისპიროა, ამიტომ ფარდობითი სიჩქარე $2v_\\perp=2$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $2$ მ/წმ",
+    tags: [],
+    area: "optics",
+    topics: ["plane-mirror","relative-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   // 17
   {
     question: "$I$ გარემოში $V_{1}$ სიჩქარით მოძრავი სხივი $60^\\circ$-იანი კუთხით ეცემა მეორე გარემოსთან არსებულ გამყოფ საზღვარს. განსაზღვრეთ $II$ გარემოში გარდატეხის კუთხე, თუ სხივი მასში მოძრაობას აგრძელებს $V_{2} = V_{1}/\\sqrt{3}$ სიჩქარით.",
     options: ["$0^\\circ$", "$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"],
     correct: 1,
-    tags: []
+    solution: "$\\frac{\\sin\\alpha}{\\sin\\beta}=\\frac{v_1}{v_2}=\\sqrt3$ ⇒ $\\sin\\beta=\\frac{\\sin60^\\circ}{\\sqrt3}=\\frac12$ ⇒ $\\beta=30^\\circ$.<br><br><strong>პასუხი:</strong> ბ) $30^\\circ$",
+    tags: [],
+    area: "optics",
+    topics: ["refraction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "ბრტყელ პარალელურგვერდებიან მინის ფირფიტაში სხივის წანაცვლება (მანძილი ფირფიტაზე დაცემული და მისგან გამოსული სხივების შემცველ წრფეებს შორის) არის $d$. რისი ტოლი გახდება წანაცვლება, თუ ფირფიტას ისეთივე გარდატეხის მაჩვენებლის მქონე ორჯერ სქელ ფირფიტას მივადებთ და სხივის დაცემის კუთხეს არ შევცვლით?",
     options: ["$d$", "$2d$", "$3d$", "$d/3$", "$d/2$"],
     correct: 2,
-    tags: []
+    solution: "წანაცვლება $d$ ფირფიტის სისქის პროპორციულია (დაცემის კუთხე და გარდატეხის მაჩვენებელი იგივეა).<br><br>ორი ფირფიტა ერთად $1+2=3$-ჯერ სქელი ფირფიტაა: წანაცვლება $3d$.<br><br><strong>პასუხი:</strong> გ) $3d$",
+    tags: [],
+    area: "optics",
+    topics: ["plate-prism"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 19
   {
@@ -136,50 +280,105 @@ const quizData = [
       "წყლის ზედაპირზე განათებული იქნება $72\\pi/7 მ^{2}$ ფართობის წრე;"
     ],
     correct: 3,
-    tags: []
+    solution: "სრული შინაგანი არეკვლის ზღვრული კუთხე: $\\sin\\alpha_0=\\frac1n=\\frac34$ ⇒ $\\tan\\alpha_0=\\frac{3}{\\sqrt7}$.<br><br>ზედაპირიდან ამოდის მხოლოდ ის სხივები, რომლებიც ზედაპირს $r=h\\tan\\alpha_0=\\frac{6}{\\sqrt7}$ მ რადიუსის წრეში ეცემა ($r<10$ მ, ასე რომ წრე აუზში ეტევა).<br><br>$S=\\pi r^2=\\frac{36\\pi}{7}$ მ$^2$.<br><br><strong>პასუხი:</strong> დ) წყლის ზედაპირზე განათებული იქნება $36\\pi/7 მ^{2}$ ფართობის წრე;",
+    tags: [],
+    area: "optics",
+    topics: ["refraction"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
-  {warning:"ორი პასუხია ჩათვლილი",
+  {
     question: "სინათლის სხივი ნაკლებად მკვრივი ოპტიკური გარემოდან $\\alpha$ კუთხით ეცემა მეტად მკვრივ გარემოსთან არსებულ გამყოფ საზღვარს და მასში გარდატყდება $\\beta$ კუთხით. მაშინ აუცილებლად სამართლიანია",
     options: ["$\\alpha=\\beta$", "$\\alpha\\ge\\beta$", "$\\alpha>\\beta$", "$\\alpha\\le\\beta$", "$\\alpha<\\beta$"],
-    correct: [1,2],
-    tags: []
+    correct: [1, 2],
+    solution: "მეტად მკვრივ გარემოში გადასვლისას $\\sin\\beta=\\frac{n_1}{n_2}\\sin\\alpha\\le\\sin\\alpha$, ამიტომ $\\beta\\le\\alpha$, ე.ი. $\\alpha\\ge\\beta$ (ბ).<br><br>ტოლობა მხოლოდ ნორმალის გასწვრივ დაცემისას სრულდება ($\\alpha=\\beta=0$); ნებისმიერი სხვა კუთხისას $\\alpha>\\beta$ (გ). ამიტომ ორივე ჩაითვალა.<br><br><strong>პასუხი:</strong> ბ) ან გ) ითვლება სწორად",
+    tags: [],
+    area: "optics",
+    topics: ["refraction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {image: "physics-quizzes/class-9/images/image.20.png",
     question: "სურათზე მოცემულია $S$ მნათი წერტილი და შემკრები ლინზა. რომელ წერტილშია $S$ წერტილის გამოსახულება?",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
     correct: 0,
-    tags: []
+    solution: "$S$ ლინზიდან $F$-სა და $2F$-ს შორისაა: გამოსახულება ნამდვილია, შებრუნებული (ღერძის ქვევით), გადიდებული და ლინზის მეორე მხარეს $2F$-ზე შორსაა.<br><br>ამ პირობებს მხოლოდ წერტილი $1$ აკმაყოფილებს.<br><br><strong>პასუხი:</strong> ა) $1$",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 2,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "$F$ ფოკუსური მანძილის მქონე შემკრები ლინზის წინ, მისგან $d>F$ მანძილზე მოთავსებულია საგანი. რა მანძილზე შეიძლება გადავაადგილოთ ლინზა მთავარი ოპტიკური ღერძის გასწვრივ, რომ გამოსახულება იგივე ადგილზე დარჩეს",
     options: ["$|\\frac{d(2F-d)}{d-F}|$", "$|\\frac{d(2F+d)}{d-F}|$", "$|\\frac{d(2F-d)}{d+F}|$", "$|\\frac{d(F-d)}{d-F}|$", "$|\\frac{2d(2F-d)}{d-F}|$"],
     correct: 0,
-    tags: []
+    solution: "$\\frac1d+\\frac1f=\\frac1F$ სიმეტრიულია $d$-ისა და $f$-ის მიმართ: თუ ლინზას ისე გადავაადგილებთ, რომ საგნამდე მანძილი $f$ გახდეს, გამოსახულებამდე მანძილი $d$ იქნება — საგანსა და გამოსახულებას შორის მანძილი იგივეა, ე.ი. გამოსახულება იმავე ადგილზე რჩება.<br><br>$f=\\frac{dF}{d-F}$; გადაადგილება $|f-d|=\\left|\\frac{dF-d^2+dF}{d-F}\\right|=\\left|\\frac{d(2F-d)}{d-F}\\right|$.<br><br><strong>პასუხი:</strong> ა) $|\\frac{d(2F-d)}{d-F}|$",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
-    warning:"ორი პასუხია ჩათვლილი",
     image: "physics-quizzes/class-9/images/image.21.png",
     question: "სურათზე გამოსახულ გამბნევ ლინზას ეცემა სხივი $1$. რომელი სხივი გამოსახავს ლინზაზე დაცემული სხივის სვლას?",
     options: ["$2$", "$3$", "$4$", "$5$", "$6$"],
-    correct: [1,2],
-    tags: []
+    correct: [1, 2],
+    solution: "გამბნევ ლინზაში გარდატეხილი სხივის მიმართულება იმაზეა დამოკიდებული, საით მიდის დაცემული სხივის გაგრძელება.<br><br>თუ სხივი $1$-ის გაგრძელება ლინზის მეორე მხარეს ფოკუსს $F$ კვეთს, გარდატეხის შემდეგ ის ღერძის პარალელურად წავა — სხივი $4$ (გ). თუ მეორე მხარეს $2F$-ს კვეთს, გარდატეხილი სხივის გაგრძელება ლინზის წინა $2F$ წერტილზე გაივლის — სხივი $3$ (ბ).<br><br>ნახაზიდან ზუსტად ვერ დგინდება, რომელ წერტილზეა მიმართული სხივი $1$, ამიტომ ორივე ჩაითვალა.<br><br><strong>პასუხი:</strong> ბ) ან გ) ითვლება სწორად",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 3,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "$50$ სმ ფოკუსური მანძილის მქონე გამბნევ ლინზას ეცემა მთავარი ოპტიკური ღერძის პარალელური სხივი. რა კუთხეს შეადგენს ლინზიდან გამოსული სხივი მთავარ ოპტიკურ ღერძთან, თუ მანძილი დაცემულ სხივსა და მთავარ ოპტიკურ ღერძს შორის $50$ სმ-ია?",
     options: ["$0^\\circ$", "$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"],
     correct: 2,
-    tags: []
+    solution: "გამბნევი ლინზიდან გამოსული სხივის გაგრძელება წინა ფოკუსზე გადის: $\\tan\\varphi=\\frac{h}{F}=\\frac{50}{50}=1$ ⇒ $\\varphi=45^\\circ$.<br><br><strong>პასუხი:</strong> გ) $45^\\circ$",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "$D$ ოპტიკური ძალის მქონე ლინზა ეკრანზე ქმნის ორჯერ შემცირებულ გამოსახულებას. იპოვეთ მანძილი ეკრანსა და საგანს შორის.",
     options: ["$4/D$", "$9/2D$", "$5/D$", "$11/2D$", "$6/D$"],
     correct: 1,
-    tags: []
+    solution: "ეკრანზე გამოსახულება ნამდვილია; $2$-ჯერ შემცირებული ⇒ $f=\\frac d2$.<br><br>$D=\\frac1d+\\frac1f=\\frac1d+\\frac2d=\\frac3d$ ⇒ $d=\\frac3D$, $f=\\frac{3}{2D}$.<br><br>$d+f=\\frac{9}{2D}$.<br><br><strong>პასუხი:</strong> ბ) $9/2D$",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   }
 ];

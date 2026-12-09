@@ -4,14 +4,30 @@ const quizData = [
     question: "ერთსა და იმავე სიმაღლეზე სხეულის ჰაერსა და წყალში აწევისას სიმძიმის ძალის მიერ შესრულებული მუშაობები",
     options: ["ჰაერში მეტია", "ჰაერში ნაკლებია", "ერთმანეთის ტოლია", "ნულია", "ზოგჯერ დადებითია, ზოგჯერ ნული"],
     correct: 2,
-    tags: []
+    solution: "სიმძიმის ძალის მუშაობა $A=-mgh$ დამოკიდებულია მხოლოდ მასასა და სიმაღლეზე, გარემოზე — არა.<br><br>ამიტომ ჰაერშიც და წყალშიც ის ერთნაირია.<br><br><strong>პასუხი:</strong> გ) ერთმანეთის ტოლია",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "წრიულ ორბიტაზე მოძრაობისას დედამიწის ხელოვნურ თანამგზავრზე მოქმედი სიმძიმის ძალის მუშაობა",
     options: ["დადებითია", "უარყოფითია", "ნულია", "ზოგჯერ დადებითია, ზოგჯერ - უარყოფითი", "ზოგჯერ დადებითია, ზოგჯერ ნული"],
     correct: 2,
-    tags: []
+    solution: "წრიულ ორბიტაზე სიმძიმის ძალა ცენტრისკენაა მიმართული, სიჩქარე კი — მხებით, ანუ ძალა გადაადგილების მართობულია.<br><br>მართობული ძალა მუშაობას არ ასრულებს: $A=0$.<br><br><strong>პასუხი:</strong> გ) ნულია",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
@@ -23,7 +39,15 @@ const quizData = [
     "$0{,}25\\ \\text{ჯ}$",
     "$0{,}4\\ \\text{ჯ}$"
   ], correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $x=0{,}01$ მ<br><strong>საძიებელია:</strong> $E_p$<br><br>წონასწორობაში $kx=mg$ ⇒ $k=\\frac{10}{0{,}01}=1000$ ნ/მ.<br><br>$E_p=\\frac{kx^2}{2}=\\frac{1000\\cdot0{,}0001}{2}=0{,}05$ ჯ.<br><br><strong>პასუხი:</strong> ა) $0{,}05\\ \\text{ჯ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential","elastic-force"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {image: "physics-quizzes/class-8/images/image-11.png",
@@ -35,7 +59,15 @@ const quizData = [
     "$10\\ \\text{კგ}$",
     "$14\\ \\text{კგ}$"
   ],correct: 4,
-    tags: []
+    solution: "ბერკეტი $10$ ტოლ ნაწილადაა დაყოფილი, საყრდენი მარცხენა ბოლოდან $6$ ნაწილზეა. ბერკეტის მასა შუაშია — საყრდენიდან $1$ ნაწილით მარცხნივ.<br><br>მომენტების ტოლობა: $m_1\\cdot6+M\\cdot1=m_2\\cdot4$.<br><br>$6+M=20$ ⇒ $M=14$ კგ.<br><br><strong>პასუხი:</strong> ე) $14\\ \\text{კგ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 5
   {
@@ -47,7 +79,15 @@ const quizData = [
     "იზრდება, არ იცვლება",
     "არ იცვლება, მცირდება"
   ],  correct: 1,
-    tags: []
+    solution: "სხეული ზევით მიდის — მისი პოტენციური ენერგია იზრდება.<br><br>მის ადგილს ზემოდან ჩამოსული წყალი იკავებს, ანუ იგივე მოცულობის წყალი ქვევით ჩადის — წყლის პოტენციური ენერგია მცირდება.<br><br><strong>პასუხი:</strong> ბ) იზრდება, მცირდება",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
@@ -59,7 +99,15 @@ const quizData = [
     "$20\\ \\text{მ}$",
     "$5\\ \\text{მ}$"
   ],  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=30$ მ/წმ, $E_p=2E_k$<br><strong>საძიებელია:</strong> $h$<br><br>სრული ენერგია: $\\frac{mv_0^2}{2}=450m$ ჯ. $E_p+E_k=3E_k$ ⇒ $E_p=\\frac23\\cdot450m=300m$.<br><br>$mgh=300m$ ⇒ $h=30$ მ.<br><br><strong>პასუხი:</strong> ბ) $30\\ \\text{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
@@ -71,7 +119,15 @@ const quizData = [
     "ასვლისას მცირდება, ჩამოსვლისას იზრდება",
     "არ იცვლება"
   ], correct: 1,
-    tags: []
+    solution: "ჰაერის წინააღმდეგობის ძალა ყოველთვის მოძრაობის საწინააღმდეგოდაა და უარყოფით მუშაობას ასრულებს — როგორც ასვლისას, ისე ჩამოსვლისას.<br><br>ამიტომ მექანიკური ენერგია მხოლოდ მცირდება.<br><br><strong>პასუხი:</strong> ბ) მხოლოდ მცირდება",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
@@ -83,11 +139,19 @@ const quizData = [
     "$20\\ \\text{მ}$",
     "$2{,}5\\ \\text{მ}$"
   ], correct: 0,
-    tags: []
+    solution: "$\\frac{mv^2}{2}=mgh$ ⇒ $h=\\frac{v^2}{2g}=\\frac{100}{20}=5$ მ.<br><br><strong>პასუხი:</strong> ა) $5\\ \\text{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {image: "physics-quizzes/class-8/images/image-12.png",
-    question: "დინამომეტრზე დაკიდებული უმასო ბერკეტი წონასწორობაშია. როდესაც დინამომეტრის ჩვენება $10$ ნ-ია და მარცხენა სხეულის მასაა $0{,}2$ კგ, მაშინ მარჯვენა სხეულის მასაა ($g\\approx10$ მ/წმ$^{2}$)",
+    question: "დინამომეტრზე დაკიდებული უმასო ბერკეტი წონასწორობაშია. როდესაც დინამომეტრის ჩვენება $12$ ნ-ია და მარცხენა სხეულის მასაა $0{,}4$ კგ, მაშინ მარჯვენა სხეულის მასაა ($g\\approx10$ მ/წმ$^{2}$)",
      options: [
     "$0{,}6\\ \\text{კგ}$",
     "$1\\ \\text{კგ}$",
@@ -95,7 +159,15 @@ const quizData = [
     "$0{,}8\\ \\text{კგ}$",
     "$0{,}4\\ \\text{კგ}$"
   ], correct: 3,
-    tags: []
+    solution: "დინამომეტრი ორივე სხეულის წონას იჭერს (ბერკეტი უმასოა): $(m_1+m_2)g=12$ ნ ⇒ $m_1+m_2=1{,}2$ კგ.<br><br>$m_2=1{,}2-0{,}4=0{,}8$ კგ.<br><br>შემოწმება სურათით: მარცხენა მხარი ორჯერ გრძელია, $0{,}4\\cdot2=0{,}8\\cdot1$ — ბერკეტი მართლაც გაწონასწორებულია.<br><br><strong>პასუხი:</strong> დ) $0{,}8\\ \\text{კგ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 10
   {image: "physics-quizzes/class-8/images/image-13.png",
@@ -107,7 +179,15 @@ const quizData = [
     "$\\dfrac{FL}{d-L}$",
     "$\\dfrac{F(d-L)}{L}$"
   ], correct: 0,
-    tags: []
+    solution: "მომენტები $B$ წერტილის მიმართ: $N_A\\cdot L=F\\cdot(L-d)$.<br><br>$N_A=\\frac{F(L-d)}{L}$; ღერო საყრდენს იმავე სიდიდის ძალით აწვება (ნიუტონის III კანონი).<br><br><strong>პასუხი:</strong> ა) $\\dfrac{F(L-d)}{L}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque","equilibrium"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 11
   {
@@ -120,7 +200,15 @@ const quizData = [
     "$\\text{კგ} \\cdot \\text{მ}^2 \\cdot \\text{წმ}^{-2}$"
   ],
   correct: 4,
-    tags: []
+    solution: "$M=F\\cdot l$: ნ·მ $=\\frac{\\text{კგ}\\cdot\\text{მ}}{\\text{წმ}^2}\\cdot\\text{მ}=$ კგ·მ$^2$·წმ$^{-2}$.<br><br><strong>პასუხი:</strong> ე) $\\text{კგ} \\cdot \\text{მ}^2 \\cdot \\text{წმ}^{-2}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
   // 12
   {
@@ -132,7 +220,15 @@ const quizData = [
     "$1{,}6\\text{კგ}$",
     "$1{,}5\\text{კგ}$"
   ], correct: 4,
-    tags: []
+    solution: "მხრები $l_1$, $l_2$. პირველ აწონვაზე $ml_1=2{,}5l_2$, მეორეზე $ml_2=0{,}9l_1$.<br><br>გადავამრავლოთ: $m^2l_1l_2=2{,}25\\,l_1l_2$ ⇒ $m=\\sqrt{2{,}5\\cdot0{,}9}=1{,}5$ კგ.<br><br><strong>პასუხი:</strong> ე) $1{,}5\\text{კგ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 13
   {
@@ -144,27 +240,59 @@ const quizData = [
     "$20\\text{სმ}$",
     "$25\\text{სმ}$"
   ], correct: 3,
-    tags: []
+    solution: "ერთგვაროვანი ღეროს მასათა ცენტრი შუაშია. ბოლოდან $x$-ის მოჭრისას დარჩენილი ღეროს შუა წერტილი $\\frac x2$-ით გადაინაცვლებს.<br><br>$\\frac x2=10$ სმ ⇒ $x=20$ სმ.<br><br><strong>პასუხი:</strong> დ) $20\\text{სმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {image: "physics-quizzes/class-8/images/image-14.png",
-    question: "უდასო ბერკეტი გაწონასწორებულია ერთნაირი მოცულობის სხეულებით. შეადარეთ ერთმანეთს: <br><br> ა) სხეულების სიმკვრივეები; <br><br> ბ) სხეულების მასები; <br><br> გ) სხეულებზე მოქმედი ამომგდები ძალები, სხეულების წყლით დაფარვისას; <br><br> დ) დაირღვევა თუ არა ბერკეტის წონასწორობა სხეულების წყლით დაფარვისას? პასუხები დაასაბუთეთ",
+    question: "უმასო ბერკეტი გაწონასწორებულია ერთნაირი მოცულობის სხეულებით. შეადარეთ ერთმანეთს: <br><br> ა) სხეულების სიმკვრივეები; <br><br> ბ) სხეულების მასები; <br><br> გ) სხეულებზე მოქმედი ამომგდები ძალები, სხეულების წყლით დაფარვისას; <br><br> დ) დაირღვევა თუ არა ბერკეტის წონასწორობა სხეულების წყლით დაფარვისას? პასუხები დაასაბუთეთ",
     options: [],
     correct: 0,
-    tags: []
+    solution: "ა) მარცხენა სხეული საყრდენიდან უფრო შორსაა, ამიტომ წონასწორობისთვის ნაკლები მასა სჭირდება ($m_1l_1=m_2l_2$, $l_1>l_2$). ტოლი მოცულობისას ნაკლები მასა ნაკლებ სიმკვრივეს ნიშნავს: $\\rho_1<\\rho_2$.<br><br>ბ) $m_1<m_2$, $\\frac{m_2}{m_1}=\\frac{l_1}{l_2}$.<br><br>გ) ამომგდები ძალა $\\rho_წgV$ მხოლოდ მოცულობაზეა დამოკიდებული — ტოლია.<br><br>დ) ტოლი ამომგდები ძალები სხვადასხვა მხარზე მოქმედებს: მარცხნივ მომენტი $F_Al_1$ უფრო მეტით მცირდება, ვიდრე მარჯვნივ $F_Al_2$. წონასწორობა დაირღვევა — მარჯვენა (მკვრივი) სხეული ჩაიწევს.<br><br><strong>პასუხი:</strong> ა) $\\rho_1<\\rho_2$; ბ) $m_1<m_2$; გ) ტოლია; დ) დაირღვევა, მარჯვენა მხარე ჩაიწევს.",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","hydrostatics"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 15
   {
     question: "$100$ გ მასის სხეული $10$ მ/წმ სიჩქარით აისროლეს ვერტიკალურად ზევით დედამიწის ზედაპირიდან. ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ, პოტენციური ენერგიის ნულოვან დონეთ მიიჩნიეთ დედამიწის ზედაპირი. <br><br> ა) განსაზღვრეთ სხეულის კინეტიკური და პოტენციური ენერგიები ასროლისას. <br><br> ბ) განსაზღვრეთ სხეულის კინეტიკური და პოტენციური ენერგიები როდესაც მისი სიჩქარეა $5$ მ/წმ. <br><br> გ) როგორ იცვლება სხეულის კინეტიკური ენერგია ზევით მოძრაობისას? ქვევით მოძრაობისას? <br><br> დ) თუ ჰაერის წინააღმდეგობის ძალას გავითვალისწინებთ, როგორ იცვლება სხეულის მექანიკური ენერგია ზევით მოძრაობისას? ქვევით მოძრაობისას? პასუხები დაასაბუთეთ",
     options: [],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}1$ კგ, $v_0=10$ მ/წმ<br><br>ა) ასროლისას $E_k=\\frac{0{,}1\\cdot100}{2}=5$ ჯ, $E_p=0$.<br><br>ბ) $v=5$ მ/წმ-ზე $E_k=\\frac{0{,}1\\cdot25}{2}=1{,}25$ ჯ, ენერგიის შენახვით $E_p=5-1{,}25=3{,}75$ ჯ.<br><br>გ) ზევით მოძრაობისას $E_k$ მცირდება (პოტენციურში გადადის), ქვევით — იზრდება.<br><br>დ) წინააღმდეგობის ძალა ორივე მიმართულებით უარყოფით მუშაობას ასრულებს — მექანიკური ენერგია ასვლისასაც და ჩამოსვლისასაც მცირდება.<br><br><strong>პასუხი:</strong> ა) $5$ ჯ და $0$; ბ) $1{,}25$ ჯ და $3{,}75$ ჯ; გ) ზევით მცირდება, ქვევით იზრდება; დ) ორივე შემთხვევაში მცირდება.",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation","work-energy"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "ყმაწვილმა $6$ კგ მასის ბაგირით $8$ მ სიმაღლის ჭიდან $10$ კგ მასის წყლიანი ვედრო $20$ წმ-ში ამოიტანა. <br><br> ა) ყმაწვილის მიერ მხოლოდ ბაგირის ამოტანაზე შესრულებული მუშაობა; <br><br> ბ) ყმაწვილის მიერ ვედროს ამოტანაზე შესრულებული მუშაობა; <br><br> გ) ყმაწვილის მიერ ვედროს და ბაგირის ამოტანისას განვითარებული საშუალო სიმძლავრე; <br><br> დ) შეადარეთ ყმაწვილის მიერ შესრულებული მუშაობა ბაგირისა და ვედროს პოტენციური ენერგიის ცვლილებას. პასუხები დაასაბუთეთ",
     options: [],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_ბ=6$ კგ, $h=8$ მ, $m_ვ=10$ კგ, $t=20$ წმ<br><br>ა) თავიდან ბაგირი მთლიანად ჭაშია, მისი მასათა ცენტრი $\\frac h2=4$ მ სიღრმეზეა. ამოტანისას ის $4$ მ-ით ადის: $A_ბ=6\\cdot10\\cdot4=240$ ჯ.<br><br>ბ) ვედრო $8$ მ-ით ადის: $A_ვ=10\\cdot10\\cdot8=800$ ჯ.<br><br>გ) $P=\\frac{240+800}{20}=52$ ვტ.<br><br>დ) ნელი, თანაბარი ამოტანისას კინეტიკური ენერგია არ იცვლება, ამიტომ შესრულებული მუშაობა ($1040$ ჯ) ბაგირისა და ვედროს პოტენციური ენერგიის ცვლილების ტოლია.<br><br><strong>პასუხი:</strong> ა) $240$ ჯ; ბ) $800$ ჯ; გ) $52$ ვტ; დ) ტოლია — $1040$ ჯ.",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","power","kinetic-potential"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

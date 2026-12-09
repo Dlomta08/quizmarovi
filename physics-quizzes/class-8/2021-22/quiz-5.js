@@ -4,49 +4,105 @@ const quizData = [
     question: "როდესაც $A$ და $B$ წერტილოვანი მუხტები ურთიერთმიიზიდება $F$ ძალით, მაშინ $C$ მუხტზე მოქმედი ძალების ტოლქმედის მოდულია:",
   options: ["$2{,}5F$", "$2F$", "$1{,}5F$", "$4F$", "$3F$"],
  correct: 4,
-    tags: []
+    solution: "$F=\\frac{kq^2}{d^2}$.<br><br>$B$ მიიზიდავს $C$-ს მარცხნივ: $\\frac{k\\cdot q\\cdot4q}{d^2}=4F$. $A$ განიზიდავს $C$-ს მარჯვნივ: $\\frac{k\\cdot q\\cdot4q}{(2d)^2}=F$.<br><br>ტოლქმედი: $4F-F=3F$.<br><br><strong>პასუხი:</strong> ე) $3F$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","superposition"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 2
   {
     question: "ატომის შემადგენელი ნაწილაკებიდან დადებითადაა დამუხტული",
    options: ["ელექტრონი", "პროტონი", "ნეიტრონი", "ელექტრონი და პროტონი", "არც ერთი"],
 correct: 1,
-    tags: []
+    solution: "პროტონი დადებითადაა დამუხტული, ელექტრონი — უარყოფითად, ნეიტრონი ნეიტრალურია.<br><br><strong>პასუხი:</strong> ბ) პროტონი",
+    tags: [],
+    area: "electricity",
+    topics: ["electrification"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "ერთმანეთს შეურიეს $4\\text{ ლ}$ $20^{\\circ}\\text{C}$ ტემპერატურის და $1\\text{ ლ}$ $80^{\\circ}\\text{C}$ ტემპერატურის წყალი. რა ტემპერატურის წყალი მიიღეს?",
     options: ["$24℃$", "$28℃$", "$32℃$", "$36℃$", "$40℃$"],
 correct: 2,
-    tags: []
+    solution: "$4(t-20)=1\\cdot(80-t)$ ⇒ $5t=160$ ⇒ $t=32^\\circ C$.<br><br><strong>პასუხი:</strong> გ) $32℃$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "გამტარის სიგრძის ორჯერ გადიდებით მისი კუთრი წინაღობა",
  options: ["ორჯერ იზრდება", "ორჯერ მცირდება", "არ იცვლება", "ოთხჯერ იზრდება", "ოთხჯერ მცირდება"],
  correct: 2,
-    tags: []
+    solution: "კუთრი წინაღობა ნივთიერებაზეა დამოკიდებული და გამტარის სიგრძით არ იცვლება.<br><br><strong>პასუხი:</strong> გ) არ იცვლება",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "თუ ერთნაირი ნივთიერებების $6\\text{მ}$ და $18\\text{მ}$ სიგრძის მავთულების ელექტრული წინაღობები ტოლია, მაშინ პირველი მავთულის მასის ფარდობა მეორის მასასთან არის",
     options: ["$1/9$", "$1/3$", "$3$", "$9$", "$1$"],
 correct: 0,
-    tags: []
+    solution: "$R=\\rho\\frac lS$ ტოლია ⇒ $\\frac{S_1}{S_2}=\\frac{l_1}{l_2}=\\frac13$.<br><br>$m=\\rho_მ lS$ ⇒ $\\frac{m_1}{m_2}=\\frac13\\cdot\\frac13=\\frac19$.<br><br><strong>პასუხი:</strong> ა) $1/9$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 6
   {image: "physics-quizzes/class-8/images/image--24.png",
     question: "როცა სურათის მიხედვით აწყობილ წრედის $2\\text{ ომი}$ წინაღობის რეზისტორზე ძაბვა $8\\text{ვ}$-ია, მაშინ $6\\text{ ომი}$ წინაღობის გამტარში გამავალი დენია",
   options: ["$0{,}7\\ ა$", "$1{,}4\\ ა$", "$2{,}7\\ ა$", "$4\\ ა$", "$2\\ ა$"],
 correct: 3,
-    tags: []
+    solution: "ზედა შტოში დენი $I=\\frac82=4$ ა, მისი ძაბვა $4\\cdot6=24$ ვ.<br><br>$6$ ომიან რეზისტორზეც $24$ ვ-ია: $I=\\frac{24}{6}=4$ ა.<br><br><strong>პასუხი:</strong> დ) $4\\ ა$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "თუ $12\\text{ვ}$ ძაბვისას ნათურაში გაიარა $600\\text{კ}$ მუხტმა, მაშინ ნათურამ მოიხმარა",
    options: ["$72 \\cdot 10^{3}\\ ჯ$ ენერგია", "$7{,}2 \\cdot 10^{3}\\ ჯ$ ენერგია", "$50\\ ჯ$ ენერგია", "$5 \\cdot 10^{3}\\ ჯ$ ენერგია", "$36 \\cdot 10^{3}\\ ჯ$ ენერგია"],
   correct: 1,
-    tags: []
+    solution: "$W=qU=600\\cdot12=7200$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $7{,}2 \\cdot 10^{3}\\ ჯ$ ენერგია",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
@@ -54,63 +110,135 @@ correct: 3,
   options: ["$24\\ ჯ$", "$60\\ ჯ$", "$72\\ ჯ$", "$144\\ ჯ$", "$288\\ ჯ$"],
 
  correct: 3,
-    tags: []
+    solution: "$A=UIt=12\\cdot0{,}2\\cdot60=144$ ჯ.<br><br><strong>პასუხი:</strong> დ) $144\\ ჯ$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {image: "physics-quizzes/class-8/images/image--25.png",
     question: "როდესაც სურათზე გამოსახული ნათურები ერთნაირია და $A$ და $B$ წერტილებს შორის ძაბვა მუდმივია, მაშინ ჩამრთველის ჩართვისას მეორე ნათურაზე გამოყოფილი სიმძლავრე:",
   options: ["შემცირდება ორჯერ", "შემცირდება $4$-ჯერ", "არ შეიცვლება", "გაიზრდება ორჯერ", "გაიზრდება ოთხჯერ"],
  correct: 4,
-    tags: []
+    solution: "გამორთულისას ნათურები მიმდევრობითაა — მეორეზე $\\frac U2$-ია. ჩართვისას ჩამრთველი პირველ ნათურას მოკლედ შეკრავს და მეორეზე მთელი $U$ მოდის.<br><br>$P=\\frac{U^2}{R}$ ⇒ ძაბვა $2$-ჯერ იზრდება, სიმძლავრე — $4$-ჯერ.<br><br><strong>პასუხი:</strong> ე) გაიზრდება ოთხჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {image: "physics-quizzes/class-8/images/image--26.png",
     question: "როდესაც სურათზე გამოსახული წრედის $R_{1}$ წინაღობაზე გამოიყოფა $Q$ სითბოს რაოდენობა, მაშინ იმავე დროის შუალედში $R_{2}$ და $R_{3}$ წინაღობებზე გამოყოფილი სითბოს რაოდენობებია შესაბამისად:",
   options: ["$\\frac{4}{3}Q$ და $\\frac{2}{3}Q$", "$\\frac{4}{3}Q$ და $\\frac{4}{3}Q$", "$3Q$ და $6Q$", "$6Q$ და $3Q$", "$\\frac{3}{4}Q$ და $\\frac{3}{2}Q$"],
  correct: 0,
-    tags: []
+    solution: "$R_1$-ში $I$ დენია: $Q=I^2Rt$. პარალელურ შტოებში დენი წინაღობის უკუპროპორციულად იყოფა: $I_2=\\frac{2I}{3}$, $I_3=\\frac I3$.<br><br>$Q_2=\\frac{4I^2}{9}\\cdot3Rt=\\frac43Q$, $Q_3=\\frac{I^2}{9}\\cdot6Rt=\\frac23Q$.<br><br><strong>პასუხი:</strong> ა) $\\frac{4}{3}Q$ და $\\frac{2}{3}Q$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-8/images/image--27.png",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{1}$ წინაღობაში გამავალი დენია (ჩამრთველი გამორთულია):",
    options: ["$0{,}5\\ ა$", "$1\\ ა$", "$1{,}5\\ ა$", "$2\\ ა$", "$2{,}5\\ ა$"],
  correct: 0,
-    tags: []
+    solution: "ჩამრთველი გამორთულია: $R_1\\parallel R_2=\\frac{12\\cdot4}{16}=3$ ომი, მიმდევრობით $R_3=3$ ომი ⇒ $R=6$ ომი, $I=2$ ა.<br><br>პარალელურ უბანზე $U=2\\cdot3=6$ ვ ⇒ $I_1=\\frac{6}{12}=0{,}5$ ა.<br><br><strong>პასუხი:</strong> ა) $0{,}5\\ ა$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-8/images/image--27.png",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{2}$ წინაღობაში გამოყოფილი სიმძლავრეა (ჩამრთველი გამორთულია):",
   options: ["$3\\ ვტ$", "$6\\ ვტ$", "$9\\ ვტ$", "$12\\ ვტ$", "$36\\ ვტ$"],
  correct: 2,
-    tags: []
+    solution: "პარალელურ უბანზე $6$ ვ-ია (წინა ამოცანა): $P_2=\\frac{U^2}{R_2}=\\frac{36}{4}=9$ ვტ.<br><br><strong>პასუხი:</strong> გ) $9\\ ვტ$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","current-work-power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-8/images/image--27.png",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{2}$ წინაღობაში გამავალი დენი ჩამრთველის ჩართვის შემდეგ იქნება:",
  options: ["$0{,}5\\ ა$", "$3\\ ა$", "$4\\ ა$", "$2\\ ა$", "$2{,}5\\ ა$"],
   correct: 1,
-    tags: []
+    solution: "ჩამრთველი $R_3$-ს მოკლედ შეკრავს — მთელი $12$ ვ პარალელურ უბანზე მოდის.<br><br>$I_2=\\frac{12}{4}=3$ ა.<br><br><strong>პასუხი:</strong> ბ) $3\\ ა$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "$10^{\\circ}\\text{C}$ ტემპერატურისა და $48\\text{კჯ}/^{\\circ}\\text{C}$ სითბოტევადობის წყლის $110^{\\circ}\\text{C}$ ტემპერატურის და $2\\text{კჯ}/^{\\circ}\\text{C}$ სითბოტევადობის ლითონის ჭურჭელში ჩასმის შემდეგ დამყარებული ტემპერატურაა:",
     options: ["$96^{\\circ}\\text{C}$", "$72^{\\circ}\\text{C}$", "$60^{\\circ}\\text{C}$", "$24^{\\circ}\\text{C}$", "$14^{\\circ}\\text{C}$"],
     correct: 4,
-    tags: []
+    solution: "$48(t-10)=2(110-t)$ ⇒ $50t=700$ ⇒ $t=14^\\circ C$.<br><br><strong>პასუხი:</strong> ე) $14^{\\circ}\\text{C}$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "დნობისას სხეულის მოლეკულების ურთიერთქმედების პოტენციური ენერგია:",
    options: ["იზრდება", "მცირდება", "არ იცვლება", "ნული ხდება", "ჯერ იზრდება, შემდეგ მცირდება"],
 correct: 0,
-    tags: []
+    solution: "დნობისას ტემპერატურა არ იცვლება; მიღებული სითბო კრისტალური მესრის დაშლაზე — მოლეკულების ურთიერთქმედების პოტენციური ენერგიის გაზრდაზე იხარჯება.<br><br><strong>პასუხი:</strong> ა) იზრდება",
+    tags: [],
+    area: "thermal",
+    topics: ["melting","mkt-basics"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "თუ $40\\%$ მარგი ქმედების კოეფიციენტის ძრავას მუშაობისას საწვავმა დაწვისას გამოყო $5\\text{ კჯ}$ სითბო, მაშინ სითბოს დანაკარგია:",
   options: ["$4\\ კჯ$", "$3\\ კჯ$", "$0$", "$8\\ კჯ$", "$6\\ კჯ$"],
  correct: 1,
-    tags: []
+    solution: "დანაკარგი $60\\%$-ია: $0{,}6\\cdot5=3$ კჯ.<br><br><strong>პასუხი:</strong> ბ) $3\\ კჯ$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
@@ -123,62 +251,134 @@ correct: 0,
 "$\\dfrac{\\mathrm{კგ}}{\\mathrm{ა}\\cdot \\mathrm{წმ}^{2}}$"
 ],
 correct: 3,
-    tags: []
+    solution: "$1$ ვ $=\\frac{ვტ}{ა}=\\frac{ჯ}{ა\\cdot წმ}=\\frac{კგ\\cdot მ^2}{ა\\cdot წმ^3}$.<br><br><strong>პასუხი:</strong> დ) $\\dfrac{\\mathrm{კგ}\\cdot \\mathrm{მ}^{2}}{\\mathrm{ა}\\cdot \\mathrm{წმ}^{3}}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
   // 18
   {
     question: "დნობის პროცესში სხეულის შემადგენელი ნაწილაკების საშუალო კინეტიკური ენერგია",
    options: ["იზრდება", "მცირდება", "არ იცვლება", "ჯერ იზრდება, შემდეგ მცირდება", "ჯერ მცირდება, შემდეგ იზრდება"],
 correct: 2,
-    tags: []
+    solution: "დნობისას ტემპერატურა მუდმივია, ამიტომ ნაწილაკების საშუალო კინეტიკური ენერგია არ იცვლება.<br><br><strong>პასუხი:</strong> გ) არ იცვლება",
+    tags: [],
+    area: "thermal",
+    topics: ["melting"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "რა ენერგიას მოიხმარს $220\\text{ვ}$ ძაბვის წრედში ჩართული $440\\text{ ომი}$ წინაღობის ნათურა $5\\text{ წთ}$-ში",
-  options: ["$105\\ ჯ$", "$3{,}3 \\cdot 10^{4}\\ ჯ$", "$150\\ ჯ$", "$33\\ ჯ$", "$330\\ ჯ$"],
+  options: ["$10^{5}\\ ჯ$", "$3{,}3 \\cdot 10^{4}\\ ჯ$", "$150\\ ჯ$", "$33\\ ჯ$", "$330\\ ჯ$"],
  correct: 1,
-    tags: []
+    solution: "$W=\\frac{U^2}{R}t=\\frac{220^2}{440}\\cdot300=3{,}3\\cdot10^4$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $3{,}3 \\cdot 10^{4}\\ ჯ$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
     question: "ლითონის ორი ერთნაირი ბურთულა, რომელთა ზომები გაცილებით ნაკლებია მათ შორის მანძილზე, დამუხტულია მოდულით $5$-ჯერ განსხვავებული სხვადასხვა ნიშნის მუხტებით და ურთიერთქმედებენ $F_{1}$ ძალით. ბურთულების ერთმანეთთან შეხებისა და საწყის მდებარეობაში დაბრუნების შემდეგ მათი ურთიერთქმედების ძალა გახდა $F_{2}$. მაშინ $F_{1}/F_{2}$ შეფარდება არის:",
    options: ["$4/5$", "$5/9$", "$1$", "$5/4$", "$9/5$"],
  correct: 3,
-    tags: []
+    solution: "მუხტები $q$ და $-5q$: $F_1\\sim5q^2$. შეხების შემდეგ თითოეულზე $\\frac{q-5q}{2}=-2q$: $F_2\\sim4q^2$.<br><br>$\\frac{F_1}{F_2}=\\frac54$.<br><br><strong>პასუხი:</strong> დ) $5/4$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","charge-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {
     question: "დადებითად დამუხტულ სხეულზე თითით შეხებისას სხეულის მასა:",
    options: ["იზრდება", "მცირდება", "არ იცვლება", "ზოგჯერ იზრდება, ზოგჯერ მცირდება", "ზოგჯერ იზრდება, ზოგჯერ არ იცვლება"],
  correct: 0,
-    tags: []
+    solution: "დადებით სხეულს ელექტრონები აკლია; თითით შეხებისას ელექტრონები სხეულზე გადადის და ის ნეიტრალდება. ელექტრონებს მასა აქვთ — სხეულის მასა (ძალიან მცირედ) იზრდება.<br><br><strong>პასუხი:</strong> ა) იზრდება",
+    tags: [],
+    area: "electricity",
+    topics: ["electrification"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "$q_{1}=-4\\cdot10^{-6}\\text{კ}$ და $q_{2}=9\\cdot10^{-6}\\text{კ}$ მცირე ზომის მუხტები ერთმანეთისგან $50\\text{ სმ}$ მანძილზე არიან დამაგრებულები. პირველი მუხტიდან რა მანძილზე უნდა მოვათავსოთ მესამე მცირე ზომის მუხტი, რომ ის წონასწორობაში იყოს?",
   options: ["$15\\ სმ$", "$100\\ სმ$", "$25\\ სმ$", "$35\\ სმ$", "$40\\ სმ$"],
  correct: 1,
-    tags: []
+    solution: "მუხტები სხვადასხვა ნიშნისაა, ამიტომ მესამე მუხტი მათ გარეთ, მოდულით მცირე $q_1$-ის მხარეს უნდა იყოს.<br><br>$\\frac{4}{x^2}=\\frac{9}{(x+50)^2}$ ⇒ $\\frac2x=\\frac{3}{x+50}$ ⇒ $x=100$ სმ.<br><br><strong>პასუხი:</strong> ბ) $100\\ სმ$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","equilibrium"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
     question: "თუ ერთნაირი მასის სპილენძის მავთულებიდან ერთი მავთულის განივკვეთის ფართობი სამჯერ ნაკლებია მეორისაზე $(S_{1}=\\frac{1}{3}S_{2})$ მაშინ მათი წინაღობების $R_{1}/R_{2}$ შეფარდებაა:",
    options: ["$1/81$", "$1/9$", "$1/3$", "$3$", "$9$"],
  correct: 4,
-    tags: []
+    solution: "მასები ტოლია ⇒ მოცულობები ტოლია: $l=\\frac VS$, $R=\\rho\\frac lS=\\frac{\\rho V}{S^2}$.<br><br>$\\frac{R_1}{R_2}=\\left(\\frac{S_2}{S_1}\\right)^2=9$.<br><br><strong>პასუხი:</strong> ე) $9$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-8/images/image--28.png",
     question: "როგორ შეიცვლება $5$ ერთნაერი გამტარისგან შედგენილი წრედის წინაღობა (სურ. $6$ ა)), თუ დავამატებთ ორ ასეთივე გამტარს (სურ.$6$ ბ))",
  options: ["გაიზრდება $3/2$ ჯერ", "შემცირდება $5/3$ ჯერ", "გაიზრდება $5/3$ ჯერ", "გაიზრდება $7/5$ ჯერ", "შემცირდება $7/5$ ჯერ"],
  correct: 1,
-    tags: []
+    solution: "ა) ხუთი გამტარი მიმდევრობითაა: $5R$.<br><br>ბ) $1$-ისა და $5$-ის შემდეგ შუა ნაწილი დარჩა: ზედა წვეროები $P$, $M$, ქვედა — $Q$, $N$; გამტარები $PQ$ (2), $QM$ (3), $MN$ (4), $PM$ (6), $QN$ (7).<br><br>სიმეტრიის გამო $Q$-სა და $M$-ის პოტენციალები ტოლია: $Q$-ს კვანძისთვის $(\\varphi_P-\\varphi_Q)+(\\varphi_M-\\varphi_Q)-\\varphi_Q=0$, $\\varphi_N=0$ ⇒ $\\varphi_Q=\\frac{\\varphi_P}{2}$.<br><br>$P$-დან გამავალი დენი $2\\cdot\\frac{\\varphi_P}{2R}=\\frac{\\varphi_P}{R}$ ⇒ $R_{PN}=R$; მთლიანად $R+R+R=3R$.<br><br>წინაღობა $\\frac53$-ჯერ შემცირდა.<br><br><strong>პასუხი:</strong> ბ) შემცირდება $5/3$ ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 25
   {
     question: "ნათურა გათვლილია $25\\text{ ვ}$ ძაბვაზე და $5\\text{ა}$ დენზე. რა წინაღობის გამტარი უნდა მივუერთოთ ამ ნათურას მიმდევრობით, რომ შევძლოდ მისი ჩართვა $100\\text{ ვ}$ ძაბვის ქსელში?",
    options: ["$4\\ ომი$", "$5\\ ომი$", "$10\\ ომი$", "$15\\ ომი$", "$20\\ ომი$"],
     correct: 3,
-    tags: []
+    solution: "ნათურის წინაღობა $\\frac{25}{5}=5$ ომი; $100$ ვ-ზე $5$ ა დენისთვის საჭიროა $20$ ომი.<br><br>დამატებითი წინაღობა: $20-5=15$ ომი.<br><br><strong>პასუხი:</strong> დ) $15\\ ომი$",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

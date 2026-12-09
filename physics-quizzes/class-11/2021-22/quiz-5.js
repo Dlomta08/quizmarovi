@@ -4,174 +4,374 @@ const quizData = [
     question: "რისი ტოლია $M$ კგ/მოლი მოლური მასის მქონე აირის მოლეკულების საშუალო კვადრატული სიჩქარე $27^{\\circ}C$-ზე ($R$-აირის უნივერსალური მუდმივა. პასუხი მოცემულია $SI$-ში).",
     options: ["$9\\sqrt{\\frac{R}{M}}$", "$18\\sqrt{\\frac{R}{M}}$", "$24\\sqrt{\\frac{R}{M}}$", "$30\\sqrt{\\frac{R}{M}}$", "$36\\sqrt{\\frac{R}{M}}$"],
     correct: 3,
-    tags: []
+    solution: "$T=27+273=300$ K; $v_{კვ}=\\sqrt{\\frac{3RT}{M}}=\\sqrt{\\frac{900R}{M}}=30\\sqrt{\\frac RM}$.<br><br><strong>პასუხი:</strong> დ) $30\\sqrt{\\frac{R}{M}}$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "როგორ შეიცვლება მოცემული მასის აირის წნევა, თუ მოცულობა შემცირდება $2$-ჯერ, ხოლო საშუალო კვადრატული სიჩქარე შემცირდება $\\sqrt{2}$-ჯერ?",
     options: ["შემცირდება $8$-ჯერ", "არ შეიცვლება", "გაიზრდება $8$-ჯერ", "შემცირდება $4$-ჯერ", "გაიზრდება $4$-ჯერ"],
     correct: 1,
-    tags: []
+    solution: "$p=\\frac13\\frac mV\\overline{v^2}$. მოცულობის $2$-ჯერ შემცირება წნევას $2$-ჯერ ზრდის, $\\overline{v^2}$ კი $(\\sqrt2)^2=2$-ჯერ მცირდება.<br><br>ეს ორი ცვლილება ერთმანეთს აბათილებს — წნევა არ იცვლება.<br><br><strong>პასუხი:</strong> ბ) არ შეიცვლება",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 3
   {
     question: "მოლეკულათა სითბური მოძრაობის საშუალო კინეტიკური ენერგია: <br><br> $1$. დამოკიდებულია ტემპერატურაზე, <br><br> $2$. არ არის დამოკიდებული ტემპერატურაზე, <br><br> $3$. დამოკიდებულია მოლეკულის მასაზე, <br><br> $4$. არ არის დამოკიდებული მოლეკულის მასაზე, <br><br> $5$. დამოკიდებულია ნივთიერების აგრეგატულ მდგომარეობაზე, <br><br> $6$. არ არის დამოკიდებული ნივთიერების აგრეგატულ მდგომარეობაზე.",
     options: ["$2$, $3$, $5$", "$1$, $3$, $5$",  "$1$, $4$, $6$","$2$, $3$, $6$", "$1$, $5$, $6$"],
     correct: 2,
-    tags: []
+    solution: "საშუალო კინეტიკური ენერგია $\\overline{E}=\\frac32kT$ განისაზღვრება მხოლოდ ტემპერატურით: ერთ ტემპერატურაზე მსუბუქი და მძიმე მოლეკულების ენერგიები ტოლია (მსუბუქი უფრო სწრაფად მოძრაობს), და ის არ არის დამოკიდებული აგრეგატულ მდგომარეობაზე.<br><br>სწორია $1$, $4$, $6$.<br><br><strong>პასუხი:</strong> გ) $1$, $4$, $6$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {image: "physics-quizzes/class-11/images/image.10.png",
     question: "რა პროცესი არის მოცემული სურათზე? როგორ შეიცვლება აირის სიმკვრივე $1$-მდგომარეობიდან $2$-მდგომარეობაში გადასვლისას?",
     options: ["იზოქორული, გაიზრდება", "იზოთერმული, შემცირდება", "იზოქორული, შემცირდება", "იზოთერმული, არ შეიცვლება", "იზოქორული, არ შეიცვლება"],
     correct: 4,
-    tags: []
+    solution: "$V$–$T$ გრაფიკზე $1\\to2$ ჰორიზონტალური წრფეა: მოცულობა მუდმივია — იზოქორული პროცესი.<br><br>მასა და მოცულობა არ იცვლება, ამიტომ სიმკვრივე $\\rho=\\frac mV$ არ იცვლება.<br><br><strong>პასუხი:</strong> ე) იზოქორული, არ შეიცვლება",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {image: "physics-quizzes/class-11/images/image.11.png",
     question: "იდეალური აირი ერთი მდგომარეობიდან გადავიდა მეორე მდგომარეობაში $P_{1}/T_{1}=P_{2}/T_{2}$ -კანონით. რომელ სურათებზე არის სწორად ნაჩვენები ეს პროცესი?",
     options: ["$3$ და $5$", "$3$ და $4$", "$2$ და $4$", "$2$ და $3$", "$4$ და $5$"],
     correct: 0,
-    tags: []
+    solution: "$\\frac pT=$ const იზოქორული პროცესია ($V=$ const).<br><br>სურათი $3$: $p$–$V$ ღერძებზე ვერტიკალური წრფე — $V$ მუდმივია. სურათი $5$: $V$–$T$ ღერძებზე ჰორიზონტალური წრფე — $V$ მუდმივია.<br><br>სურათი $2$ ($p$–$T$ ვერტიკალური) იზოთერმაა, $1$ და $4$ კი მრუდებია.<br><br><strong>პასუხი:</strong> ა) $3$ და $5$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "ჭურჭლიდან გამოვიდა მასში მყოფი აირის ნაწილი, რის გამოც წნევა შემცირდა $75\\%$-ით. რამდენჯერ შემცირდა აირის მასა? ტემპერატურა ჩათვალეთ მუდივად.",
     options: ["$5$", "$16$", "$8$", "$4$", "$10$"],
     correct: 3,
-    tags: []
+    solution: "$pV=\\frac mMRT$; $V$ და $T$ მუდმივია ⇒ $p\\sim m$.<br><br>წნევა $75\\%$-ით შემცირდა, ე.ი. დარჩა $\\frac14$ — მასაც $4$-ჯერ შემცირდა.<br><br><strong>პასუხი:</strong> დ) $4$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 7
   {
     question: "მოცემული მასის აირის მოცულობაა $10$ ლ. რა მოცულობას (ლიტრებში) დაიკავებს იგი, თუ წნევას გავზრდით $5$-ჯერ? ტემპერატურა მუდმივია.",
     options: ["$2$ ლ", "$4$ ლ", "$6$ ლ", "$8$ ლ", "$10$ ლ"],
     correct: 0,
-    tags: []
+    solution: "იზოთერმული პროცესი: $p_1V_1=p_2V_2$ ⇒ $V_2=\\frac{10}{5}=2$ ლ.<br><br><strong>პასუხი:</strong> ა) $2$ ლ",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
     question: "რამდენჯერ გაიზრდება იდეალური აირის წნევა $27^{\\circ}C$-დან $627^{\\circ}C$-მდე იზოქორულად გათბობისას?",
     options: ["$2$", "$3$", "$4$", "$5$", "$6$"],
     correct: 1,
-    tags: []
+    solution: "$T_1=300$ K, $T_2=900$ K; იზოქორულად $\\frac{p_2}{p_1}=\\frac{T_2}{T_1}=3$.<br><br><strong>პასუხი:</strong> ბ) $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "რისი ტოლია ჰაერის მასა, თუ იგი $10^{5}$ პა წნევაზე და $17^{\\circ}C$-ზე იკავებს $8{,}3$ ლ მოცულობას ( მოლური მასა-$29$ გ/მოლი, $R=8{,}3$ჯ/მოლი$\\cdot K$)",
     options: ["$100$გ", "$50$გ", "$500$გ", "$10$გ", "$5$გ"],
     correct: 3,
-    tags: []
+    solution: "$m=\\frac{pVM}{RT}=\\frac{10^5\\cdot8{,}3\\cdot10^{-3}\\cdot29\\cdot10^{-3}}{8{,}3\\cdot290}=0{,}01$ კგ $=10$ გ.<br><br><strong>პასუხი:</strong> დ) $10$გ",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {image: "physics-quizzes/class-11/images/image.12.png",
     question: "სურათზე მოცემული არის ტოლი მასის ერთი და იმავე იდეალური აირის იზოთერმები. რომელი იზოთერმა შეესაბამება აირის უდიდეს ტემპერატურას?",
     options: ["$1$", "$2$", "$3$", "$1$ და $2$", "$2$ და $3$"],
     correct: 2,
-    tags: []
+    solution: "იზოთერმაზე $pV=\\nu RT$. ერთსა და იმავე $V$-ზე უფრო მაღალ იზოთერმას მეტი წნევა, ე.ი. მეტი ტემპერატურა შეესაბამება — ეს $3$-ია.<br><br><strong>პასუხი:</strong> გ) $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "როგორ შეიცვლება იდეალური აირის ტემპერატურა ადიაბატური შეკუმშვისას?",
     options: ["შეიძლება გაიზარდოს, შეიძლება შემცირდეს", "არ შეიცვლება", "გაიზრდება", "შემცირდება", "შეიძლება გაიზარდოს, შეიძლება შემცირდეს, შეიძლება არ შეიცვალოს"],
     correct: 2,
-    tags: []
+    solution: "ადიაბატურად $Q=0$, ამიტომ $\\Delta U=A_{გარე}$. შეკუმშვისას გარე ძალები დადებით მუშაობას ასრულებს, შინაგანი ენერგია და ტემპერატურა იზრდება.<br><br><strong>პასუხი:</strong> გ) გაიზრდება",
+    tags: [],
+    area: "thermal",
+    topics: ["adiabatic","first-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-11/images/image.13.png",
     question: "სურათზე მოცემული არის ტოლი მასის ერთი და იმავე იდეალური აირის სამი იზოქორა. რომელი იზოქორა შეესაბამება აირის უდიდეს მოცულობას?",
     options: ["$1$", "$2$", "$3$", "$1$ და $2$", "$2$ და $3$"],
     correct: 2,
-    tags: []
+    solution: "იზოქორა: $p=\\frac{\\nu R}{V}T$ — დახრა $\\frac{\\nu R}{V}$. რაც მეტია მოცულობა, მით ნაკლებია დახრა.<br><br>ყველაზე მცირე დახრა $3$-ს აქვს.<br><br><strong>პასუხი:</strong> გ) $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "ქვემოთ მოცემული ტოლობებიდან, რომელი შეესაბამება იზობარულ პროცესს?",
     options: ["$pv^{\\gamma}=const$", "$p_{1}V_{1}=p_{2}V_{2}$", "$V_{1}/T_{1}=V_{2}/T_{2}$", "$V_{1}T_{1}=V_{2}T_{2}$", "$p_{1}/V_{1}=p_{2}/V_{2}$"],
     correct: 2,
-    tags: []
+    solution: "იზობარულ პროცესში ($p=$ const) $\\frac VT=$ const: $\\frac{V_1}{T_1}=\\frac{V_2}{T_2}$.<br><br><strong>პასუხი:</strong> გ) $V_{1}/T_{1}=V_{2}/T_{2}$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {image: "physics-quizzes/class-11/images/image.14.png",
     question: "სურათზე მოცემული არის იდეალური აირის მდგომარეობის ცვლილების დიაგრამა. დიაგრამის რომელი წერტილი შეესაბამება აირის შინაგანი ენერგიის უდიდეს მნიშვნელობას?",
     options: ["$3$", "$2$", "$4$", "$1$", "$2$ და $3$"],
     correct: 0,
-    tags: []
+    solution: "იდეალური აირის შინაგანი ენერგია $U\\sim T\\sim pV$.<br><br>$pV$ ნამრავლი უდიდესია მე-$3$ წერტილში (იქ წნევაც და მოცულობაც მაქსიმალურია).<br><br><strong>პასუხი:</strong> ა) $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law","mkt-equation"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "იპოვეთ $2$ მოლი იდეალური აირის მიერ შესრულებული მუშაობა მისი $100^{\\circ}C$-ით იზიბარულად გათბობისას. ($R=8{,}3$ჯ/მოლი$\\cdot K$)",
     options: ["$166$ჯ", "$83$ჯ", "$830$ჯ", "$1660$ჯ", "$8300$ჯ"],
     correct: 3,
-    tags: []
+    solution: "იზობარულად $A=p\\Delta V=\\nu R\\Delta T=2\\cdot8{,}3\\cdot100=1660$ ჯ.<br><br><strong>პასუხი:</strong> დ) $1660$ჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-11/images/image.15.png",
     question: "აირის გადასვლა $A$ მდგომარეობიდან $B$ მდგომარეობაში შესაძლებელია სამი გზით. რომელი გადასვლისას სრულდება აირზე მინიმალური მუშაობა.",
     options: ["$3$", "$2$", "$1$", "სამივე შემთხვევაში ერთნაირი", "აირზე მუშაობა არ სრულდება"],
     correct: 0,
-    tags: []
+    solution: "სამივე გზაზე მოცულობა მცირდება, ე.ი. გარე ძალები აირზე მუშაობას ასრულებს. ეს მუშაობა გზის ქვეშ მოთავსებული ფართობის ტოლია.<br><br>გზა $3$ ჯერ დაბალი წნევით მიდის მცირე მოცულობამდე და მხოლოდ შემდეგ იზრდება წნევა ($V=$ const, მუშაობა არ სრულდება), ამიტომ მის ქვეშ ფართობი უმცირესია.<br><br><strong>პასუხი:</strong> ა) $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   // 17
   {
     question: "ჟანგბადის ერთ მოლმა იდეალრმა აირმა იზოთერული გაფართოებისას შეასრულა $3$ კჯ მუშაობა. სითბოს რა რაოდენობა მიიღო აირმა?",
     options: ["$0$კჯ", "$1$კჯ", "$2$კჯ", "$3$კჯ", "$4$კჯ"],
     correct: 3,
-    tags: []
+    solution: "იზოთერმულად $\\Delta U=0$ ⇒ $Q=A=3$ კჯ.<br><br><strong>პასუხი:</strong> დ) $3$კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "იდეალური ძრავას მ.ქ.კ $25\\%$-ია, მაცივრის ტემპერატურა $27^{\\circ}C$. რისი ტოლია სახურებლის ტემპერატურა?",
     options: ["$200K$", "$400K$", "$600K$", "$800K$", "$1200K$"],
     correct: 1,
-    tags: []
+    solution: "$\\eta=1-\\frac{T_2}{T_1}$ ⇒ $T_1=\\frac{T_2}{1-\\eta}=\\frac{300}{0{,}75}=400$ K.<br><br><strong>პასუხი:</strong> ბ) $400K$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "იდეალურმა აირმა ადიაბატური გაფართოებისას შეასრულა $200$ჯ მუშაობა. როგორ შეიცვალა აირის შინაგანი ენერგია?",
     options: ["არ შეიცვალა", "გაიზარდა $200$ჯ-ით", "შემცირდა $200$ჯ-ით", "გაიზარდა $100$ჯ-ით", "შემცირდა $100$ჯ-ით"],
     correct: 2,
-    tags: []
+    solution: "$Q=0$ ⇒ $\\Delta U=-A=-200$ ჯ: შინაგანი ენერგია $200$ ჯ-ით შემცირდა.<br><br><strong>პასუხი:</strong> გ) შემცირდა $200$ჯ-ით",
+    tags: [],
+    area: "thermal",
+    topics: ["adiabatic","first-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
     question: "ჰელიუმის (ჰელიუმი ერთატომიანია) კუთრი სითბოტევადობა მუდმივ მოცულობაზე და მუდმივ წნევაზე შესაბამისად ტოლია (აირი იდეალურია):",
     options: ["$\\frac{5}{2}\\frac{R}{M}$ და $\\frac{7}{2}\\frac{R}{M}$", "$\\frac{3}{2}\\frac{R}{M}$ და $\\frac{5}{2}\\frac{R}{M}$", "$\\frac{7}{2}\\frac{R}{M}$ და $\\frac{9}{2}\\frac{R}{M}$", "$\\frac{9}{2}\\frac{R}{M}$ და $\\frac{7}{2}\\frac{R}{M}$", "$3\\frac{R}{M}$ და $4\\frac{R}{M}$"],
     correct: 1,
-    tags: []
+    solution: "ერთატომიანი აირისთვის $U=\\frac32\\nu RT$ ⇒ $C_V=\\frac32R$, $C_p=C_V+R=\\frac52R$.<br><br>კუთრი სითბოტევადობა: $c_V=\\frac32\\frac RM$, $c_p=\\frac52\\frac RM$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{3}{2}\\frac{R}{M}$ და $\\frac{5}{2}\\frac{R}{M}$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-heat-capacity"],
+    grade: 11,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {
     question: "რაღაც ტემპერატურაზე ჰაერის ფარდობითი ტენიანობა $49\\%$-ია, წყლის ორთქლის წნევა $980$პა-ია. რისი ტოლია ნაჯერი ორთქლის წნევა ამ ტემპერატურაზე?",
     options: ["დადგენა შეუძლებელია", "$1800$პა", "$2000$პა", "$2200$პა", "$2400$პა"],
     correct: 2,
-    tags: []
+    solution: "$\\varphi=\\frac{p}{p_{ნ}}$ ⇒ $p_{ნ}=\\frac{980}{0{,}49}=2000$ პა.<br><br><strong>პასუხი:</strong> გ) $2000$პა",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "წყალბადის ატომში ბორის პირველი ორბიტის რადიუსი $0,5\\cdot 10^{-10}$მ-ია, მეორე, მესამე და მეოთხის შესაბამისად $4$-ჯერ, $9$-ჯერ და $16$-ჯერ მეტი. რომელ ორბიტაზეა ელექტრონის სიჩქარე უდიდესი?",
     options: ["$1$", "$2$", "$3$", "$4$", "ყველა ორბიტალზე ტოლია"],
     correct: 0,
-    tags: []
+    solution: "კულონის ძალა ცენტრისკენული ძალაა: $\\frac{mv^2}{r}=\\frac{ke^2}{r^2}$ ⇒ $v=e\\sqrt{\\frac{k}{mr}}$.<br><br>სიჩქარე მით მეტია, რაც მცირეა რადიუსი — უდიდესია პირველ ორბიტაზე.<br><br><strong>პასუხი:</strong> ა) $1$",
+    tags: [],
+    area: "modern",
+    topics: ["bohr","circular-dynamics"],
+    grade: 11,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
     question: "მოლეკულების დამახასიათებლ რომელ სიდიდეებზე არის დამოკიდებული იდეალური აირის წნევა?",
     options: ["მოლეკულათშორის მიზიდვის ძალები", "მოლეკულათა კინეტიკურ ენერგია", "მოლეკულათა პოტენციური ენერგია", "მოლეკულათშორის განზიდვის ძალა", "ზემოთ ჩამოთვლილ არცერთ სიდიდეზე არ არის დამოკიდებული"],
     correct: 1,
-    tags: []
+    solution: "$p=\\frac23n\\overline{E}_k$ — იდეალური აირის წნევა განისაზღვრება მოლეკულების კონცენტრაციითა და საშუალო კინეტიკური ენერგიით. იდეალურ აირში მოლეკულები ერთმანეთზე არ მოქმედებენ (დაჯახების გარდა).<br><br><strong>პასუხი:</strong> ბ) მოლეკულათა კინეტიკურ ენერგია",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "რადიოაქტიური პრეპარატი შეიცავდა დიდი რაოდენობის ბირთვებს, რომელთა საწყისი რაოდენობის $15/16$ ნაწილი დაიშალა $100$ დღეში. განსაზღვრეთ პრეპარატის ნახევარდაშლის პერიოდი.",
     options: ["$20$ დღე", "$25$ დღე", "$50$ დღე", "$75$ დღე", "$5$ დღე"],
     correct: 1,
-    tags: []
+    solution: "დარჩა $\\frac1{16}=\\left(\\frac12\\right)^4$ — გავიდა $4$ ნახევარდაშლის პერიოდი: $T=\\frac{100}4=25$ დღე.<br><br><strong>პასუხი:</strong> ბ) $25$ დღე",
+    tags: [],
+    area: "modern",
+    topics: ["half-life"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "იპოვეთ $700$ ნმ ტალღის სიგრძის სინათლის ფოტონის მასა ($h$ - პლანკის მუდმივა, $c$ - სინათლის სიჩქარე ვაკუუმში).",
     options: ["$\\frac{h\\cdot 10^{7}}{7\\cdot c}$ კგ", "$\\frac{h\\cdot 10^{7}}{14\\cdot c}$ კგ", "$\\frac{h\\cdot 10^{7}}{3\\cdot c}$ კგ", "$\\frac{h\\cdot 2\\cdot 10^{7}}{5\\cdot c}$ კგ", "$\\frac{h\\cdot 10^{7}}{9\\cdot c}$ კგ"],
     correct: 0,
-    tags: []
+    solution: "$mc^2=\\frac{hc}{\\lambda}$ ⇒ $m=\\frac{h}{c\\lambda}=\\frac{h}{7\\cdot10^{-7}c}=\\frac{h\\cdot10^7}{7c}$ კგ.<br><br><strong>პასუხი:</strong> ა) $\\frac{h\\cdot 10^{7}}{7\\cdot c}$ კგ",
+    tags: [],
+    area: "modern",
+    topics: ["photoeffect","light-pressure"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

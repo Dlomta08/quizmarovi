@@ -4,42 +4,90 @@ const quizData = [
     question: "ჰორიზონტალურ თოვლიან ბილიკზე ბიჭი თანაბრად მიასრიალებს ციგას მასზე გამობმული თოკით ისე, რომ თოკი ჰორიზონტთან $30^\\circ$-იან კუთხეს ქმნის. იპოვეთ ციგის $5$ მ-ით გადაადგილებისას ბიჭის მიერ შესრულებული მუშაობა, თუ თოკის დაჭიმულობის ძალა $20$ ნ-ია.",
    options: ["$100$ ჯ", "$50$ ჯ", "$50\\sqrt3$ ჯ", "$50\\sqrt2$ ჯ", "$0$"],
      correct: 2,
-    tags: []
+    solution: "$A=Fs\\cos\\alpha=20\\cdot5\\cdot\\frac{\\sqrt3}{2}=50\\sqrt3$ ჯ.<br><br><strong>პასუხი:</strong> გ) $50\\sqrt3$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "ჰორიზონტალურ ზედაპერიზე დადებულ ძელაკს მიანიჭეს $4$ მ/წმ საწყისი სიჩქარე. იპოვეთ რა მანძილს გაივლის ის საწყისი მომენტიდან გაჩერებამდე, თუ ზედაპირსა და ძელაკს შორის ხახუნის კოეფიციენტი $0{,}8$-ის ტოლია.",
     options: ["$2/3$ მ", "$0{,}8$ მ", "$1$ მ", "$2{,}4$ მ", "$5$ მ"],
     correct: 2,
-    tags: []
+    solution: "ხახუნის მუშაობა მთელ კინეტიკურ ენერგიას „ჭამს“: $\\mu mgs=\\frac{mv_0^2}{2}$.<br><br>$s=\\frac{v_0^2}{2\\mu g}=\\frac{16}{16}=1$ მ.<br><br><strong>პასუხი:</strong> გ) $1$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy","friction"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "სხეული აისროლეს ვერტილაკურად ზევით $20$ მ/წმ სიჩქარით. იპოვეთ სხეულის მიერ პირველ $3$ წმ-ში გავლილი მანძილი.",
         options: ["$5$ მ", "$10$ მ", "$15$ მ", "$20$ მ", "$25$ მ"],
  correct: 4,
-    tags: []
+    solution: "ზედა წერტილამდე $t=\\frac{20}{10}=2$ წმ, სიმაღლე $\\frac{20^2}{20}=20$ მ.<br><br>მესამე წამში ჩამოდის: $\\frac{10\\cdot1^2}{2}=5$ მ. სულ $25$ მ.<br><br><strong>პასუხი:</strong> ე) $25$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "ნივთიერი წერტილი იწყებს მოძრაობას წრეწირზე მუდმივი $\\pi/4$ რად/წმ$^2$ კუთხური აჩქარებით. განსაზღვრეთ პირველად რა დროში დაუბრუნდება ის საწყის წერტილს.",
       options: ["$2$ წმ", "$4$ წმ", "$16$ წმ", "$\\frac{\\pi^2}{2}$ წმ", "$0{,}5$ წმ"],
    correct: 1,
-    tags: []
+    solution: "საწყის წერტილს დაუბრუნდება, როცა მობრუნდება $2\\pi$-ით: $\\frac{\\varepsilon t^2}{2}=2\\pi$.<br><br>$\\frac{\\pi t^2}{8}=2\\pi$ ⇒ $t=4$ წმ.<br><br><strong>პასუხი:</strong> ბ) $4$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-nonuniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ჰორიზონტალური ზედაპირიდან უცნობი კუთხით და $15$ მ/წმ სიჩქარით გაისროლეს ქვა. ზედაპირიდან რა მაქსიმალურ სიმაღლეზე ავა სხეული, თუ მისი მინიმალური სიჩქარე მოძრაობის პროცესში $9$ მ/წმ იყო.",
     options: ["$11{,}25$ მ", "$10{,}5$ მ", "$8{,}25$ მ", "$7{,}2$ მ", "$1{,}8$ მ"],
     correct: 3,
-    tags: []
+    solution: "მინიმალური სიჩქარე ზედა წერტილშია — ეს ჰორიზონტალური მდგენელია: $v_x=9$ მ/წმ.<br><br>$v_y=\\sqrt{15^2-9^2}=12$ მ/წმ, $H=\\frac{v_y^2}{2g}=\\frac{144}{20}=7{,}2$ მ.<br><br><strong>პასუხი:</strong> დ) $7{,}2$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {image: "physics-quizzes/class-9/images/image-21.png",
     question: "$L=1{,}3$ მ სიგრძის ძაფზე დაკიდებულ ბურთულას თანაბრად ატრიალებენ ჰორიზონტალურ სიბრტყეში $R=0{,}5$ მ რადიუსის წრეწირზე. განსაზღვრეთ ბურთულას მოძრაობის კუთხური სიჩქარე.",
    options: ["$\\frac{5}{\\sqrt3}$ რად/წმ", "$4\\sqrt3$ რად/წმ", "$2\\sqrt3$ რად/წმ", "$6$ რად/წმ", "$12$ რად/წმ"],
      correct: 0,
-    tags: []
+    solution: "ძაფის ვერტიკალური გეგმილი $h=\\sqrt{1{,}3^2-0{,}5^2}=1{,}2$ მ.<br><br>ტოლქმედი (სიმძიმე + დაჭიმულობა) ცენტრისკენაა: $mg\\tg\\alpha=m\\omega^2R$, $\\tg\\alpha=\\frac Rh$ ⇒ $\\omega^2=\\frac gh=\\frac{10}{1{,}2}=\\frac{25}{3}$.<br><br>$\\omega=\\frac{5}{\\sqrt3}$ რად/წმ.<br><br><strong>პასუხი:</strong> ა) $\\frac{5}{\\sqrt3}$ რად/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-dynamics"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 7
   {image: "physics-quizzes/class-9/images/image-19.png",
@@ -47,69 +95,149 @@ const quizData = [
     question: "იპოვეთ $H$-ის მინიმალური მნიშვნელობა, რომლიდანაც უნდა ჩამოსრიალდეს ძელაკი, რომ $R$ რადიუსიანი “მკვდარ მარყუჟი“ გაიაროს.",
    options: ["$2R$", "$2{,}5R$", "$3R$", "$2\\sqrt2R$", "$2\\sqrt3R$"],
    correct: 1,
-    tags: []
+    solution: "ზედა წერტილში $A$ მინიმალური სიჩქარისას მხოლოდ სიმძიმე ქმნის ცენტრისკენულ აჩქარებას: $mg=\\frac{mv_A^2}{R}$ ⇒ $v_A^2=gR$.<br><br>ენერგია: $mgH=mg\\cdot2R+\\frac{mgR}{2}$ ⇒ $H=2{,}5R$.<br><br><strong>პასუხი:</strong> ბ) $2{,}5R$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-newton"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 8
   {image: "physics-quizzes/class-9/images/image-19.png",
     question: "იპოვეთ $B$ და $A$ წერტილში ძელაკის სიჩქარეების შეფარდება $\\frac{V_B}{V_A},$ როცა $H=4R$.",
      options: ["$0{,}5$", "$\\sqrt2$", "$\\sqrt3$", "$2$", "$2{,}5$"],
     correct: 1,
-    tags: []
+    solution: "$v_B^2=2g\\cdot4R=8gR$, $v_A^2=2g(4R-2R)=4gR$.<br><br>$\\frac{v_B}{v_A}=\\sqrt2$.<br><br><strong>პასუხი:</strong> ბ) $\\sqrt2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "$M$ მასის პლანეტის გარშემო $R$ და $4R$ რადიუსის წრიულ ორბიტებზე მოძრაობს ორი თანამგზავრი, რომელთა სიჩქარეები შესაბამისად არის $V_1$ და $V_2$. განსაზღვრეთ $V_2$ თუ $V_1=6$ კმ/წმ.",
     options: ["$1{,}5$ კმ/წმ", "$3$კმ/წმ", "$12$ კმ/წმ", "$24$ კმ/წმ", "დადგენა შეუძლებელია"],
     correct: 1,
-    tags: []
+    solution: "$v=\\sqrt{\\frac{GM}{r}}\\sim\\frac1{\\sqrt r}$: რადიუსი $4$-ჯერ — სიჩქარე $2$-ჯერ ნაკლები.<br><br>$V_2=3$ კმ/წმ.<br><br><strong>პასუხი:</strong> ბ) $3$კმ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "ლიფტის ჭერზე მიმაგრებულ $200$ ნ/მ სიხისტის ზამბარაზე დაკიდებულია $5$ კგ მასის სხეული. როდესაც ლიფტი მოძრაობს ზევით მიმართული $a$ აჩქარებით, მაშინ ზამბარა წაგრძელებულია $30$ სმ-ით. იპოვეთ $a$.",
     options: ["$2$ მ/წმ$^2$", "$3$ მ/წმ$^2$", "$\\frac{3^3}{4}$ მ/წმ$^2$", "$4$ მ/წმ$^2$", "$5$ მ/წმ$^2$"],
     correct: 0,
-    tags: []
+    solution: "$kx-mg=ma$ ⇒ $200\\cdot0{,}3-50=5a$ ⇒ $a=2$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ა) $2$ მ/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["elastic-force","weight"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 11
   {
     question: "ორი ერთნაირი სიგრძის $k_1$ და $k_2$ სიხისტის ზამბარა ჯერ შეაერთეს მიმდევრობით, შემდეგ კი პარალელურად. მიმდევრობით შეერთებით მიღებულ სისტემას მასზე დაკიდებული $2{,}4$ კგ მასის ტვირთი ჭიმავს $20$ სმ-ით, ხოლო პარალელური შეერთებით მიღებულ სისტემას კი $4{,}8$ სმ-ით. იპოვეთ $|k_1-k_2|$",
     options: ["$10$ ნ/მ", "$50$ ნ/მ", "$100$ ნ/მ", "$200$ ნ/მ", "$300$ ნ/მ"],
     correct: 2,
-    tags: []
+    solution: "მიმდევრობით: $k_მ=\\frac{mg}{x_1}=\\frac{24}{0{,}2}=120$ ნ/მ; პარალელურად: $k_პ=\\frac{24}{0{,}048}=500$ ნ/მ.<br><br>$k_1+k_2=500$, $\\frac{k_1k_2}{k_1+k_2}=120$ ⇒ $k_1k_2=60000$.<br><br>$k_1$ და $k_2$ არის $x^2-500x+60000=0$-ის ფესვები: $300$ და $200$ ნ/მ. $|k_1-k_2|=100$ ნ/მ.<br><br><strong>პასუხი:</strong> გ) $100$ ნ/მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["elastic-force"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {
     question: "გლუვ დახრილ სიბრტყეზე დადებული ძელაკი ქვემოთ ჩამოსრიალდა $5$ მ/წმ$^2$ აჩქარებით. რისი ტოლი უნდა ყოფილიყო ხახუნის კოეფიციენტი დახრილ სიბრტყესა და ძელაკს შორის, რომ სხეული $2$-ჯერ ნაკლები აჩქარებით ჩამოსრიალებულიყო.",
       options: ["$\\frac{\\sqrt3}{2}$", "$\\frac{2\\sqrt2}{3}$", "$\\frac{2\\sqrt3}{5}$", "$\\frac{2}{5}$", "$\\frac{\\sqrt3}{6}$"],
     correct: 4,
-    tags: []
+    solution: "გლუვზე $a=g\\sin\\alpha=5$ ⇒ $\\alpha=30^\\circ$.<br><br>ხახუნით $a=g(\\sin\\alpha-\\mu\\cos\\alpha)=2{,}5$ ⇒ $\\mu\\cdot10\\cdot\\frac{\\sqrt3}{2}=2{,}5$ ⇒ $\\mu=\\frac{1}{2\\sqrt3}=\\frac{\\sqrt3}{6}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{\\sqrt3}{6}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-9/images/image-20.png",
     question: "გლუვ ჰორიზონტალურ ზედაპირზე მყოფი $m_1$ და $m_2$ მასის ორი სხეული გადაბმულია უმასო და უჭიმვადი თოკით. როდესაც ამ სხეულებზე მოქმედებენ ურთიერთსაწინააღმდეგოდ მიმართული $2F$ და $5F$ ძალები, მათი დამაკავშირებელი თოკი დაჭიმულია $4F$ ძალით. განსაზღვრეთ $m_2/m_1$.",
     options: ["$2{,}5$", "$1{,}6$", "$5/8$", "$0{,}5$", "$0{,}25$"],
     correct: 3,
-    tags: []
+    solution: "სისტემა მარჯვნივ აჩქარდება, $a$.<br><br>$m_1$: $T-2F=m_1a$ ⇒ $2F=m_1a$. $m_2$: $5F-T=m_2a$ ⇒ $F=m_2a$.<br><br>$\\frac{m_2}{m_1}=\\frac12=0{,}5$.<br><br><strong>პასუხი:</strong> დ) $0{,}5$",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 14
   {image: "physics-quizzes/class-9/images/image-17.png",
     question: "ჭერზე უმასო ვერტიკალური ღეროთი მიმაგრებულ იდეალურ ჭოჭონაქზე გადადებულია გრძელი, უმასო და უჭიმვადი თოკი, რომლის ბოლოებზეც დაკიდებულია $m_1$ და $m_2$ მასის სხეულები $(m_1 < m_2)$. თავდაპირველად $m_1$ მასის სხეულს ხელით უძრავად აკავებენ, ისე რომ სხეულები ერთ დონეზე არიან. რაღაც მომენტში სხეული გაათავისუფლეს და სისტემამ დაიწყო მოძრაობა. მოძრაობის დაწყებიდან $1$ წმ-ის შემდეგ სხეულების ვერტიკალურ დონეთა სხვაობა $4$ მ გახდა. ცნობილია რომ $m_2=3{,}5$ კგ. <br><br> ა) იპოვეთ ღეროს დაჭიმულობის ძალა სისტემის გათავისუფლებამდე. <br><br> ბ) იპოვეთ $m_2$ მასის სხეულის აჩქარება სისტემის გათავისუფლების შემდეგ. <br><br> გ) იპოვეთ $m_1$ მასა. <br><br> დ) იპოვეთ თოკის დაჭიმულობის ძალა სისტემის გათავისუფლების შემდეგ.",
     options: [],
     correct: null,
-    tags: []
+    solution: "ა) გათავისუფლებამდე სისტემა უძრავია: $m_2$ თოკს ჭიმავს $T=m_2g=35$ ნ, თოკის ორივე ბოლო ჭოჭონაქს ქვევით ექაჩება: ღერო $2T=70$ ნ.<br><br>ბ) $1$ წმ-ში თითოეული სხეული $2$ მ-ით გადაადგილდა (ერთი ზევით, მეორე ქვევით): $2=\\frac{a\\cdot1^2}{2}$ ⇒ $a=4$ მ/წმ$^2$, $m_2$ ქვევით.<br><br>გ) $a=\\frac{(m_2-m_1)g}{m_1+m_2}$: $4(3{,}5+m_1)=10(3{,}5-m_1)$ ⇒ $m_1=1{,}5$ კგ.<br><br>დ) $T=m_1(g+a)=1{,}5\\cdot14=21$ ნ.<br><br><strong>პასუხი:</strong> ა) $70$ ნ; ბ) $4$ მ/წმ$^2$; გ) $1{,}5$ კგ; დ) $21$ ნ.",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","pulley"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 15
   {
     question: "$R$ რადიუსის მქონე ბირთვის ფორმის ერთგვაროვანი პლანეტის გარშემო $2R$ რადიუსიან წრიულ ორბიტაზე მოძრაობს $m$ მასის თანამგზავრი. პლანეტის ზედაპირზე თავისუფალი ვარდნის აჩქარება $g$-ს ტოლია. <br><br> ა) იპოვეთ პლანეტის მასა $M$. <br><br> ბ, გ და დ პუნქტებში საძიებელი სიდიდეების გამოსასახად შეგიძლიათ გამოიყენოთ პლანეტის მასა $M$. <br><br> ბ) იპოვეთ თანამგზავრის ბრუნვის პერიოდი. <br><br> გ) იპოვეთ თანამგზავრის სრული მექანიკური ენერგია. <br><br> დ) თუ თანამგზავრი მომენტალურად გაჩერდება, რა სიჩქარით დაეცემა იგი პლანეტის ზედაპირს.",
     options: [],
     correct: null,
-    tags: []
+    solution: "ა) ზედაპირზე $mg=\\frac{GMm}{R^2}$ ⇒ $M=\\frac{gR^2}{G}$.<br><br>ბ) $\\frac{GMm}{(2R)^2}=m\\frac{4\\pi^2}{T^2}2R$ ⇒ $T=2\\pi\\sqrt{\\frac{8R^3}{GM}}=4\\pi\\sqrt{\\frac{2R^3}{GM}}$.<br><br>გ) ორბიტაზე $\\frac{mv^2}{2}=\\frac{GMm}{4R}$, $E_p=-\\frac{GMm}{2R}$ ⇒ $E=-\\frac{GMm}{4R}$.<br><br>დ) გაჩერებული თანამგზავრის ენერგია $-\\frac{GMm}{2R}$: $-\\frac{GMm}{2R}=\\frac{mv^2}{2}-\\frac{GMm}{R}$ ⇒ $v=\\sqrt{\\frac{GM}{R}}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{gR^2}{G}$; ბ) $4\\pi\\sqrt{\\frac{2R^3}{GM}}$; გ) $-\\frac{GMm}{4R}$; დ) $\\sqrt{\\frac{GM}{R}}$.",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites","gravitational-energy"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-9/images/image-18.png",
     question: "$\\alpha$ კუთხით დახრილი სოლი დევს გლუვ ჰორიზონტალურ ზედაპირზე, ისე რომ ვერტიკალური წახნაგით ეხება კედელს. სოლის ქვედა ნაწილზე დადებულ $m$ მასის ძელაკს მიანიჭეს $v_0$ საწყისი სიჩქარე. ხახუნის კოეფიციენტი სოლსა და ძელაკს შორის $\\mu$-ს ტოლია. ჩათვალეთ, რომ სხეული მოძრაობის პროცესში სოლის ზედა წერტილს ვერ აღწევს და მაქსიმალური სიმაღლის მიღწევის შემდეგ ქვემოთ იწყებს ჩამოსრიალებას. <br><br> ა) იპოვეთ ძელაკის აჩქარება ზემოთ მოძრაობისას. <br><br> ბ) რამდენჯერ ნაკლებია ძელაკის მაქსიმალურ სიმაღლეზე ასვლის დრო ჩამოსვლის დროთან შედარებით. <br><br> გ) განსაზღვრეთ $\\mu$ -ს რა მინიმალური მნიშვნელობისთვის არ ჩამოსრიალდება ძელაკ. <br><br> დ) იპოვეთ რა ძალით აწვება სოლი ვერტიკალურ კედელს, ძელაკის ზევით მოძრაობისას.",
     options: [],
     correct: null,
-    tags: []
+    solution: "ა) ზევით მოძრაობისას სიმძიმის მდგენელიც და ხახუნიც ქვევითაა: $a_1=g(\\sin\\alpha+\\mu\\cos\\alpha)$ (შენელება).<br><br>ბ) ქვევით: $a_2=g(\\sin\\alpha-\\mu\\cos\\alpha)$. ერთი და იგივე მანძილისთვის $s=\\frac{a_1t_1^2}{2}=\\frac{a_2t_2^2}{2}$ ⇒ $\\frac{t_2}{t_1}=\\sqrt{\\frac{\\sin\\alpha+\\mu\\cos\\alpha}{\\sin\\alpha-\\mu\\cos\\alpha}}$.<br><br>გ) ძელაკი არ ჩამოსრიალდება, როცა $\\mu mg\\cos\\alpha\\ge mg\\sin\\alpha$: $\\mu_{min}=\\tg\\alpha$.<br><br>დ) ძელაკი სოლს აწვება ნორმალური ძალით $N=mg\\cos\\alpha$ (ჰორიზონტალური მდგენელი $N\\sin\\alpha$ კედლისკენ) და ხახუნით $\\mu N$ ფერდის გასწვრივ ზევით (მდგენელი $\\mu N\\cos\\alpha$ კედლისკენ).<br><br>სოლი კედელს აწვება ძალით $F=mg\\cos\\alpha(\\sin\\alpha+\\mu\\cos\\alpha)$.<br><br><strong>პასუხი:</strong> ა) $g(\\sin\\alpha+\\mu\\cos\\alpha)$; ბ) $\\sqrt{\\frac{\\sin\\alpha+\\mu\\cos\\alpha}{\\sin\\alpha-\\mu\\cos\\alpha}}$-ჯერ; გ) $\\mu=\\tg\\alpha$; დ) $mg\\cos\\alpha(\\sin\\alpha+\\mu\\cos\\alpha)$.",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction","newton-3"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   }
 ];

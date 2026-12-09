@@ -4,7 +4,15 @@ const quizData = [
     question:"გლუვ ჰორიზონტალურ ზედაპირზე $2$ მ/წმ სიჩქარით მოსრიალე სხეულზე მოქმედება დაიწყო მოძრაობის მიმართულების მქონე $60$ ნ-ის ტოლმა ძალამ. შედეგად სხეულის სიჩქარის მოდული $0{,}5$ წმ-ში $8$ მ/წმ-მდე გაიზარდა. განსაზღვრეთ სხეულის მასა.",
     options: ["$3$ კგ", "$2$ კგ", "$10$ კგ", "$8$ კგ", "$5$ კგ"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=2$ მ/წმ, $v=8$ მ/წმ, $t=0{,}5$ წმ, $F=60$ ნ<br><strong>საძიებელია:</strong> $m$<br><br>$a=\\frac{v-v_0}{t}=\\frac{6}{0{,}5}=12$ მ/წმ$^2$; $m=\\frac Fa=\\frac{60}{12}=5$ კგ.<br><br><strong>პასუხი:</strong> ე) $5$ კგ",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2","uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #2
@@ -13,7 +21,15 @@ const quizData = [
     question:"ერთი წრფის გასწვრივ, ერთი მიმართულებით მოძრაობს ორი აბსოლუტურად არადრეკადი ბურთულა, რომელთა მასები და სიჩქარეები, შესაბამისად, ტოლია: $m_1=100$ გ, $v_1=20$ მ/წმ და $m_2=200$ გ, $v_2=5$ მ/წმ. განსაზღვრეთ მათი ერთობლივი მოძრაობის სიჩქარე დაჯახების შემდეგ.",
     options: ["$10$ მ/წმ", "$5$ მ/წმ", "$8$ მ/წმ", "$2$ მ/წმ", "$6$ მ/წმ"],
     correct: 0,
-    tags: []
+    solution: "არადრეკადი დაჯახების შემდეგ ბურთულები ერთად მოძრაობს: $m_1v_1+m_2v_2=(m_1+m_2)u$.<br><br>$u=\\frac{0{,}1\\cdot20+0{,}2\\cdot5}{0{,}3}=\\frac{3}{0{,}3}=10$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $10$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
 
   // #3
@@ -21,7 +37,15 @@ const quizData = [
     question:"ურთიერთმართობული მიმართულებით მოძრავი ორი პლასტილინის ბურთულა, რომელთა მასები $20$ გ და $30$ გ-ია, ეჯახება ერთმანეთს და ერთად აგრძელებს მოძრაობას $2$ მ/წმ სიჩქარით. რისი ტოლი იყო $30$ გ მასის ბურთულის სიჩქარის მოდული დაჯახებამდე, თუ $20$ გ მასის ბურთულის სიჩქარის მოდული დაჯახებამდე $3$ მ/წმ იყო?",
     options: ["$8$ მ/წმ", "$\\frac{8}{3}$ მ/წმ", "$7$ მ/წმ", "$1$ მ/წმ", "$\\frac{5}{3}$ მ/წმ"],
     correct: 1,
-    tags: []
+    solution: "იმპულსები ერთმანეთის მართობულია, ამიტომ ჯამური იმპულსის კვადრატი მათი კვადრატების ჯამია: $p^2=p_1^2+p_2^2$.<br><br>$p=(0{,}02+0{,}03)\\cdot2=0{,}1$ კგ·მ/წმ; $p_1=0{,}02\\cdot3=0{,}06$ კგ·მ/წმ ⇒ $p_2=\\sqrt{0{,}01-0{,}0036}=0{,}08$ კგ·მ/წმ.<br><br>$v_2=\\frac{0{,}08}{0{,}03}=\\frac83$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $\\frac{8}{3}$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
 
   // #4
@@ -35,7 +59,15 @@ const quizData = [
       "შვეულად ზევით $40$ მ/წმ-ით"
     ],
     correct: 2,
-    tags: []
+    solution: "უმაღლეს წერტილში ჭურვის სიჩქარე ნულია, ე.ი. იმპულსიც ნულია. აფეთქება ძალიან სწრაფია, ამიტომ იმპულსი ნულად რჩება: $\\frac m2v_1+\\frac m2v_2=0$.<br><br>$v_2=-v_1$ — მეორე ნაწილი შვეულად ზევით $20$ მ/წმ-ით მოძრაობს.<br><br><strong>პასუხი:</strong> გ) შვეულად ზევით $20$ მ/წმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
 
   // #5
@@ -50,7 +82,15 @@ const quizData = [
       "$2$ მ/წმ და $8$ მ/წმ"
     ],
     correct: 4,
-    tags: []
+    solution: "იმპულსის მუდმივობა: $m_1v_1=m_2v_2$ ⇒ $1{,}25v_1=5v_2$ ⇒ $v_1=4v_2$.<br><br>ენერგია: $\\frac{1{,}25\\cdot16v_2^2}{2}+\\frac{5v_2^2}{2}=12{,}5v_2^2=50$ ⇒ $v_2=2$ მ/წმ, $v_1=8$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $2$ მ/წმ და $8$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
 
   // #6
@@ -58,7 +98,15 @@ const quizData = [
     question:"$2$ კგ მასის ბირთვი $3$ მ/წმ სიჩქარით ეჯახება $1$ კგ მასის უძრავ ბირთვს. განსაზღვრეთ მათი კინეტიკური ენერგიები დაჯახების შემდეგ, თუ დაჯახება აბსოლუტურად დრეკადია და ცენტრული.",
     options: ["$1$ ჯ და $2$ ჯ", "$2$ ჯ და $4$ ჯ", "$1$ ჯ და $4$ ჯ", "$1$ ჯ და $8$ ჯ", "$2$ ჯ და $8$ ჯ"],
     correct: 3,
-    tags: []
+    solution: "დრეკადი ცენტრული დაჯახებისას: $u_1=\\frac{m_1-m_2}{m_1+m_2}v=\\frac13\\cdot3=1$ მ/წმ, $u_2=\\frac{2m_1}{m_1+m_2}v=\\frac43\\cdot3=4$ მ/წმ.<br><br>$E_1=\\frac{2\\cdot1^2}{2}=1$ ჯ, $E_2=\\frac{1\\cdot4^2}{2}=8$ ჯ (ჯამი $9$ ჯ — საწყისი ენერგიის ტოლი).<br><br><strong>პასუხი:</strong> დ) $1$ ჯ და $8$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
 
   // #7
@@ -67,7 +115,15 @@ const quizData = [
     question:"ჰორიზონტალურ თოვლიან ბილიკზე ბიჭი მიასრიალებს ციგას მასზე გამობმული თოკით ისე, რომ თოკი ჰორიზონტთან $\\alpha=60^\\circ$ კუთხეს ქმნის. განსაზღვრეთ ციგის $20$ მ მანძილზე გასრიალებისას ბიჭის მიერ შესრულებული მუშაობა, თუ თოკის დაჭიმულობის ძალის მოდული $50$ ნ-ია.",
     options: ["$500$ ჯ", "$500\\sqrt{3}$ ჯ", "$1000$ ჯ", "$1000\\sqrt{3}$ ჯ", "$250$ ჯ"],
     correct: 0,
-    tags: []
+    solution: "$A=Fs\\cos\\alpha=50\\cdot20\\cdot\\cos60^\\circ=500$ ჯ.<br><br><strong>პასუხი:</strong> ა) $500$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #8
@@ -75,7 +131,15 @@ const quizData = [
     question:"კატერი მოძრაობს ტბაში $90$ კმ/სთ მუდმივი სიჩქარით. განსაზღვრეთ მისი ძრავის სიმძლავრე, თუ კატერზე მოქმედი წყლის წინააღმდეგობის ძალა $2$ კნ-ია.",
     options: ["$100$ კვტ", "$20$ კვტ", "$50$ კვტ", "$60$ კვტ", "$80$ კვტ"],
     correct: 2,
-    tags: []
+    solution: "თანაბარი მოძრაობისას წევის ძალა წინააღმდეგობის ძალის ტოლია: $P=Fv=2000\\cdot25=5\\cdot10^4$ ვტ $=50$ კვტ.<br><br><strong>პასუხი:</strong> გ) $50$ კვტ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #9
@@ -89,7 +153,15 @@ const quizData = [
       "$8$-ჯერ"
     ],
     correct: 1,
-    tags: []
+    solution: "$\\frac{E_დ}{E_მ}=\\frac{m_დ}{m_მ}\\cdot\\left(\\frac{v_დ}{v_მ}\\right)^2=10\\cdot\\left(\\frac{30}{24}\\right)^2=10\\cdot\\frac{25}{16}=\\frac{125}{8}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{125}{8}$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #10
@@ -97,7 +169,15 @@ const quizData = [
     question:"$800$ ნ/მ სიხისტის ზამბარა გაჭიმულია $5$ სმ-ით. რისი ტოლი გახდება მისი პოტენციალური ენერგია, თუ ზამბარას კიდევ $3$ სმ-ით გავჭიმავთ?",
     options: ["$2{,}56$ ჯ", "$4$ ჯ", "$2$ ჯ", "$4{,}55$ ჯ", "$1{,}5$ ჯ"],
     correct: 0,
-    tags: []
+    solution: "სრული წაგრძელება $x=5+3=8$ სმ: $E=\\frac{kx^2}{2}=\\frac{800\\cdot0{,}0064}{2}=2{,}56$ ჯ.<br><br><strong>პასუხი:</strong> ა) $2{,}56$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential","elastic-force"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #11
@@ -111,8 +191,16 @@ const quizData = [
       "ჩაძირვის პირველ ეტაპზე იზრდება, შემდეგ არ იცვლება",
       "ჩაძირვის პირველ ეტაპზე იზრდება, შემდეგ მცირდება"
     ],
-    correct: [0,1,2],
-    tags: []
+    correct: [0, 1, 2],
+    solution: "ბურთულა ქვევით ჩადის, მისი მოცულობის წყალი კი ზევით ინაცვლებს (ბურთულის ადგილს იკავებს).<br><br>ლითონი წყალზე მკვრივია, ამიტომ ბურთულის პოტენციური ენერგიის შემცირება წყლის პოტენციური ენერგიის ზრდაზე მეტია: ჯამური ენერგია მცირდება (გ).<br><br>ოფიციალურად ჩაითვალა ა, ბ და გ.<br><br><strong>პასუხი:</strong> მცირდება (გ) — ოფიციალურად ჩაითვალა ა), ბ) და გ)",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential","hydrostatics"],
+    grade: 9,
+    difficulty: 3,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #12
@@ -121,7 +209,15 @@ const quizData = [
     question:"$h=10R$ სიმაღლიდან გორვას იწყებს მცირე ზომის ბურთულა და შემოწერს $R$ რადიუსიან მკვდარ მარყუჟს. რისი ტოლი იქნება ბურთულის სიჩქარე მარყუჟის ზედა წერტილში გავლის მომენტში, თუ $R=0{,}1$ მ და $g=10$ მ/წმ$^2$? წინააღმდეგობის ძალებს ნუ გაითვალისწინებთ.",
     options: ["$4$ მ/წმ", "$8$ მ/წმ", "$16$ მ/წმ", "$2$ მ/წმ", "ბურთულა ზედა წერტილს ვერ მიაღწევს"],
     correct: 0,
-    tags: []
+    solution: "ზედა წერტილი $2R$ სიმაღლეზეა: $mg(h-2R)=\\frac{mv^2}{2}$ ⇒ $v^2=2g\\cdot8R=16$ ⇒ $v=4$ მ/წმ.<br><br>ეს $\\sqrt{gR}=1$ მ/წმ-ზე მეტია, ამიტომ ბურთულა მარყუჟს ნამდვილად შემოწერს.<br><br><strong>პასუხი:</strong> ა) $4$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation","circular-dynamics"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #13
@@ -129,7 +225,15 @@ const quizData = [
     question:"$20$ მ/წმ საწყისი სიჩქარით შვეულად ზევით აისროლეს მცირე ზომის ბურთულა. ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ და განსაზღვრეთ სიმაღლე, რომელზეც სხეულის პოტენციალური ენერგია კინეტიკურზე $3$-ჯერ მეტი იქნება. პოტენციალური ენერგიის ნულოვან დონედ ასროლის წერტილზე გამავალი ჰორიზონტალური დონე მიიჩნიეთ ($g≈10$ მ/წმ$^2$)",
     options: ["$20$ მ", "$8$ მ", "$12$ მ", "$10$ მ", "$15$ მ"],
     correct: 4,
-    tags: []
+    solution: "სრული ენერგია $E=\\frac{mv_0^2}{2}=E_პ+E_კ=E_პ+\\frac{E_პ}{3}=\\frac43mgh$.<br><br>$h=\\frac{3v_0^2}{8g}=\\frac{3\\cdot400}{80}=15$ მ.<br><br><strong>პასუხი:</strong> ე) $15$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #14
@@ -137,7 +241,15 @@ const quizData = [
     question:"$2$ მ სიმაღლის დახრილი სიბრტყის ფუძიდან უმაღლეს წერტილამდე აასრიალეს $10$ კგ მასის ყუთი. განსაზღვრეთ სიმძიმის ძალის მიერ შესრულებული მუშაობა. ($g≈10$ მ/წმ$^2$)",
     options: ["$200$ ჯ", "$-200$ ჯ", "$100$ ჯ", "$-100$ ჯ", "$0$ ჯ"],
     correct: 1,
-    tags: []
+    solution: "ყუთი ზევით ადის, სიმძიმის ძალა ქვევითაა მიმართული: $A=-mgh=-10\\cdot10\\cdot2=-200$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $-200$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","kinetic-potential"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #15
@@ -145,7 +257,15 @@ const quizData = [
     question:"განსაზღვრეთ ავტომობილის მკვეთრი დამუხრუჭებისას გაჩერებამდე გავლილი მანძილი (სამუხრუჭე მანძილი), თუ ავტომობილის სიჩქარე დამუხრუჭების დაწყების მომენტში $20$ მ/წმ-ია, ბორბლების გზის საფართან სრიალის ხახუნის კოეფიციენტი კი- $0{,}4$ ($g≈10$ მ/წმ$^2$). მიიჩნიეთ, რომ დამუხრუჭებისას ავტომობილის ოთხივე ბორბალი სრიალებდა.",
     options: ["$100$ მ", "$40$ მ", "$25$ მ", "$50$ მ", "$200$ მ"],
     correct: 3,
-    tags: []
+    solution: "კინეტიკური ენერგია ხახუნის მუშაობაზე იხარჯება: $\\frac{mv^2}{2}=\\mu mgs$.<br><br>$s=\\frac{v^2}{2\\mu g}=\\frac{400}{8}=50$ მ.<br><br><strong>პასუხი:</strong> დ) $50$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #16
@@ -159,7 +279,15 @@ const quizData = [
       "მუხრუჭებისას დადებითია, ჩქარებისას უარყოფითია"
     ],
     correct: 2,
-    tags: []
+    solution: "სრიალის ხახუნის ძალა ყოველთვის ძელაკის სიჩქარის საწინააღმდეგოდაა მიმართული (ზედაპირი უძრავია), ამიტომ $A=-F_{ხ}s<0$ — ყოველთვის უარყოფითია.<br><br><strong>პასუხი:</strong> გ) ყოველთვის უარყოფითია",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","friction"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #17
@@ -168,7 +296,15 @@ const quizData = [
     question:"$m_1=15$ კგ და $m_2=10$ კგ მასის ორი სხეული გადაბმულია მსუბუქი ძაფით. $10$ კგ-იან სხეულზე მოქმედებენ მარჯვნივ მიმართული, ჰორიზონტალური, მოდულით $125$ნ ძალით. მინიმუმ რა დაჭიმულობას უნდა უძლებდეს გადასაბმელი ძაფი, რომ იგი არ გაწყდეს? ზედაპირსა და სხეულებს შორის ხახუნის ძალას ნუ გაითვალისწინებთ.",
     options: ["$75$ ნ", "$50$ ნ", "$100$ ნ", "$125$ ნ", "$80$ ნ"],
     correct: 0,
-    tags: []
+    solution: "$a=\\frac{F}{m_1+m_2}=\\frac{125}{25}=5$ მ/წმ$^2$.<br><br>$m_1$-ს მხოლოდ ძაფი აჩქარებს: $T=m_1a=15\\cdot5=75$ ნ.<br><br><strong>პასუხი:</strong> ა) $75$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-2"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
 
   // #18
@@ -177,7 +313,15 @@ const quizData = [
     question:"სურათზე გამოსახული ტვირთების მასები ერთნაირია. მათი გადასაბმელი ძაფების მასას, ძაფების სიგრძის ცვლილებას, ტვირთების მაგიდასთან ხახუნის ძალას და წინააღმდეგობის ძალებს ნუ გაითვალისწინებთ და განსაზღვრეთ, რა აჩქარებით იმოძრავებს $m_3$-ით აღნიშნული ტვირთი, თუ თავისუფალი ვარდნის აჩქარებაა $g$.",
     options: ["$g$", "$2g$", "$\\frac{g}{2}$", "$\\frac{g}{3}$", "$\\frac{g}{4}$"],
     correct: 3,
-    tags: []
+    solution: "სამივე ტვირთი ერთი აჩქარებით მოძრაობს, მას მხოლოდ $m_3$-ის წონა ქმნის (ხახუნი არ არის).<br><br>$a=\\frac{mg}{3m}=\\frac g3$.<br><br><strong>პასუხი:</strong> დ) $\\frac{g}{3}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-2"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
 
   // #19
@@ -185,7 +329,15 @@ const quizData = [
     question:"დედამიწის ზედაპირიდან $20$ მ სიმაღლიდან ჰორიზონტალური მიმართულებით $10$ მ/წმ სიჩქარით გაისროლეს ბურთულა. რა დროში დაეცემა იგი დედამიწის ზედაპირზე? ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ. ($g≈10$ მ/წმ$^2$)",
     options: ["$1$ წმ", "$3$ წმ", "$2$ წმ", "$5$ წმ", "$1{,}5$ წმ"],
     correct: 2,
-    tags: []
+    solution: "დაცემის დრო ჰორიზონტალურ სიჩქარეზე არ არის დამოკიდებული: $t=\\sqrt{\\frac{2h}{g}}=\\sqrt4=2$ წმ.<br><br><strong>პასუხი:</strong> გ) $2$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["horizontal-launch"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #20
@@ -193,7 +345,15 @@ const quizData = [
     question:"ჰორიზონტისადმი გარკვეული კუთხით გასროლილი სხეულის ფრენის დრო $10$ წამია. განსაზღვრეთ გასროლის წერტილიდან მისი ასვლის მაქსიმალური სიმაღლე. ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ. ($g≈10$ მ/წმ$^2$)",
     options: ["$80$ მ", "$125$ მ", "$45$ მ", "$135$ მ", "$75$ მ"],
     correct: 1,
-    tags: []
+    solution: "ასვლის დრო ფრენის დროის ნახევარია: $t=5$ წმ. უმაღლესი წერტილიდან ჩამოსვლა თავისუფალი ვარდნაა:<br><br>$H=\\frac{gt^2}{2}=\\frac{10\\cdot25}{2}=125$ მ.<br><br><strong>პასუხი:</strong> ბ) $125$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #21
@@ -201,7 +361,15 @@ const quizData = [
     question:"სახურავიდან $2$ წმ-ის ინტერვალით მოწყდა წყლის ორი წვეთი. რა მანძილი იქნება წვეთებს შორის მეორე წვეთის მოწყვეტის მომენტში? ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ ($g≈10$ მ/წმ$^2$)",
     options: ["$5$ მ", "$10$ მ", "$15$ მ", "$20$ მ", "$25$ მ"],
     correct: 3,
-    tags: []
+    solution: "მეორე წვეთის მოწყვეტისას პირველი $2$ წმ ვარდება: $h=\\frac{10\\cdot4}{2}=20$ მ — ეს მათ შორის მანძილია.<br><br><strong>პასუხი:</strong> დ) $20$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #22
@@ -209,7 +377,15 @@ const quizData = [
     question:"წრეწირზე $0{,}25$ წმ$^{-1}$ სიხშირით მბრუნავი ნივთიერი წერტილის ცენტრისკენული აჩქარებაა $5$ მ/წმ$^2$. რისი ტოლია წრეწირის რადიუსი? მიიჩნიეთ, რომ $\\pi^2=10$.",
     options: ["$1$ მ", "$0{,}5$ მ", "$3$ მ", "$2{,}5$ მ", "$2$ მ"],
     correct: 4,
-    tags: []
+    solution: "$a=4\\pi^2\\nu^2R=4\\cdot10\\cdot0{,}0625\\cdot R=2{,}5R=5$ ⇒ $R=2$ მ.<br><br><strong>პასუხი:</strong> ე) $2$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #23
@@ -217,7 +393,15 @@ const quizData = [
     question:"წრფივ გზაზე $36$ კმ/სთ სიჩქარით მიმავალმა მოტოციკლმა დაიწყო თანაბარაჩქარებულად მოძრაობა და $200$ მ-ის გავლის შემდეგ მისმა სიჩქარემ $108$ კმ/სთ-ს მიაღწია. რისი ტოლია მოტოციკლის აჩქარების მოდული?",
     options: ["$2$ მ/წმ$^2$", "$1$ მ/წმ$^2$", "$3$ მ/წმ$^2$", "$4$ მ/წმ$^2$", "$0{,}5$ მ/წმ$^2$"],
     correct: 0,
-    tags: []
+    solution: "$v_0=10$ მ/წმ, $v=30$ მ/წმ; $v^2-v_0^2=2as$ ⇒ $a=\\frac{900-100}{400}=2$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ა) $2$ მ/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #24
@@ -232,7 +416,15 @@ const quizData = [
       "$5$ მ/წმ$^2$ და $-25$ მ/წმ"
     ],
     correct: 1,
-    tags: []
+    solution: "დაძვრიდან $s=\\frac{at^2}{2}$; გრაფიკიდან $t=2$ წმ-ზე $s=10$ მ ⇒ $a=\\frac{2\\cdot10}{4}=5$ მ/წმ$^2$ (შემოწმება: $t=3$ წმ-ზე $\\frac{5\\cdot9}{2}=22{,}5$ მ).<br><br>$v=at=5\\cdot5=25$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $5$ მ/წმ$^2$ და $25$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #25
@@ -241,6 +433,14 @@ const quizData = [
     question:"სურათზე მოცემულია წრფივ ლიანდაგზე მოძრავი მეტროს მატარებელის სიჩქარის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ მატარებლის გადაადგილების საშუალო სიჩქარე მოძრაობის დაწყებიდან $20$ წამის განმავლობაში.",
     options: ["$3$ მ/წმ", "$5$ მ/წმ", "$2$ მ/წმ", "$4$ მ/წმ", "$3{,}75$ მ/წმ"],
     correct: 4,
-    tags: []
+    solution: "გადაადგილება გრაფიკის ქვეშ ფართობია: $s=\\frac{(20+10)\\cdot5}{2}=75$ მ.<br><br>$v_{საშ}=\\frac{75}{20}=3{,}75$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $3{,}75$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["average-speed","uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   }
 ];

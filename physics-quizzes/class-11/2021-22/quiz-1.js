@@ -5,111 +5,239 @@ const quizData = [
     question: " განსაზღვრეთ რხევის ამპლიტუდა",
     options: ["$0{,}025$ მ", "$0{,}05$ მ", "$0{,}1$ მ", "$0{,}15$ მ", "$0{,}2$ მ"],
     correct: 1,
-    tags: ["physics", "mechanics"]
+    solution: "გრაფიკზე მაქსიმალური გადახრა $0{,}05$ მ-ია.<br><br><strong>პასუხი:</strong> ბ) $0{,}05$ მ",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {image: "physics-quizzes/class-11/images/image..17.png",
     question: "განსაზღვრეთ რხევის პერიოდი",
     options: ["$0{,}1$ წმ", "$0{,}15$ წმ", "$0{,}2$ წმ", "$0{,}3$ წმ", "$0{,}4$ წმ"],
     correct: 4,
-    tags: ["physics", "mechanics"]
+    solution: "ერთნაირ ფაზაში მყოფი მეზობელი წერტილები (მაგ. ნულზე ქვევით გადასვლა) $t=0{,}15$ და $0{,}55$ წმ-ზეა: $T=0{,}4$ წმ.<br><br><strong>პასუხი:</strong> ე) $0{,}4$ წმ",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {image: "physics-quizzes/class-11/images/image..17.png",
     question: "განსაზღვრეთ რხევის სიხშირე",
     options: ["$10$ ჰც", "$1{,}5$ ჰც", "$2$ ჰც", "$2{,}5$ ჰც", "$5$ ჰც"],
     correct: 3,
-    tags: ["physics", "mechanics"]
+    solution: "$\\nu=\\frac1T=\\frac{1}{0{,}4}=2{,}5$ ჰც.<br><br><strong>პასუხი:</strong> დ) $2{,}5$ ჰც",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "როგორ შეიცველება ზამბარიანი ქანქარას რხევის პერიოდი, თუ ბურთულას შევცვლით $2$-ჯერ ნაკლები რადიუსისა და $2$-ჯერ მეტი სიმკვრივის ბურთულათი",
     options: ["გაიზრდება $2$-ჯერ", "გაიზრდება $4$-ჯერ", "შემცირდება $2$-ჯერ", "შემცირდება $4$-ჯერ", "არ შეიცვლება"],
     correct: 2,
-    tags: ["physics", "mechanics"]
+    solution: "$m=\\rho\\cdot\\frac43\\pi r^3$: $2\\cdot\\frac18=\\frac14$ — მასა $4$-ჯერ მცირდება.<br><br>$T=2\\pi\\sqrt{\\frac mk}$ ⇒ პერიოდი $2$-ჯერ მცირდება.<br><br><strong>პასუხი:</strong> გ) შემცირდება $2$-ჯერ",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 5
   {
     question: "გამოსახეთ ზამბარის სიხისტის ერთეული $SI$ სისტემის ძირითადი ერთეულების (კგ, მ, წმ) საშუალებით",
     options: ["$კგ \\cdot მ/წმ^{2}$", "$კგ \\cdot მ^{2}/წმ^{2}$", "$მ/წმ^{2}$", "$კგ \\cdot მ/წმ$", "$კგ/წმ^2$"],
     correct: 4,
-    tags: ["physics", "units"]
+    solution: "$k=\\frac Fx$ ⇒ $\\frac{კგ\\cdot მ/წმ^2}{მ}=\\frac{კგ}{წმ^2}$.<br><br><strong>პასუხი:</strong> ე) $კგ/წმ^2$",
+    tags: ["physics", "units"],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
   // 6
   {
     question: "ზამბარაზე ჩამოკიდებულია ტვირთი. ტვირთის რხევის მაქსიმალური კინეტიკური ენრგია არის $1$ ჯ რხევის ამპლიტუდა $5$ სმ. იპოვეთ ზამბარის სიხისტე",
     options: ["$800$ ნ/მ", "$400$ ნ/მ", "$1600$ ნ/მ", "$1200$ ნ/მ", "$600$ ნ/მ"],
     correct: 0,
-    tags: ["physics", "energy"]
+    solution: "$E_{k,max}=\\frac{kA^2}{2}$ ⇒ $k=\\frac{2\\cdot1}{0{,}0025}=800$ ნ/მ.<br><br><strong>პასუხი:</strong> ა) $800$ ნ/მ",
+    tags: ["physics", "energy"],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 7
   {
     question: "მათემატიკური ქანქარა მთვარის ზედაპირზე ასრულებს $0{,}5$ ჰც სიხშირის ჰარმონიულ რხევებს (მთვარეზე თავისუფალი ვარდნის აჩქარებაა $1{,}6$ მ/წმ$^{2}$. ჩათვალეთ, რომ $\\pi^{2}=10$), მაშინ მათემატიკური ქანქარას სიგრძეა:",
     options: ["$0{,}12$ მ", "$0{,}16$ მ", "$0{,}1$ მ", "$0{,}14$ მ", "$0{,}18$ მ"],
     correct: 1,
-    tags: ["physics", "pendulum"]
+    solution: "$T=\\frac1\\nu=2$ წმ; $l=\\frac{gT^2}{4\\pi^2}=\\frac{1{,}6\\cdot4}{40}=0{,}16$ მ.<br><br><strong>პასუხი:</strong> ბ) $0{,}16$ მ",
+    tags: ["physics", "pendulum"],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
     question: "მათემატიკური ქანქარას ამპლიტუდა $16$ სმ-ია, ხოლო მაქსიმალური სიჩქარე $16$ სმ/წმ, მაშინ მათემატიკური ქანქარას რხევის პერიოდია",
     options: ["$\\frac{\\pi}{2}$ წმ", "$\\pi$ წმ", "$\\frac{3\\pi}{2}$ წმ", "$2\\pi$ წმ", "$\\frac{5\\pi}{2}$ წმ"],
     correct: 3,
-    tags: ["physics", "pendulum"]
+    solution: "$\\omega=\\frac{v_{max}}{A}=1$ რად/წმ ⇒ $T=2\\pi$ წმ.<br><br><strong>პასუხი:</strong> დ) $2\\pi$ წმ",
+    tags: ["physics", "pendulum"],
+    area: "oscillations",
+    topics: ["pendulum","osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {task:"სიმის წერტილის არამილევადი რხევის ამპლიტუდაა $2$ მმ, რხევის სიხშირე $1000$ ჰც. შეასრულეთ დავალებები $9-10.$",
     question: " რხევის ერთი პერიოდის განმავლობაში წერტილის გადაადგილებაა:",
     options: ["$0$", "$2$ მმ", "$4$ მმ", "$6$ მმ", "$8$ მმ"],
     correct: 0,
-    tags: ["physics", "mechanics"]
+    solution: "სრული პერიოდის შემდეგ წერტილი იმავე მდებარეობაში ბრუნდება — გადაადგილება $0$-ია.<br><br><strong>პასუხი:</strong> ა) $0$",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "წერტილის მიერ $0{,}4$ წმ-ში განვლილი მანძილია:",
     options: ["$8{,}5$ მ", "$4{,}2$ მ", "$3{,}2$ მ", "$5{,}6$ მ", "$6$ მ"],
     correct: 2,
-    tags: ["physics", "mechanics"]
+    solution: "$0{,}4$ წმ-ში $400$ რხევაა; თითოეულში გზა $4A=8$ მმ.<br><br>$s=400\\cdot8=3200$ მმ $=3{,}2$ მ.<br><br><strong>პასუხი:</strong> გ) $3{,}2$ მ",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "ჰაერში ბგერის გავრცელების სიჩქარე $340$ მ/წმ-ია, ხოლო რაღაც სითხეში $1360$ მ/წმ. როგორ შეიცვლება ტალღის სიგრძე ჰაერიდან სითხეში გადასვლისას?",
     options: ["შემცირდება $2$-ჯერ", "გაიზრდება $2$-ჯერ", "შემცირდება $4$-ჯერ", "გაიზრდება $4$-ჯერ", "არ შეიცვლება"],
     correct: 3,
-    tags: ["physics", "waves"]
+    solution: "სიხშირე არ იცვლება: $\\lambda=\\frac v\\nu\\sim v$ ⇒ $4$-ჯერ იზრდება.<br><br><strong>პასუხი:</strong> დ) გაიზრდება $4$-ჯერ",
+    tags: ["physics", "waves"],
+    area: "oscillations",
+    topics: ["sound"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 12
   {
     question: "ლიფტის ჭერზე დაკიდებულია მათემატიკური ქანქარა. რა აჩქარებით უნდა ამოძრავდეს ლიფტი რომ, ქანქარას რხევის პერიოდი შემცირდეს $1{,}2$-ჯერ? (თავისუფალი ვარდნის აჩქარება ჩათვალეთ $g=10$ მ/წმ$^{2}$)",
     options: ["$2{,}2$ მ/წმ$^{2}$ მიმართული ქვევით", "$4{,}4$ მ/წმ$^{2}$ მიმართული ქვევით", "$2{,}2$ მ/წმ$^{2}$ მიმართული ზევით", "$4{,}4$ მ/წმ$^{2}$ მიმართული ზევით", "$1{,}5$ მ/წმ$^{2}$ მიმართული ზევით"],
     correct: 3,
-    tags: ["physics", "mechanics"]
+    solution: "$T\\sim\\frac{1}{\\sqrt{g_{ეფ}}}$ ⇒ $g_{ეფ}=1{,}44g=14{,}4$ მ/წმ$^2$.<br><br>$g_{ეფ}=g+a$ ⇒ $a=4{,}4$ მ/წმ$^2$, ზევით მიმართული.<br><br><strong>პასუხი:</strong> დ) $4{,}4$ მ/წმ$^{2}$ მიმართული ზევით",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["pendulum","inertial-forces"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "ნავი ირწევა ტალღებზე და $10$ წამში ასრულებს $20$ რხევას. ტალღა ვრცელდება $4$ მ/წმ სიჩქარით. მაშინ ტალღის მეზობელ თხემებს შორის მანძილია:",
     options: ["$20$ მ", "$2$ მ", "$40$ მ", "$4$ მ", "$5$ მ"],
     correct: 1,
-    tags: ["physics", "waves"]
+    solution: "$\\nu=\\frac{20}{10}=2$ ჰც; $\\lambda=\\frac v\\nu=2$ მ.<br><br><strong>პასუხი:</strong> ბ) $2$ მ",
+    tags: ["physics", "waves"],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "მაგიდის გლუვ ჰორიზონტალურ ზედაპირზე ირხევა სისტემა, რომელიც შედგება ერთი ბოლოთი დამაგრებული ზამბარისა და მასზე მიბმული $10$ გ მასის სხეულისაგან. ამ რხევის განტოლებაა: <br><br> $x=5 \\cdot sin(\\frac{\\pi}{5}t+\\frac{\\pi}{4})$ სმ. <br><br> ა) იპოვეთ რხევის სიხშირე. <br><br> ბ) რისი ტოლია ზამბარის სიხისტე? <br><br> გ) იპოვეთ მაქსიმალური ძალა, რომელიც რხევისას მოქმედებს სხეულზე. <br><br> დ) იპოვეთ მერხევი სხეულის სრული ენერგია",
     options: [],
     correct: null,
-    tags: ["physics", "mechanics"]
+    solution: "$\\omega=\\frac\\pi5$ რად/წმ, $A=0{,}05$ მ, $m=0{,}01$ კგ.<br><br>ა) $\\nu=\\frac{\\omega}{2\\pi}=0{,}1$ ჰც.<br><br>ბ) $k=m\\omega^2=0{,}01\\cdot\\frac{\\pi^2}{25}\\approx0{,}004$ ნ/მ.<br><br>გ) $F_{max}=kA=0{,}004\\cdot0{,}05=2\\cdot10^{-4}$ ნ.<br><br>დ) $E=\\frac{kA^2}{2}=\\frac{0{,}004\\cdot0{,}0025}{2}=5\\cdot10^{-6}$ ჯ.<br><br><strong>პასუხი:</strong> ა) $0{,}1$ ჰც; ბ) $\\approx4\\cdot10^{-3}$ ნ/მ; გ) $2\\cdot10^{-4}$ ნ; დ) $5\\cdot10^{-6}$ ჯ.",
+    tags: ["physics", "mechanics"],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "რაღაც პლანეტა მასით $M$ გახვრეტილია ცენტრზე გამავალი გვირაბით. სხეული ერთი ბოლოდან მეორე ბოლოში გავლას ანდომებს $t$ დროს (გრავიტაციული მუდმივა $G$, პლანეტის ბრუნვა და წინააღმდეგობის ძალები არ გაითვალისწინოთ). <br><br>  ა) განსაზღვრეთ სხეულის აჩქარების დამოკიდებულება ცენტრიდან გადახრაზე. <br><br> ბ) განსაზღვრეთ პლანეტის რადიუსი. <br><br> გ) განსაზღვრეთ პლანეტის სიმკვრივე. <br><br> დ) განსაზღვრეთ სხეულის გვირაბში რხევის პერიოდი",
     options: [],
     correct: null,
-    tags: ["physics", "gravity"]
+    solution: "ა) ერთგვაროვანი პლანეტის შიგნით $x$ მანძილზე სხეულს მხოლოდ $x$ რადიუსის ბირთვი იზიდავს: $M_x=M\\frac{x^3}{R^3}$ ⇒ $a=-\\frac{GM}{R^3}x$ — ჰარმონიული რხევა, $\\omega^2=\\frac{GM}{R^3}$.<br><br>დ) ბოლოდან ბოლომდე გავლა ნახევარი პერიოდია: $T=2t$.<br><br>ბ) $T=2\\pi\\sqrt{\\frac{R^3}{GM}}=2t$ ⇒ $R=\\sqrt[3]{\\frac{GMt^2}{\\pi^2}}$.<br><br>გ) $\\rho=\\frac{3M}{4\\pi R^3}=\\frac{3M\\pi^2}{4\\pi GMt^2}=\\frac{3\\pi}{4Gt^2}$.<br><br><strong>პასუხი:</strong> ა) $a=-\\frac{GM}{R^3}x$; ბ) $R=\\sqrt[3]{\\frac{GMt^2}{\\pi^2}}$; გ) $\\rho=\\frac{3\\pi}{4Gt^2}$; დ) $T=2t$.",
+    tags: ["physics", "gravity"],
+    area: "mechanics",
+    topics: ["universal-gravitation","osc-basics"],
+    grade: 11,
+    difficulty: 3,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-11/images/image..18.png",
-    question: "რხევებს, რომლებიც გარე, პერიოდული ძალების მოქმედებით მიმდინარეობს, იძულებითი ეწოდება. <br><br> ა) ზოგჯერ მოძრავი ავტობუსის მინები, რომლებიც ჩარჩოში კარგად ჩამაგრებული არ არის ზრიალებს. რატომ ხდება ეს? <br><br> ბ) ნახაზი 2-ზე მოცემულია ქანქარის დამყარებული რხევის ამპლიტუდის მაიძულებელი ძალის სიხშირეზე დამოკიდებულების გრაფიკი. განსაზღვრეთ ქანქარის რეზონანსული სიხშირე და ამპლიტუდა. <br><br> გ) ჰორიზონტალურ ზამბარიან ქანქარაზე მიბმულია $1$ კგ მასის სხეული, ზამბარის სიხისტეა $400$ ნ/მ. ქანქარაზე მოქმედებს პერიოდული მაიძულებელი ძალა, რომლის რხევის სიხშირე $16$ ჰც-ია. ექნება თუ არა ადგილი რეზონანსის მოვლენას. <br><br> დ) წყლის წვეთები დროის თანაბარი ინტერვალით ეცემა ფირფიტას, რომელიც დამაგრებულია ზამბარაზე (ნახაზი 3). ფირფიტას საკუთარი რხევის სიხშირე $4$ წმ-ია, რხევის ამპლიტუდა მაქსიმალურია. იპოვეთ დაშორება ორ მეზობელ წვეთს შორის (წინააღმდეგობის ძალები არ გაითვალისწინოთ, წყლის მასა ფირფიტაზე არ გროვდება).",
+    question: "რხევებს, რომლებიც გარე, პერიოდული ძალების მოქმედებით მიმდინარეობს, იძულებითი ეწოდება. <br><br> ა) ზოგჯერ მოძრავი ავტობუსის მინები, რომლებიც ჩარჩოში კარგად ჩამაგრებული არ არის ზრიალებს. რატომ ხდება ეს? <br><br> ბ) ნახაზი 2-ზე მოცემულია ქანქარის დამყარებული რხევის ამპლიტუდის მაიძულებელი ძალის სიხშირეზე დამოკიდებულების გრაფიკი. განსაზღვრეთ ქანქარის რეზონანსული სიხშირე და ამპლიტუდა. <br><br> გ) ჰორიზონტალურ ზამბარიან ქანქარაზე მიბმულია $1$ კგ მასის სხეული, ზამბარის სიხისტეა $400$ ნ/მ. ქანქარაზე მოქმედებს პერიოდული მაიძულებელი ძალა, რომლის რხევის სიხშირე $16$ ჰც-ია. ექნება თუ არა ადგილი რეზონანსის მოვლენას. <br><br> დ) წყლის წვეთები დროის თანაბარი ინტერვალით ეცემა ფირფიტას, რომელიც დამაგრებულია ზამბარაზე (ნახაზი 3). ფირფიტას საკუთარი რხევის სიხშირე $4$ ჰც-ია, რხევის ამპლიტუდა მაქსიმალურია. ყოველი წვეთი იმ მომენტში წყდება, როცა წინა წვეთი ფირფიტას ეცემა. იპოვეთ დაშორება ორ მეზობელ წვეთს შორის (წინააღმდეგობის ძალები არ გაითვალისწინოთ, წყლის მასა ფირფიტაზე არ გროვდება).",
     options: [],
     correct: null,
-    tags: ["physics", "resonance"]
+    solution: "ა) ძრავისა და გზის რხევები მინაზე პერიოდული ძალით მოქმედებს; როცა მათი სიხშირე მინის საკუთარ სიხშირეს ემთხვევა, რეზონანსი ხდება და ამპლიტუდა იზრდება.<br><br>ბ) გრაფიკის მაქსიმუმი: $\\nu_{რ}=6$ ჰც, $A=14$ სმ.<br><br>გ) $\\nu_0=\\frac1{2\\pi}\\sqrt{\\frac km}=\\frac{20}{2\\pi}\\approx3{,}2$ ჰც $\\ne16$ ჰც — რეზონანსი არ იქნება.<br><br>დ) ამპლიტუდა მაქსიმალურია ⇒ წვეთები ფირფიტის საკუთარი სიხშირით ეცემა: $\\tau=\\frac14=0{,}25$ წმ. წვეთი ამ დროში უსაწყისო სიჩქარით ვარდება: $h=\\frac{g\\tau^2}{2}=\\frac{10\\cdot0{,}0625}{2}\\approx0{,}31$ მ.<br><br><strong>პასუხი:</strong> ა) რეზონანსის გამო; ბ) $6$ ჰც, $14$ სმ; გ) არა ($\\nu_0\\approx3{,}2$ ჰც); დ) $\\approx31$ სმ.",
+    tags: ["physics", "resonance"],
+    area: "oscillations",
+    topics: ["resonance"],
+    grade: 11,
+    difficulty: 2,
+    type: ["conceptual","graph"],
+    method: [],
+    tagsReviewed: false
   }
 ];

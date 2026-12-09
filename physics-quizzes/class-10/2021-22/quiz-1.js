@@ -4,111 +4,239 @@ const quizData = [
 question: "განსაზღვრეთ როგორ შეიცვლება ორ ერთნაირნიშნა წერტილოვან მუხტებს შორის ურთიერთქმედების ძალა, თუ მათ შორის მანძილს $3$-ჯერ შევამცირებთ.",
 options: ["$3$-ჯერ გაიზრდება", "$9$-ჯერ გაიზრდება", "$3$-ჯერ შემცირდება", "$9$-ჯერ შემცირდება", "არ შეიცვლება"],
 correct: 1,
-tags: []
-},
+    solution: "$F\\sim\\frac1{r^2}$ ⇒ მანძილის $3$-ჯერ შემცირებისას ძალა $9$-ჯერ იზრდება.<br><br><strong>პასუხი:</strong> ბ) $9$-ჯერ გაიზრდება",
+tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 2
 {
 question: "წერტილოვანი მუხტი მისგან $R$ მანძილით დაშორებულ წერტილში ქმნის $E$ დაძაბულობის მქონე ელექტრულ ველს. განსაზღვრეთ რა დაძაბულობის ელექტრულ ველს შექმნის მუხტი მისგან $2R$ მანძილით დაშორებულ წერტილში?",
 options: ["$4E$", "$2E$", "$0{,}5E$", "$0{,}25E$", "$E$"],
 correct: 3,
-tags: []
-},
+    solution: "$E\\sim\\frac1{r^2}$ ⇒ $2R$-ზე $\\frac E4=0{,}25E$.<br><br><strong>პასუხი:</strong> დ) $0{,}25E$",
+tags: [],
+    area: "electricity",
+    topics: ["field-strength"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 3
 {
 question: "$L$ სიგრძის გვერდის მქონე $ABC$ ტოლგვერდა სამკუთხედის $A$ და $B$ წვეროებში მოთავსებულია ორი ერთნაირი წერტილოვანი $q$ მუხტის მქონე ნაწილაკი. განსაზღვრეთ რისი ტოლია ამ მუხტების მიერ $C$ წერტილში შექმნილი ველის პოტენციალი.",
 options: ["$\\frac{kq}{L}$", "$\\frac{2kq}{L}$", "$\\frac{\\sqrt{3}kq}{L}$", "$\\frac{kq}{2L}$", "$\\frac{2kq}{L^2}$"],
 correct: 1,
-tags: []
-},
+    solution: "პოტენციალები სკალარულად იკრიბება: $\\varphi_C=\\frac{kq}{L}+\\frac{kq}{L}=\\frac{2kq}{L}$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{2kq}{L}$",
+tags: [],
+    area: "electricity",
+    topics: ["potential","superposition"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["superposition"],
+    tagsReviewed: false
+  },
 // 4
 {
 question: "$200$ ვ/მ დაძაბულობის ერთგვაროვანი ელექტრული ველის ძალწირების გასწვრივ $4$სმ-ით გადააადგილეს $2\\cdot10^{-10}$ კ მუხტის მქონე ნაწილაკი. განსაზღვრეთ ელექტრული ველის მიერ შესრულებული მუშაობა.",
 options: ["$10^{-10}$ ჯ", "$4 \\cdot 10^{-10}$ ჯ", "$4 \\cdot 10^{-8}$ ჯ", "$16 \\cdot 10^{-10}$ ჯ", "$16 \\cdot 10^{-8}$ ჯ"],
 correct: 3,
-tags: []
-},
+    solution: "$A=qEd=2\\cdot10^{-10}\\cdot200\\cdot0{,}04=1{,}6\\cdot10^{-9}$ ჯ $=16\\cdot10^{-10}$ ჯ.<br><br><strong>პასუხი:</strong> დ) $16 \\cdot 10^{-10}$ ჯ",
+tags: [],
+    area: "electricity",
+    topics: ["field-work"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 5
 {
 question: "ლითონის ორი ერთნაირი ზომის ბურთულა დამუხტულია დადებითად ისე, რომ ერთის მუხტი მეორისაზე $3$-ჯერ მეტია. ცნობილია, რომ ბურთულებს შორის $R$ მანძილი ბევრად მეტია მათ ზომებზე და ისინი $F$ ძალით განიზიდავენ ერთმანეთს. ბურთულები ერთმანეთს შეახეს, შემდეგ ერთმანეთს დააშორეს $2R$ მანძილით და ჩადეს $\\epsilon=4$ დიელექტრიკული შეღწევადობის მქონე სითხეში. განსაზღვრეთ ბურთულებს შორის მოქმედი განზიდვის ძალა ამ ოპერაციის ჩატარების შემდეგ.",
 options: ["$\\frac{F}{12}$", "$\\frac{F}{6}$", "$\\frac{F}{3}$", "$\\frac{F}{2}$", "$F$"],
 correct: 0,
-tags: []
-},
+    solution: "თავიდან $F=\\frac{3kq^2}{R^2}$. შეხების შემდეგ თითოეულზე $2q$.<br><br>$F'=\\frac{k(2q)^2}{4(2R)^2}=\\frac{kq^2}{4R^2}=\\frac{F}{12}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{F}{12}$",
+tags: [],
+    area: "electricity",
+    topics: ["coulomb","dielectrics","charge-conservation"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 6
 {
 question: "$\\sigma$ და $2\\sigma$ ზედაპირული მუხტის სიმკვრივით დამუხტული ორი უსასრულოდ დიდი სიბრტყე ურთიერთპარალელურადაა განლაგებული. განსაზღვრეთ მათ მიერ შექმნილი ელექტრული ველის დაძაბულობა ფირფიტებს შორის.",
 options: ["$\\frac{\\sigma}{\\varepsilon_0}$", "$\\frac{2\\sigma}{\\varepsilon_0}$", "$\\frac{\\sigma}{2\\varepsilon_0}$", "$\\frac{3\\sigma}{2\\varepsilon_0}$", "$\\frac{2\\sigma}{3\\varepsilon_0}$"],
 correct: 2,
-tags: []
-},
+    solution: "თითოეული სიბრტყის ველი $\\frac{\\sigma}{2\\varepsilon_0}$ და $\\frac{2\\sigma}{2\\varepsilon_0}$-ია. ერთნაირი ნიშნის მუხტებისას მათ შორის ველები საპირისპიროა:<br><br>$E=\\frac{2\\sigma-\\sigma}{2\\varepsilon_0}=\\frac{\\sigma}{2\\varepsilon_0}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{\\sigma}{2\\varepsilon_0}$",
+tags: [],
+    area: "electricity",
+    topics: ["superposition","field-strength"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["superposition"],
+    tagsReviewed: false
+  },
 // 7
 {
 question: "განსაზღვრეთ რა მუშაობა უნდა შევასრულოთ, რომ $R$ მანძილით დაშორებული $-q$ და $+q$ წერტილოვანი მუხტები ერთმანეთს $2R$ მანძილით დავაშოროთ.",
 options: ["$\\frac{kq^2}{2R}$", "$\\frac{kq^2}{R}$", "$-\\frac{3kq^2}{R}$", "$-\\frac{kq^2}{2R}$", "$-\\frac{kq^2}{R}$"],
 correct: 0,
-tags: []
-},
+    solution: "გარე ძალის მუშაობა ურთიერთქმედების ენერგიის ცვლილებაა: $A=-\\frac{kq^2}{2R}-\\left(-\\frac{kq^2}{R}\\right)=\\frac{kq^2}{2R}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{kq^2}{2R}$",
+tags: [],
+    area: "electricity",
+    topics: ["field-work","charge-energy"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
+  },
 // 8
 {image: "physics-quizzes/class-10/images/image..16.png",
 question: "წერტილოვანი სხეულები, რომელთა მუხტებია შესაბამისად $3q$, $-q$ და $2q$ ერთ წრფეზეა განლაგებული. $3q$ და $-q$ მუხტები $F$ ძალით ურთიერთმიიზიდებიან. განსაზღვრეთ $2q$ მუხტით დამუხტულ ნაწილაკზე მოქმედი ტოლქმედი ძალა. მუხტებს შორის მანძილები მითითებულია სურათზე.",
 options: ["$\\frac{32F}{3}$", "$\\frac{16F}{9}$", "$\\frac{8F}{9}$", "$\\frac{4F}{9}$", "$\\frac{4F}{3}$"],
 correct: 1,
-tags: []
-},
+    solution: "$F=\\frac{3kq^2}{4d^2}$ ⇒ $\\frac{kq^2}{d^2}=\\frac{4F}{3}$.<br><br>$-q$ მიიზიდავს $2q$-ს: $\\frac{2kq^2}{d^2}=\\frac{8F}{3}$; $3q$ განიზიდავს: $\\frac{6kq^2}{9d^2}=\\frac{8F}{9}$.<br><br>$F_{ტ}=\\frac{8F}{3}-\\frac{8F}{9}=\\frac{16F}{9}$ ($-q$-ის მიმართულებით).<br><br><strong>პასუხი:</strong> ბ) $\\frac{16F}{9}$",
+tags: [],
+    area: "electricity",
+    topics: ["coulomb","superposition"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
+  },
 // 9
 {
 question: "წერტილოვანი მუხტის მიერ შექმნილი ველის ძალწირის $A$ და $B$ წერტილებში პოტენციალები შესაბამისად $60$ ვ და $120$ ვ-ის ტოლია. განსაზღვრეთ ველის პოტენციალი $AB$ მონაკვეთის შუაწერტილში.",
 options: ["$40$ ვ", "$60$ ვ", "$80$ ვ", "$90$ ვ", "$120$ ვ"],
 correct: 2,
-tags: []
-},
+    solution: "$\\varphi=\\frac{kQ}{r}$ ⇒ $r_A=\\frac{kQ}{60}$, $r_B=\\frac{kQ}{120}$; შუა წერტილი: $r=\\frac{r_A+r_B}{2}=\\frac{kQ}{80}$.<br><br>$\\varphi=80$ ვ.<br><br><strong>პასუხი:</strong> გ) $80$ ვ",
+tags: [],
+    area: "electricity",
+    topics: ["potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 10
 {
 question: "ელექტრული ველის $A$ და $B$ წერტილებს შორის პოტენციალთა სხვაობა $20$ ვ-ის ტოლია. განსაზღვრეთ $q=20$ მკკ წერტილოვანი მუხტის $A$-დან $B$-ში გადატანისას ველის მიერ შესრულებული მუშაობის მოდული.",
 options: ["$400$ ჯ", "$0{,}4 \\cdot 10^{-6}$ ჯ", "$0{,}2 \\cdot 10^{-6}$ ჯ", "$0{,}4 \\cdot 10^{-4}$ ჯ", "$4 \\cdot 10^{-4}$ ჯ"],
 correct: 4,
-tags: []
-},
+    solution: "$A=qU=20\\cdot10^{-6}\\cdot20=4\\cdot10^{-4}$ ჯ.<br><br><strong>პასუხი:</strong> ე) $4 \\cdot 10^{-4}$ ჯ",
+tags: [],
+    area: "electricity",
+    topics: ["field-work"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 11
 {
 question: "მოცემულია $R$ რადიუსიანი $q$ მუხტით დამუხტული ლითონის ბირთვი. განსაზღვრეთ ელექტრული ველის პოტენციალი ბირთვის ცენტრიდან $R/3$ მანძილზე.",
 options: ["$\\frac{kq}{3R}$", "$\\frac{2kq}{3R}$", "$\\frac{3kq}{2R}$", "$\\frac{kq}{R}$", "$\\frac{3kq}{R}$"],
 correct: 3,
-tags: []
-},
+    solution: "გამტარის შიგნით ველი ნულია, ამიტომ პოტენციალი ყველგან ზედაპირის პოტენციალის ტოლია: $\\varphi=\\frac{kq}{R}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{kq}{R}$",
+tags: [],
+    area: "electricity",
+    topics: ["potential"],
+    grade: 10,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
+  },
 // 12
 {
 question: "$R$ და $3R$ რადიუსების მქონე გამტარი ბურთულები დამუხტულია თითოეული $q$ მუხტით. ბურთულებს შორის მანძილი ბევრად აღემატება მათ რადიუსებს. იპოვეთ მცირე ზომის ბურთულის მუხტი წვრილი მავთულით შეერთების შემდეგ. ჩათვალეთ, რომ მავთულზე მუხტი არ რჩება.",
 options: ["$\\frac{q}{2}$", "$\\frac{q}{3}$", "$\\frac{2q}{3}$", "$\\frac{3q}{2}$", "$q$"],
 correct: 0,
-tags: []
-},
+    solution: "შეერთების შემდეგ პოტენციალები ტოლდება: $\\frac{kq_1}{R}=\\frac{kq_2}{3R}$ ⇒ $q_2=3q_1$.<br><br>$q_1+q_2=2q$ ⇒ $q_1=\\frac q2$.<br><br><strong>პასუხი:</strong> ა) $\\frac{q}{2}$",
+tags: [],
+    area: "electricity",
+    topics: ["potential","charge-conservation"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 13
 {
 question: "$E$ დაძაბულობის მქონე ერთგვაროვან ვერტიკალურად მიმართულ ელექტრულ ველში, დედამიწის ზედაპირის მახლობლად, მოთავსებული $q$ მუხტის მქონე ნაწილაკი წონასწორობაშია. განსაზღვრეთ ნაწილაკის მასა. (თავისუფალი ვარდნის აჩქარებაა – $g$)",
 options: ["$\\frac{2qE}{g}$", "$\\frac{qE}{2g}$", "$\\frac{3qE}{2g}$", "$\\frac{2qE}{3g}$", "$\\frac{qE}{g}$"],
 correct: 4,
-tags: []
-},
+    solution: "$qE=mg$ ⇒ $m=\\frac{qE}{g}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{qE}{g}$",
+tags: [],
+    area: "electricity",
+    topics: ["field-strength","equilibrium"],
+    grade: 10,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["free-body"],
+    tagsReviewed: false
+  },
 // 14
 {
 question: "$q$ და $4q$ მუხტის მქონე ორი წერტილოვანი სხეული ერთმანეთისადმი დაშორებულია $L$ მანძილით. <br><br> ა) განსაზღვრეთ ელექტრული ველის დაძაბულობა მუხტების შემაერთებელი მონაკვეთის შუაწერტილში. <br><br>  ბ) განსაზღვრეთ ელექტრული ველის პოტენციალი მუხტების შემაერთებელი მონაკვეთის შუაწერტილში. <br><br>  გ) განსაზღვრეთ $q$ მუხტიდან რა მანძილზეა ისეთი წერტილი, სადაც ელექტრული ველის დაძაბულობა $0$-ის ტოლია. <br><br> დ) განსაზღვრეთ იმ წერტილის პოტენციალი,სადაც ელექტრული ველის დაძაბულობა $0$-ის ტოლია.",
 options: [],
 correct: null,
-tags: []
-},
+    solution: "ა) შუა წერტილში ველები საპირისპიროა: $E=\\frac{k(4q-q)}{(L/2)^2}=\\frac{12kq}{L^2}$ ($q$ მუხტისკენ).<br><br>ბ) $\\varphi=\\frac{kq+4kq}{L/2}=\\frac{10kq}{L}$.<br><br>გ) ნულოვანი ველი მუხტებს შორისაა: $\\frac{q}{x^2}=\\frac{4q}{(L-x)^2}$ ⇒ $L-x=2x$ ⇒ $x=\\frac L3$.<br><br>დ) $\\varphi=\\frac{kq}{L/3}+\\frac{4kq}{2L/3}=\\frac{9kq}{L}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{12kq}{L^2}$; ბ) $\\frac{10kq}{L}$; გ) $\\frac L3$; დ) $\\frac{9kq}{L}$.",
+tags: [],
+    area: "electricity",
+    topics: ["field-strength","potential","superposition"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
+  },
 // 15
 {image: "physics-quizzes/class-10/images/image..17.png",
 question: "ტოლფერდა მართკუთხა სამკუთხედის წვეროებში დამაგრებულია $q$, $q$ და $-q$ მუხტის მქონე წერტილოვანი სხეულები. სამკუთხედის კათეტის სიგრძე $a$-ს ტოლია. ელექტრული ურთიერთქმედების გარდა სხვა ძალებს ნუ გაითვალისწინებთ. <br><br> ა) განსაზღვრეთ $-q$ მუხტზე მოქმედი ტოლქმედი ძალის მოდული. <br><br>  ბ) $-q$ მუხტის მქონე სხეული გაათავისუფლეს. განსაზღვრეთ რა მუშაობას შეასრულებს ელექტრული ველი ამ მუხტის ჰიპოტენუზის შუაწერტილამდე გადაადგილებაზე. <br><br> გ) რა მაქსიმალურ სიჩქარეს მიაღწევს $-q$ მუხტის მქონე სხეული გათავისუფლების შემდეგ, თუ მისი მასა $m$-ის ტოლია.",
 options: [],
 correct: null,
-tags: []
-},
+    solution: "ა) $-q$-ზე ორი ურთიერთმართობული მიზიდვის ძალა $\\frac{kq^2}{a^2}$: $F=\\frac{\\sqrt2kq^2}{a^2}$.<br><br>ბ) საწყისი პოტენციალი $\\varphi_1=\\frac{2kq}{a}$, ჰიპოტენუზის შუაში (მანძილი $\\frac{a}{\\sqrt2}$) $\\varphi_2=\\frac{2\\sqrt2kq}{a}$.<br><br>$A=(-q)(\\varphi_1-\\varphi_2)=\\frac{2(\\sqrt2-1)kq^2}{a}$.<br><br>გ) სიჩქარე მაქსიმალურია ჰიპოტენუზის შუაში, სადაც ძალა ნულია: $\\frac{mv^2}{2}=A$ ⇒ $v=2q\\sqrt{\\frac{(\\sqrt2-1)k}{ma}}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{\\sqrt2kq^2}{a^2}$; ბ) $\\frac{2(\\sqrt2-1)kq^2}{a}$; გ) $2q\\sqrt{\\frac{(\\sqrt2-1)k}{ma}}$.",
+tags: [],
+    area: "electricity",
+    topics: ["coulomb","field-work","potential"],
+    grade: 10,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
+  },
 // 16
 {image: "physics-quizzes/class-10/images/image..18.png",
 question: "გაუსის თეორემის გამოყენებით შესაძლებელია ზოგიერთი დამუხტული სხულის მიერ შექმნილი ელექტრული ველის დაძაბულობის განსაზღვრა. <br><br> ა) გამოიყვანეთ $\\sigma$ ზედაპირული მუხტის სიმკვრივის მქონე ბრტყელი უსასრულო ფირფიტის მიერ შექმნილი ველის დაძაბულობის ფორმულა. <br><br>  ბ) ორი უსასრულო სიბრტყე მოთავსებულია ერთმანეთის მართობულად და დამუხტულია $+\\sigma$ და $-\\sigma$ ზედაპირული სიმკვრივით. განსაზღვრეთ $A$ წერტილში ელექტრული ველის დაძაბულობის მოდული და მიმართულება.",
 options: [],
 correct: null,
-tags: []
-}
+    solution: "ა) ავიღოთ ფირფიტის მართობული ცილინდრი, ფუძის ფართობი $S$, ფირფიტის ორივე მხარეს. ნაკადი მხოლოდ ფუძეებზე გადის: $2ES=\\frac{\\sigma S}{\\varepsilon_0}$ ⇒ $E=\\frac{\\sigma}{2\\varepsilon_0}$.<br><br>ბ) $+\\sigma$ სიბრტყის ველი $A$-ში მისგან მიმართულია (მარჯვნივ), $-\\sigma$ სიბრტყისა — მისკენ (ქვევით); ორივე $\\frac{\\sigma}{2\\varepsilon_0}$-ია და ურთიერთმართობულია.<br><br>$E=\\sqrt2\\cdot\\frac{\\sigma}{2\\varepsilon_0}=\\frac{\\sigma}{\\sqrt2\\varepsilon_0}$, მიმართულია მარჯვნივ-ქვევით, სიბრტყეებთან $45^\\circ$-ით.<br><br><strong>პასუხი:</strong> ა) $E=\\frac{\\sigma}{2\\varepsilon_0}$; ბ) $\\frac{\\sigma}{\\sqrt2\\varepsilon_0}$, მარჯვნივ-ქვევით $45^\\circ$-ით.",
+tags: [],
+    area: "electricity",
+    topics: ["gauss","superposition"],
+    grade: 10,
+    difficulty: 3,
+    type: ["formula","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
+  }
 ];

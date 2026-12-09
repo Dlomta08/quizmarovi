@@ -6,7 +6,15 @@ const quizData = [
     question: "დედამიწის ზედაპირის მიმართ რა სიმაღლიდან უსვრია ბიჭუნას ქვები?",
     options: ["$10$ მ", "$45$ მ", "$15$ მ", "$25$ მ", "$9$ მ"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> სიჩქარეები მოდულით ტოლი და საპირისპიროა, დაცემისას კუთხე $45^\\circ$, $t_1=1$ წმ, $t_2=2$ წმ<br><strong>საძიებელია:</strong> $h$<br><br>ერთი ქვა ჰორიზონტის ზემოთ ისროლა, მეორე — ქვემოთ, იმავე კუთხით: $v_{0y}=\\pm u$, ჰორიზონტალური მდგენელები მოდულით ტოლია.<br><br>დაცემისას სიჩქარეები ტოლია (ენერგიის შენახვა), ამიტომ ვერტიკალური მდგენელებიც: $u+10\\cdot1=-u+10\\cdot2$, $u=5$ მ/წმ.<br><br>ქვემოთ ნასროლი: $h=ut_1+\\frac{gt_1^2}{2}=5+5=10$ მ.<br><br><strong>პასუხი:</strong> ა) $10$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #2
@@ -14,7 +22,15 @@ const quizData = [
     question: "მოდულით რა სიჩქარით უსვრია ბიჭუნას ქვები?",
     options: ["$5\\sqrt{10}$ მ/წმ", "$2\\sqrt{2}$ მ/წმ", "$4\\sqrt{3}$ მ/წმ", "$6\\sqrt{5}$ მ/წმ", "$\\sqrt{5}$ მ/წმ"],
     correct: 0,
-    tags: []
+    solution: "დაცემისას ვერტიკალური მდგენელი $u+gt_1=15$ მ/წმ. $45^\\circ$-ის გამო ჰორიზონტალური მდგენელიც $15$ მ/წმ-ია.<br><br>$v_0=\\sqrt{15^2+5^2}=\\sqrt{250}=5\\sqrt{10}$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $5\\sqrt{10}$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #3
@@ -22,7 +38,15 @@ const quizData = [
     question: "ჰორიზონტისადმი $45^\\circ$-იანი კუთხითა და $v_0 = 40$ მ/წმ სიჩქარით გაისროლეს ქვა. რისი ტოლია ქვის მიერ შესრულებული გადაადგილების მოდული გასროლიდან $\\sqrt{2}$ წამში?",
     options: ["$20$ მ", "$45$ მ", "$35$ მ", "$25$ მ", "$50$ მ"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=40$ მ/წმ, $45^\\circ$, $t=\\sqrt2$ წმ<br><strong>საძიებელია:</strong> გადაადგილების მოდული<br><br>$v_{0x}=v_{0y}=20\\sqrt2$ მ/წმ.<br><br>$x=20\\sqrt2\\cdot\\sqrt2=40$ მ, $y=40-5\\cdot2=30$ მ.<br><br>$s=\\sqrt{40^2+30^2}=50$ მ.<br><br><strong>პასუხი:</strong> ე) $50$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #4
@@ -30,7 +54,15 @@ const quizData = [
     question: "დედამიწის ერთი და იგივე წერტილიდან მოდულით ტოლი $20$მ/წმ სიჩქარით ერთდროულად  ისროლეს ორი სხეული პირველი ვერტიკალურად ზევით, ხოლო მეორე ჰორიზონტისადმი $30^\\circ$-იანი კუთხით. განსაზღვრეთ მეორე სხეულის სიჩქარე პირველის მიმართ იმ დროისათვის, როდესაც მეორე სხეული პირველად მიაღწევს ასვლის მაქსიმალური სიმაღლის ნახევარს.",
     options: ["$10\\sqrt{2}$ მ/წმ", "$10$ მ/წმ", "$20$ მ/წმ", "$0$", "$15$ მ/წმ"],
     correct: 2,
-    tags: []
+    solution: "ორივე სხეულს ერთნაირი აჩქარება $\\vec g$ აქვს, ამიტომ მათი ფარდობითი სიჩქარე არ იცვლება და საწყისის ტოლია.<br><br>$\\vec v_1=(0;20)$, $\\vec v_2=(10\\sqrt3;10)$: $\\vec v_2-\\vec v_1=(10\\sqrt3;-10)$.<br><br>$|\\vec v_{ფ}|=\\sqrt{300+100}=20$ მ/წმ (დრო არ გვჭირდება).<br><br><strong>პასუხი:</strong> გ) $20$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch","relative-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
 
   // #5
@@ -39,7 +71,15 @@ const quizData = [
     question: "ასროლის წერტილიდან რა მაქსიმალურ სიმაღლეს მიაღწია პირველმა სხეულმა?",
     options: ["$30$ მ", "$45$ მ", "$22{,}5$ მ", "$15$ მ", "$7{,}5$ მ"],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> შეჯახება მეორის ასროლიდან $t=1{,}5$ წმ-ში<br><strong>საძიებელია:</strong> $H$<br><br>პირველი $H=\\frac{v^2}{2g}$ სიმაღლიდან ვარდება: $y_1=H-5t^2$; მეორე: $y_2=vt-5t^2$.<br><br>$y_1=y_2$ ⇒ $H=1{,}5v$: $\\frac{v^2}{20}=1{,}5v$, $v=30$ მ/წმ, $H=45$ მ.<br><br><strong>პასუხი:</strong> ბ) $45$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #6
@@ -47,7 +87,15 @@ const quizData = [
     question: "რისი ტოლია პირველი სხეულის ასროლის მომენტიდან მათ შეჯახებამდე პირველი სხეულის მიერ განვლილი მანძილის შეფარდება მეორე სხეულის მიერ განვლილ მანძილთან?",
     options: ["$\\frac{5}{3}$", "$1$", "$\\frac{7}{5}$", "$\\frac{3}{7}$", "$2$"],
     correct: 0,
-    tags: []
+    solution: "პირველმა ავიდა $45$ მ და $1{,}5$ წმ-ში ჩამოვიდა $5\\cdot1{,}5^2=11{,}25$ მ: სულ $56{,}25$ მ.<br><br>მეორე ჯერ კიდევ ადის ($30-15=15$ მ/წმ $>0$): $45-11{,}25=33{,}75$ მ.<br><br>$\\frac{56{,}25}{33{,}75}=\\frac53$.<br><br><strong>პასუხი:</strong> ა) $\\frac{5}{3}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #7
@@ -56,7 +104,15 @@ const quizData = [
     question: "რისი ტოლია ამ მომენტში სხეულის სიჩქარე?",
     options: ["$5\\sqrt{2}$ მ/წმ", "$2\\sqrt{2}$ მ/წმ", "$7\\sqrt{2}$ მ/წმ", "$6\\sqrt{5}$ მ/წმ", "$\\sqrt{7}$ მ/წმ"],
     correct: 2,
-    tags: []
+    solution: "აჩქარება ვერტიკალურია, ამიტომ $45^\\circ$ ნიშნავს $v_y=v_x$.<br><br>$v_y=gt=7$ მ/წმ, $v_x=v_0=7$ მ/წმ, $v=7\\sqrt2$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $7\\sqrt{2}$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["horizontal-launch"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #8
@@ -64,7 +120,15 @@ const quizData = [
     question: "გასროლიდან რა დროის შემდეგ იქნება სიჩქარე საწყის სიჩქარესთან შედარებით $18$მ/წმ-ით მეტი?",
     options: ["$5{,}76$ წმ", "$1{,}8$ წმ", "$3{,}6$ წმ", "$2{,}4$ წმ", "$3{,}2$ წმ"],
     correct: 3,
-    tags: []
+    solution: "$v_0=7$ მ/წმ, საჭიროა $v=25$ მ/წმ.<br><br>$v_y=\\sqrt{25^2-7^2}=24$ მ/წმ, $t=\\frac{24}{10}=2{,}4$ წმ.<br><br><strong>პასუხი:</strong> დ) $2{,}4$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["horizontal-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #9
@@ -72,7 +136,15 @@ const quizData = [
     question: "ჰორიზონალურად გასროლილ სხეულს ტრაექტორიის ორ სხვადასხვა წერტილში აქვს $13$მ/წმ და $37$მ/წმ სიჩქარეები. განსაზღვრეთ სიმაღლის დონეთა შორის სხვაობა ამ ორ წერტილს შორის.",
     options: ["$12$ მ", "$24$ მ", "$30$ მ", "$45$ მ", "$60$ მ"],
     correct: 4,
-    tags: []
+    solution: "ჰორიზონტალური მდგენელი არ იცვლება, ამიტომ $v_2^2-v_1^2=2g\\Delta h$.<br><br>$\\Delta h=\\frac{37^2-13^2}{20}=\\frac{1369-169}{20}=60$ მ.<br><br><strong>პასუხი:</strong> ე) $60$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["horizontal-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #10
@@ -82,7 +154,15 @@ const quizData = [
     question: "განსაზღვრეთ ყუთის აჩქარება ძაფის გადაწვისთანავე.",
     options: ["$10$ მ/წმ$^2$", "$0$", "$3{,}5$ მ/წმ$^2$", "$7$ მ/წმ$^2$", "$14$ მ/წმ$^2$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=0{,}5$ კგ, $m=0{,}2$ კგ<br><strong>საძიებელია:</strong> ყუთის აჩქარება<br><br>გადაწვამდე ზამბარა ტვირთს $mg=2$ ნ-ით იჭერს. გადაწვისთანავე ზამბარის დეფორმაცია ჯერ არ შეცვლილა.<br><br>ყუთზე ქვემოთ მოქმედებს $Mg$ და ზამბარის $2$ ნ: $a=\\frac{5+2}{0{,}5}=14$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ე) $14$ მ/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2","elastic-force"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
 
   // #11
@@ -91,7 +171,15 @@ const quizData = [
     question: "განსაზღვრეთ ტვირთის აჩქარება ძაფის გადაწვისთანავე.",
     options: ["$10$ მ/წმ$^2$", "$0$", "$3,5$ მ/წმ$^2$", "$7$ მ/წმ$^2$", "$14$ მ/წმ$^2$"],
     correct: 1,
-    tags: []
+    solution: "ზამბარის ძალა გადაწვისთანავე ისევ $mg$-ია და ტვირთის სიმძიმეს აწონასწორებს.<br><br>ტვირთის აჩქარება $0$-ია.<br><br><strong>პასუხი:</strong> ბ) $0$",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2","elastic-force"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
 
   // #12
@@ -99,7 +187,15 @@ const quizData = [
     question: "ორი სხეული $m = 1$ კგ და $M = 2$ კგ გადაბმულია მსუბუქი უჭიმვადი ძაფით და ასევე მსუბუქი უჭიმვადი ძაფით ჩამოკიდებულია მოძრავი ლიფტის ჭერზე. ქვედა ძაფის დაჭიმულობა $40$ ნ არის, იპოვეთ ზედა ძაფის დაჭიმულობა.",
     options: ["$40$ ნ", "$50$ ნ", "$60$ ნ", "$70$ ნ", "$80$ ნ"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=1$ კგ, $M=2$ კგ, ქვედა ძაფი $T_2=40$ ნ<br><strong>საძიებელია:</strong> $T_1$<br><br>ქვედა ძაფი $M$-ს იჭერს: $T_2=M(g+a)$, ანუ $g+a=20$ მ/წმ$^2$.<br><br>ზედა ძაფი ორივეს: $T_1=(m+M)(g+a)=3\\cdot20=60$ ნ.<br><br><strong>პასუხი:</strong> გ) $60$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","weight"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
 
   // #13
@@ -107,7 +203,15 @@ const quizData = [
     question: "$OX$ ღერძის გასწვრივ მოძრავი $1000$ კგ მასის ავტომობილის სიჩქარე-დროის დამოკიდებულების გრაფიკი ნაჩვენებია. რისი ტოლია ავტომობილზე მოქმედი ყველა ძალის ტოლქმედის მოდული?",
     options: ["$600$ ნ", "$500$ ნ", "$400$ ნ", "$300$ ნ", "$200$ ნ"],
     correct: 1,
-    tags: []
+    solution: "გრაფიკიდან: $8$ წმ-ში სიჩქარე $4$ მ/წმ-ით იზრდება, $a=0{,}5$ მ/წმ$^2$.<br><br>$F=ma=1000\\cdot0{,}5=500$ ნ.<br><br><strong>პასუხი:</strong> ბ) $500$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #14
@@ -115,7 +219,15 @@ const quizData = [
     question: "ჰორიზონალურ სიბრტყეზე მდებარე სხეულზე მოქმედებს სამი ჰორიზონტალური ძალა. რისი ტოლია ამ ძალების ტოლქმედის მოდული თუ $F_1 = 1$ ნ-ს.",
     options: ["$6$ ნ", "$4$ ნ", "$\\sqrt{10}$ ნ", "$\\sqrt{5}$ ნ", "$\\sqrt{14}$ ნ"],
     correct: 2,
-    tags: []
+    solution: "ნახაზზე ერთი უჯრა $1$ ნ-ია: $F_1$ — $1$ უჯრა ქვემოთ, $F_3$ — $2$ უჯრა ზემოთ, $F_2$ — $3$ უჯრა მარჯვნივ.<br><br>ტოლქმედი: $1$ ნ ზემოთ და $3$ ნ მარჯვნივ, $F=\\sqrt{1+9}=\\sqrt{10}$ ნ.<br><br><strong>პასუხი:</strong> გ) $\\sqrt{10}$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["vector-ops"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #15
@@ -123,7 +235,15 @@ const quizData = [
     question: "ბორბალმა დაიწყო ბრუნვა მუდმივი კუთხური აჩქარებით და $10$ ბრუნის შემდეგ შეიძინა $20$ რად/წმ კუთხური სიჩქარე. განსაზღვრეთ ბორბლის კუთხური აჩქარება.",
     options: ["$\\frac{3}{5}\\pi$ რად/წმ$^2$", "$\\frac{3}{2}\\pi$ რად/წმ$^2$", "$\\frac{5}{3}\\pi$ რად/წმ$^2$", "$\\frac{3}{\\pi}$ რად/წმ$^2$", "$\\frac{10}{\\pi}$ რად/წმ$^2$"],
     correct: 4,
-    tags: []
+    solution: "$10$ ბრუნი: $\\varphi=20\\pi$ რად.<br><br>$\\omega^2=2\\varepsilon\\varphi$: $\\varepsilon=\\frac{400}{40\\pi}=\\frac{10}{\\pi}$ რად/წმ$^2$.<br><br><strong>პასუხი:</strong> ე) $\\frac{10}{\\pi}$ რად/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-nonuniform"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #16
@@ -131,7 +251,15 @@ const quizData = [
     question: "ნივთიერი წერტილი ბრუნავს წრეწირზე უძრავი ღერძის გარშემო. მისი შემობრუნების კუთხის ცვლილებას აქვს შემდეგი სახე: $\\phi = 10 + 20t - 2t^2$. (ყველაფერი მოცემულია $SI$ სისტემაში) იპოვეთ $t = 4{,}5$ წამში სხეულის კუთხური სიჩქარე.",
     options: ["$2$ რად/წმ", "$4$ რად/წმ", "$0{,}2$ რად/წმ", "$0{,}4$ რად/წმ", "$6$ რად/წმ"],
     correct: 0,
-    tags: []
+    solution: "$\\varphi=10+20t-2t^2$ ⇒ $\\omega=20-4t$.<br><br>$t=4{,}5$ წმ: $\\omega=20-18=2$ რად/წმ.<br><br><strong>პასუხი:</strong> ა) $2$ რად/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-nonuniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #17
@@ -139,7 +267,15 @@ const quizData = [
     question: "ორი წერტილოვანი სხეული, რომელთა შორის მანძილი $4$ მ-ია, ერთმანეთს $5$ ნ ძალით იზიდავს. რა იქნება მათ შორის მიზიდულობის ძალის მოდული, თუ მათ შორის მანძილს $1$ მ-ით გავზრდით?",
     options: ["$0{,}4$ ნ", "$0{,}8$ ნ", "$1{,}6$ ნ", "$3{,}2$ ნ", "$1{,}5$ ნ"],
     correct: 3,
-    tags: []
+    solution: "$F\\sim\\frac1{r^2}$: $F'=5\\cdot\\frac{4^2}{5^2}=3{,}2$ ნ.<br><br><strong>პასუხი:</strong> დ) $3{,}2$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["universal-gravitation"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #18
@@ -147,7 +283,15 @@ const quizData = [
     question: "ორი ტოლი მასის სხეული ერთმანეთს იზიდავს რაღაც ძალით. როგორ შეიცვლება მიზიდულობის ძალის მოდული, თუ მათ შორის მანძილს $1{,}5$-ჯერ გავზრდით, ხოლო თითოეულის მასას შევამცირებთ $2$-ჯერ.",
     options: ["$3$-ჯერ გაიზრდება", "$9$-ჯერ შემცირდება", "$4$-ჯერ შემცირდება", "$16$-ჯერ გაიზრდება", "არ შეიცვლება"],
     correct: 1,
-    tags: []
+    solution: "$F\\sim\\frac{m^2}{r^2}$: $\\frac{F'}{F}=\\frac{(1/2)^2}{1{,}5^2}=\\frac{1/4}{9/4}=\\frac19$ — $9$-ჯერ შემცირდება.<br><br><strong>პასუხი:</strong> ბ) $9$-ჯერ შემცირდება",
+    tags: [],
+    area: "mechanics",
+    topics: ["universal-gravitation"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #19
@@ -157,7 +301,15 @@ const quizData = [
     question: "სამი ტოლი მასის ვარსკვლავი ბრუნავს ერთ სიბრტყეში საერთო $O$ ცენტრის გარშემო ერთნაირი $T$ პერიოდში. წყვილწყვილად მათ შორი მანძილი ერთნაირია და $L$-ის ტოლია. იპოვეთ ერთი ვარსკვლავის მასა ($G$-გრავიტაციული მუდმივაა).",
     options: ["$\\frac{4\\pi^2L^3}{3GT^2}$", "$\\frac{\\pi L^3}{3GT^2}$", "$\\frac{2\\pi^3L^3}{3GT^2}$", "$\\frac{\\pi L^3}{GT^2}$", "$\\frac{2\\pi^2T^3}{3GL^2}$"],
     correct: 0,
-    tags: []
+    solution: "ვარსკვლავები ტოლგვერდა სამკუთხედის წვეროებშია, ბრუნვის რადიუსი $r=\\frac{L}{\\sqrt3}$.<br><br>ორი ვარსკვლავის მიზიდულობის ტოლქმედი ცენტრისკენაა: $2\\frac{Gm^2}{L^2}\\cos30^\\circ=\\frac{\\sqrt3Gm^2}{L^2}$.<br><br>$\\frac{\\sqrt3Gm^2}{L^2}=m\\frac{4\\pi^2}{T^2}\\cdot\\frac{L}{\\sqrt3}$ ⇒ $m=\\frac{4\\pi^2L^3}{3GT^2}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{4\\pi^2L^3}{3GT^2}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["universal-gravitation","circular-dynamics"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
 
   // #20
@@ -165,14 +317,30 @@ const quizData = [
     question: "სწორ გზაზე იმყოფება ველოსიპედისტი, მოტოციკლისტი და ამ ორს შორის ფეხით მოსიარულე. დროის საწყის მომენტში ფეხით მოსიარულესა და ველოსიპედისტს შორის მანძილი ორჯერ ნაკლებია, ვიდრე ფეხით მოსიარულესა და მოტოციკლისტს შორის. ველოსიპედისტი და მოტოციკლისტი ერთმანეთის შესახვედრად  იწყებენ მოძრაობას შესაბამისად $20$კმ/სთ და $60$კმ/სთ სიჩქარით. რა სიჩქარით უნდა იმოძრაოს ფეხით მოსიარულემ, რომ სამივე მათგანი ერთმანეთს ერთდროულად შეხვდნენ? ჩათვალეთ, რომ მოძრაობები თანაბარია.",
     options: ["$4$კმ/სთ", "$5$კმ/სთ", "$6\\frac{2}{3}$ კმ/სთ", "$4\\frac{2}{7}$ კმ/სთ", "$2\\frac{2}{7}$ კმ/სთ"],
     correct: 2,
-    tags: []
+    solution: "ფეხით მოსიარულიდან ველოსიპედისტამდე $d$, მოტოციკლისტამდე $2d$.<br><br>ველოსიპედისტი და მოტოციკლისტი $3d$-ს $80$ კმ/სთ-ით ფარავენ: $t=\\frac{3d}{80}$; შეხვედრის ადგილი ველოსიპედისტის საწყისი წერტილიდან $20t=0{,}75d$-ზეა.<br><br>ფეხით მოსიარულემ $t$ დროში უნდა გაიაროს $0{,}25d$ ველოსიპედისტისკენ: $u=\\frac{0{,}25d\\cdot80}{3d}=6\\frac23$ კმ/სთ.<br><br><strong>პასუხი:</strong> გ) $6\\frac{2}{3}$ კმ/სთ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion","uniform-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // #21
   {
     question: "ავტობუსი და ველოსიპედისტი მოძრაობენ ერთი და იგივე სწორ გზაზე ერთიდაიგივე მიმართულებით შესაბამისად მუდმივი $63$ კმ/სთ და $33$ კმ/სთ სიჩქარეებით. სატვირთო მოძრაობს სხვა სწორ გზაზე მუდმივი $52$ კმ/სთ სიჩქარით. სატვირთოსა და ავტობუსს შორის მანძილი ყოველთვის ტოლია სატვირთოსა და ველოსიპედისტს შორის მანძილისა. იპოვეთ სატვირთოს სიჩქარე ავტობუსის მიმართ.",
     options: ["$30$კმ/სთ", "$15$კმ/სთ", "$22$კმ/სთ", "$25$კმ/სთ", "$26$კმ/სთ"],
     correct: 3,
-    tags: []
+    solution: "სატვირთო ყოველთვის ავტობუსისა და ველოსიპედისტის შუა მართობზეა, ანუ გზის გასწვრივ მათი შუა წერტილის სიჩქარით მოძრაობს: $\\frac{63+33}{2}=48$ კმ/სთ.<br><br>სატვირთოს სიჩქარის მეორე (გზის მართობული) მდგენელი: $\\sqrt{52^2-48^2}=20$ კმ/სთ.<br><br>ავტობუსის მიმართ: გზის გასწვრივ $48-63=-15$, მართობულად $20$ კმ/სთ: $\\sqrt{15^2+20^2}=25$ კმ/სთ.<br><br><strong>პასუხი:</strong> დ) $25$კმ/სთ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
 
   // #22
@@ -181,7 +349,15 @@ const quizData = [
     question: "განსაზღვრეთ ბურთულას საწყისი სიჩქარე.",
     options: ["$0{,}3$ მ/წმ", "$0{,}35$ მ/წმ", "$0{,}4$ მ/წმ", "$0{,}45$ მ/წმ", "$0{,}5$ მ/წმ"],
     correct: 0,
-    tags: []
+    solution: "$s(t)=v_0t-\\frac{at^2}{2}=0{,}4$ მ ორჯერ: $t=2$ და $t=4$ წმ — კვადრატული განტოლების ფესვები.<br><br>$\\frac a2t^2-v_0t+0{,}4=0$: ფესვების ნამრავლი $\\frac{0{,}4}{a/2}=8$ ⇒ $a=0{,}1$ მ/წმ$^2$; ჯამი $\\frac{v_0}{a/2}=6$ ⇒ $v_0=0{,}3$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $0{,}3$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #23
@@ -189,15 +365,31 @@ const quizData = [
     question: "განსაზღვრეთ ბურთულას აჩქარება.",
     options: ["$0{,}1$ მ/წმ$^2$", "$0{,}2$ მ/წმ$^2$", "$0{,}3$ მ/წმ$^2$", "$0{,}4$ მ/წმ$^2$", "$0{,}5$ მ/წმ$^2$"],
     correct: 0,
-    tags: []
+    solution: "წინა ამოცანის მსგავსად ფესვების ნამრავლი: $\\frac{2\\cdot0{,}4}{a}=2\\cdot4$, $a=0{,}1$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ა) $0{,}1$ მ/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #24
   {
-    question: "ბორბალი თანაბრად ბრუნავისას $1$ წმ-ში ასრულებს $2400$ ბრუნს. იპოვეთ ბორბლის იმ წერტილის ბრუნვის პერიოდი, რომელიც ბორბლის ცენტრიდან $10$ სმ-ით არის დაშორებული.",
+    question: "ბორბალი თანაბრად ბრუნვისას $1$ წთ-ში ასრულებს $2400$ ბრუნს. იპოვეთ ბორბლის იმ წერტილის ბრუნვის პერიოდი, რომელიც ბორბლის ცენტრიდან $10$ სმ-ით არის დაშორებული.",
     options: ["$0,10$ წმ", "$0,02$ წმ", "$0,015$ წმ", "$0,025$ წმ", "$0,3$ წმ"],
     correct: 3,
-    tags: []
+    solution: "ბორბლის ყველა წერტილს ერთნაირი პერიოდი აქვს (რადიუსს მნიშვნელობა არ აქვს).<br><br>$T=\\frac{60}{2400}=0{,}025$ წმ.<br><br><strong>პასუხი:</strong> დ) $0,025$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #25
@@ -205,6 +397,14 @@ const quizData = [
     question: "ადგილიდან დაძრულმა სხეულმა წრფივ გზაზე თანაბარაჩქარებული მოძრაობისას $5$ წამში $100$ მ გაიარა. რა მანძილს გაივლიდა ეს სხეული მეხუთე წამში?",
     options: ["$32$ მ", "$24$ მ", "$36$ მ", "$45$ მ", "$60$ მ"],
     correct: 2,
-    tags: []
+    solution: "$s=\\frac{at^2}{2}$: $100=\\frac{25a}{2}$, $a=8$ მ/წმ$^2$.<br><br>მეხუთე წამში: $s_5=\\frac{a(2\\cdot5-1)}{2}=\\frac{8\\cdot9}{2}=36$ მ.<br><br><strong>პასუხი:</strong> გ) $36$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

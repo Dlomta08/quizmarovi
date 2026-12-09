@@ -4,175 +4,375 @@ const quizData = [
   question: "ერთ-ერთი მათემატიკური ქანქარას რხევის პერიოდი $2$ წამია, რისი ტოლი იქნება მეორე მათემატიკური ქანქარას რხევის პერიოდი თუ მისი სიგრძე $4$-ჯერ მეტია პირველისაზე?",
    options: ["$2\\text{წმ}$", "$4\\text{წმ}$", "$6\\text{წმ}$", "$8\\text{წმ}$", "$10\\text{წმ}$"],
    correct: 1,
-  tags: []
-},
+    solution: "$T=2\\pi\\sqrt{\\frac lg}$ — სიგრძის $4$-ჯერ გაზრდა პერიოდს $2$-ჯერ ზრდის: $4$ წმ.<br><br><strong>პასუხი:</strong> ბ) $4\\text{წმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 2
 {
   question: "რამდენჯერ შეიცვლება ზამბარაზე დაკიდებული სხეულის რხევის სიხშირე თუ მას ორჯერ ნაკლები სიხისტის მქონე ზამბარაზე დავკიდებთ?",
  options: ["$\\text{გაიზრდება } \\sqrt{2}\\text{-ჯერ}$", "$\\text{გაიზრდება } 2\\text{-ჯერ}$", "$\\text{არ შეიცვლება}$", "$\\text{შემცირდება } \\sqrt{2}\\text{-ჯერ}$", "$\\text{შემცირდება } 2\\text{-ჯერ}$"],
   correct: 3,
-  tags: []
-},
+    solution: "$\\nu=\\frac1{2\\pi}\\sqrt{\\frac km}$ — სიხისტის $2$-ჯერ შემცირება სიხშირეს $\\sqrt2$-ჯერ ამცირებს.<br><br><strong>პასუხი:</strong> დ) $\\text{შემცირდება } \\sqrt{2}\\text{-ჯერ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","osc-frequency"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 3
 {
   question: "თუ ზამბარაზე მიმაგრებული მერხევი სხეულის კოორდინატის დროზე დამოკიდებულებას აქვს შემდეგი სახე: $x=0{,}05\\sin10t$. მაშინ აჩქარების გეგმილის დროზე დამოკიდებულება განისაზღვრება ფორმულით: სიდიდეები ჩაწერილია $SI$-სისტემაში",
    options: ["$0{,}05\\cos10t$", "$-5\\sin10t$", "$5\\sin10t$", "$0{,}05\\sin10t$", "$0{,}5\\cos20t$"],
      correct: 1,
-  tags: []
-},
+    solution: "$\\omega=10$ რად/წმ; ჰარმონიულ რხევაში $a=-\\omega^2x=-100\\cdot0{,}05\\sin10t=-5\\sin10t$.<br><br><strong>პასუხი:</strong> ბ) $-5\\sin10t$",
+  tags: [],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
+  },
 // 4
 {
   question: "მათემატიკური ქანქარა რომლის სიგრძეც $1$ მ-ია აიტანეს დედამიწის ზედაპირიდან დედამიწის რადიუსის ტოლ სიმაღლეზე. განსაზღვრეთ ქანქარას თავისუფალი რხევის პერიოდი ამ მომენტისთვის. ჩათვალეთ რომ $\\pi^{2}=g$",
   options: ["$2\\text{წმ}$", "$4\\text{წმ}$", "$6\\text{წმ}$", "$8\\text{წმ}$", "$10\\text{წმ}$"],
    correct: 1,
-  tags: []
-},
+    solution: "$R$ სიმაღლეზე ცენტრამდე მანძილი $2R$-ია: $g'=\\frac g4$.<br><br>$T=2\\pi\\sqrt{\\frac{l}{g/4}}=2\\pi\\sqrt{\\frac{4}{\\pi^2}}=4$ წმ.<br><br><strong>პასუხი:</strong> ბ) $4\\text{წმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["pendulum","universal-gravitation"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 5
 {task:"მაგიდის ჰორიზონტალურ ზედაპირზე ჰარმონიულად ირხევა სისტემა, რომელიც შედგება ერთი ბოლოთი დამაგრებული ზამბარისა და მასზე მიმაგრებული $1$კგ მასის სხეულისგან. ამ რხევის გრაფიკის საფუძველზე შეასრულეთ დავალებები $5-6$. ჩათვალეთ, რომ $\\pi^{2}=10$.",
   image: "physics-quizzes/class-11/images/image..21.png",
     question: "განსაზღვრეთ სხეულის მიერ $5$ წმ-ში გავლილი მანძილი",
   options: ["$2\\text{მ}$", "$4\\text{მ}$", "$6\\text{მ}$", "$8\\text{მ}$", "$10\\text{მ}$"],
     correct: 4,
-  tags: []
-},
+    solution: "გრაფიკიდან $A=10$ სმ, $T=0{,}2$ წმ. $5$ წმ-ში $\\frac{5}{0{,}2}=25$ რხევაა, ყოველ რხევაში სხეული $4A=0{,}4$ მ-ს გადის.<br><br>$s=25\\cdot0{,}4=10$ მ.<br><br><strong>პასუხი:</strong> ე) $10\\text{მ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
+  },
 // 6
 {image: "physics-quizzes/class-11/images/image..21.png",
   question: "განსაზღვრეთ სხეულის მაქსიმალური კინეტიკური ენერგია",
    options: ["$1\\text{ჯ}$", "$3\\text{ჯ}$", "$5\\text{ჯ}$", "$7\\text{ჯ}$", "$9\\text{ჯ}$"],
     correct: 2,
-  tags: []
-},
+    solution: "$\\omega=\\frac{2\\pi}{T}=10\\pi$ რად/წმ; $v_{max}=A\\omega=0{,}1\\cdot10\\pi=\\pi$ მ/წმ.<br><br>$E_{კ,max}=\\frac{mv_{max}^2}{2}=\\frac{1\\cdot10}{2}=5$ ჯ.<br><br><strong>პასუხი:</strong> გ) $5\\text{ჯ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","energy-conservation"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 7
 {
   question: "ექოლოტით განსაზღვრული შავი ზღვის სიღრმე $2250$ მ-ია. რა დროში დაბრუნდება სიღრმის გასაზომად გაგზავნილი ბგერა თუ მისი გავრცელების სიჩქარე წყალში $1500$ მ/წმ-ია.",
   options: ["$0{,}5\\text{წმ}$", "$2\\text{წმ}$", "$3\\text{წმ}$", "$3{,}5\\text{წმ}$", "$4\\text{წმ}$"],
      correct: 2,
-  tags: []
-},
+    solution: "ბგერა ფსკერამდე და უკან $2h$ მანძილს გადის: $t=\\frac{2\\cdot2250}{1500}=3$ წმ.<br><br><strong>პასუხი:</strong> გ) $3\\text{წმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["sound"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 8
 {
   question: "რამდენ რხევას შეასრულებს ტივტივა ტალღებზე $1$ წთ-ის განმავლობაში თუ ტალღის მეზობელ თხემებს შორის მანძილი $6$ მ-ია, ხოლო ტალღის გავრცელების სიჩქარე $3$ მ/წმ",
    options: ["$5$", "$10$", "$15$", "$20$", "$30$"],
      correct: 4,
-  tags: []
-},
+    solution: "მეზობელ თხემებს შორის მანძილი ტალღის სიგრძეა: $T=\\frac\\lambda v=\\frac63=2$ წმ.<br><br>$1$ წუთში $N=\\frac{60}{2}=30$ რხევა.<br><br><strong>პასუხი:</strong> ე) $30$",
+  tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 9
 {
   question: "თუ სისტემის თავისუფალი რხევის პერიოდი $0{,}25$ წმ-ია მაშინ რეზონანსის დასამყარებლად მასზე მოქმედი გარეშე ძალის მოქმედების სიხშირე უნდა იყოს",
     options: ["$1\\text{ჰც}$", "$2\\text{ჰც}$", "$3\\text{ჰც}$", "$4\\text{ჰც}$", "$5\\text{ჰც}$"],
    correct: 3,
-  tags: []
-},
+    solution: "რეზონანსი: გარეშე ძალის სიხშირე საკუთარს ემთხვევა, $\\nu=\\frac1T=\\frac{1}{0{,}25}=4$ ჰც.<br><br><strong>პასუხი:</strong> დ) $4\\text{ჰც}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["resonance"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 10
 {
   question: "ჯარისკაცების კოლონის რა სიჩქარით მოძრაობისას დამყარდება რეზონანსი ხიდზე, თუ თითოეული ნაბიჯის სიგრძე $80$ სმ-ია, ხოლო ხიდის ვერტიკალური რხევების სიხშირე $1{,}25$ ჰც. მიიჩნიეთ, რომ ჯარისკაცები მწყობრი ნაბიჯებით დადიან, რაც იმას ნიშნავს, რომ ისინი ერთდროულად დგამენ ჯერ მარჯვენა ხოლო შემდეგ მარცხენა ფეხს",
    options: ["$1\\text{ მ/წმ}$", "$2\\text{ მ/წმ}$", "$3\\text{ მ/წმ}$", "$4\\text{ მ/წმ}$", "$5\\text{ მ/წმ}$"],
     correct: 0,
-  tags: []
-},
+    solution: "ყოველი ნაბიჯი ხიდს ერთ ბიძგს აძლევს; რეზონანსისთვის ნაბიჯების სიხშირე $1{,}25$ ჰც უნდა იყოს.<br><br>$v=\\lambda_{ნაბ}\\nu=0{,}8\\cdot1{,}25=1$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $1\\text{ მ/წმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["resonance"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 11
 {
   question: "რხევითი კონტურის კონდენსატორზე მუხტი იცვლება შემდეგი კანონით $q=0{,}001\\cos1000t$. იპოვეთ კოჭაში გამავალი დენის მაქსიმალური მნიშვნელობა",
   options: ["$0{,}2\\text{ა}$", "$0{,}5\\text{ა}$", "$1\\text{ა}$", "$1{,}2\\text{ა}$", "$1{,}5\\text{ა}$"],
     correct: 2,
-  tags: []
-},
+    solution: "$i=q'=-0{,}001\\cdot1000\\sin1000t$ ⇒ $I_m=q_m\\omega=1$ ა.<br><br><strong>პასუხი:</strong> გ) $1\\text{ა}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 12
 {
   question: "როგორ შეიცვლება რხევითი კონტურის თავისუფალი რხევის პერიოდი თუ კონდენსატორს პარალელურად მივუერთებთ $8$-ჯერ მეტი ტევადობის კონდენსატორს?",
   options: ["$\\text{არ შეიცვლება}$", "$\\text{შემცირდება } 2\\text{-ჯერ}$", "$\\text{გაიზრდება } 2\\text{-ჯერ}$", "$\\text{შემცირდება } 3\\text{-ჯერ}$", "$\\text{გაიზრდება } 3\\text{-ჯერ}$"],
      correct: 4,
-  tags: []
-},
+    solution: "პარალელურად: $C'=C+8C=9C$. $T=2\\pi\\sqrt{LC}$ — $\\sqrt9=3$-ჯერ გაიზრდება.<br><br><strong>პასუხი:</strong> ე) $\\text{გაიზრდება } 3\\text{-ჯერ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","capacitor-circuits"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 13
 {
   question: "რხევით კონტურში თავისუფალი რხევების დაწყების მომენტიდან პერიოდის რა ნაწილის გავლის შემდეგ გაუტოლდება პირველად კონდენსატორის ელექტრული ველის ენერგია კოჭას მაგნიტური ველის ენერგიას?",
   options: ["$T/12$", "$T/8$", "$T/4$", "$T/3$", "$T/2$"],
   correct: 1,
-  tags: []
-},
+    solution: "$q=q_m\\cos\\omega t$; ელექტრული ენერგია სრულის ნახევარია, როცა $q=\\frac{q_m}{\\sqrt2}$.<br><br>$\\cos\\omega t=\\frac{1}{\\sqrt2}$ პირველად $\\omega t=\\frac\\pi4$-ზე: $t=\\frac T8$.<br><br><strong>პასუხი:</strong> ბ) $T/8$",
+  tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
+  },
 // 14
 {
   question: "რხევითი კონტურის კონდენსატორის შემონაფენებს შორის ძაბვა იცვლება კანონით: $u=12\\cos200\\pi t$. რისი ტოლია რხევის პერიოდი? (ყველა სიდიდე ჩაწერილია $SI$ სისტემაში)",
     options: ["$20\\text{წმ}$", "$10\\text{წმ}$", "$2\\text{წმ}$", "$1\\text{წმ}$", "$0{,}01\\text{წმ}$"],
     correct: 4,
-  tags: []
-},
+    solution: "$\\omega=200\\pi$ რად/წმ ⇒ $T=\\frac{2\\pi}{\\omega}=0{,}01$ წმ.<br><br><strong>პასუხი:</strong> ე) $0{,}01\\text{წმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 15
 {
   question: "სადაბლებელი ტრანსფორმატორის პირველად გრაგნილზე, რომლის ხვიების რაოდენობაც $200$-ია მოდებულია $5$კვ ძაბვა, რისი ტოლი იქნება ძაბვა მეორადი გრაგნილის ბოლოებზე თუ მისი ხვიების რაოდენობაა $25$ (გრაგნილების წინაღობას ნუ გაითვალისწინებთ)",
   options: ["$625\\text{ვ}$", "$525\\text{ვ}$", "$425\\text{ვ}$", "$325\\text{ვ}$", "$225\\text{ვ}$"],
    correct: 0,
-  tags: []
-},
+    solution: "$U_2=U_1\\frac{N_2}{N_1}=5000\\cdot\\frac{25}{200}=625$ ვ.<br><br><strong>პასუხი:</strong> ა) $625\\text{ვ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 16
 {
   question: "როცა $25$ ომი წინაღობის რეზისტორში გამავალი დენის ძალა იცვლება შემდეგი კანონით: $I=8\\sin20\\pi t$. მაშინ მასში გამოყოფილი სითბოს რაოდენობა $2$ წთ-ის განმავლობაში ტოლია: (ყველა სიდიდე ჩაწერილია $SI$ სისტემაში)",
-  options: ["$96\\text{კჯ}$", "$100\\text{კჯ}$", "$200\\text{ჯ}$", "$20{,}5\\text{ჯკ}$", "$500\\text{ჯ}$"],
+  options: ["$96\\text{კჯ}$", "$100\\text{კჯ}$", "$200\\text{ჯ}$", "$20{,}5\\text{კჯ}$", "$500\\text{ჯ}$"],
     correct: 0,
-  tags: []
-},
+    solution: "სითბოს ეფექტური დენი განსაზღვრავს: $I_{ef}^2=\\frac{I_m^2}{2}=32$ ა$^2$.<br><br>$Q=I_{ef}^2Rt=32\\cdot25\\cdot120=96000$ ჯ $=96$ კჯ.<br><br><strong>პასუხი:</strong> ა) $96\\text{კჯ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 17
 {
   question: "როდესაც ჰარმონიულად ცვლადი ძაბვის ქსელში ჩართულ $50$ ომი წინაღობის რეზისტორზე მოდებული ძაბვის ეფექტური მნიშვნელობა $150\\sqrt{2}$ ვ-ია. მაშინ რეზისტორში გამავალი დენის ძალის მაქსიმალური მნიშვნელობაა:",
    options: ["$1\\text{ა}$", "$2\\text{ა}$", "$3\\text{ა}$", "$4\\text{ა}$", "$6\\text{ა}$"],
     correct: 4,
-  tags: []
-},
+    solution: "$I_{ef}=\\frac{U_{ef}}{R}=\\frac{150\\sqrt2}{50}=3\\sqrt2$ ა; $I_m=\\sqrt2I_{ef}=6$ ა.<br><br><strong>პასუხი:</strong> ე) $6\\text{ა}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-power","ohm-section"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 18
 {image: "physics-quizzes/class-11/images/image..22.png",
   question: "ძაბვა წრედის უბანზე იცვლება სურათზე გამოსახული კანონით. განსაზღვრეთ ძაბვის ეფექტური მნიშვნელობა.",
   options: ["$U$", "$3U/8$", "$2U/3$", "$U/3$", "$U/2\\sqrt{2}$"],
     correct: 4,
-  tags: []
-},
+    solution: "პერიოდის მეოთხედში $U/2$, მეოთხედში $-U/2$, დანარჩენ ნახევარში $0$.<br><br>ეფექტური ძაბვა იმავე სითბოს გამოყოფს: $U_{ef}^2T=\\frac{U^2}{4}\\cdot\\frac T4+\\frac{U^2}{4}\\cdot\\frac T4=\\frac{U^2T}{8}$.<br><br>$U_{ef}=\\frac{U}{2\\sqrt2}$.<br><br><strong>პასუხი:</strong> ე) $U/2\\sqrt{2}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 3,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
+  },
 // 19
 {
   question: "თუ ერთი და იმავე ენერგიის გადაცემისას სამაღლებელი ტრანსფორმატორის მეშვეობით ძაბვას $10$-ჯერ ვზრდით, მაშინ გადამცემ ხაზზე გამოყოფილი სითბო:",
    options: ["$10\\text{-ჯერ იზრდება}$", "$10\\text{-ჯერ მცირდება}$", "$100\\text{-ჯერ იზრდება}$", "$100\\text{-ჯერ მცირდება}$", "$200\\text{-ჯერ იზრდება}$"],
    correct: 3,
-  tags: []
-},
+    solution: "გადაცემული სიმძლავრე $P=UI$ იგივეა: ძაბვის $10$-ჯერ გაზრდით დენი $10$-ჯერ მცირდება.<br><br>ხაზში სითბო $Q=I^2Rt$ — $100$-ჯერ მცირდება.<br><br><strong>პასუხი:</strong> დ) $100\\text{-ჯერ მცირდება}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["transformer","current-work-power"],
+    grade: 11,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: ["ratio"],
+    tagsReviewed: false
+  },
 // 20
 {image: "physics-quizzes/class-11/images/image..23.png",
   question: "წრედის $ABC$ უბანზე გადის ჰარმონიულად ცვლადი დენი. $AB$ უბანზე ძაბვის მოქმედი მნიშვნელობა $9$ ვ-ია, $AC$-ზე $15$ვ. იპოვეთ ძაბვის მოქმედი მნიშვნელობა $BC$ უბანზე",
    options: ["$9\\text{ვ}$", "$12\\text{ვ}$", "$15\\text{ვ}$", "$24\\text{ვ}$", "$28\\text{ვ}$"],
      correct: 1,
-  tags: []
-},
+    solution: "$AB$ რეზისტორია, $BC$ — კოჭა. რეზისტორზე ძაბვა დენთან ფაზაშია, კოჭაზე $\\frac\\pi2$-ით უსწრებს — ძაბვები ვექტორულად იკრიბება.<br><br>$U_{AC}^2=U_{AB}^2+U_{BC}^2$ ⇒ $U_{BC}=\\sqrt{15^2-9^2}=12$ ვ.<br><br><strong>პასუხი:</strong> ბ) $12\\text{ვ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 21
 {
   question: "ჰარმონიულად ცვლადი ძაბვის წრედში ჩართული კოჭას ინდუქციურობა $2$ ჰნ-ია. ციკლური სიხშირე $100$ რად/წმ. იპოვეთ კოჭას ინდუქციური წინაღობა.",
  options: ["$20\\text{ ომი}$", "$150\\text{ ომი}$", "$180\\text{ ომი}$", "$200\\text{ ომი}$", "$220\\text{ ომი}$"],
     correct: 3,
-  tags: []
-},
+    solution: "$X_L=\\omega L=100\\cdot2=200$ ომი.<br><br><strong>პასუხი:</strong> დ) $200\\text{ ომი}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 22
 {image: "physics-quizzes/class-11/images/image..24.png",
   question: "$AB$ უბანზე მოდებულია ჰარმონიულად ცვლადი ძაბვა. დენის ძალის ეფექტური მნიშვნელობა კონდენსატორის შემცველ უბანზე $5$ ა-ია, ხოლო კოჭას შემცველ უბანზე $2$ ა. იპოვეთ დენის ეფექტური მნიშვნელობა $AB$ უბანზე.",
   options: ["$3\\text{ა}$", "$5\\text{ა}$", "$8\\text{ა}$", "$12\\text{ა}$", "$15\\text{ა}$"],
    correct: 0,
-  tags: []
-},
+    solution: "კოჭა და კონდენსატორი პარალელურადაა, ძაბვა საერთოა. კონდენსატორის დენი ძაბვას $\\frac\\pi2$-ით უსწრებს, კოჭისა $\\frac\\pi2$-ით ჩამორჩება — ისინი საწინააღმდეგო ფაზაშია.<br><br>$I=5-2=3$ ა.<br><br><strong>პასუხი:</strong> ა) $3\\text{ა}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 23
 {image: "physics-quizzes/class-11/images/image..25.png",
   question: "$AB$ უბანზე ინდუქციური წინაღობა $X_{L}=50$ ომია, ტევადური წინაღობა $X_{C}=20$ ომი, რა იქნება უბნის სრული წინაღობა თუ რეზისტორის აქტიური წინაღობა $R=40$ ომია.",
   options: ["$20\\text{ომი}$", "$10\\text{ომი}$", "$50\\text{ომი}$", "$70\\text{ომი}$", "$30\\text{ომი}$"],
    correct: 2,
-  tags: []
-},
+    solution: "$Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{40^2+30^2}=50$ ომი.<br><br><strong>პასუხი:</strong> გ) $50\\text{ომი}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 24
 {
   question: "რამდენ რხევას შეასრულებს ელექტრომაგნიტური ტალღა $1$ წთ-ის განმავლობაში თუ მისი რხევის პერიოდი $0{,}001$ წმ-ია",
    options: ["$3\\cdot 10^4$", "$6\\cdot 10^4$", "$4\\cdot 10^4$", "$3\\cdot 10^5$", "$4\\cdot 10^5$"],
   correct: 1,
-  tags: []
-},
+    solution: "$N=\\frac tT=\\frac{60}{0{,}001}=6\\cdot10^4$.<br><br><strong>პასუხი:</strong> ბ) $6\\cdot 10^4$",
+  tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  },
 // 25
 {
   question: "რადიოლოკატორის ანტენიდან ობიექტისკენ გაგზავნილი რადიოსიგნალი უკან დაბრუნდა $4 \\times 10^{-4}$ წმ-ში. განსაზღვრეთ რა მანძილზეა ობიექტი ანტენიდან თუ ელექტრომაგნიტური ტალღის გავრცელების სიჩქარე $3 \\times 10^{8}$ მ/წმ-ია?",
    options: ["$10\\text{კმ}$", "$20\\text{კმ}$", "$30\\text{კმ}$", "$40\\text{კმ}$", "$60\\text{კმ}$"],
     correct: 4,
-  tags: []
-}
+    solution: "სიგნალი ობიექტამდე და უკან მიდის: $s=\\frac{ct}{2}=\\frac{3\\cdot10^8\\cdot4\\cdot10^{-4}}{2}=6\\cdot10^4$ მ $=60$ კმ.<br><br><strong>პასუხი:</strong> ე) $60\\text{კმ}$",
+  tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
+  }
 ]

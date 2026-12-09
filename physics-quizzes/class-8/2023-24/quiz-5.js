@@ -4,7 +4,15 @@ const quizData = [
     question: "ჰორიზონტალურ ზედაპირზე ძელაკი მოძრაობს მასზე მოქმედი $100$ ნ ჰორიზონტალური ძალის მოქმედებით. რისი ტოლია ძელაკზე მოქმედი ძალების ტოლქმედის მუშაობა $100$ მ მანძილზე, თუ ძელაკის იატაკთან ხახუნის კოეფიციენტი $0{,}2$-ია, ხოლო ძელაკის მასა - $10$ კგ? $g=10$ ნ/კგ",
    options: ["$10\\ \\mathrm{კჯ}$", "$8\\ \\mathrm{კჯ}$", "$2\\ \\mathrm{კჯ}$", "$-2\\ \\mathrm{კჯ}$", "$4\\ \\mathrm{კჯ}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F=100$ ნ, $\\mu=0{,}2$, $m=10$ კგ, $s=100$ მ<br><strong>საძიებელია:</strong> ტოლქმედის მუშაობა<br><br>ხახუნის ძალა $\\mu mg=20$ ნ, ტოლქმედი $100-20=80$ ნ.<br><br>$A=80\\cdot100=8000$ ჯ $=8$ კჯ.<br><br><strong>პასუხი:</strong> ბ) $8\\ \\mathrm{კჯ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","friction"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
@@ -12,167 +20,359 @@ const quizData = [
    options: ["$1^{0}\\mathrm{C}$", "$2^{0}\\mathrm{C}$", "$3^{0}\\mathrm{C}$", "$0{,}2^{0}\\mathrm{C}$", "$0{,}5^{0}\\mathrm{C}$"],
 
  correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=420$ მ, ნახევარი გათბობას, $c=4200$ ჯ/(კგ·°C)<br><strong>საძიებელია:</strong> $\\Delta t$<br><br>$\\frac12mgh=cm\\Delta t$, $\\Delta t=\\frac{gh}{2c}=\\frac{4200}{8400}=0{,}5^\\circ C$.<br><br><strong>პასუხი:</strong> ე) $0{,}5^{0}\\mathrm{C}$",
+    tags: [],
+    area: "thermal",
+    topics: ["mech-to-heat"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "დედამიწის ზედაპირიდან უცნობ სიმაღლეზე მყოფ რეზინის ბურთს მიანიჭეს ვერტიკალურად ქვევით მიმართული $10$ მ/წმ სიჩქარე. ბურთი დაეჯახა ზედაპირს, აირეკლა ვერტიკალურად და ავიდა დედამიწის ზედაპირიდან $37$ მ სიმაღლეზე. დედამიწის ზედაპირიდან რა სიმაღლეზე იმყოფებოდა ბურთი სიჩქარის მინიჭებისას (ანუ საწყის მომენტში)? მექანიკური ენერგიის დანაკარგები არ გაითვალისწინოთ. $g = 10$ ნ/კგ;",
   options: ["$32\\ \\mathrm{მ}$", "$27\\ \\mathrm{მ}$", "$5\\ \\mathrm{მ}$", "$17\\ \\mathrm{მ}$", "$15\\ \\mathrm{მ}$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $v_0=10$ მ/წმ, $H=37$ მ<br><strong>საძიებელია:</strong> $h$<br><br>დანაკარგები არ არის, ამიტომ ყველაზე მაღალ წერტილში მთელი ენერგია პოტენციურია: $mgh+\\frac{mv_0^2}{2}=mgH$.<br><br>$h=37-\\frac{100}{20}=32$ მ.<br><br><strong>პასუხი:</strong> ა) $32\\ \\mathrm{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 4
   {
     question: "$m$ მასის სხეულის $h$ სიმაღლეზე ასაწევად საჭიროა $A$ მუშაობის შესრულება. რა სიმძლავრეს განვავითარებთ, თუ $4m$ მასის სხეულს ავწევთ $h/2$ სიმაღლეზე, $t$ დროში?",
   options: ["$A/t$", "$2A/t$", "$3A/t$", "$4A/t$", "$5A/t$"],
   correct: 1,
-    tags: []
+    solution: "$A=mgh$. ახლა: $A'=4mg\\cdot\\frac h2=2A$.<br><br>$P=\\frac{A'}{t}=\\frac{2A}{t}$.<br><br><strong>პასუხი:</strong> ბ) $2A/t$",
+    tags: [],
+    area: "mechanics",
+    topics: ["power","work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {image: "physics-quizzes/class-8/images/image--9.png",
     question: "რისი ტოლი უნდა იყოს სურათზე გამოსახული ტვირთების მასების შეფარდება $M/m$, რომ სისტემა წონასწორობაში იყოს? წინააღმდეგობის ძალები არ გაითვალისწინოთ. მასები მხოლოდ ტვირთებს აქვთ.",
    options: ["$8$", "$6$", "$1/8$", "$1/6$", "$4$"],
  correct: 4,
-    tags: []
+    solution: "ძაფი ერთია, $m$ პირდაპირ კიდია მასზე: დაჭიმულობა $T=mg$.<br><br>$M$ დაკიდებულია ძელზე, რომელიც ორ მოძრავ ჭოჭონაქს უჭირავს; ძელს ზემოთ ქაჩავს ძაფის $4$ მონაკვეთი: $Mg=4T$.<br><br>$\\frac Mm=4$.<br><br><strong>პასუხი:</strong> ე) $4$",
+    tags: [],
+    area: "mechanics",
+    topics: ["pulley"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "$6$ მ სიგრძის ჰორიზონტალური უმასო ღეროს $A$ ბოლოში ჩამოკიდებულია $2$ კგ მასის ტვირთი, ხოლო $B$ ბოლოში ჩამოკიდებულია უცნობი მასის ტვირთი და მოდებულია უცნობი ძალა. $A$ ბოლოდან რა მანძილზე აქვს ღეროს საყრდენი, თუ საყრდენზე დაწოლის ძალა $30$ ნ-ია, ხოლო ღერო წონასწორობაშია?",
    options: ["$4\\ \\mathrm{მ}$", "$6\\ \\mathrm{მ}$", "$2\\ \\mathrm{მ}$", "$5\\ \\mathrm{მ}$", "$3\\ \\mathrm{მ}$"],
 correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=6$ მ, $A$-ში $20$ ნ, დაწოლა საყრდენზე $30$ ნ<br><strong>საძიებელია:</strong> მანძილი $x$ $A$-დან<br><br>ღერო უმასოა: საყრდენზე დაწოლა ყველა ვერტიკალური ძალის ჯამია, ამიტომ $B$-ში ჯამურად $30-20=10$ ნ მოქმედებს ქვემოთ.<br><br>მომენტები: $20x=10(6-x)$, $30x=60$, $x=2$ მ.<br><br><strong>პასუხი:</strong> გ) $2\\ \\mathrm{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 7
   {
     question: "$3$ მ სიმაღლისა და $5$ მ სიგრძის დახრილ სიბრტყეზე ზევით თანაბრად მიასრიალებენ $m$ მასის ტვირთს მასზე გამობმული დახრილი სიბრტყის პარალელური მსუბუქი ძაფის საშუალებით. სხეული დახრილ სიბრტყეს მოდულით $4mg/5$ ძალით აწვება. რისი ტოლია ძაფის დაჭიმულობის ძალა, თუ სხეულის სიბრტყესთან ხახუნის კოეფიციენტი $0{,}25$-ია? $g$ გრავიტაციული მუდმივაა.",
    options: ["$4mg/5$", "$5mg/4$", "$3mg/4$", "$4mg/3$", "$mg/5$"],
  correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=3$ მ, $L=5$ მ, $N=\\frac{4mg}5$, $\\mu=0{,}25$<br><strong>საძიებელია:</strong> $T$<br><br>თანაბარი მოძრაობისას: $T=mg\\frac hL+\\mu N=\\frac{3mg}{5}+0{,}25\\cdot\\frac{4mg}{5}=\\frac{4mg}{5}$.<br><br><strong>პასუხი:</strong> ა) $4mg/5$",
+    tags: [],
+    area: "mechanics",
+    topics: ["inclined-plane","friction"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "$A$, $B$ და $C$ წერტილები ერთ წრფეზე მდებარეობს ისე, რომ $AB=BC$. თუ $A$ წერტილში დავამაგრებთ $q$ მუხტს, ხოლო $B$ წერტილში დავამაგრებთ $2q$ მუხტს, $C$ წერტილში დადებულ უცნობ მუხტზე მოქმედი ელექტრული განზიდვის ძალის მოდული $F$-ის ტოლი იქნება. რისი ტოლი იქნება $C$ წერტილში დადებულ იგივე მუხტზე მოქმედი ძალის მოდული თუ $A$ და $B$ წერტილებში არსებულ მუხტებს ადგილებს გავუცვლით?",
    options: ["$F$", "$F/3$", "$3F$", "$2F/3$", "$3F^2$"],
  correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $AB=BC=d$<br><strong>საძიებელია:</strong> ახალი ძალა<br><br>$C$-დან $A$ $2d$-ზეა, $B$ — $d$-ზე. თავდაპირველად: $F=kQ\\left(\\frac{q}{4d^2}+\\frac{2q}{d^2}\\right)=\\frac{9}{4}\\cdot\\frac{kQq}{d^2}$.<br><br>გაცვლის შემდეგ: $F'=kQ\\left(\\frac{2q}{4d^2}+\\frac{q}{d^2}\\right)=\\frac32\\cdot\\frac{kQq}{d^2}$.<br><br>$\\frac{F'}{F}=\\frac{3/2}{9/4}=\\frac23$, $F'=\\frac{2F}{3}$.<br><br><strong>პასუხი:</strong> დ) $2F/3$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "მუდმივი დენის წყარო, $100$ ომი წინაღობა და $200$ ომი წინაღობა ერთმანეთთან მიმდევრობითაა შეერთებული. დენის წყაროდან წამში $1$ კულონი მუხტი გამოდის და შედის $100$ ომ წინაღობაში. რა მუხტი გადადის $0{,}5$ წმ-ის განმავლობაში $100$ ომი წინაღობიდან $200$ ომ წინაღობაში?",
   options: ["$1\\ \\mathrm{კ}$", "$2\\ \\mathrm{კ}$", "$0{,}5\\ \\mathrm{კ}$", "$0{,}2\\ \\mathrm{კ}$", "$0{,}1\\ \\mathrm{კ}$"],
   correct: 2,
-    tags: []
+    solution: "მიმდევრობით შეერთებისას ყველა ელემენტში ერთი და იგივე დენი გადის: $I=1$ ა.<br><br>$q=It=1\\cdot0{,}5=0{,}5$ კ.<br><br><strong>პასუხი:</strong> გ) $0{,}5\\ \\mathrm{კ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "წრედის $C$ წერტილიდან $B$ წერტილში $2q$ მუხტის გადაადგილებაზე ელექტრულმა ძალებმა შეასრულა $A$ მუშაობა. ამ დროს $C$ და $B$ წერტილებს შორის ძაბვა იყო $U$. რა მუშაობას შეასრულებს ელექტრული ძალები იგივე წრედის $C$-დან $B$ წერტილში $4q$ მუხტის გადაადგილებაზე, თუ $C$ და $B$ წერტილებს შორის ძაბვა $3U$ გახდება?",
  options: ["$2A$", "$3A$", "$4A$", "$5A$", "$6A$"],
    correct: 4,
-    tags: []
+    solution: "ელექტრული ძალების მუშაობა $A=qU$: $A=2q\\cdot U$.<br><br>$A'=4q\\cdot3U=12qU=6A$.<br><br><strong>პასუხი:</strong> ე) $6A$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "$100$ ომი წინაღობის $L$ სიგრძის მავთული გაჭრეს შუაზე. პირველი ნაჭერი გადაადნეს და მისგან დაამზადეს კვლავ $L$ სიგრძის მავთული, მეორე ნაჭერიც გადაადნეს და მისგან დაამზადეს $L/4$ სიგრძის მავთული. აღნიშნული მავთულები შეაერთეს მიმდევრობით. იპოვეთ მიღებული ახალი მავთულის წინაღობა.",
   options: ["$212{,}5\\ \\mathrm{ომი}$", "$115{,}75\\ \\mathrm{ომი}$", "$215{,}25\\ \\mathrm{ომი}$", "$125{,}5\\ \\mathrm{ომი}$", "$175{,}5\\ \\mathrm{ომი}$"],
   correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $R=100$ ომი, სიგრძე $L$<br><strong>საძიებელია:</strong> ახალი წინაღობა<br><br>თითო ნახევარი: $50$ ომი, სიგრძე $\\frac L2$.<br><br>გადადნობისას მოცულობა არ იცვლება: $S=\\frac{V}{l}$, ამიტომ $R=\\rho\\frac lS=\\frac{\\rho l^2}{V}\\sim l^2$.<br><br>პირველი: სიგრძე $2$-ჯერ გაიზარდა, $R_1=50\\cdot4=200$ ომი. მეორე: სიგრძე $2$-ჯერ შემცირდა, $R_2=\\frac{50}{4}=12{,}5$ ომი.<br><br>ჯამი: $212{,}5$ ომი.<br><br><strong>პასუხი:</strong> ა) $212{,}5\\ \\mathrm{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {
     question: "მოცემულია ტოლი მასების მქონე ორი სპილენძის მავთული. პირველის წინაღობა $9$ ჯერ ნაკლებია მეორისაზე. რისი ტოლია პირველის განივკვეთის ფართობის შეფარდება მეორეს განივკვეთის ფართობთან?",
    options: ["$9$", "$4$", "$1/3$", "$1/9$", "$3$"],
  correct: 4,
-    tags: []
+    solution: "მასები და მასალა ერთია, ამიტომ მოცულობებიც ტოლია: $l=\\frac VS$.<br><br>$R=\\rho\\frac lS=\\frac{\\rho V}{S^2}$, ანუ $R\\sim\\frac{1}{S^2}$.<br><br>$\\frac{R_1}{R_2}=\\frac19$ ⇒ $\\left(\\frac{S_2}{S_1}\\right)^2=\\frac19$, $\\frac{S_1}{S_2}=3$.<br><br><strong>პასუხი:</strong> ე) $3$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-8/images/image--10.png",
     question: "მუდმივი ძაბვის წყაროსთან ჩართულია სამი ერთნაირი ნათურა. როდესაც $K$ ჩამრთველი გამორთულ მდგომარეობაშია წრედში დენის ძალა $6$ ა-ია. რისი ტოლი გახდება წრედში დენის ძალა $K$ ჩამრთველის ჩართვის შემდეგ?",
    options: ["$6\\mathrm{ა}$", "$9\\mathrm{ა}$", "$3\\mathrm{ა}$", "$1{,}5\\ \\mathrm{ა}$", "$7{,}5\\ \\mathrm{ა}$"],
 correct: 1,
-    tags: []
+    solution: "ჩამრთველი $K$ II ნათურის პარალელურადაა მიერთებული.<br><br>გამორთულისას სამივე ნათურა მიმდევრობითაა: $U=6\\cdot3R=18R$.<br><br>ჩართვისას $K$ II ნათურას მოკლედ შეკრავს, რჩება $2R$: $I=\\frac{18R}{2R}=9$ ა.<br><br><strong>პასუხი:</strong> ბ) $9\\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {image: "physics-quizzes/class-8/images/image--11.png",
     question: "სურათზე გამოსახული წრედის ყველა წინაღობა ერთნაირია და $R$-ის ტოლია. რისი ტოლია ჩამრთველის ჩართვამდე წრედის სრული წინაღობის შეფარდება ჩამრთველის ჩართვის შემდეგ სრულ წინაღობასთან?",
    options: ["$2/3$", "$3/5$", "$5/2$", "$4/3$", "$2/5$"],
   correct: 3,
-    tags: []
+    solution: "გამორთულისას: $\\frac R2+R+\\frac R2=2R$.<br><br>ჩართული ჩამრთველი მარჯვენა ბლოკის ზედა $R$-ს მოკლედ შეკრავს, ამიტომ მთელი ბლოკის წინაღობა $0$ ხდება: $\\frac R2+R=1{,}5R$.<br><br>$\\frac{2R}{1{,}5R}=\\frac43$.<br><br><strong>პასუხი:</strong> დ) $4/3$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-8/images/image--11.png",
     question: "განსაზღვრეთ სურათზე გამოსახული წრედის რეზისტორებზე გამოყოფილ სიმძლავრეებს შორის უდიდესი. წრედის ბოლოებზე ძაბვა $4$ ვ-ია. წრედის თითოეული წინაღობა $R=2$ ომი. ჩამრთველი გამორთულია.",
   options: ["$1\\ \\mathrm{ვტ}$", "$2\\ \\mathrm{ვტ}$", "$0{,}5\\ \\mathrm{ვტ}$", "$1{,}5\\ \\mathrm{ვტ}$", "$4\\ \\mathrm{ვტ}$"],
  correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U=4$ ვ, $R=2$ ომი, ჩამრთველი გამორთულია<br><strong>საძიებელია:</strong> უდიდესი სიმძლავრე<br><br>სრული წინაღობა: $1+2+1=4$ ომი, დენი $I=1$ ა.<br><br>შუა რეზისტორში მთელი დენი გადის: $P=I^2R=2$ ვტ; დანარჩენებში $0{,}5$ ა, $P=0{,}25\\cdot2=0{,}5$ ვტ.<br><br><strong>პასუხი:</strong> ბ) $2\\ \\mathrm{ვტ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge","current-work-power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "ერთმანეთთან მიმდევრობით იყო შეერთებული $R$, $2R$, $3R$ და $4R$ წინაღობის რეზისტორები. შემდეგ წრედი შეცვალეს ისე რომ $R$ და $3R$ წინაღობათა წყვილი კვლავ მიმდევრობითაა შეერთებული, ასევე, $2R$ და $4R$ წინაღობათა წყვილიც კვლავ მიმდევრობითაა შეერთებული, ხოლო ეს წყვილები – ერთმანეთთან პარალელურად. როგორ შეიცვალა წრედის სრული წინაღობა?",
     options: ["$25/6$ ჯერ შემცირდა", "$14/9$ ჯერ გაიზარდა", "$10/3$ ჯერ შემცირდა", "$5/3$ ჯერ გაიზარდა", "$20/3$ ჯერ შემცირდა"],
 correct: 0,
-    tags: []
+    solution: "თავდაპირველად: $R+2R+3R+4R=10R$.<br><br>შემდეგ: $4R$ და $6R$ პარალელურად: $\\frac{4R\\cdot6R}{10R}=2{,}4R$.<br><br>$\\frac{10R}{2{,}4R}=\\frac{25}{6}$ — შემცირდა $\\frac{25}6$-ჯერ.<br><br><strong>პასუხი:</strong> ა) $25/6$ ჯერ შემცირდა",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "$3R$, $3R$ და $6R$ წინაღობები ერთმანეთთან პარალელურადაა შეერთებული. ამ დროს წრედში დენის ძალაა $2ა$. როგორ შეიცვლება წრედში გამავალი სრული დენის ძალა, თუ დენის წყაროსა და ყველა შეერთებას იგივენაირად დავტოვებთ, ხოლო ერთ-ერთ $3R$ წინაღობას ჩავანაცვლებთ $12R$-ით?",
   options: ["$0{,}7\\ \\mathrm{ა}$", "$2{,}1\\ \\mathrm{ა}$", "$1{,}4\\ \\mathrm{ა}$", "$0{,}35\\ \\mathrm{ა}$", "$1{,}5\\ \\mathrm{ა}$"],
  correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $3R$, $3R$, $6R$ პარალელურად, $I=2$ ა<br><strong>საძიებელია:</strong> ახალი დენი<br><br>$I=U\\left(\\frac1{3R}+\\frac1{3R}+\\frac1{6R}\\right)=\\frac{5U}{6R}=2$ ⇒ $\\frac UR=2{,}4$.<br><br>ახლა: $I'=\\frac UR\\left(\\frac13+\\frac1{12}+\\frac16\\right)=2{,}4\\cdot\\frac7{12}=1{,}4$ ა.<br><br><strong>პასუხი:</strong> გ) $1{,}4\\ \\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "ერთგვაროვანი $5$ მ სიგრძის გამტარი მავთულისგან, რომლის ყოველი მეტრის წინაღობაც $R$-ის ტოლია, დაამზადეს $ABC$ სამკუთხედი (მავთულის თავი და ბოლო ერთმანეთზე გადააბეს). $AB=1$მ, $AC=2$მ; ომმეტრით დაიწყეს სამკუთხედის წვეროებს შორის წინაღობების გაზომვა. $B$ და $C$ წერტილებს შორის გაზომილი წინაღობა $10$ ომით მეტი აღმოჩნდა $A$ და $B$ წერტილებს შორის გაზომილ წინაღობაზე. რისი ტოლია თავდაპირველი მთლიანი მავთულის წინაღობა?",
    options: ["$50\\ \\mathrm{ომი}$", "$10\\ \\mathrm{ომი}$", "$5\\ \\mathrm{ომი}$", "$25\\ \\mathrm{ომი}$", "$125\\ \\mathrm{ომი}$"],
  correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $AB=1$ მ, $AC=2$ მ, $BC=2$ მ, $1$ მ-ის წინაღობა $R$<br><strong>საძიებელია:</strong> მთლიანი წინაღობა $5R$<br><br>$A$ და $B$ შორის: $R$ და $4R$ პარალელურად: $\\frac{4R}{5}=0{,}8R$.<br><br>$B$ და $C$ შორის: $2R$ და $3R$ პარალელურად: $\\frac{6R}{5}=1{,}2R$.<br><br>$1{,}2R-0{,}8R=10$, $R=25$ ომი; მთელი მავთული $5R=125$ ომი.<br><br><strong>პასუხი:</strong> ე) $125\\ \\mathrm{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "მუდმივი ძაბვის წრედში ერთმანეთთან პარალელურად შეერთებული იყო $14$ ნათურა. მათგან $4$ ნათურა წრედიდან ამორთეს. როგორ შეიცვალა წრედის მიერ მოხმარებული სიმძლავრე?",
    options: ["$7/2$-ჯერ გაიზარდა", "$7/2$-ჯერ შემცირდა", "$1{,}4$ ჯერ გაიზარდა", "$1{,}4$ ჯერ შემცირდა", "$5/7$ ჯერ შემცირდა"],
  correct: 3,
-    tags: []
+    solution: "პარალელურად შეერთებულ ნათურებზე ძაბვა არ იცვლება, ამიტომ თითოეულის სიმძლავრე იგივეა.<br><br>ჯამური სიმძლავრე ნათურების რაოდენობის პროპორციულია: $\\frac{14}{10}=1{,}4$-ჯერ შემცირდა.<br><br><strong>პასუხი:</strong> დ) $1{,}4$ ჯერ შემცირდა",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-8/images/image--12.png",
     question: "მუდმივი $U=270$ ვ ძაბვის ქსელში ჩართულია ოთხი რეზისტორი. $R_{1}=R_{2}=100$ ომი. $R_{3}=60$ ომი. $R_{4}=120$ ომი. რას გვიჩვენებს $R_{3}$ წინაღობასთან ჩართული იდეალური ამპერმეტრი? სადენების წინაღობა არ გაითვალისწინოთ.",
  options: ["$1\\mathrm{ა}$", "$3\\mathrm{ა}$", "$2\\mathrm{ა}$", "$4\\mathrm{ა}$", "$5\\mathrm{ა}$"],
   correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U=270$ ვ, $R_1=R_2=100$ ომი, $R_3=60$ ომი, $R_4=120$ ომი<br><strong>საძიებელია:</strong> $I_3$<br><br>$R_1\\parallel R_2=50$ ომი, $R_3\\parallel R_4=\\frac{60\\cdot120}{180}=40$ ომი; სულ $90$ ომი.<br><br>$I=\\frac{270}{90}=3$ ა; $R_3$-ზე და $R_4$-ზე ძაბვა $3\\cdot40=120$ ვ.<br><br>$I_3=\\frac{120}{60}=2$ ა.<br><br><strong>პასუხი:</strong> გ) $2\\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {image: "physics-quizzes/class-8/images/image--13.png",
     question: "მუდმივი $U=480$ ვ ძაბვის ქსელში ჩართულია ოთხი რეზისტორი. $R_{1}=50$ ომი. $R_{2}=150$ ომი. $R_{3}=120$ ომი. $R_{4}=60$ ომი. რას გვიჩვენებს წრედში ჩართული იდეალური ამპერმეტრი? სადენების წინაღობა არ გაითვალისწინოთ.",
    options: ["$4\\mathrm{ა}$", "$6\\mathrm{ა}$", "$8\\mathrm{ა}$", "$10\\mathrm{ა}$", "$12\\ \\mathrm{ა}$"],
 correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U=480$ ვ, $R_3=120$ ომი, $R_4=60$ ომი<br><strong>საძიებელია:</strong> ამპერმეტრის ჩვენება<br><br>იდეალური ამპერმეტრის წინაღობა ნულია, ის $R_1$ და $R_2$ წყვილის პარალელურადაა ჩართული და მათ მოკლედ შეკრავს — მთელი დენი ამპერმეტრზე გადის.<br><br>წრედში რჩება $R_3\\parallel R_4=\\frac{120\\cdot60}{180}=40$ ომი.<br><br>$I=\\frac{480}{40}=12$ ა.<br><br><strong>პასუხი:</strong> ე) $12\\ \\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["meter-resistors","mixed-bridge"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "$m$ მასისა და $c$ კუთრი სითბოტევადობის სხეულს გადასცეს $Q$ სითბოს რაოდენობა და იგი გათბა $12^{\\circ}$-ით. რამდენი გრადუსით გათბება $3m$ მასისა და $2c$ კუთრი სითბოტევადობის სხეული, თუ მას გადაეცემა $2Q$ სითბოს რაოდენობა?",
    options: ["$12^{0}\\mathrm{C}$-ით", "$6^{0}\\mathrm{C}$-ით", "$4^{0}\\mathrm{C}$-ით", "$4{,}5^{0}\\mathrm{C}$-ით", "$3^{0}\\mathrm{C}$-ით"],
  correct: 2,
-    tags: []
+    solution: "$Q=cm\\cdot12$.<br><br>$\\Delta t'=\\frac{2Q}{2c\\cdot3m}=\\frac{Q}{3cm}=\\frac{12}{3}=4^\\circ C$.<br><br><strong>პასუხი:</strong> გ) $4^{0}\\mathrm{C}$-ით",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-capacity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 23
   {
     question: "ერთმანეთს შეურიეს გარკვეული რაოდენობების $0^{\\circ}c$ ტემპერატურის ყინული და $100^{0}c$ ტემპერატურის წყლის ორთქლი. განსაზღვრეთ ორთქლის თავდაპირველი მასის შეფარდება ყინულის თავდაპირველ მასასთან, თუ სითბური წონასწორობის დამყარების შემდეგ ჭურჭელში ტემპერატურა $100^{0}c$-ია, ორთქლი კი მთლიანად კონდენსირებულია. ამ ამოცანაში ჩათვალეთ, რომ წყლის ორთქლადქცევის კუთრი სითბო $L=2{,}28\\cdot10^{6}$ჯ/კგ, დნობის კუთრი სითბო $\\lambda=0{,}34\\cdot10^{6}$ჯ/კგ წყლის კუთრისითბოტევადობა $C=4{,}2\\cdot10^{3}$ჯ/(კგ$^{\\circ}C))$. სითბური დანაკარგები არ გვაქვს.",
  options: ["$1/2$", "$1/4$", "$1/3$", "$1/6$", "$1/5$"],
   correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=2{,}28\\cdot10^6$, $\\lambda=0{,}34\\cdot10^6$ ჯ/კგ, $C=4200$ ჯ/(კგ·°C), საბოლოოდ $100^\\circ C$<br><strong>საძიებელია:</strong> $\\frac{m_ო}{m_ყ}$<br><br>ორთქლი მხოლოდ კონდენსირდება ($100^\\circ C$-ზე რჩება), ყინული დნება და $100^\\circ C$-მდე თბება:<br><br>$Lm_ო=m_ყ(\\lambda+C\\cdot100)$.<br><br>$\\frac{m_ო}{m_ყ}=\\frac{0{,}34\\cdot10^6+0{,}42\\cdot10^6}{2{,}28\\cdot10^6}=\\frac{0{,}76}{2{,}28}=\\frac13$.<br><br><strong>პასუხი:</strong> გ) $1/3$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "$75^{0}c$ ტემპერატურისა და $92$ კგ მასის წყალში ჩაუშვეს $52$ კგ მასისა და $350^{\\circ}C$ ტემპერატურის ალუმინის კუბი. რა მასის წყალი იქცევა ორთქლად სითბური წონასწორობის დამყარების შემდეგ? სითბურ დანაკარგებს ნუ გაითვალისწინებთ. ამ ამოცანაში ჩათვალეთ, რომ წყლის ორთქლადქცევის კუთრი სითბოა $2{,}3$ მგჯ/კგ. ალუმინის კუთრი სითბოტევადობაა $920$ ჯ/კგ$^{0}\\mathrm{C}$. წყლის კუთრისითბოტევადობაა $C=4{,}2\\cdot10^{3}$ჯ/(კგ$^{\\circ}C))$.",
  options: ["$1\\ \\mathrm{კგ}$", "$2\\ \\mathrm{კგ}$", "$1{,}3\\ \\mathrm{კგ}$", "$0{,}4\\ \\mathrm{კგ}$", "$0{,}5\\ \\mathrm{კგ}$"],
   correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> წყალი $92$ კგ, $75^\\circ C$; ალუმინი $52$ კგ, $350^\\circ C$<br><strong>საძიებელია:</strong> აორთქლებული მასა<br><br>ალუმინი $100^\\circ C$-მდე გაცივებისას გასცემს: $920\\cdot52\\cdot250=11{,}96\\cdot10^6$ ჯ.<br><br>წყლის $100^\\circ C$-მდე გასათბობად: $4200\\cdot92\\cdot25=9{,}66\\cdot10^6$ ჯ.<br><br>დარჩენილი $2{,}3\\cdot10^6$ ჯ აორთქლებას ხმარდება: $m=\\frac{2{,}3\\cdot10^6}{2{,}3\\cdot10^6}=1$ კგ.<br><br><strong>პასუხი:</strong> ა) $1\\ \\mathrm{კგ}$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance","vaporization"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "$-20^{0}\\mathrm{C}$ ტემპერატურისა და $21$ კგ მასის ყინულის ნაჭერი ჩაუშვეს $31{,}2^{\\circ}C$ ტემპერატურისა და $100$ კგ მასის წყალში. განსაზღვრეთ საბოლოო ტემპერატურა. სითბურ დანაკარგებს ნუ გაითვალისწინებთ. ამ ამოცანაში ჩათვალეთ, რომ ყინულის დნობის კუთრი სითბოა $340\\cdot10^{3}$ჯ/კგ წყლის კუთრი სითბოტევადობა: $4200$ ჯ/კგ $\\cdot ^{0}\\mathrm{C}$, ყინულის კუთრი სითბოტევადობა: $2100$ ჯ/კგ $\\cdot ^{0}\\mathrm{C}$.",
   options: ["$10^{0}\\mathrm{C}$", "$12^{0}\\mathrm{C}$", "$17^{0}\\mathrm{C}$", "$20^{0}\\mathrm{C}$", "$30^{0}\\mathrm{C}$"],
    correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ყინული $21$ კგ, $-20^\\circ C$; წყალი $100$ კგ, $31{,}2^\\circ C$<br><strong>საძიებელია:</strong> $\\theta$<br><br>ყინული მიიღებს: $2100\\cdot21\\cdot20+340000\\cdot21+4200\\cdot21\\cdot\\theta=8022000+88200\\theta$.<br><br>წყალი გასცემს: $4200\\cdot100\\cdot(31{,}2-\\theta)=13104000-420000\\theta$.<br><br>$508200\\theta=5082000$, $\\theta=10^\\circ C$.<br><br><strong>პასუხი:</strong> ა) $10^{0}\\mathrm{C}$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

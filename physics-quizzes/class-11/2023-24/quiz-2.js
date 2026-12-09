@@ -11,7 +11,15 @@ const quizData = [
       "$200\\ \\text{ჰნ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $X_CX_L=2\\cdot10^7$ ომი$^2$, $C=5$ მკფ<br><strong>საძიებელია:</strong> $L$<br><br>$X_C\\cdot X_L=\\frac{1}{\\omega C}\\cdot\\omega L=\\frac{L}{C}$ — სიხშირე იკვეცება.<br><br>$L=2\\cdot10^7\\cdot5\\cdot10^{-6}=100$ ჰნ.<br><br><strong>პასუხი:</strong> გ) $100\\ \\text{ჰნ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #2
@@ -25,7 +33,15 @@ const quizData = [
       "$0\\ \\text{ა}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\omega=2000$ წმ$^{-1}$, $c_1=10$ მკფ, $c_2=40$ მკფ, $L_1=L_2=0{,}01$ ჰნ, $U_0=2$ ვ<br><strong>საძიებელია:</strong> $I_0$<br><br>ოთხივე ელემენტი პარალელურადაა, ამიტომ მათი დენების ამპლიტუდები ($I=\\frac{U}{X}$) ფაზების გათვალისწინებით იკრიბება: კონდენსატორების დენი ძაბვას $90°$-ით უსწრებს, კოჭებისა — $90°$-ით ჩამორჩება.<br><br>კონდენსატორები: $I_C=U_0\\omega(c_1+c_2)=2\\cdot2000\\cdot5\\cdot10^{-5}=0{,}2$ ა.<br><br>კოჭები: $I_L=\\frac{U_0}{\\omega L_1}+\\frac{U_0}{\\omega L_2}=\\frac{2}{20}+\\frac{2}{20}=0{,}2$ ა.<br><br>ეს დენები ტოლია და საპირისპირო ფაზაშია, ამიტომ სრული დენი $I_0=0{,}2-0{,}2=0$ (დენთა რეზონანსი).<br><br><strong>პასუხი:</strong> ე) $0\\ \\text{ა}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
 
   // #3
@@ -41,7 +57,15 @@ const quizData = [
       "$\\dfrac{200}{\\sqrt{23}}$ ომი"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\omega=100$ წმ$^{-1}$, $c_1=10$ მკფ, $c_2=20$ მკფ, $L=10$ ჰნ, $R=100$ ომი<br><strong>საძიებელია:</strong> $Z$<br><br>ელემენტები პარალელურადაა; დენი თითოეულში $\\frac{U}{X}$:<br><br>$\\frac1R=0{,}01$ ომი$^{-1}$ (ძაბვასთან ფაზაში), $\\omega(c_1+c_2)=100\\cdot3\\cdot10^{-5}=0{,}003$ ომი$^{-1}$ (უსწრებს), $\\frac{1}{\\omega L}=0{,}001$ ომი$^{-1}$ (ჩამორჩება).<br><br>რეაქტიული ნაწილი: $0{,}003-0{,}001=0{,}002$ ომი$^{-1}$.<br><br>$\\frac1Z=\\sqrt{0{,}01^2+0{,}002^2}=0{,}002\\sqrt{26}$ ⇒ $Z=\\frac{500}{\\sqrt{26}}$ ომი.<br><br><strong>პასუხი:</strong> ბ) $\\dfrac{500}{\\sqrt{26}}$ ომი",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
 
   // #4
@@ -56,7 +80,15 @@ const quizData = [
       "$1/6$"
     ],
     correct: 3,
-    tags: []
+    solution: "წინა ამოცანის მსგავსად, დენების ვექტორულ დიაგრამაზე აქტიური დენი $\\sim0{,}01$, რეაქტიული (ტევადური) $\\sim0{,}002$.<br><br>$\\tg\\varphi=\\frac{0{,}002}{0{,}01}=\\frac15$.<br><br><strong>პასუხი:</strong> დ) $1/5$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #5
@@ -73,7 +105,15 @@ const quizData = [
       "$\\dfrac{u_0}{\\sqrt{3}}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>საძიებელია:</strong> $U_{ეფ}$<br><br>პერიოდი $7$ ტოლ შუალედადაა დაყოფილი: ძაბვაა $3u_0$, $2u_0$, $u_0$ თითო შუალედში, დანარჩენ $4$-ში ნული.<br><br>ეფექტური ძაბვა ის მუდმივი ძაბვაა, რომელიც იმავე სითბოს გამოყოფს: $U_{ეფ}^2=\\frac{9u_0^2+4u_0^2+u_0^2}{7}=2u_0^2$.<br><br>$U_{ეფ}=\\sqrt2u_0$.<br><br><strong>პასუხი:</strong> ა) $\\sqrt{2}u_0$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #6
@@ -88,7 +128,15 @@ const quizData = [
       "$\\dfrac{u_0}{2}$"
     ],
     correct: 2,
-    tags: []
+    solution: "სინუსოიდისთვის $U_{ეფ}=\\frac{U_m}{\\sqrt2}$.<br><br>$\\frac{U_m}{\\sqrt2}=\\sqrt2u_0$ ⇒ $U_m=2u_0$.<br><br><strong>პასუხი:</strong> გ) $2u_0$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #7
@@ -103,7 +151,15 @@ const quizData = [
       "$\\dfrac{U_0}{2}\\sqrt{\\dfrac{19}{13}}$"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>საძიებელია:</strong> $U_{ეფ}$<br><br>პერიოდი $6$ ტოლ შუალედადაა დაყოფილი: პირველში ძაბვა ნულია, მეორეში $1{,}5U_0$, მესამეში $U_0$, ბოლო სამში — $U_0$ ამპლიტუდის სინუსოიდის ნახევარი.<br><br>სინუსოიდის ნაწილზე $U^2$-ის საშუალო $\\frac{U_0^2}{2}$-ია.<br><br>$U_{ეფ}^2=\\frac{2{,}25U_0^2+U_0^2+3\\cdot\\frac{U_0^2}{2}}{6}=\\frac{4{,}75}{6}U_0^2=\\frac{19}{24}U_0^2$.<br><br>$U_{ეფ}=\\frac{U_0}{2}\\sqrt{\\frac{19}{6}}$.<br><br><strong>პასუხი:</strong> ა) $\\dfrac{U_0}{2}\\sqrt{\\dfrac{19}{6}}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #8
@@ -117,7 +173,15 @@ const quizData = [
       "$0{,}5\\ \\text{ა}$"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $N=400$, $S=0{,}5$ მმ$^2$, $\\rho=1{,}7\\cdot10^{-8}$ ომი·მ, $l_1=0{,}25$ მ, $\\mathcal{E}_0=\\sqrt2$ ვ, $R=1{,}6$ ომი<br><strong>საძიებელია:</strong> $I_{ეფ}$<br><br>მავთულის სიგრძე $400\\cdot0{,}25=100$ მ, ჩარჩოს წინაღობა $r=\\frac{1{,}7\\cdot10^{-8}\\cdot100}{0{,}5\\cdot10^{-6}}=3{,}4$ ომი.<br><br>$\\mathcal{E}_{ეფ}=\\frac{\\sqrt2}{\\sqrt2}=1$ ვ.<br><br>$I_{ეფ}=\\frac{1}{3{,}4+1{,}6}=0{,}2$ ა.<br><br><strong>პასუხი:</strong> ბ) $0{,}2\\ \\text{ა}$",
+    tags: [],
+    area: "magnetism",
+    topics: ["motor-generator","resistance"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #9
@@ -131,7 +195,15 @@ const quizData = [
       "$3\\ \\text{ა}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U_1=220$ ვ, $r=2$ ომი, $U_2=21{,}5$ ვ, $\\frac{N_1}{N_2}=8$<br><strong>საძიებელია:</strong> $I_2$<br><br>მეორეულ გრაგნილში აღძრული ემძ: $\\mathcal{E}_2=\\frac{220}{8}=27{,}5$ ვ.<br><br>ძაბვის ნაწილი გრაგნილის წინაღობაზე იკარგება: $\\mathcal{E}_2-U_2=I_2r$.<br><br>$I_2=\\frac{27{,}5-21{,}5}{2}=3$ ა.<br><br><strong>პასუხი:</strong> ე) $3\\ \\text{ა}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #10
@@ -145,7 +217,15 @@ const quizData = [
       "$20\\ \\text{კვ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "სიმძლავრე $P=UI$, ხაზში დანაკარგი $P_{დან}=I^2R=\\frac{P^2R}{U^2}$.<br><br>დანაკარგი ტოლია ⇒ $\\frac{R_1}{U_1^2}=\\frac{R_2}{U_2^2}$, $U_2=U_1\\sqrt{\\frac{R_2}{R_1}}=100\\cdot\\sqrt{10^4}=10^4$ ვ $=10$ კვ.<br><br><strong>პასუხი:</strong> გ) $10\\ \\text{კვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #11
@@ -159,7 +239,15 @@ const quizData = [
       "$5\\sqrt{2}\\ \\text{კვ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "$\\frac{N_2}{N_1}=50$, ამიტომ ემძ-ის ამპლიტუდა $200\\cdot50=10^4$ ვ.<br><br>ეფექტური მნიშვნელობა: $\\frac{10^4}{\\sqrt2}=5\\sqrt2\\cdot10^3$ ვ $=5\\sqrt2$ კვ.<br><br><strong>პასუხი:</strong> ე) $5\\sqrt{2}\\ \\text{კვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer","ac-power"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #12
@@ -173,7 +261,15 @@ const quizData = [
       "$451\\ \\text{ტჰც}$"
     ],
     correct: 1,
-    tags: []
+    solution: "$\\nu=\\frac c\\lambda$: $\\lambda=400$ ნმ ⇒ $\\nu=7{,}5\\cdot10^{14}$ ჰც $=750$ ტჰც; $\\lambda=800$ ნმ ⇒ $375$ ტჰც.<br><br>ხილული სიხშირეების სხვაობა $375$ ტჰც-ს ვერ აღემატება.<br><br>ჩამოთვლილთაგან ამ პირობას მხოლოდ $363$ ტჰც აკმაყოფილებს.<br><br><strong>პასუხი:</strong> ბ) $363\\ \\text{ტჰც}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #13
@@ -187,7 +283,15 @@ const quizData = [
       "$150\\ \\text{ნმ-ით}$"
     ],
     correct: 0,
-    tags: []
+    solution: "გარემოში გადასვლისას სიხშირე არ იცვლება, ამიტომ $\\lambda=\\frac v\\nu$ სიჩქარის პროპორციულად იცვლება.<br><br>$\\lambda'=0{,}75\\cdot400=300$ ნმ — შემცირდა $100$ ნმ-ით.<br><br><strong>პასუხი:</strong> ა) $100\\ \\text{ნმ-ით}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #14
@@ -202,7 +306,15 @@ const quizData = [
       "$0{,}01\\ \\text{მკფ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $U_m=20$ ვ, $q_m=0{,}4$ მკკ<br><strong>საძიებელია:</strong> $C$<br><br>$C=\\frac{q_m}{U_m}=\\frac{0{,}4\\cdot10^{-6}}{20}=2\\cdot10^{-8}$ ფ $=0{,}02$ მკფ.<br><br><strong>პასუხი:</strong> დ) $0{,}02\\ \\text{მკფ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","capacitance"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #15
@@ -216,7 +328,15 @@ const quizData = [
       "$312{,}5\\ \\text{მჰნ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "$\\omega=4\\cdot10^3\\pi$ რად/წმ, $\\omega=\\frac{1}{\\sqrt{LC}}$.<br><br>$L=\\frac{1}{\\omega^2C}=\\frac{1}{16\\cdot10^6\\cdot10\\cdot2\\cdot10^{-8}}=0{,}3125$ ჰნ $=312{,}5$ მჰნ ($\\pi^2=10$).<br><br><strong>პასუხი:</strong> ე) $312{,}5\\ \\text{მჰნ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #16
@@ -230,7 +350,15 @@ const quizData = [
       "$\\sqrt{17{,}2}\\ \\text{მა}$"
     ],
     correct: 2,
-    tags: []
+    solution: "დენის ამპლიტუდა: $I_m=\\omega q_m=4\\cdot10^3\\pi\\cdot0{,}4\\cdot10^{-6}=1{,}6\\pi$ მა.<br><br>ენერგია: $\\frac{LI^2}{2}+\\frac{CU^2}{2}=\\frac{LI_m^2}{2}$. როცა $U=\\frac{U_m}{2}$, კონდენსატორშია ენერგიის $\\frac14$, ამიტომ $I^2=\\frac34I_m^2$.<br><br>$I^2=\\frac34\\cdot2{,}56\\cdot10=19{,}2$ მა$^2$ ⇒ $I=\\sqrt{19{,}2}$ მა.<br><br><strong>პასუხი:</strong> გ) $\\sqrt{19{,}2}\\ \\text{მა}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #17
@@ -244,7 +372,15 @@ const quizData = [
       "$0{,}1\\ \\text{მწმ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "პარალელურად ტევადობა $C+8C=9C$, $\\nu\\sim\\frac{1}{\\sqrt C}$ ⇒ სიხშირე $3$-ჯერ შემცირდა.<br><br>$\\nu-\\frac\\nu3=2$ კჰც ⇒ $\\nu=3$ კჰც, ახალი სიხშირე $1$ კჰც.<br><br>$T=\\frac{1}{10^3}=1$ მწმ.<br><br><strong>პასუხი:</strong> ბ) $1\\ \\text{მწმ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #18
@@ -258,7 +394,15 @@ const quizData = [
       "$0{,}2\\ \\text{ა}$"
     ],
     correct: 0,
-    tags: []
+    solution: "სრული ენერგია $W=\\frac{LI_0^2}{2}$. კოჭის ენერგია სამჯერ ნაკლებია კონდენსატორისაზე ⇒ $W_L=\\frac W4$.<br><br>$\\frac{LI^2}{2}=\\frac14\\cdot\\frac{LI_0^2}{2}$ ⇒ $I=\\frac{I_0}{2}$.<br><br>$I_0-\\frac{I_0}{2}=0{,}3$ ⇒ $I_0=0{,}6$ ა.<br><br><strong>პასუხი:</strong> ა) $0{,}6\\ \\text{ა}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #19
@@ -273,7 +417,15 @@ const quizData = [
       "$\\frac{2\\pi}{5}$"
     ],
     correct: [2,3],
-    tags: []
+    solution: "ტოლი სიხშირის რხევების შეკრებისას (ვექტორული დიაგრამა): $A_{ჯ}^2=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi$.<br><br>$7A^2=A^2+4A^2+4A^2\\cos\\Delta\\varphi$ ⇒ $\\cos\\Delta\\varphi=\\frac12$.<br><br>$\\Delta\\varphi=\\frac\\pi3$ ან $\\Delta\\varphi=\\frac{5\\pi}{3}$ — ორივე სწორია.<br><br><strong>პასუხი:</strong> გ) $\\frac{5\\pi}{3}$ ან დ) $\\frac{\\pi}{3}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["wave-addition"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
 
   // #20
@@ -287,7 +439,15 @@ const quizData = [
       "$380\\ \\text{მ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $t=2$ წმ, $d_2=300$ მ, $c=340$ მ/წმ<br><strong>საძიებელია:</strong> $d_1$<br><br>ბგერამ $2$ წმ-ში გაიარა $d_1$ კედლამდე და $d_2$ უკან: $d_1+d_2=340\\cdot2=680$ მ.<br><br>$d_1=680-300=380$ მ (ღამურას სიჩქარე $\\frac{80}{2}=40$ მ/წმ).<br><br><strong>პასუხი:</strong> ე) $380\\ \\text{მ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["sound","relative-motion"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #21
@@ -302,7 +462,15 @@ const quizData = [
       "$A$ და $B$ წერტილების ქვევით, $C$ და $D$ წერტილების - ზევით"
     ],
     correct: 2,
-    tags: []
+    solution: "ტალღა მარჯვნივ ვრცელდება: ცოტა ხანში თოკი იმ ფორმას მიიღებს, რაც ახლა მის მარცხნივაა.<br><br>$A$ და $C$ უკიდურეს მდებარეობებშია — მათი სიჩქარე ნულია.<br><br>$B$-ს მარცხნივ თოკი მაღლაა ($A$-ს მხარე) — $B$ ზევით მოძრაობს; $D$-ს მარცხნივ თოკი დაბლაა ($C$-ს მხარე) — $D$ ქვევით მოძრაობს.<br><br><strong>პასუხი:</strong> გ) $A$ და $C$ წერტილების სიჩქარეები ნულია, $B$ წერტილის ზევით, $D$ წერტილის ქვევით",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #22
@@ -316,7 +484,15 @@ const quizData = [
       "$0{,}02\\ \\text{ჯ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=0{,}1$ კგ, $\\nu=5$ ჰც<br><strong>საძიებელია:</strong> $E_p$ წონასწორობაში<br><br>$\\omega^2=(2\\pi\\nu)^2=100\\pi^2=1000$ წმ$^{-2}$, $\\frac km=\\omega^2$.<br><br>წონასწორობის მდებარეობა გაშვების წერტილს ქვემოთაა $x_0=\\frac{mg}{k}=\\frac{g}{\\omega^2}=0{,}01$ მ-ით.<br><br>$E_p=-mgx_0=-0{,}1\\cdot10\\cdot0{,}01=-0{,}01$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $-0{,}01\\ \\text{ჯ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","kinetic-potential"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #23
@@ -330,7 +506,15 @@ const quizData = [
       "$80\\ \\text{მ/წმ}^2$"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x=0{,}04$ მ, $m=0{,}1$ კგ, $k=100$ ნ/მ<br><br>სხეულის აჩქარება: $a=\\frac{kx}{m}=\\frac{100\\cdot0{,}04}{0{,}1}=40$ მ/წმ$^2$.<br><br>სარკე რხევის მართობულია, ამიტომ გამოსახულება საპირისპიროდ მოძრაობს — მისი აჩქარება $-a$.<br><br>ფარდობითი აჩქარება: $2a=80$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ე) $80\\ \\text{მ/წმ}^2$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","plane-mirror"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
 
   // #24
@@ -344,7 +528,15 @@ const quizData = [
       "$57{,}5\\ \\text{ჯ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "მცირე რხევებისას $E=\\frac{mgA^2}{2l}$ (აწევა $h\\approx\\frac{A^2}{2l}$).<br><br>$A$ და $l$ ორჯერ გაზრდისას $E$ ორჯერ იზრდება: $2E-E=23$ ჯ ⇒ $E=23$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $23\\ \\text{ჯ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #25
@@ -358,7 +550,15 @@ const quizData = [
       "$2\\sqrt{2}T$"
     ],
     correct: 3,
-    tags: []
+    solution: "ერთგვაროვანი ბირთვის შიგნით $g\\sim r$: $r=\\frac R2$-ზე $g'=\\frac g2$.<br><br>$T\\sim\\frac{1}{\\sqrt g}$ ⇒ $T'=\\sqrt2T$.<br><br><strong>პასუხი:</strong> დ) $\\sqrt{2}T$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum","universal-gravitation"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   }
 
 ];

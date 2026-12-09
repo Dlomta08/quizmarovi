@@ -4,174 +4,374 @@ const quizData = [
     question: "სურათზე გამოსახულია ჰორიზონტალურ ზედაპირზე მოთავსებული მსუბუქი ძაფით გადაბმული $m_{1}=10$ კგ და $m_{2}=8$ კგ მასის ორი სხეული. $8$ კგ-იან სხეულზე მოქმედება დაიწყო მარჯვნივ მიმართულმა, მოდულით $36 \\, N$-ის ტოლმა ჰორიზონტალურმა ძალამ. განსაზღვრეთ სხეულების შემაერთებელი ძაფის დაჭიმულობის ძალა. ზედაპირსა და სხეულებს შორის ხახუნს ნუ გაითვალისწინებთ.",
     options: ["$2 \\, \\text{ნ}$", "$5 \\, \\text{ნ}$", "$10 \\, \\text{ნ}$", "$20 \\, \\text{ნ}$", "$40 \\, \\text{ნ}$"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=10$ კგ, $m_2=8$ კგ, $F=36$ ნ<br><strong>საძიებელია:</strong> $T$<br><br>ძაფი უჭიმავია — ორივე სხეულს ერთნაირი აჩქარება აქვს: $a=\\frac{F}{m_1+m_2}=\\frac{36}{18}=2$ მ/წმ$^2$.<br><br>$m_1$-ს მხოლოდ ძაფი აჩქარებს: $T=m_1a=10\\cdot2=20$ ნ.<br><br><strong>პასუხი:</strong> დ) $20 \\, \\text{ნ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-2"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 2
   {image: "physics-quizzes/class-9/images/image..14.png",
     question: "სურათზე გამოსახულია უძრავ ჭოჭონაქზე გადადებულ მსუბუქ ძაფზე დაკიდებული ერთნაირი $m$ მასის სხეულები. ჭოჭონაქის ღერძთან ხახუნს ნუ გაითვალისწინებთ, თავისუფალი ვარდნის აჩქარება აღნიშნეთ $g$-თი და განსაზღვრეთ სხეულთა სისტემის აჩქარება.",
     options: ["$g$", "$2g$", "$\\frac{2g}{3}$", "$\\frac{g}{2}$", "$\\frac{g}{3}$"],
     correct: 4, 
-    tags: []
+    solution: "ერთ მხარეს $2m$ მასაა, მეორეზე — $m$. მთელ სისტემას (მასა $3m$) ამოძრავებს წონების სხვაობა $2mg-mg=mg$.<br><br>$a=\\frac{mg}{3m}=\\frac g3$.<br><br><strong>პასუხი:</strong> ე) $\\frac{g}{3}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies","newton-2"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 3
   {
     question: "რისი ტოლი უნდა იყოს ჰორიზონტისადმი $30^{\\circ}$-იანი კუთხით დახრილ სიბრტყის ზედაპირსა და ძელაკს შორის ხახუნის კოეფიციენტი, რომ ძელაკი სიბრტყეზე თანაბრად სრიალებდეს?",
     options: ["$\\sqrt{2}$", "$\\sqrt{3}$", "$\\frac{1}{\\sqrt{3}}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{1}{2}$"],
     correct: 2,
-    tags: []
+    solution: "თანაბარი სრიალისას სიბრტყის გასწვრივ ძალები წონასწორდება: $mg\\sin\\alpha=\\mu mg\\cos\\alpha$.<br><br>$\\mu=\\tan30^\\circ=\\frac{1}{\\sqrt3}$.<br><br><strong>პასუხი:</strong> გ) $\\frac{1}{\\sqrt{3}}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 4
   {
     question: "გარკვეული კუთხით დახრილ სიბრტყის ქვედა წერტილში მოთავსებულ ძელაკს მიანიჭეს სიბრტყის პარალელური ისეთი სიჩქარე, რომ ძელაკი დახრილი სიბრტყის გარკვეულ წერტილამდე ავიდა და შემდეგ უკან ჩამოსრიალდა. ქვევიდან ზევით ასრიალებისას მისი აჩქარების მოდული არის $a_{1}$ ქვევით ჩამოსრიალებისას $a_{2}$. მიიჩნიეთ, რომ ძელაკსა და დახრილ სიბრტყეს შორის არსებობს ხახუნის ძალა და განსაზღვრეთ, ქვემოთ ჩამოთვლილთაგან რომელია სწორი:",
     options: ["$a_1 = a_2$", "$a_1 > a_2$", "$a_1 < a_2$", "$5a_1 = a_2$", "$2a_1 = a_2$"],
     correct: 1,
-    tags: []
+    solution: "ასვლისას სიმძიმის მდგენელი და ხახუნი ორივე ქვევითაა მიმართული: $a_1=g\\sin\\alpha+\\mu g\\cos\\alpha$.<br><br>ჩამოსვლისას ხახუნი ზევითაა მიმართული: $a_2=g\\sin\\alpha-\\mu g\\cos\\alpha$.<br><br>ამიტომ $a_1>a_2$.<br><br><strong>პასუხი:</strong> ბ) $a_1 > a_2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 5
   {
     question: "რეზინის ერთგვაროვან ზონარს მისი სიგრძის მეათედი მოაჭრეს. რამდენჯერ გაიზარდა ზონრის სიხისტე?",
     options: ["$\\frac{10}{9}$-ჯერ", "$10$-ჯერ", "$9$-ჯერ", "$2$-ჯერ", "$0{,}9$-ჯერ"],
     correct: 0,
-    tags: []
+    solution: "ერთგვაროვანი ზონარის სიხისტე სიგრძის უკუპროპორციულია ($k\\sim\\frac1l$): ერთი და იგივე ძალა გრძელ ზონარს მეტად აგრძელებს.<br><br>დარჩა $\\frac9{10}l$ ⇒ სიხისტე $\\frac{10}{9}$-ჯერ გაიზარდა.<br><br><strong>პასუხი:</strong> ა) $\\frac{10}{9}$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["elastic-force"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 6
   {image: "physics-quizzes/class-9/images/image..15.png",
     question: "სურათზე გამოსახულია ერთმანეთის პარალელურად დაკიდებული სამი ერთნაირი $k=1000 \\, ნ/მ$ სიხისტის მსუბუქი ზამბარა. რისი ტოლია თითოეული ზამბარის წაგრძელება, თუ მათზე ჩამოკიდებული ტვირთის მასა $60$ კგ-ია? მიიჩნიეთ, რომ $g=10 \\, \\text{მ/წმ}^{2}$ ",
     options: ["$2 \\text{ სმ}$", "$10 \\text{ სმ}$", "$60 \\text{ სმ}$", "$20 \\text{ სმ}$", "$40 \\text{ სმ}$"],
     correct: 3,
-    tags: []
+    solution: "ტვირთის წონა $600$ ნ სამ ერთნაირ ზამბარაზე თანაბრად ნაწილდება: თითოეულზე $200$ ნ.<br><br>$x=\\frac Fk=\\frac{200}{1000}=0{,}2$ მ $=20$ სმ.<br><br><strong>პასუხი:</strong> დ) $20 \\text{ სმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["elastic-force","equilibrium"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "რამდენჯერ მეტია დედამიწის ზედაპირის მახლობლად მბრუნავი ხელოვნური თანამგზავრის სიჩქარე დედამიწის რადიუსის ტოლ სიმაღლეზე მბრუნავი თანამგზავრის სიჩქარეზე?",
     options: ["$\\sqrt{2}$-ჯერ", "$\\sqrt{3}$-ჯერ", "$2$-ჯერ", "$\\frac{\\sqrt{3}}{2}$-ჯერ", "$4$-ჯერ"],
     correct: 0,
-    tags: []
+    solution: "წრიულ ორბიტაზე $v=\\sqrt{\\frac{GM}{r}}$. ზედაპირთან $r=R$, მეორე თანამგზავრისთვის $r=2R$.<br><br>$\\frac{v_1}{v_2}=\\sqrt{\\frac{2R}{R}}=\\sqrt2$.<br><br><strong>პასუხი:</strong> ა) $\\sqrt{2}$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "მარსის მასა დაახლოებით დედამიწის მასის $1/10$-ნაწილია, ხოლო რადიუსი დედამიწის რადიუსზე $2$-ჯერ ნაკლები. რამდენჯერ აღემატება დედამიწის პირველი კოსმოსური სიჩქარე მარსის პირველ კოსმოსურ სიჩქარეს?",
     options: ["$\\sqrt{2}$-ჯერ", "$\\sqrt{5}$-ჯერ", "$5$-ჯერ", "$10$-ჯერ", "$2$-ჯერ"],
     correct: 1,
-    tags: []
+    solution: "პირველი კოსმოსური სიჩქარე $v=\\sqrt{\\frac{GM}{R}}$.<br><br>$\\frac{v_დ}{v_მ}=\\sqrt{\\frac{M_დ}{M_მ}\\cdot\\frac{R_მ}{R_დ}}=\\sqrt{10\\cdot\\frac12}=\\sqrt5$.<br><br><strong>პასუხი:</strong> ბ) $\\sqrt{5}$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {
     question: "ნივთიერი წერტილი თანაბრად ბრუნავს წრეწირზე. რისი ტოლია ამ წერტილის ბრუნვის კუთხური სიჩქარე, თუ ბრუნვის სიხშირე $0{,}5 \\, წმ^{-1}$-ია?",
     options: ["$3\\pi$ რად/წმ", "$2\\pi$ რად/წმ", "$1{,}5\\pi$ რად/წმ", "$0{,}5\\pi$ რად/წმ", "$\\pi$ რად/წმ"],
     correct: 4,
-    tags: []
+    solution: "$\\omega=2\\pi\\nu=2\\pi\\cdot0{,}5=\\pi$ რად/წმ.<br><br><strong>პასუხი:</strong> ე) $\\pi$ რად/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "წრეწირზე $0{,}25 \\, წმ^{-1}$ სიხშირით მბრუნავი ნივთიერი წერტილის ცენტრისკენული აჩქარება $5 \\, \\text{მ/წმ}^{2}$-ია. რისი ტოლია წრეწირის რადიუსი? მიიჩნიერთ, რომ $\\pi^{2}=10$.",
     options: ["$4$ მ", "$0{,}5$ მ", "$2$ მ", "$8$ მ", "$0{,}4$ მ"],
     correct: 2,
-    tags: []
+    solution: "$a=\\omega^2R=4\\pi^2\\nu^2R=4\\cdot10\\cdot0{,}0625\\cdot R=2{,}5R$.<br><br>$2{,}5R=5$ ⇒ $R=2$ მ.<br><br><strong>პასუხი:</strong> გ) $2$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "დედამიწის ზედაპირიდან $20$ მ სიმაღლიდან ჰორიზონტალური მიმართულებით გაისროლეს ბურთულა. გასროლიდან რა დროში დაეცემა იგი დედამიწის ზედაპირზე? ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ ($g=10 \\, \\text{მ/წმ}^{2}$).",
     options: ["$4$ წმ", "$1$ წმ", "$3$ წმ", "$2$ წმ", "$0{,}5$ წმ"],
     correct: 3,
-    tags: []
+    solution: "ვერტიკალურად მოძრაობა თავისუფალი ვარდნაა: $h=\\frac{gt^2}{2}$ ⇒ $t=\\sqrt{\\frac{2h}{g}}=\\sqrt{\\frac{40}{10}}=2$ წმ.<br><br><strong>პასუხი:</strong> დ) $2$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["horizontal-launch"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {
     question: "ჰორიზონტისადმი რა კუთხით უნდა მიანიჭოს სიჩქარე მეკარემ ბურთს, რომ ბურთი რაც შეიძლება შორს დაეცეს მოედანზე? ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ.",
     options: ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "$20^\\circ$"],
     correct: 1,
-    tags: []
+    solution: "ფრენის სიშორე $L=\\frac{v_0^2\\sin2\\alpha}{g}$ მაქსიმალურია, როცა $\\sin2\\alpha=1$, ანუ $\\alpha=45^\\circ$.<br><br><strong>პასუხი:</strong> ბ) $45^\\circ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "ვერტიკალურად ზევით $10 \\, \\text{მ/წმ}$ სიჩქარით აისროლეს მცირე ზომის ბურთულა. რა დროში მიაღწევს იგი მაქსიმალურ სიმაღლეს? ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ ($g\\approx10 \\, \\text{მ/წმ}^{2}$).",
     options: ["$4$ წმ", "$1$ წმ", "$3$ წმ", "$2$ წმ", "$0{,}5$ წმ"],
     correct: 1,
-    tags: []
+    solution: "უმაღლეს წერტილში $v=0$: $t=\\frac{v_0}{g}=\\frac{10}{10}=1$ წმ.<br><br><strong>პასუხი:</strong> ბ) $1$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "უსაწყისო სიჩქარით თავისუფლად ვარდნილმა სხეულმა ვარდნის ბოლო წამში $55$ მ გაიარა. რა დროის განმავლობაში ვარდებოდა სხეული? $g\\approx10 \\, \\text{მ/წმ}^{2}$.",
     options: ["$2$ წმ", "$3$ წმ", "$4$ წმ", "$5$ წმ", "$6$ წმ"],
     correct: 4,
-    tags: []
+    solution: "$t$ წამში გავლილი გზა $\\frac{gt^2}{2}$; ბოლო წამის გზა $\\frac{gt^2}{2}-\\frac{g(t-1)^2}{2}=gt-\\frac g2$.<br><br>$10t-5=55$ ⇒ $t=6$ წმ.<br><br><strong>პასუხი:</strong> ე) $6$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "რისი ტოლია ავტომობილის მასა, თუ ჰორიზონტალური მიმართულებით მოქმედმა $10 \\, კნ$ წევის ძალამ მას $10 \\, \\text{მ/წმ}^{2}$ აჩქარება მიანიჭა? წინააღმდეგობის ძალებს ნუ გაითვალისწინებთ.",
     options: ["$1$ ტ", "$1{,}5$ ტ", "$0{,}8$ ტ", "$2$ ტ", "$0{,}9$ ტ"],
     correct: 0,
-    tags: []
+    solution: "$m=\\frac Fa=\\frac{10^4}{10}=1000$ კგ $=1$ ტ.<br><br><strong>პასუხი:</strong> ა) $1$ ტ",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "$1{,}5 \\, $ტ მასის უძრავ ავტომობილზე მოქმედება დაიწყო ჰორიზონტალური მიმართულების $6 \\, კნ$ წევის ძალამ. რა მანძილს გაივლის ეს ავტომობილი პირველ $5$ წამში? წინააღმდეგობის ძალებს ნუ გაითვალისწინებთ.",
     options: ["$40$ მ", "$50$ მ", "$60$ მ", "$80$ მ", "$100$ მ"],
     correct: 1,
-    tags: []
+    solution: "$a=\\frac Fm=\\frac{6000}{1500}=4$ მ/წმ$^2$; $s=\\frac{at^2}{2}=\\frac{4\\cdot25}{2}=50$ მ.<br><br><strong>პასუხი:</strong> ბ) $50$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2","uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "ორი მატარებელი მოძრაობს შემხვედრი მიმართულებით პარალელურ რელსებზე, შესაბამისად, $10 \\, \\text{მ/წმ}$ და $16 \\, \\text{მ/წმ}$ სიჩქარეებით. რისი ტოლია მათი ფარდობითი სიჩქარის მოდული?",
     options: ["$4 \\, \\text{მ/წმ}$", "$6 \\, \\text{მ/წმ}$", "$26 \\, \\text{მ/წმ}$", "$2 \\, \\text{მ/წმ}$", "$20 \\, \\text{მ/წმ}$"],
     correct: 2,
-    tags: []
+    solution: "შემხვედრი მოძრაობისას ფარდობითი სიჩქარე სიჩქარეების ჯამია: $10+16=26$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $26 \\, \\text{მ/წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   // 18
   {
     question: "$120$ მ სიგრძის $12 \\, \\text{მ/წმ}$ სიჩქარით მოძრავ მატარებელს წამოეწია პარალელურ რელსებზე მოძრავი $140$ მ სიგრძის მეორე მატარებელი, რომლის სიჩქარე $16 \\, \\text{მ/წმ}-ია$. რა დროში ჩაუვლის მეორე მატარებელი პირველს?",
     options: ["$90$ წმ", "$80$ წმ", "$70$ წმ", "$65$ წმ", "$60$ წმ"],
     correct: 3,
-    tags: []
+    solution: "პირველი მატარებლის მიმართ მეორე $16-12=4$ მ/წმ სიჩქარით მოძრაობს.<br><br>ჩავლისთვის მან ორივე მატარებლის სიგრძის ჯამი უნდა გაიაროს: $t=\\frac{120+140}{4}=65$ წმ.<br><br><strong>პასუხი:</strong> დ) $65$ წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   // 19
   {
     question: "ავტომობილმა გზის პირველი $400$ მ $20$ წამში გაიარა. მომდევნო $1$ კმ კი – $2$ წუთში. განსაზღვრეთ ავტომობილის გავლილი მანძილის საშუალო სიჩქარე ამ მოძრაობისას.",
     options: ["$10 \\, \\text{მ/წმ}$", "$6 \\, \\text{მ/წმ}$", "$26 \\, \\text{მ/წმ}$", "$20 \\, \\text{მ/წმ}$", "$25 \\, \\text{მ/წმ}$"],
     correct: 0,
-    tags: []
+    solution: "$v_{საშ}=\\frac{400+1000}{20+120}=\\frac{1400}{140}=10$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $10 \\, \\text{მ/წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["average-speed"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-9/images/image..16.png",
     question: "სურათზე მოცემულია წრფივ ლიანდაგზე მოძრავი მეტროს მატარებელის სიჩქარის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ მატარებლის გადაადგილების საშუალო სიჩქარე მოძრაობის დაწყებიდან $20$ წამის განმავლობაში.",
     options: ["$3 \\, \\text{მ/წმ}$", "$4{,}5 \\, \\text{მ/წმ}$", "$5 \\, \\text{მ/წმ}$", "$2 \\, \\text{მ/წმ}$", "$3{,}75 \\, \\text{მ/წმ}$"],
     correct: 4,
-    tags: []
+    solution: "გადაადგილება სიჩქარის გრაფიკის ქვეშ მოთავსებული ფართობია (ტრაპეცია): $s=\\frac{(20+10)\\cdot5}{2}=75$ მ.<br><br>$v_{საშ}=\\frac{75}{20}=3{,}75$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $3{,}75 \\, \\text{მ/წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["average-speed","uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   // 21
   {
     question: "წრიულ სარბენ ბილიკს ლუკამ $10$ წუთში $4$-ჯერ შემოურბინა. რისი ტოლია ბილიკის სიგრძე, თუ ლუკა $5 \\, \\text{მ/წმ}$ სიჩქარით დარბის?",
     options: ["$400$ მ", "$750$ მ", "$600$ მ", "$800$ მ", "$100$ მ"],
     correct: 1,
-    tags: []
+    solution: "$10$ წუთში გაირბინა $5\\cdot600=3000$ მ, ეს $4$ წრეა: $\\frac{3000}{4}=750$ მ.<br><br><strong>პასუხი:</strong> ბ) $750$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-motion"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "ბაქანზე მდგომ უძრავ დამკვირვებელს თანაბრად მოძრავი მატარებლის პირველმა ორმა ვაგონმა $5$ წამში ჩაუარა, დანარჩენმა ვაგონებმა კი $25$ წამში. რამდენი ვაგონისგან შედგება მატარებელი?",
     options: ["$10$", "$11$", "$12$", "$13$", "$14$"],
     correct: 2,
-    tags: []
+    solution: "მატარებელი თანაბრად მოძრაობს: ერთ ვაგონს $\\frac52=2{,}5$ წმ სჭირდება.<br><br>დანარჩენი ვაგონები: $\\frac{25}{2{,}5}=10$; სულ $2+10=12$.<br><br><strong>პასუხი:</strong> გ) $12$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 23
   {image: "physics-quizzes/class-9/images/image..16.png",
     question: "სურათზე გამოსახული გრაფიკის მიხედვით განსაზღვრეთ წრფივ გზაზე მოძრავი ავტომობილის აჩქარების მოდული მოძრაობის დაწყებიდან $5$ წამში",
     options: ["$1 \\, \\text{მ/წმ}^{2}$", "$2 \\, \\text{მ/წმ}^{2}$", "$3 \\, \\text{მ/წმ}^{2}$", "$2{,}5 \\, \\text{მ/წმ}^{2}$", "$3{,}75 \\, \\text{მ/წმ}^{2}$"],
     correct: 0,
-    tags: []
+    solution: "პირველ $5$ წამში სიჩქარე $0$-დან $5$ მ/წმ-მდე თანაბრად იზრდება: $a=\\frac{5}{5}=1$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ა) $1 \\, \\text{მ/წმ}^{2}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-9/images/image..17.png",
     question: "სურათზე მოცემულია $X$ ღერძზე წრფივად და თანაბრად მოძრავი ავტომობილის კოორდინატის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ სხეულის საწყისი კოორდინატი",
     options: ["$400$ მ", "$750$ მ", "$600$ მ", "$200$ მ", "$100$ მ"],
     correct: 3,
-    tags: []
+    solution: "გრაფიკი წრფეა: $t=4$ წმ-ზე $x=100$ მ, $t=8$ წმ-ზე $x=0$ — ყოველ $4$ წამში კოორდინატი $100$ მ-ით მცირდება.<br><br>ამიტომ $t=0$-ზე $x_0=100+100=200$ მ.<br><br><strong>პასუხი:</strong> დ) $200$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-motion"],
+    grade: 9,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {image: "physics-quizzes/class-9/images/image..17.png",
     question: "სურათზე მოცემულია $X$ ღერძზე წრფივად და თანაბრად მოძრავი ავტომობილის კოორდინატის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ სხეულის სიჩქარის გეგმილი $x$ ღერძზე",
     options: ["$-30 \\, \\text{მ/წმ}$", "$-45 \\, \\text{მ/წმ}$", "$-50 \\, \\text{მ/წმ}$", "$25 \\, \\text{მ/წმ}$", "$-25 \\, \\text{მ/წმ}$"],
     correct: 4,
-    tags: []
+    solution: "$v_x=\\frac{\\Delta x}{\\Delta t}=\\frac{0-100}{8-4}=-25$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $-25 \\, \\text{მ/წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-motion"],
+    grade: 9,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   }
 ];

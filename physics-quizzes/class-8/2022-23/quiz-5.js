@@ -4,42 +4,90 @@ const quizData = [
     question: "$m$ მასისა და $c$ კუთრი სითბოტევადობის სხეულს გადასცეს $Q$ სითბოს რაოდენობა და იგი გათბა $12^{\\circ}$ -ით. სითბოს რა რაოდენობა უნდა გადავცეთ $3m$ მასისა და $0{,}5c$ კუთრი სითბოტევადობის სხეულს, რომ იგი $8^{\\circ}$ -ით გათბეს ?",
    options: ["$Q/4$", "$Q/3$", "$Q/2$", "$2Q/3$", "$Q$"],
 correct: 4,
-    tags: []
+    solution: "$Q=cm\\cdot12=12cm$.<br><br>$Q'=0{,}5c\\cdot3m\\cdot8=12cm=Q$.<br><br><strong>პასუხი:</strong> ე) $Q$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-capacity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 2
   {image: "physics-quizzes/class-8/images/image--14.png",
     question: "ერთგვაროვანი ძელი სიმეტრიულად დევს ორ $A$ და $B$ საყრდენზე. $B$ საყრდენი გავასრიალეთ მარცხნივ. რა დაემართა საყრდენებზე დაწოლის ძალებს?",
   options: ["$A$ საყრდენზე შემცირდა, $B$ საყრდენზე გაიზარდა", "$A$ საყრდენზე არ შეიცვალა, $B$ საყრდენზე შემცირდა", "$A$ საყრდენზე არ შეიცვალა, $B$ საყრდენზე გაიზარდა", "$A$ საყრდენზე გაიზარდა, $B$ საყრდენზე შემცირდა", "ორივე საყრდენზე გაიზარდა"],
   correct: 0,
-    tags: []
+    solution: "საყრდენების ძალების ჯამი ძელის წონის ტოლია და არ იცვლება.<br><br>მომენტები $A$-ს მიმართ: $N_B\\cdot AB=mg\\cdot\\frac L2$. $B$ მარცხნივ, ძელის შუასთან მიახლოებისას $AB$ მცირდება, ამიტომ $N_B$ იზრდება.<br><br>$N_A=mg-N_B$ — მცირდება.<br><br><strong>პასუხი:</strong> ა) $A$ საყრდენზე შემცირდა, $B$ საყრდენზე გაიზარდა",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque","equilibrium"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 3
   {image: "physics-quizzes/class-8/images/image--15.png",
     question: "ნახაზზე მოცემულია გამტარში გამავალი დენის ძალის ძაბვაზე დამოკიდებულების გრაფიკი. განსაზღვრეთ გამტარში გამოყოფილი სიმძლავრე, როდესაც ძაბვა $12$ ვ-ის ტოლია.",
    options: ["$12\\ \\mathrm{ვტ}$", "$16\\ \\mathrm{ვტ}$", "$24\\ \\mathrm{ვტ}$", "$36\\ \\mathrm{ვტ}$", "$48\\ \\mathrm{ვტ}$"],
 correct: 3,
-    tags: []
+    solution: "გრაფიკიდან $8$ ვ-ზე $2$ ა: $R=4$ ომი.<br><br>$P=\\frac{U^2}{R}=\\frac{144}{4}=36$ ვტ.<br><br><strong>პასუხი:</strong> დ) $36\\ \\mathrm{ვტ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "$r$ წინაღობის სპილენძის მავთული, რომლის დიამეტრია $d$, გადაადნეს და მთელი მიღებული მასალიდან დაამზადეს $16r$ წინაღობის მავთული. რისი ტოლია ახალი მავთულის დიამეტრი?",
   options: ["$d/32$", "$d/16$", "$d/8$", "$d/4$", "$d/2$"],
   correct: 4,
-    tags: []
+    solution: "მოცულობა არ იცვლება: $l=\\frac VS$, ამიტომ $R=\\rho\\frac{l}{S}=\\frac{\\rho V}{S^2}\\sim\\frac1{d^4}$.<br><br>წინაღობა $16$-ჯერ გაიზარდა ⇒ $d^4$ $16$-ჯერ შემცირდა ⇒ დიამეტრი $2$-ჯერ შემცირდა: $\\frac d2$.<br><br><strong>პასუხი:</strong> ე) $d/2$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ამწე $50$ კვტ სიმძლავრეს ავითარებს. რა დროში აწევს იგი $15$ ტ ტვირთს $30$ მ სიმაღლეზე? დანაკარგები უგულებელყავით. $(g=10~\\text{ნ/კგ})$",
   options: ["$45\\ \\mathrm{წმ}$", "$50\\ \\mathrm{წმ}$", "$60\\ \\mathrm{წმ}$", "$75\\ \\mathrm{წმ}$", "$90\\ \\mathrm{წმ}$"],
  correct: 4,
-    tags: []
+    solution: "$t=\\frac{mgh}{P}=\\frac{15000\\cdot10\\cdot30}{50000}=90$ წმ.<br><br><strong>პასუხი:</strong> ე) $90\\ \\mathrm{წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {image: "physics-quizzes/class-8/images/image--16.png",
     question: "დიაგრამის ხუთი წერტილი გამოხატავს ხუთ სხვადასხვა რეზისტორზე მოდებულ ძაბვებს და მათში გამავალ დენის ძალებს. რომელი რეზისტორის წინაღობაა უდიდესი?",
    options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
  correct: 4,
-    tags: []
+    solution: "$R=\\frac UI$ — წინაღობა მით მეტია, რაც მეტია ძაბვა და ნაკლებია დენი.<br><br>ბადის უჯრებში: $1$: $\\frac23$, $2$: $\\frac34$, $3$: $1$, $4$: $2$, $5$: $3$ — უდიდესია მე-$5$.<br><br><strong>პასუხი:</strong> ე) $5$",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {image: "physics-quizzes/class-8/images/image--17.png",
@@ -47,132 +95,284 @@ correct: 3,
     question: "რისი ტოლია წრედის სრული წინაღობა?",
   options: ["$10\\ \\mathrm{ომი}$", "$16\\ \\mathrm{ომი}$", "$12\\ \\mathrm{ომი}$", "$18\\ \\mathrm{ომი}$", "$8\\ \\mathrm{ომი}$"],
  correct: 2,
-    tags: []
+    solution: "$R_1\\|R_2=4$ ომი, $R_4\\|R_5=\\frac{6\\cdot12}{18}=4$ ომი.<br><br>$R=4+4+4=12$ ომი.<br><br><strong>პასუხი:</strong> გ) $12\\ \\mathrm{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "რისი ტოლია დენის ძალა $R_5$ წინაღობაში?",
   options: ["$1\\ \\mathrm{ა}$", "$2\\ \\mathrm{ა}$", "$3\\ \\mathrm{ა}$", "$4\\ \\mathrm{ა}$", "$5\\ \\mathrm{ა}$"],
  correct: 0,
-    tags: []
+    solution: "$I=\\frac{36}{12}=3$ ა. $R_4\\|R_5$ უბანზე $U=3\\cdot4=12$ ვ.<br><br>$I_5=\\frac{12}{12}=1$ ა.<br><br><strong>პასუხი:</strong> ა) $1\\ \\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "რას გვიჩვენებდა $4/3$ ომი წინაღობის ამპერმეტრი იმ შემთხვევაში, თუ მას $R_3$ წინაღობის რეზისტორთან პარალელურად შევაერთებთ?",
    options: ["$1\\ \\mathrm{ა}$", "$2\\ \\mathrm{ა}$", "$3\\ \\mathrm{ა}$", "$4\\ \\mathrm{ა}$", "$5\\ \\mathrm{ა}$"],
  correct: 2,
-    tags: []
+    solution: "ამპერმეტრი $R_3$-თან პარალელურად: $\\frac{4\\cdot\\frac43}{4+\\frac43}=1$ ომი.<br><br>სრული წინაღობა $4+1+4=9$ ომი, $I=\\frac{36}9=4$ ა; ამ უბანზე $U=4$ ვ.<br><br>ამპერმეტრი აჩვენებს $\\frac{4}{4/3}=3$ ა.<br><br><strong>პასუხი:</strong> გ) $3\\ \\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge","meter-resistors"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "ერთნიშნა ტოლი მუხტებით დამუხტული ორი ბურთულა ურთიერთქმედებს $F$ ძალით. რა ძალით იმოქმედებს ისინი ერთმანეთზე, თუ მათ შორის მანძილი არ შეიცვლება და ერთი ბურთულიდან მეორეზე გადავიტანთ მისი მუხტის ნახევარს? ბურთულებს შორის მანძილი ბევრად მეტია მათ ზომებზე.",
    options: ["$F/4$", "$F/3$", "$F/2$", "$2F/3$", "$3F/4$"],
  correct: 4,
-    tags: []
+    solution: "თავიდან $F\\sim q\\cdot q=q^2$. შემდეგ მუხტები $\\frac q2$ და $\\frac{3q}{2}$: $F'\\sim\\frac34q^2$.<br><br>$F'=\\frac{3F}{4}$.<br><br><strong>პასუხი:</strong> ე) $3F/4$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-8/images/image--18.png",
     question: "ნახაზზე მოცემულ წრედში ამპერმეტრის ჩვენებაა $I$. რისი ტოლი გახდება ამპერმეტრის ჩვენება ჩამრთველის ჩართვის შემდეგ, თუ წრედის მომჭერებზე ძაბვა მუდმივია? რეზისტორებამდე მიმყვანი სადენებისა და ამპერმეტრის წინაღობა არ გაითვალისწინოთ.",
    options: ["$I/3$", "$I/2$", "$2I/3$", "$3I/2$", "$I$"],
  correct: 4,
-    tags: []
+    solution: "ამპერმეტრი ქვედა შტოშია, რომელიც პირდაპირ მუდმივ ძაბვაზეა მიერთებული. ზედა შტოს ჩართვა ქვედა შტოს ძაბვას და წინაღობას არ ცვლის.<br><br>ამიტომ ამპერმეტრის ჩვენება არ შეიცვლება: $I$.<br><br><strong>პასუხი:</strong> ე) $I$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-8/images/image--19.png",
     question: "გლუვ დახრილ სიბრტყეზე უსაწყისო სიჩქარით ჩამოსრიალებული ძელაკის სიჩქარემ სიბრტყის ფუძესთან მიაღწია $4$ მ/წმ-ს. განსაზღვრეთ დახრილი სიბრტყის სიმაღლე $h$. ჩათვალეთ, რომ $g=10~\\text{ნ/კგ}$. ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ.",
  options: ["$0{,}2\\ \\mathrm{მ}$", "$0{,}4\\ \\mathrm{მ}$", "$0{,}5\\ \\mathrm{მ}$", "$0{,}6\\ \\mathrm{მ}$", "$0{,}8\\ \\mathrm{მ}$"],
    correct: 4,
-    tags: []
+    solution: "$mgh=\\frac{mv^2}{2}$ ⇒ $h=\\frac{v^2}{2g}=\\frac{16}{20}=0{,}8$ მ.<br><br><strong>პასუხი:</strong> ე) $0{,}8\\ \\mathrm{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-8/images/image--20.png",
     question: "ნახაზზე გამოსახულ წრედში $2R$ წინაღობის რეზისტორზე გამოიყო $P$ სიმძლავრე. რისი ტოლია $R$ წინაღობის რეზისტორზე გამოყოფილი სიმძლავრე?",
   options: ["$P/2$", "$25P/18$", "$2P$", "$25P/8$", "$4P$"],
   correct: 1,
-    tags: []
+    solution: "$R$-ში გადის სრული დენი $I$. $2R$ და $3R$ პარალელურია: $I_{2R}=\\frac35I$.<br><br>$P=\\left(\\frac35I\\right)^2\\cdot2R=\\frac{18}{25}I^2R$ ⇒ $I^2R=\\frac{25P}{18}$.<br><br><strong>პასუხი:</strong> ბ) $25P/18$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 14
   {
     question: "რეოსტატი და უცნობი წინაღობის რეზისტორი შეაერთეს მიმდევრობით და მიღებული წრედი ჩართეს დენის წყაროსთან. როდესაც რეოსტატის წინაღობა გაზარდეს $R$-დან $3R$ -მდე, დენის ძალა წრედში $2$-ჯერ შემცირდა. განსაზღვრეთ რეზისტორის უცნობი წინაღობა.",
   options: ["$R/4$", "$R/2$", "$R/3$", "$R$", "$2R$"],
  correct: 3,
-    tags: []
+    solution: "$I=\\frac{U}{R+x}$, $\\frac I2=\\frac{U}{3R+x}$ ⇒ $3R+x=2(R+x)$ ⇒ $x=R$.<br><br><strong>პასუხი:</strong> დ) $R$",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "$20^{\\circ}\\text{C}$ ტემპერატურის წყალში $100^{\\circ}\\text{C}$ ტემპერატურის ბურთულას ჩაშვებისას დამყარდა $28^{\\circ}\\text{C}$ ტემპერატურა. რისი ტოლი იქნებოდა დამყარებული ტემპერატურა, იმავე წყალში ერთის ნაცვლად სამი ისეთივე ბურთულა რომ ჩაგვეშვა? ჭურჭელთან და გარემოსთან სითბოცვლა უგულებელყავით.",
    options: ["$40^{\\circ}\\mathrm{C}$", "$44^{\\circ}\\mathrm{C}$", "$48^{\\circ}\\mathrm{C}$", "$52^{\\circ}\\mathrm{C}$", "$60^{\\circ}\\mathrm{C}$"],
  correct: 0,
-    tags: []
+    solution: "წყლის სითბოტევადობა $C$, ბურთულისა $C_ბ$: $C\\cdot8=C_ბ\\cdot72$ ⇒ $C=9C_ბ$.<br><br>სამი ბურთულით: $9C_ბ(t-20)=3C_ბ(100-t)$ ⇒ $12t=480$ ⇒ $t=40^\\circ C$.<br><br><strong>პასუხი:</strong> ა) $40^{\\circ}\\mathrm{C}$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-8/images/image--21.png",
     question: "ნახაზზე გამოსახული სისტემა წონასწორობაშია. განსაზღვრეთ ძელის და მასზე მიმაგრებული ჭოჭონაქების საერთო მასა, თუ ტვირთის მასა $m$-ის ტოლია. თოკის მასა და ჭოჭონაქების ხახუნი ღერძებთან უგულებელყავით.",
    options: ["$2m$", "$2{,}5m$", "$3m$", "$4m$", "$5m$"],
  correct: 4,
-    tags: []
+    solution: "თოკი მთელ სიგრძეზე ერთნაირადაა დაჭიმული: $T=mg$ (ტვირთი თოკის ბოლოზე კიდია).<br><br>ძელს ზევით ექაჩება თოკის $5$ მონაკვეთი: თითო ქვედა ჭოჭონაქზე ორ-ორი და ძელზე მიბმული ბოლო.<br><br>$Mg=5T$ ⇒ $M=5m$.<br><br><strong>პასუხი:</strong> ე) $5m$",
+    tags: [],
+    area: "mechanics",
+    topics: ["pulley"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "დახრილი სიბრტყის სიმაღლე $4d$ - ია, ხოლო სიგრძე - $5d$. რა მინიმალური, დახრილი სიბრტყის გასწვრივ მიმართული ძალით იქნება შესაძლებელი ამ სიბრტყეზე მოთავსებული $10$ კგ მასის ტვირთის შეკავება? ხახუნი უგულებელყავით.",
   options: ["$160\\ \\mathrm{ნ}$", "$80\\ \\mathrm{ნ}$", "$120\\ \\mathrm{ნ}$", "$100\\ \\mathrm{ნ}$", "$150\\ \\mathrm{ნ}$"],
   correct: 1,
-    tags: []
+    solution: "ხახუნის გარეშე $F=mg\\frac hl=100\\cdot\\frac{4d}{5d}=80$ ნ.<br><br><strong>პასუხი:</strong> ბ) $80\\ \\mathrm{ნ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["inclined-plane"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "კოლბაში $0^{\\circ}\\text{C}$ ტემპერატურის წყალია. ჰაერის სწრაფი გამოტუმბვით კოლბაში წყლის ნაწილი $0^{\\circ}\\text{C}$ ტემპერატურის ყინულად იქცა, დანარჩენი წყალი კი აორთქლდა. წყლის თავდაპირველი რაოდენობის რა ნაწილი აორთქლდა ამ დროს? ორთქლადქცევის კუთრი სითბოა $L$, წყლის გამყარების კუთრი სითბო $\\lambda$.",
    options: ["$\\dfrac{\\lambda+L}{\\lambda}$", "$\\dfrac{\\lambda+2L}{\\lambda}$", "$\\dfrac{\\lambda+L}{2\\lambda}$", "$\\dfrac{\\lambda+L}{L}$", "$\\dfrac{\\lambda}{\\lambda+L}$"],
  correct: 4,
-    tags: []
+    solution: "აორთქლებას სითბო სჭირდება, რომელსაც გაყინვადი წყალი გასცემს: $Lm_ო=\\lambda m_ყ$.<br><br>$\\frac{m_ო}{m_ო+m_ყ}=\\frac{\\lambda}{\\lambda+L}$.<br><br><strong>პასუხი:</strong> ე) $\\dfrac{\\lambda}{\\lambda+L}$",
+    tags: [],
+    area: "thermal",
+    topics: ["melting","vaporization"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "$4 \\cdot 10^7$ ჯ/კგ წვის კუთრი სითბოს მქონე $200$ გ მასის საწვავი დაიწვა და გამოყოფილი სითბო მთლიანად გადაეცა $20^{\\circ}\\text{C}$ ტემპერატურისა და $160$ კჯ/$^{\\circ}\\text{C}$ სითბოტევადობის წყალს. განსაზღვრეთ წყლის საბოლოო ტემპერატურა. სითბური დანაკარგები არ გაითვალისწინოთ.",
    options: ["$30^{\\circ}\\mathrm{C}$", "$70^{\\circ}\\mathrm{C}$", "$50^{\\circ}\\mathrm{C}$", "$80^{\\circ}\\mathrm{C}$", "$60^{\\circ}\\mathrm{C}$"],
  correct: 1,
-    tags: []
+    solution: "$Q=qm=4\\cdot10^7\\cdot0{,}2=8\\cdot10^6$ ჯ.<br><br>$\\Delta t=\\frac{8\\cdot10^6}{1{,}6\\cdot10^5}=50^\\circ C$ ⇒ $t=70^\\circ C$.<br><br><strong>პასუხი:</strong> ბ) $70^{\\circ}\\mathrm{C}$",
+    tags: [],
+    area: "thermal",
+    topics: ["combustion","heat-capacity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
     question: "ერთმანეთს შეურიეს გარკვეული რაოდენობების $0^{\\circ}\\text{C}$ ტემპერატურის ყინული და $100^{\\circ}\\text{C}$ ტემპერატურის წყლის ორთქლი. განსაზღვრეთ ორთქლისა და ყინულის თავდაპირველი მასების შეფარდება $m_{\\text{ორთ}}/m_{\\text{ყინ}}$, თუ ცნობილია, რომ სითბური წონასწორობის დამყარებისას ტემპერატურა $100^{\\circ}\\text{C}$ არის, ორთქლი კი მთლიანად კონდენსირებულია (ჩათვალეთ, რომ $L=2{,}28\\cdot10^6\\text{ჯ/კგ}$, $\\lambda=0{,}34\\cdot10^6\\text{ჯ/კგ}$ და $c=4{,}2\\cdot10^3\\text{ჯ/(კგ}\\cdot^{\\circ}\\text{C)}$).",
     options: ["$1/3$", "$1/5$", "$1/4$", "$1/6$", "$1/7$"],
  correct: 0,
-    tags: []
+    solution: "ორთქლი კონდენსირდება $100^\\circ C$-ზე: $m_ო L$. ყინული დნება და $100^\\circ C$-მდე თბება: $m_ყ(\\lambda+c\\cdot100)$.<br><br>$\\frac{m_ო}{m_ყ}=\\frac{0{,}34\\cdot10^6+0{,}42\\cdot10^6}{2{,}28\\cdot10^6}=\\frac{0{,}76}{2{,}28}=\\frac13$.<br><br><strong>პასუხი:</strong> ა) $1/3$",
+    tags: [],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {
     question: "რა ტემპერატურამდე იყო გახურებული ალუმინის პატარა კუბი, თუ ყინულის მოედანზე დადების შემდეგ მისი ზედა ფუძე ყინულის ზედაპირს გაუსწორდა? ყინულის საწყისი ტემპერატურა $0^{\\circ}\\text{C}$ -ია. ალუმინის სიმკვრივეა $\\rho_{\\text{ალ}}$, ყინულის - $\\rho_{\\text{ყინ}}$. ალუმინის კუთრი სითბოტევადობაა $c$, ყინულის დნობის კუთრი სითბოა $\\lambda$. კუბის გვერდით ყინულის დნობა და სითბური დანაკარგები უგულებელყავით.",
   options: ["$\\dfrac{\\lambda\\rho_{\\mathrm{ალ}}}{c\\rho_{\\mathrm{ყინ}}}$", "$\\dfrac{4\\lambda\\rho_{\\mathrm{ალ}}}{c\\rho_{\\mathrm{ყინ}}}$", "$\\dfrac{\\lambda\\rho_{\\mathrm{ყინ}}}{c\\rho_{\\mathrm{ალ}}}$", "$\\dfrac{c\\rho_{\\mathrm{ყინ}}}{\\lambda\\rho_{\\mathrm{ალ}}}$", "$\\dfrac{c\\rho_{\\mathrm{ყინ}}}{2\\lambda\\rho_{\\mathrm{ალ}}}$"],
   correct: 2,
-    tags: []
+    solution: "კუბი ზუსტად თავის მოცულობას ($a^3$) ჩაადნობს ყინულში.<br><br>$c\\rho_{ალ}a^3t=\\lambda\\rho_{ყინ}a^3$ ⇒ $t=\\frac{\\lambda\\rho_{ყინ}}{c\\rho_{ალ}}$.<br><br><strong>პასუხი:</strong> გ) $\\dfrac{\\lambda\\rho_{\\mathrm{ყინ}}}{c\\rho_{\\mathrm{ალ}}}$",
+    tags: [],
+    area: "thermal",
+    topics: ["melting","heat-capacity"],
+    grade: 8,
+    difficulty: 3,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "ორი ნეიტრალური ლითონის სფერო, რომელთა რადიუსებია $R$ და $3R$ ერთმანეთს მიადეს. ერთ - ერთ მათგანს მიუახლოვეს დამუხტული ებონიტის ღერო, ისე რომ არ შეახეს. ამ მომენტში სფეროები ერთმანეთს დააცილეს. შედეგად:",
   options: ["დიდ სფეროზე სამჯერ მეტი მუხტი დარჩება, ვიდრე პატარაზე", "დიდ სფეროზე $4/3$-ჯერ მეტი მუხტი დარჩება ვიდრე პატარაზე", "პატარა სფეროზე $3$-ჯერ დიდი მუხტი დარჩება ვიდრე დიდზე", "პატარა სფეროზე $4/3$-ჯერ დიდი მუხტი დარჩება ვიდრე დიდზე", "სფეროების მუხტების მოდულები ერთნაირი იქნება"],
   correct: 4,
-    tags: []
+    solution: "სფეროები თავიდან ნეიტრალურია. ღერო მხოლოდ გადაანაწილებს მუხტს: ერთ სფეროზე ჭარბი ელექტრონები გროვდება, მეორეზე — იმდენივე აკლია.<br><br>დაცილების შემდეგ ჯამური მუხტი ნულია, ამიტომ სფეროების მუხტები მოდულით ტოლი და ნიშნით საპირისპიროა.<br><br><strong>პასუხი:</strong> ე) სფეროების მუხტების მოდულები ერთნაირი იქნება",
+    tags: [],
+    area: "electricity",
+    topics: ["electrification","charge-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
     question: "ავტომობილის ბენზინის ავზის მოცულობაა $V$. რა სიგრძის ჰორიზონტალურ გზაზე იქნება საკმარისი ეს საწვავი თანაბარი მოძრაობის შემთხვევაში, თუ ავტომობილზე მოქმედი წინააღმდეგობის ძალაა $F$ და ავტომობილის ძრავის მქკ $20$\%-ია? სიმძლავრის დანაკარგები წამყვან ბორბლებზე გადაცემისას უგულებელყავით. ბენზინის წვის კუთრი სითბოა $q$, ბენზინის სიმკვრივე- $\\rho$.",
  options: ["$\\dfrac{q\\rho V}{5F}$", "$\\dfrac{5q\\rho V}{F}$", "$\\dfrac{q}{5F\\rho V}$", "$\\dfrac{\\rho V}{5qF}$", "$\\dfrac{5F}{q\\rho V}$"],
  correct: 0,
-    tags: []
+    solution: "საწვავის სითბო: $Q=q\\rho V$. სასარგებლო მუშაობა $0{,}2Q$ წინააღმდეგობის ძალის დაძლევას ხმარდება: $Fs=0{,}2q\\rho V$.<br><br>$s=\\frac{q\\rho V}{5F}$.<br><br><strong>პასუხი:</strong> ა) $\\dfrac{q\\rho V}{5F}$",
+    tags: [],
+    area: "thermal",
+    topics: ["combustion","heat-engines","work"],
+    grade: 8,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "ამპერმეტრი მიმდევრობით ჩართეს რეზისტორთან, რომლის წინაღობაც $100$ ჯერ მეტია ამპერმეტრის წინაღობაზე. როდესაც მიღებული წრედი მუდმივი დენის წყაროსთან შეაერთეს, ამპერმეტრმა $1$ ა დენის ძალა აჩვენა. რას გვიჩვენებდა ამპერმეტრი, იგი იდეალური რომ ყოფილიყო?",
    options: ["$1\\ \\mathrm{ა}$", "$1{,}1\\ \\mathrm{ა}$", "$1{,}01\\ \\mathrm{ა}$", "$1{,}001\\ \\mathrm{ა}$", "$0{,}1\\ \\mathrm{ა}$"],
  correct: 2,
-    tags: []
+    solution: "ამპერმეტრის წინაღობა $r$, რეზისტორისა $100r$: $U=1\\cdot101r$.<br><br>იდეალური ამპერმეტრით $I=\\frac{101r}{100r}=1{,}01$ ა.<br><br><strong>პასუხი:</strong> გ) $1{,}01\\ \\mathrm{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["meter-resistors","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {image: "physics-quizzes/class-8/images/image--22.png",
     question: "ნახაზზე მოცემული წრედი შედგებოდან მუდმივი დენის წყაროსთან მიერთებული ხუთი: $AB$, $BC$, $CD$, $DE$, $EF$ ერთნაირი სიგრძისა და განივკვეთის მქონე სპილენძის გამტარებისგან. მოგვიანებით წრედს დაამატეს $BD$ და $CE$ სპილენძის გამტარები (იგივე განივკვეთის) ისე, რომ $BDEC$ ფიგურა რომბი გამოვიდა. რამდენჯერ გაიზარდა $AB$ გამტარში გამოყოფილი სიმძლავრე?",
    options: ["$5/3$-ჯერ", "$25/9$-ჯერ", "$7/5$-ჯერ", "$1/3$-ჯერ", "$3/4$-ჯერ"],
     correct: 1,
-    tags: []
+    solution: "თითოეული გამტარის წინაღობა $r$. თავიდან ხუთი მიმდევრობითაა: $5r$.<br><br>ახალ გამტარებთან $B$-სა და $E$-ს შორის სიმეტრიული ხიდია: $C$ და $D$ ერთნაირ პოტენციალზეა, $CD$-ში დენი არ გადის. რჩება ორი პარალელური $2r$ გზა — $r$. სრული წინაღობა $3r$.<br><br>დენი $\\frac53$-ჯერ გაიზარდა, $AB$-ში სიმძლავრე ($I^2r$) — $\\frac{25}{9}$-ჯერ.<br><br><strong>პასუხი:</strong> ბ) $25/9$-ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["mixed-bridge","current-work-power"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   }
 ];

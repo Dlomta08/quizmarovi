@@ -4,28 +4,60 @@ const quizData = [
     question: "დედამიწის ზედაპირიდან $200$ მ სიმაღლეზე აწეული სხეული იწყებს ვარდნას. განსაზღვრეთ სხეულის სიჩქარე იმ მომენტში, როდესაც მისი პოტენციური ენერგია $1{,}5$ - ჯერ მეტია კინეტიკურზე. პოტენციური ენერგიის ნულოვან დონედ დედამიწის ზედაპირი მიიჩნიეთ. ჰაერის წინააღმდეგობა არ გაითვალისწინოთ. $g=10$ ნ/კგ.",
     options: ["$40$ მ/წმ", "$30$ მ/წმ", "$20$ მ/წმ", "$10$ მ/წმ", "$5$ მ/წმ"],
     correct: 0,
-    tags: ["mechanics", "energy"]
+    solution: "<strong>მოცემულია:</strong> $h_0=200$ მ, $E_p=1{,}5E_k$<br><strong>საძიებელია:</strong> $v$<br><br>სრული ენერგია $mgh_0$ ინახება: $E_p+E_k=2{,}5E_k=mgh_0$.<br><br>$E_k=0{,}4\\cdot mgh_0$ ⇒ $\\frac{v^2}{2}=0{,}4\\cdot10\\cdot200=800$ ⇒ $v=40$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $40$ მ/წმ",
+    tags: ["mechanics", "energy"],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "$15$ კგ მასის ერთგვაროვანი ბერკეტი გაწონასწორებულია მის მოკლე ბოლოზე დაკიდებული ტვირთით, რომელიც საყრდენიდან $75$ სმ - ითაა დაშორებული. რა სიგრძისაა ბერკეტი, თუ საყრდენის მხრიდან მასზე მოქმედი რეაქციის ძალა $250$ ნ - ია?",
     options: ["$0{,}75$ მ", "$0{,}5$ მ", "$1{,}25$ მ", "$2{,}5$ მ", "$2{,}25$ მ"],
     correct: 3,
-    tags: ["mechanics", "statics"]
+    solution: "<strong>მოცემულია:</strong> $M=15$ კგ, $a=0{,}75$ მ, $N=250$ ნ<br><strong>საძიებელია:</strong> $L$<br><br>საყრდენი ბერკეტსაც და ტვირთსაც იჭერს: $(M+m)g=250$ ⇒ $m=10$ კგ.<br><br>ბერკეტის მასათა ცენტრი შუაშია, საყრდენიდან $\\frac L2-0{,}75$ მანძილზე: $m\\cdot0{,}75=M\\left(\\frac L2-0{,}75\\right)$.<br><br>$7{,}5=15\\left(\\frac L2-0{,}75\\right)$ ⇒ $\\frac L2=1{,}25$ ⇒ $L=2{,}5$ მ.<br><br><strong>პასუხი:</strong> დ) $2{,}5$ მ",
+    tags: ["mechanics", "statics"],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 3
   {
     question: "$0^{\\circ}C$ ტემპერატურის ყინულის ნაჭერი ჩაუშვეს $34^{\\circ}C$ ტემპერატურის წყალში, რის შედეგადაც ყინული მთლიანად გადნა და ჭურჭელში $0^{\\circ}C$ ტემპერატურა დამყარდა. რა ტემპერატურა დამყარდებოდა ჭურჭელში, თუ მასში ესხმებოდა თავდაპირველთან შედარებით $2$ - ჯერ მეტი მასის $34^{\\circ}C$ ტემპერატურის წყალი და ჩავაგდებდით თავდაპირველთან შედარებით $3$ - ჯერ მეტი მასის $0^{\\circ}C$ ტემპერატურის ყინულს? ყინულის დნობის კუთრი სითბო $340000$ ჯ/კგ - ია. წყლის კუთრი სითბოტევადობა: $4200$ ჯ/კგ$^{\\circ}C$; ყინულის კუთრისითბოტევადობა: $2100$ ჯ/კგ$^{\\circ}C$; გარემოსთან სითბოს ცვლას ნუ გაითვალისწინებთ.",
     options: ["$14^{\\circ}C$", "$20^{\\circ}C$", "$2^{\\circ}C$", "$18^{\\circ}C$", "$0^{\\circ}C$"],
     correct: 4,
-    tags: ["thermodynamics"]
+    solution: "პირველ ცდაში წყლის სითბო ($34^\\circ C$-დან $0^\\circ C$-მდე) ზუსტად ყინულის დნობას ეყო: $4200\\cdot34\\cdot M=340000\\cdot m$ ⇒ $m=0{,}42M$.<br><br>ახლა წყალი $2M$-ია და დაადნობს $0{,}84M$ ყინულს, ყინული კი $3m=1{,}26M$-ია.<br><br>მთელი ყინული ვერ დადნება, ამიტომ დამყარდება $0^\\circ C$.<br><br><strong>პასუხი:</strong> ე) $0^{\\circ}C$",
+    tags: ["thermodynamics"],
+    area: "thermal",
+    topics: ["phase-balance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 4
   {warning:"ყველა პასუხი ჩათვლილია",
     question: "კვადრატის სამი წვეროდან თითოეულში დამაგრებულია $+3$ მკკ წერტილოვანი მუხტი, ხოლო მეოთხეში ($-2$ მკკ) მუხტი, რომელიც ასევე წერტილოვანია. რისი ტოლი იქნება კვადრატის ცენტრში მოთავსებულ $1$ მკკ წერტილოვან მუხტზე მოქმედი ელექტრული ძალების ტოლქმედი, თუ კვადრატის დიაგონალი $20$ სმ - ია?",
     options: ["$2{,}75$ ნ", "$1{,}8$ ნ", "$4{,}5$ ნ", "$0{,}9$ ნ", "$3{,}6$ ნ"],
-    correct: [0,1,2,3,4],
-    tags: ["electricity", "electrostatics"]
+    correct: [0, 1, 2, 3, 4],
+    solution: "<strong>მოცემულია:</strong> $q=3$ მკკ (სამ წვეროში), $-2$ მკკ (მეოთხეში), $q_0=1$ მკკ, $r=\\frac d2=0{,}1$ მ<br><strong>საძიებელია:</strong> ტოლქმედი<br><br>ორი მოპირდაპირე $+3$ მკკ მუხტის ძალები ტოლი და საპირისპიროა — ბათილდება.<br><br>დარჩა $+3$ მკკ და მის პირდაპირ $-2$ მკკ: $F_1=\\frac{9\\cdot10^9\\cdot3\\cdot10^{-12}}{0{,}01}=2{,}7$ ნ (განზიდვა), $F_2=\\frac{9\\cdot10^9\\cdot2\\cdot10^{-12}}{0{,}01}=1{,}8$ ნ (მიზიდვა). ორივე $-2$ მკკ მუხტისკენაა: $F=4{,}5$ ნ (გ).<br><br>ოფიციალურად ყველა პასუხი (ა–ე) ჩაითვალა სწორად.<br><br><strong>პასუხი:</strong> $4{,}5$ ნ (გ) — ოფიციალურად ყველა პასუხი (ა–ე) ჩაითვალა სწორად",
+    tags: ["electricity", "electrostatics"],
+    area: "electricity",
+    topics: ["coulomb","superposition"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 5
   {
@@ -38,14 +70,30 @@ const quizData = [
       "ელექტრომეტრის სფერო ელექტრულად ნეიტრალურია, ღერო დამუხტულია უარყოფითად"
     ],
     correct: 1,
-    tags: ["electricity", "electrostatics"]
+    solution: "ღეროს მიახლოებისას ისრის ჯერ სრული ჩამოშვება ნიშნავს, რომ ღერომ ელექტროსკოპის მუხტი ისრიდან სფეროსკენ „მიიზიდა“ — ღერო საპირისპიროდაა დამუხტული.<br><br>შემდგომ მიახლოებისას ისარზე ღეროს ნიშნის მუხტი გროვდება და ისარი ისევ იხრება.<br><br>ჩამოთვლილთაგან საპირისპირო ნიშნები მხოლოდ ერთ პასუხშია: ღერო დადებითადაა, ელექტრომეტრი — უარყოფითად.<br><br><strong>პასუხი:</strong> ბ) ღერო დადებითადაა დამუხტული, ელექტრომეტრი - უარყოფითად",
+    tags: ["electricity", "electrostatics"],
+    area: "electricity",
+    topics: ["electrification"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "$30$ ომი წინაღობის მქონე, ცილინდრული ფორმის ერთგვაროვანი მავთულისაგან გააკეთეს ტოლგვერდა სამკუთხედი. რისი ტოლი იქნება წრედში გამავალი სრული დენის ძალა, თუ სამკუთხედს მისი რომელიმე ორი გვერდის შუაწერტილებით შევაერთებთ $60$ ვ ძაბვის ქსელში? მიიჩნიეთ, რომ სამკუთხედის პერიმეტრი თავდაპირველი მავთულის სიგრძის ტოლია.",
     options: ["$8$ ა", "$4$ ა", "$10$ ა", "$9$ ა", "$0{,}5$ ა"],
     correct: 3,
-    tags: ["electricity", "circuits"]
+    solution: "თითოეული გვერდი $10$ ომია, ნახევარი — $5$ ომი.<br><br>შუაწერტილებს შორის ორი გზაა: საერთო წვეროს გავლით $5+5=10$ ომი, დანარჩენი ნაწილით $5+10+5=20$ ომი.<br><br>პარალელურად: $R=\\frac{10\\cdot20}{30}=\\frac{20}3$ ომი, $I=\\frac{60\\cdot3}{20}=9$ ა.<br><br><strong>პასუხი:</strong> დ) $9$ ა",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["series-parallel","resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
@@ -58,35 +106,75 @@ const quizData = [
       "არ შეცვლილა, ოთხჯერ გაიზარდა"
     ],
     correct: 4,
-    tags: ["electricity", "resistance"]
+    solution: "კუთრი წინაღობა ნივთიერების თვისებაა — არ იცვლება.<br><br>მოცულობა იგივეა: სიგრძე $2$-ჯერ იზრდება, განივკვეთი $2$-ჯერ მცირდება. $R=\\rho\\frac lS$ — $4$-ჯერ იზრდება.<br><br><strong>პასუხი:</strong> ე) არ შეცვლილა, ოთხჯერ გაიზარდა",
+    tags: ["electricity", "resistance"],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "როდესაც $10$ ომი წინაღობის ამპერმეტრი მიმდევრობით შეაერთეს უცნობ წინაღობასთან და მიღებული წრედი ჩართეს მუდმივი ძაბვის ქსელში, ამპერმეტრის ჩვენება იყო $1$ ა. ამის შემდეგ ამპერმეტრს პარალელურად მიუერთეს (ისე რომ ამპერმეტრი წრედიდან არ ამოურთავთ) $15$ ომი დამატებითი წინაღობა, რა დროსაც ამპერმეტრმა $0{,}9$ ა დენის ძალა აჩვენა. რისი ტოლია ძაბვა ქსელში?",
     options: ["$24$ ვ", "$18$ ვ", "$12$ ვ", "$36$ ვ", "$72$ ვ"],
     correct: 2,
-    tags: ["electricity", "circuits"]
+    solution: "<strong>მოცემულია:</strong> $R_A=10$ ომი, $I_1=1$ ა, $R_დ=15$ ომი, $I_A=0{,}9$ ა<br><strong>საძიებელია:</strong> $U$<br><br>პირველად: $U=(R+10)\\cdot1$.<br><br>შემდეგ ამპერმეტრზე ძაბვა $0{,}9\\cdot10=9$ ვ, $15$ ომში გადის $0{,}6$ ა, სრული დენი $1{,}5$ ა: $U=1{,}5R+9$.<br><br>$R+10=1{,}5R+9$ ⇒ $R=2$ ომი, $U=12$ ვ.<br><br><strong>პასუხი:</strong> გ) $12$ ვ",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["ohm-section","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "ხუთი რეზისტორი ერთმანეთთან მიმდევრობითაა შეერთებული და ჩართულია მუდმივი ძაბვის ქსელში. ამ დროს პირველ, მეორე, და ა.შ. რეზისტორების ბოლოებზე ძაბვები შესაბამისად არის: $U$, $2U$, $4U$, $8U$ და $16U$. რისი ტოლია წრედის სრული წინაღობა, თუ მესამე რეზისტორის წინაღობა პირველისას $30$ ომით აღემატება?",
     options: ["$160$ ომი", "$320$ ომი", "$310$ ომი", "$30$ ომი", "$10$ ომი"],
     correct: 2,
-    tags: ["electricity", "circuits"]
+    solution: "მიმდევრობით დენი ერთნაირია, ამიტომ წინაღობები ძაბვების პროპორციულია: $r,2r,4r,8r,16r$.<br><br>$4r-r=30$ ⇒ $r=10$ ომი. $R=31r=310$ ომი.<br><br><strong>პასუხი:</strong> გ) $310$ ომი",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 10
   {
     question: "სამი ნათურა ერთმანეთთან პარალელურადაა შეერთებული. პირველ, მეორე და მესამე ნათურებში გამავალი დენის ძალები შესაბამისად არის $I$, $0{,}5I$ და $0{,}25I$. რისი ტოლია წრედის სრული წინაღობა, თუ მეორე ნათურას წინაღობა პირველისას $7$ ომით აღემატება?",
     options: ["$7$ ომი", "$4$ ომი", "$14$ ომი", "$8$ ომი", "$10$ ომი"],
     correct: 1,
-    tags: ["electricity", "circuits"]
+    solution: "პარალელურად ძაბვა ერთნაირია, $R\\sim\\frac1I$: $r,2r,4r$.<br><br>$2r-r=7$ ⇒ $r=7$ ომი; წინაღობები $7$, $14$, $28$ ომი.<br><br>$\\frac1R=\\frac17+\\frac1{14}+\\frac1{28}=\\frac{7}{28}$ ⇒ $R=4$ ომი.<br><br><strong>პასუხი:</strong> ბ) $4$ ომი",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-8/images/image.2.png",
     question: "თუ სურათზე გამოსახულ წრედში გადის $3$ ა დენი და თითოეული გამტარის წინაღობაა $2$ ომი, მაშინ $A$ და $B$ წერტილებს შორის ძაბვაა",
     options: ["$24$ ვ", "$18$ ვ", "$12$ ვ", "$3{,}6$ ვ", "$7{,}2$ ვ"],
     correct: 3,
-    tags: ["electricity", "circuits"]
+    solution: "მარჯვენა ორი პარალელური გამტარი: $1$ ომი; ზედა გამტართან ერთად $3$ ომი.<br><br>ეს $A$-სა და $B$-ს შორის მარცხენა $2$ ომთანაა პარალელურად: $R_{AB}=\\frac{2\\cdot3}{5}=1{,}2$ ომი.<br><br>$U=IR_{AB}=3\\cdot1{,}2=3{,}6$ ვ.<br><br><strong>პასუხი:</strong> დ) $3{,}6$ ვ",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 12
   {
@@ -99,31 +187,71 @@ const quizData = [
       "არ შეიცვლება"
     ],
     correct: 0,
-    tags: ["electricity", "power"]
+    solution: "მიმდევრობით $R=2r$, პარალელურად $\\frac r2$ — წინაღობა $4$-ჯერ შემცირდა.<br><br>$P=\\frac{U^2}{R}$ — სიმძლავრე $4$-ჯერ გაიზრდება.<br><br><strong>პასუხი:</strong> ა) გაიზრდება $4$-ჯერ",
+    tags: ["electricity", "power"],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-8/images/image.3.png",
     question: "გამტარები შეერთებულია სურათზე გამოსახული სქემის მიხედვით. როდესაც თითოეული გამტარის წინაღობაა $r$, მაშინ წინაღობა $A$ და $B$ წერტილებს შორის $(R_{AB})$ არის:",
     options: ["$6r$", "$4r$", "$2r$", "$r$", "$r/2$"],
     correct: 4,
-    tags: ["electricity", "circuits"]
+    solution: "სიმეტრიის გამო $C$ და $D$ წერტილების პოტენციალი ერთნაირია, $CD$ გამტარში დენი არ გადის — შეგვიძლია ის მოვაშოროთ.<br><br>რჩება სამი პარალელური გზა: $AB$ ($r$), $ACB$ ($2r$), $ADB$ ($2r$).<br><br>$\\frac1{R}=\\frac1r+\\frac1{2r}+\\frac1{2r}=\\frac2r$ ⇒ $R=\\frac r2$.<br><br><strong>პასუხი:</strong> ე) $r/2$",
+    tags: ["electricity", "circuits"],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
  // 14
   {image: "physics-quizzes/class-8/images/image.4.png",
     question: "წრედში $r_{1}=r_{4}=r_{6}=6$ ომს. $r_{2}=9$ ომს, $r_{3}=3$ ომს, $r_{5}=4$ ომს. წრედის ბოლოებზე ძაბვა $12$ ვ - ია. ამპერმეტრის წინაღობას ნუ გაითვალისწინებთ და უპასუხეთ კითხვებს: <br><br> ა) რისი ტოლი იქნება $r_{6}$ წინაღობის ბოლოებზე ძაბვა? <br><br> ბ) რისი ტოლია წრედის სრული წინაღობა? <br><br> გ) რისი ტოლია ამპერმეტრის ჩვენება?",
     options: [],
-    tags: ["electricity", "circuits", "Ohm's law"]
+    solution: "სქემაში: $r_1\\|r_4$ მიმდევრობით $r_2$-თან, ეს ყველაფერი პარალელურად $r_5$-თან, შემდეგ მიმდევრობით $r_3$; მთელი ეს უბანი პარალელურადაა $r_6$-თან. ამპერმეტრი სრულ დენს ზომავს.<br><br>ა) $r_6$ პირდაპირ წრედის ბოლოებზეა: $U_6=12$ ვ.<br><br>ბ) $r_1\\|r_4=3$; $+r_2=12$; $\\|r_5$: $\\frac{12\\cdot4}{16}=3$; $+r_3=6$; $\\|r_6$: $R=\\frac{6\\cdot6}{12}=3$ ომი.<br><br>გ) $I=\\frac{12}{3}=4$ ა.<br><br><strong>პასუხი:</strong> ა) $12$ ვ; ბ) $3$ ომი; გ) $4$ ა.",
+    tags: ["electricity", "circuits", "Ohm's law"],
+    area: "electricity",
+    topics: ["mixed-bridge"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-8/images/image.5.png",
     question: "$P=300$ ვტ ნომინალური სიმძლავრისა და $U_{1}=120$ ვოლტზე გათვალისწინებული სამი ერთნაირი ელექტროქურა (სურათზე $1, 2$ და $3$) ჩართულია $U=240$ ვ ძაბვის ქსელში სურათზე გამოსახული სქემის მიხედვით. მათთან ასევე შეერთებულია $R=48$ ომი წინაღობის რეზისტორი. განსაზღვრეთ: <br><br> ა) თითოეული ელექტროქურას წინაღობა; <br><br> ბ) წრედის სრული წინაღობა; <br><br> გ) თითოეული ელექტროქურას მიერ განვითარებული სიმძლავრე; <br><br> დ) ძაბვა რეზისტორის ბოლოებზე.",
     options: [],
-    tags: ["electricity", "electric power", "circuits"]
+    solution: "ა) $R_ქ=\\frac{U_1^2}{P}=\\frac{120^2}{300}=48$ ომი.<br><br>ბ) სქემაში ქურა $1$ მიმდევრობითაა ჩართული ორ პარალელურ შტოსთან: ქურა $2$ და ($3$ + $R$). $48+48=96$ ომი; $\\frac{48\\cdot96}{144}=32$ ომი; სრული $48+32=80$ ომი.<br><br>გ) $I=\\frac{240}{80}=3$ ა. $P_1=3^2\\cdot48=432$ ვტ. პარალელურ უბანზე $U=3\\cdot32=96$ ვ: $P_2=\\frac{96^2}{48}=192$ ვტ; მესამე შტოში $I_3=\\frac{96}{96}=1$ ა, $P_3=48$ ვტ.<br><br>დ) $U_R=1\\cdot48=48$ ვ.<br><br><strong>პასუხი:</strong> ა) $48$ ომი; ბ) $80$ ომი; გ) $432$ ვტ, $192$ ვტ, $48$ ვტ; დ) $48$ ვ.",
+    tags: ["electricity", "electric power", "circuits"],
+    area: "electricity",
+    topics: ["mixed-bridge","current-work-power"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-8/images/image.6.png",
     question: "სურ. $7$ - ზე მოცემულია ორი ელექტრული სქემა. $A$ და $B$ მომჭერებს შორის ძაბვა ორივე შემთხვევაში ერთი და იგივეა. მარცხენა სურათზე ამპერმეტრისა და ვოლტმეტრის ჩვენებები შესაბამისად ტოლია: $U_{1}=190$ ვ $I_{1}=1{,}9$ ა. მარჯვენა სურათზე ამპერმეტრის ჩვენებაა $I_{2}=2$ ა რეზისტორის წინაღობაა $R=90$ ომი. განსაზღვრეთ: <br><br> ა) ძაბვა რეზისტორზე (სურ. $7$ა); <br><br> ბ) ამპერმეტრის წინაღობა; <br><br> გ) მეორე ვოლტმეტრის ჩვენება.",
     options: [],
-    tags: ["electricity", "circuits", "measuring-instruments"]
+    solution: "ა) „ა“ სქემაში ამპერმეტრი რეზისტორთან მიმდევრობითაა და ზუსტად მის დენს ზომავს: $U_R=I_1R=1{,}9\\cdot90=171$ ვ.<br><br>ბ) ვოლტმეტრი რეზისტორისა და ამპერმეტრის ჯამურ ძაბვას აჩვენებს: $R_A=\\frac{190-171}{1{,}9}=10$ ომი.<br><br>გ) $A$-სა და $B$-ს შორის ძაბვა $190$ ვ-ია. „ბ“ სქემაში ამპერმეტრზე $2\\cdot10=20$ ვ მოდის, ვოლტმეტრი დანარჩენს აჩვენებს: $190-20=170$ ვ.<br><br><strong>პასუხი:</strong> ა) $171$ ვ; ბ) $10$ ომი; გ) $170$ ვ.",
+    tags: ["electricity", "circuits", "measuring-instruments"],
+    area: "electricity",
+    topics: ["meter-resistors","ohm-section"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   }
 ];

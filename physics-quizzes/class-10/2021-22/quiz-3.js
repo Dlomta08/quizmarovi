@@ -4,70 +4,150 @@ const quizData = [
     question: "სურათზე გამოსახული წრედი ჩართულია $100$ ვ ძაბვის ქსელში. რეზისტორთა წინაღობები ნაჩვენებია ნახაზზე. კონდენსატორის ტევადობაა $50$ ნფ. განსაზღვრეთ კონდენსატორზე დაგროვებული მუხტი.",
     options: ["$0{,}2$ მკკ", "$0{,}5$მკკ", "$1{,}2$ მკკ", "$2$ მკკ", "$3$ მკკ"],
     correct: 3,
-    tags: []
+    solution: "კონდენსატორში მუდმივი დენი არ გადის: $I=\\frac{100}{12+8}=5$ ა.<br><br>კონდენსატორი $8$ ომიანის პარალელურია: $U_C=5\\cdot8=40$ ვ ⇒ $q=CU=50\\cdot10^{-9}\\cdot40=2\\cdot10^{-6}$ კ.<br><br><strong>პასუხი:</strong> დ) $2$ მკკ",
+    tags: [],
+    area: "electricity",
+    topics: ["capacitor-circuits","ohm-section"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "ფანარი შედგება ერთი ელემენტისა და ერთი ნათურისაგან. რა დენი გადის ფანარში ნორმალური ნათების დროს, თუ ვიცით, რომ ფანრის მ.ქ.კ არის $40\\%$, ხოლო ელემენტის მოკლე ჩართვის დენი არის $0{,}2$ ა.",
      options: ["$0{,}02$ ა", "$0{,}06$ ა", "$0{,}064$ ა", "$0{,}12$ა", "$0{,}128$ ა"],
    correct: 3,
-    tags: []
+    solution: "$\\eta=\\frac{R}{R+r}=0{,}4$ ⇒ $R+r=\\frac{r}{0{,}6}$.<br><br>$I=\\frac{\\mathcal{E}}{R+r}=0{,}6\\frac{\\mathcal{E}}{r}=0{,}6\\cdot0{,}2=0{,}12$ ა.<br><br><strong>პასუხი:</strong> დ) $0{,}12$ა",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "$2$ ვ ე.მ ძალის დენის წყაროსთან მიერთებულ ნათურაში $0{,}3$ ა დენი გადის. განსაზღვრეთ $1$ წთ-ში დენის წყაროში გარე ძალების მიერ შესრულებული მუშაობა.",
    options: ["$0{,}6$ჯ", "$6$ჯ", "$12$ჯ", "$18$ჯ", "$36$ჯ"],
      correct: 4,
-    tags: []
+    solution: "გარე ძალების მუშაობა: $A=\\mathcal{E}It=2\\cdot0{,}3\\cdot60=36$ ჯ.<br><br><strong>პასუხი:</strong> ე) $36$ჯ",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "აირში თავისთავადი განმუხტვის ელექტრული ველის დაძაბულობაა $E$, ელემენტარული მუხტია $e$ მოლეკულების იონიზაციის ენერგია კი $W$. განსაზღვრეთ ელექტრონის თავისუფალი განარბენის სიგრძე.",
     options: ["$\\frac{W}{eE}$", "$\\frac{eW}{E}$", "$\\frac{2W}{eE}$", "$\\frac{E}{eW}$", "$\\frac{2E}{eW}$"],
    correct: 0,
-    tags: []
+    solution: "დარტყმითი იონიზაციისთვის ელექტრონმა განარბენზე იონიზაციის ენერგია უნდა დააგროვოს: $eE\\lambda=W$ ⇒ $\\lambda=\\frac{W}{eE}$.<br><br><strong>პასუხი:</strong> ა) $\\frac{W}{eE}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-gas"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ე.მ ძალის განზომილება (ვოლტი) გამოსახეთ $SI$ სისტემის ძირითადი ერთეულებით (მ, კგ, წმ, ა)",
     options: ["$\\frac{კგ\\cdot მ^2}{ა\\cdot წმ^2}$", "$\\frac{კგ\\cdot მ^2}{ა^2\\cdot წმ^2}$", "$\\frac{კგ\\cdot მ^2}{ა^2\\cdot წმ^3}$", "$\\frac{კგ\\cdot მ^2}{ა\\cdot წმ^3}$", "$\\frac{კგ\\cdot მ^3}{ა\\cdot წმ^2}$"],
     correct: 3,
-    tags: []
+    solution: "$1$ ვ $=\\frac{ჯ}{კ}=\\frac{კგ\\cdot მ^2}{ა\\cdot წმ^3}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{კგ\\cdot მ^2}{ა\\cdot წმ^3}$",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
   // 6
   {task:"$3$ ომი და $12$ ომი წინაღობის ნათურები რიგ-რიგობით მიუერთეს დენის წყაროს და აღმოჩნდა რომ ნათურებმა ერთნაირი სიმძლავრე მოიხმარეს. მოცემული პირობის მიხედვით უპასუხეთ $6–7$ კითხვებს.",
     question: "განსაზღვრეთ დენის წყაროს შიგა წინაღობა.",
      options: ["$2$ ომი", "$4$ ომი", "$6$ ომი", "$8$ ომი", "$12$ ომი"],
     correct: 2,
-    tags: []
+    solution: "$\\frac{\\mathcal{E}^2R_1}{(R_1+r)^2}=\\frac{\\mathcal{E}^2R_2}{(R_2+r)^2}$ ⇒ $r^2=R_1R_2=36$ ⇒ $r=6$ ომი.<br><br><strong>პასუხი:</strong> გ) $6$ ომი",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit","current-work-power"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "განსაზღვრეთ დენის წყაროს მ.ქ კოეფიციენტი, თუ ნათურებს მიმდევრობით შევაერთებთ და ისე მივუერთებთ დენის წყაროს.",
      options: ["$\\frac{15}{19}$", "$\\frac{5}{7}$", "$\\frac{15}{23}$", "$\\frac{5}{9}$", "$\\frac{1}{4}$"],
   correct: 1,
-    tags: []
+    solution: "მიმდევრობით $R=15$ ომი: $\\eta=\\frac{R}{R+r}=\\frac{15}{21}=\\frac57$.<br><br><strong>პასუხი:</strong> ბ) $\\frac{5}{7}$",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {image: "physics-quizzes/class-10/images/image-16.png",
     question: "ორი დენის წყარო, რომელთა ე.მ ძალებია $10$ ვ და $20$ ვ, ხოლო შიგა წინაღობები კი შესაბამისად $2$ ომი და $3$ ომი, ერთმანეთთან შეერთებულია ერთნიშნა პოლუსებით. განსაზღვრეთ ვოლტმეტრის ჩვენება (ვოლტმეტრი იდეალურია).",
      options: ["$5$ვ", "$12$ვ", "$14$ვ", "$15$ვ", "$16$ვ"],
   correct: 2,
-    tags: []
+    solution: "ერთნიშნა პოლუსებით შეერთებისას ე.მ.ძ.-ები ერთმანეთს ეწინააღმდეგება: $I=\\frac{20-10}{2+3}=2$ ა.<br><br>ვოლტმეტრი ორივე წყაროს მომჭერებზეა: $U=20-2\\cdot3=14$ ვ ($=10+2\\cdot2$).<br><br><strong>პასუხი:</strong> გ) $14$ვ",
+    tags: [],
+    area: "electricity",
+    topics: ["kirchhoff","emf-full-circuit"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "$q$ და $5q$ მუხტის მქონე ორი ერთნაირი, მცირე ზომის, ლითონის ბურთულა დაშორებულია $R$ მანძილით და ურთიერთქმედებენ $F$ ძალით. განსაზღვრეთ რისი ტოლი გახდება მათ შორის ურთიერთქმედების ძალის მოდული, თუ მათ ერთმანეთს შევახებთ და შემდეგ დავაშორებთ $1{,}5R$.",
     options: ["$0{,}8F$", "$0{,}9F$", "$1{,}2F$", "$1{,}8F$", "$2{,}4F$"],
     correct: 0,
-    tags: []
+    solution: "თავიდან $F\\sim\\frac{5q^2}{R^2}$; შეხების შემდეგ თითოეულზე $3q$: $F'\\sim\\frac{9q^2}{2{,}25R^2}=\\frac{4q^2}{R^2}$.<br><br>$F'=0{,}8F$.<br><br><strong>პასუხი:</strong> ა) $0{,}8F$",
+    tags: [],
+    area: "electricity",
+    topics: ["coulomb","charge-conservation"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "$ABCD$ კვადრატის დიაგონალურად მდებარე $A$ და $C$ წვეროებში დამაგრებულია ($-q$) მუხტის მქონე წერტილოვანი სხეულები. რა მუხტი უნდა მოვათავსოთ კვადრატის $B$ წვეროში იმისათვის, რომ $D$ წვეროში ელექტრული ველის დაძაბულობა $0$-ის ტოლი იყოს.",
      options: ["$\\frac{q}{2}$", "$\\sqrt{2}q$", "$2q$", "$\\frac{\\sqrt{2}}{2}q$", "$2\\sqrt{2}q$"],
    correct: 4,
-    tags: []
+    solution: "კვადრატის გვერდი $a$. $A$ და $C$ მუხტების ველები $D$-ში ურთიერთმართობულია, თითო $\\frac{kq}{a^2}$: ჯამი $\\frac{\\sqrt2kq}{a^2}$, მიმართულია დიაგონალის გასწვრივ $B$-სკენ.<br><br>$B$-ში მოთავსებული დადებითი $Q$ მუხტის ველი ($BD=a\\sqrt2$) $D$-ში $B$-დან მოშორებითაა მიმართული: $\\frac{kQ}{2a^2}=\\frac{\\sqrt2kq}{a^2}$ ⇒ $Q=2\\sqrt2q$.<br><br><strong>პასუხი:</strong> ე) $2\\sqrt{2}q$",
+    tags: [],
+    area: "electricity",
+    topics: ["field-strength","superposition"],
+    grade: 10,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 11
   {task:"სურათზე გამოსახულ სქემაში დენის წყაროს ემ ძალაა $\\epsilon = 36$ ვ, ხოლო შიგა წინაღობა კი $r = 1$ ომი. თითოეული რეზისტორის წინაღობა ნაჩვენებია ნახაზზე. მოცემული პირობის მიხედვით უპასუხეთ $11– 13$ კითხვებს.",
@@ -75,41 +155,89 @@ const quizData = [
     question: " განსაზღვრეთ გარე წრედის წინაღობა.",
      options: ["$9$ ომი", "$10$ ომი", "$11$ ომი", "$12$ ომი", "$36$ ომი"],
    correct: 2,
-    tags: []
+    solution: "$R_1\\parallel R_2=4$ ომი, $R_4\\parallel R_5=\\frac{6\\cdot12}{18}=4$ ომი; $R=4+3+4=11$ ომი.<br><br><strong>პასუხი:</strong> გ) $11$ ომი",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 10,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-10/images/image-17.png",
     question: "განსაზღვრეთ $R_{4}$ წინაღობაში გამავალი დენის ძალა.",
     options: ["$1$ ა", "$2$ ა", "$3$ ა", "$1{,}5$ ა", "$6$ა"],
     correct: 1,
-    tags: []
+    solution: "$I=\\frac{36}{11+1}=3$ ა; $U_{45}=3\\cdot4=12$ ვ ⇒ $I_4=\\frac{12}{6}=2$ ა.<br><br><strong>პასუხი:</strong> ბ) $2$ ა",
+    tags: [],
+    area: "electricity",
+    topics: ["emf-full-circuit","series-parallel"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-10/images/image-17.png",
     question: "განსაზღვრეთ $R_{2}$ წინაღობაზე გამოყოფილი სიმძლავრე.",
      options: ["$5$ ვტ", "$6{,}25$ვტ", "$2{,}25$ ვტ", "$16$ ვტ", "$18$ ვტ"],
     correct: 4,
-    tags: []
+    solution: "$R_1=R_2$ ⇒ $I_2=1{,}5$ ა; $P_2=I_2^2R_2=2{,}25\\cdot8=18$ ვტ.<br><br><strong>პასუხი:</strong> ე) $18$ ვტ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 10,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "ელექტროლიზის დროს $S$ ფართობის მქონე ფირფიტა დაიფარა $h$ სისქის ნიკელის ფენით. ცნობილია, რომ აბაზანაზე $U$ ძაბვა იყო მოდებული და მასში $I$ დენი გადიოდა. ნიკელის სიმკვრივე და ელექტროქიმიური ექვივალენტი შესაბამისად $\\rho$ და $k$ -ს ტოლია. განსაზღვრეთ: <br><br> ა) ფირფიტაზე დალექილი ნიკელის მასა.(1 ქულა); <br><br> ბ) რამდენ ხანს გრძელდებოდა ელექტროლიზი.(1 ქულა) <br><br> გ) რა მუხტმა გაიარა წრედში.(1 ქულა); <br><br> დ) ელექტროენერგიის ხარჯი.(1 ქულა)",
     options: [],
     correct: 0,
-    tags: []
+    solution: "ა) $m=\\rho Sh$.<br><br>გ) ფარადეის კანონით $m=kq$ ⇒ $q=\\frac{\\rho Sh}{k}$.<br><br>ბ) $t=\\frac qI=\\frac{\\rho Sh}{kI}$.<br><br>დ) $W=qU=\\frac{\\rho ShU}{k}$.<br><br><strong>პასუხი:</strong> ა) $\\rho Sh$; ბ) $\\frac{\\rho Sh}{kI}$; გ) $\\frac{\\rho Sh}{k}$; დ) $\\frac{\\rho ShU}{k}$.",
+    tags: [],
+    area: "electricity",
+    topics: ["current-liquid","current-work-power"],
+    grade: 10,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-10/images/image-18.png",
     question: "სურათზე მოცემულ სქემაზე $\\epsilon_{1}=14$ ვ, $\\epsilon_{2}=10$ ვ, $R_{1}=4$ ომი, $R_{2}=6$ ომი და $R_{3}=2$ ომი. ორივე დენის წყაროს შიგა წინაღობა $0$-ის ტოლია. <br><br> ა) იპოვეთ დენის ძალა $R_{1}$ წინაღობაში. (3 ქულა) <br><br> ბ) განსაზღვრეთ $\\epsilon_{1}$ ე.მ ძალის მქონე დენის წყაროს მიერ $1$ წმ-ში შესრულებული მუშაობა. (1 ქულა)",
     options: [],
     correct: 0,
-    tags: []
+    solution: "მარჯვენა კვანძის პოტენციალი $0$, მარცხენა (ქვედა) კვანძისა — $x$. მის და მარჯვენა კვანძს შორის სამი შტოა:<br><br>$R_1$ და $\\varepsilon_1$: $I_1=\\frac{x-14}{4}$; $\\varepsilon_2$ და $R_2$: $I_2=\\frac{x+10}{6}$; $R_3$: $I_3=\\frac x2$ (დენები მარცხენა კვანძიდან).<br><br>$I_1+I_2+I_3=0$ ⇒ $3x-42+2x+20+6x=0$ ⇒ $x=2$ ვ.<br><br>ა) $I_1=\\frac{2-14}{4}=-3$ ა — $R_1$-ში $3$ ა გადის (ზევიდან ქვევით, $\\varepsilon_1$ ამოძრავებს).<br><br>ბ) $A=\\varepsilon_1I_1t=14\\cdot3\\cdot1=42$ ჯ.<br><br><strong>პასუხი:</strong> ა) $3$ ა; ბ) $42$ ჯ.",
+    tags: [],
+    area: "electricity",
+    topics: ["kirchhoff"],
+    grade: 10,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-10/images/image-19.png",
     question: "ორი იდეალური ამპერმეტრი ($A_{1}$ და $A_{2}$) ისეა ჩართული სქემაში, როგორც სურათზეა ნაჩვენები. ჩათვალეთ, რომ წრედი მუდმივი ძაბვის ქსელშია ჩართული. <br><br> ა) განსაზღვრეთ წრედის სრული წინაღობა, როცა $K$ ჩამრთველი გამორთულია.(1 ქულა) <br><br> ბ) განსაზღვრეთ მეორე ამპერმეტრის ($A_{2}$) ჩვენება, თუ პირველი ($A_{1}$) უჩვენებს $I_0$ დენს. (1 ქულა) <br><br> გ) $K$ ჩამრთველის ჩართვის, შემდეგ განსაზღვრეთ მასში გამავალი დენის ძალა ($I_{k}$), თუ პირველი ($A_{1}$) ამპერმეტრი ამ შემთხვევაში $I$ დენს უჩვენებს. (2 ქულა)",
     options: [],
     correct: 0,
-    tags: []
+    solution: "ა) ჩამრთველი გამორთულია: ზედა შტო $2R$, ქვედა $3R$ პარალელურადაა: $R_ს=\\frac{2R\\cdot3R}{5R}=\\frac{6R}{5}$.<br><br>ბ) $A_1$ ქვედა შტოშია: $U=3RI_0$ ⇒ $A_2$ (ზედა შტო): $I_2=\\frac{3RI_0}{2R}=1{,}5I_0$.<br><br>გ) ჩართვისას შუა წერტილები შეერთდება: მარცხნივ $R\\parallel R$, მარჯვნივ $R\\parallel2R$.<br><br>მარცხენა ორ $R$-ში თითო $I$ გადის, სულ $2I$. მარჯვენა ნაწილზე ძაბვა $2I\\cdot\\frac{2R}{3}=\\frac{4IR}{3}$ ⇒ $2R$-ში $\\frac{2I}{3}$, ზედა $R$-ში $\\frac{4I}{3}$.<br><br>ქვედა კვანძში $I$ შედის, $2R$-ში $\\frac{2I}{3}$ გადის ⇒ $I_K=\\frac I3$.<br><br><strong>პასუხი:</strong> ა) $\\frac{6R}{5}$; ბ) $1{,}5I_0$; გ) $\\frac I3$.",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","kirchhoff"],
+    grade: 10,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   }
 ];

@@ -10,7 +10,15 @@ const quizData = [
       "$2{,}5$ მ"
     ],
      correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F=100$ ნ, $A=0{,}5$ კჯ $=500$ ჯ<br><strong>საძიებელია:</strong> $s$<br><br>ძალა მოძრაობის მიმართულებისაა, ამიტომ $A=Fs$.<br><br>$s=\\frac{A}{F}=\\frac{500}{100}=5$ მ.<br><br><strong>პასუხი:</strong> გ) $5$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 2
   {task:"$30~\\text{მ}$ სიმაღლეზე მდებარე აივნიდან მუშამ $20~\\text{კგ}$ მასის ტვირთი თანაბრად აიტანა მასზე გამობმული თოკის საშუალებით. თოკის თითოეული მეტრის მასა $0{,}5~\\text{კგ}$-ია. ჩათვალეთ, რომ $g=10~\\text{ნ/კგ}$ და უპასუხეთ $2-3$ შეკითხვებს:",
@@ -23,7 +31,15 @@ const quizData = [
       "$-8{,}25$ კჯ"
     ],
    correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=30$ მ, $m=20$ კგ, თოკის $1$ მ-ის მასა $0{,}5$ კგ<br><strong>საძიებელია:</strong> $A$<br><br>მუშა ასწევს ტვირთსაც და თოკსაც. ტვირთის ასაწევად: $mgh=20\\cdot10\\cdot30=6000$ ჯ.<br><br>თოკის მასა $0{,}5\\cdot30=15$ კგ, მისი მასათა ცენტრი (შუა წერტილი) ადის $15$ მ-ით: $15\\cdot10\\cdot15=2250$ ჯ.<br><br>$A=6000+2250=8250$ ჯ $=8{,}25$ კჯ.<br><br><strong>პასუხი:</strong> დ) $8{,}25$ კჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 3
   {
@@ -36,7 +52,15 @@ const quizData = [
       "$0{,}33$ კვტ"
     ],
   correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $A=8250$ ჯ (წინა ამოცანიდან), $t=25$ წმ<br><strong>საძიებელია:</strong> $P$<br><br>$P=\\frac{A}{t}=\\frac{8250}{25}=330$ ვტ $=0{,}33$ კვტ.<br><br><strong>პასუხი:</strong> ე) $0{,}33$ კვტ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 4
   {
@@ -49,7 +73,15 @@ const quizData = [
       "$4{,}5$-ჯერ"
     ],
      correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F_{წ}=kv$, $v_2=1{,}5v_1$<br><strong>საძიებელია:</strong> $\\frac{P_2}{P_1}$<br><br>თანაბარი მოძრაობისას წევის ძალა წინააღმდეგობის ძალის ტოლია: $F=kv$.<br><br>სიმძლავრე: $P=Fv=kv^2$.<br><br>$\\frac{P_2}{P_1}=1{,}5^2=2{,}25$.<br><br><strong>პასუხი:</strong> ბ) $2{,}25$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // Task 5
   {
@@ -62,7 +94,15 @@ const quizData = [
       "$150$ ჯ"
     ],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=10$ კგ, $F=30$ ნ, $\\mu=0{,}2$, $s=10$ მ<br><strong>საძიებელია:</strong> ტოლქმედის მუშაობა<br><br>ხახუნის ძალა: $F_{ხ}=\\mu mg=0{,}2\\cdot10\\cdot10=20$ ნ.<br><br>ტოლქმედი: $30-20=10$ ნ.<br><br>$A=10\\cdot10=100$ ჯ.<br><br><strong>პასუხი:</strong> ა) $100$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 6
   {
@@ -75,7 +115,15 @@ const quizData = [
       "$30$ მ/წმ"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E_k=250$ ჯ, $m=1{,}25$ კგ<br><strong>საძიებელია:</strong> $v$<br><br>$E_k=\\frac{mv^2}{2}$, $v=\\sqrt{\\frac{2E_k}{m}}=\\sqrt{\\frac{500}{1{,}25}}=\\sqrt{400}=20$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $20$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 7
   {
@@ -88,7 +136,15 @@ const quizData = [
       "$30$ მ-ით"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h_1=5$ მ, $E_2=5E_1$<br><strong>საძიებელია:</strong> $\\Delta h$<br><br>$E_p=mgh$ სიმაღლის პროპორციულია, ამიტომ $h_2=5h_1=25$ მ.<br><br>$\\Delta h=25-5=20$ მ (მასა პასუხზე არ მოქმედებს).<br><br><strong>პასუხი:</strong> გ) $20$ მ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 8
   {
@@ -101,7 +157,15 @@ const quizData = [
       "$8$ სმ-ით"
     ],
       correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $x_1=5$ სმ $=0{,}05$ მ, $k=1000$ ნ/მ, $\\Delta E=1{,}95$ ჯ<br><strong>საძიებელია:</strong> $\\Delta x$<br><br>$\\frac{kx_2^2}{2}-\\frac{kx_1^2}{2}=\\Delta E$, ანუ $500(x_2^2-0{,}0025)=1{,}95$.<br><br>$x_2^2=0{,}0039+0{,}0025=0{,}0064$, $x_2=0{,}08$ მ $=8$ სმ.<br><br>დამატებით: $8-5=3$ სმ.<br><br><strong>პასუხი:</strong> ა) $3$ სმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential","elastic-force"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 9
   {task:"კედელზე ერთი ბოლოთი მიმაგრებულია $2000~\\text{ნ/მ}$ სიხისტის თავდაპირველად არადეფორმირებული ზამბარა, რომლის მეორე ბოლოზე მიმაგრებულ $200~\\text{გ}$ მასის ბურთულას ანიჭებენ $20~\\text{მ/წმ}$ ჰორიზონტალურ სიჩქარეს. მექანიკური ენერგიის დანაკარგებს ნუ გაითვალისწინებთ და უპასუხეთ $9 — 10$ შეკითხვებს: ",
@@ -115,7 +179,15 @@ const quizData = [
       "$20$ სმ-ით"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $k=2000$ ნ/მ, $m=0{,}2$ კგ, $v=20$ მ/წმ<br><strong>საძიებელია:</strong> $x_{max}$<br><br>მაქსიმალური გაჭიმვისას ბურთულა ჩერდება და მთელი კინეტიკური ენერგია ზამბარის ენერგიად იქცევა: $\\frac{mv^2}{2}=\\frac{kx^2}{2}$.<br><br>$x=v\\sqrt{\\frac{m}{k}}=20\\sqrt{\\frac{0{,}2}{2000}}=20\\cdot0{,}01=0{,}2$ მ $=20$ სმ.<br><br><strong>პასუხი:</strong> ე) $20$ სმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 10
   {image: "physics-quizzes/class-8/images/image-6.png",
@@ -128,7 +200,15 @@ const quizData = [
       "$20$ სმ-ით"
     ],
    correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $E_k=3E_p$, სრული ენერგია $E=\\frac{kx_{max}^2}{2}$, $x_{max}=20$ სმ<br><strong>საძიებელია:</strong> $x$<br><br>$E=E_k+E_p=4E_p$, ანუ $E_p=\\frac{E}{4}$.<br><br>$\\frac{kx^2}{2}=\\frac14\\cdot\\frac{kx_{max}^2}{2}$, $x=\\frac{x_{max}}{2}=10$ სმ.<br><br><strong>პასუხი:</strong> ა) $10$ სმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 11
   {
@@ -141,7 +221,15 @@ const quizData = [
       "$25$ მ/წმ-ით"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=20$ მ<br><strong>საძიებელია:</strong> $v$<br><br>$mgh=\\frac{mv^2}{2}$, $v=\\sqrt{2gh}=\\sqrt{400}=20$ მ/წმ.<br><br><strong>პასუხი:</strong> დ) $20$ მ/წმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // Task 12
   {task:"$1000~\\text{ნ/მ}$ სიხისტის არადეფორმირებულ ზამბარაზე ჩამოკიდეს $10~\\text{კგ}$ მასის მცირე ზომის ტვირთი და გაათავისუფლეს. მექანიკური ენერგიის დანაკარგებს ნუ გაითვალისწინებთ. ჩათვალეთ, რომ $g=10~\\text{ნ/კგ}$ და უპასუხეთ $12-13$ შეკითხვებს: ",
@@ -155,7 +243,15 @@ const quizData = [
       "$20$ ჯ"
     ],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $k=1000$ ნ/მ, $m=10$ კგ<br><strong>საძიებელია:</strong> სიმძიმის ძალის მუშაობა<br><br>ძალები ტოლდება, როცა $kx=mg$: $x=\\frac{100}{1000}=0{,}1$ მ.<br><br>ამ დროს ტვირთი $0{,}1$ მ-ით დაეშვა: $A=mgx=100\\cdot0{,}1=10$ ჯ.<br><br><strong>პასუხი:</strong> ა) $10$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","elastic-force"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 13
   {image: "physics-quizzes/class-8/images/image-7.png",
@@ -168,7 +264,15 @@ const quizData = [
       "$-20$ ჯ"
     ],
    correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $k=1000$ ნ/მ, $x=0{,}1$ მ (წინა ამოცანიდან)<br><strong>საძიებელია:</strong> დრეკადობის ძალის მუშაობა<br><br>დრეკადობის ძალა მოძრაობის საწინააღმდეგოდაა მიმართული, მისი მუშაობა ზამბარის ენერგიის ზრდის საპირისპიროა:<br><br>$A=-\\frac{kx^2}{2}=-\\frac{1000\\cdot0{,}01}{2}=-5$ ჯ.<br><br><strong>პასუხი:</strong> ბ) $-5$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work","elastic-force"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 14
   {
@@ -181,7 +285,15 @@ const quizData = [
       "$-86450$ ჯ"
     ],
    correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=80$ კგ, $h=100$ მ, $v_1=10$ მ/წმ, $v_2=2$ მ/წმ<br><strong>საძიებელია:</strong> წინააღმდეგობის ძალის მუშაობა $A_წ$<br><br>კინეტიკური ენერგიის ცვლილება ყველა ძალის მუშაობის ჯამია: $mgh+A_წ=\\frac{mv_2^2}{2}-\\frac{mv_1^2}{2}$.<br><br>$80000+A_წ=160-4000=-3840$ ჯ.<br><br>$A_წ=-83840$ ჯ.<br><br><strong>პასუხი:</strong> გ) $-83840$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["work-energy"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 15
   {
@@ -194,7 +306,15 @@ const quizData = [
       "სისტემის მცირდება, ნავთის მცირდება"
     ],
    correct: 3,
-    tags: []
+    solution: "ბურთულა იძირება, ანუ მისი ადგილი ქვემოთ ნავთს უთმობს: ნავთის ნაწილი ზემოთ ინაცვლებს, ამიტომ ნავთის პოტენციური ენერგია იზრდება.<br><br>ალუმინი ნავთზე მკვრივია: ქვემოთ ჩასული ალუმინის ენერგიის შემცირება მეტია, ვიდრე ზემოთ ასული იმავე მოცულობის ნავთის ენერგიის ზრდა. სისტემის ენერგია მცირდება (ნაწილი სითბოდ გადაიქცევა).<br><br><strong>პასუხი:</strong> დ) სისტემის მცირდება, ნავთის იზრდება",
+    tags: [],
+    area: "mechanics",
+    topics: ["kinetic-potential","hydrostatics"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 16
   {
@@ -207,7 +327,15 @@ const quizData = [
       "$2{,}5$ სმ-ით"
     ],
      correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=30$ სმ, მოჭრეს $10$ სმ<br><strong>საძიებელია:</strong> მასათა ცენტრის გადანაცვლება<br><br>თავდაპირველად მასათა ცენტრი შუაშია: ბოლოდან $15$ სმ-ზე.<br><br>დარჩა ღეროს ნაწილი $10$-დან $30$ სმ-მდე, მისი შუა წერტილი $20$ სმ-ზეა.<br><br>გადანაცვლება: $20-15=5$ სმ.<br><br><strong>პასუხი:</strong> ა) $5$ სმ-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-gravity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 17
   {
@@ -222,7 +350,15 @@ const quizData = [
       "$A$ წერტილით - არამდგრადში, $B$ წერტილით - მდგრადში"
     ],
     correct: [2,4],
-    tags: []
+    solution: "წვერზე ($A$) მდგომი კვერცხი მცირე გადახრისას ეცემა — მისი სიმძიმის ცენტრი ქვემოთ ჩადის, ეს არამდგრადი წონასწორობაა.<br><br>გვერდზე ($B$) მწოლი კვერცხი გადახრისას თავის მდებარეობას უბრუნდება (სიმძიმის ცენტრი ადის), ანუ მდგრად წონასწორობაშია. გრძელი ღერძის გარშემო გორებისას კი სიმძიმის ცენტრის სიმაღლე არ იცვლება — ეს განურჩეველი წონასწორობაა, ამიტომ სწორად ითვლება ორივე პასუხი (გ და ე).<br><br><strong>პასუხი:</strong> ე) $A$ წერტილით - არამდგრადში, $B$ წერტილით - მდგრადში (ასევე გ)",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium","center-of-gravity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 18
   {image: "physics-quizzes/class-8/images/image-9.png",
@@ -235,7 +371,15 @@ const quizData = [
       "$90$ ჯ"
     ],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=70$ კგ, $h=10$ სმ $=0{,}1$ მ, ბერკეტი უმასოა<br><strong>საძიებელია:</strong> მუშის ძალის მუშაობა<br><br>უმასო ბერკეტი და ხახუნის გარეშე: მუშის მუშაობა ტვირთის პოტენციური ენერგიის ზრდის ტოლია (მექანიკის ოქროს წესი).<br><br>$A=mgh=700\\cdot0{,}1=70$ ჯ.<br><br><strong>პასუხი:</strong> დ) $70$ ჯ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","work"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 19
   {image: "physics-quizzes/class-8/images/image-9.png",
@@ -248,7 +392,15 @@ const quizData = [
       "$100$ ნ"
     ],
    correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m=35$ კგ, ნახაზიდან: ტვირთის მხარი $2$ დანაყოფი, ძალის მხარი $7$ დანაყოფი<br><strong>საძიებელია:</strong> $F$<br><br>მომენტების წესი $O$-ს მიმართ: $F\\cdot7=mg\\cdot2$.<br><br>$F=\\frac{350\\cdot2}{7}=100$ ნ.<br><br><strong>პასუხი:</strong> ე) $100$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // Task 20
   {image: "physics-quizzes/class-8/images/image-9.png",
@@ -261,7 +413,15 @@ const quizData = [
       "$400$ ნ"
     ],
    correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> ბერკეტი $M=35$ კგ, ტვირთი $m=28$ კგ; ნახაზიდან: ბერკეტის სიგრძე $8$ დანაყოფი, საყრდენი მარცხენა ბოლოდან $1$ დანაყოფზე<br><strong>საძიებელია:</strong> დაწოლის ძალა საყრდენზე<br><br>$O$-დან: ტვირთი $2$ დანაყოფზე, ბერკეტის შუა $3$ დანაყოფზე, ძალა $F$ $7$ დანაყოფზე.<br><br>$F\\cdot7=280\\cdot2+350\\cdot3=1610$, $F=230$ ნ (ზემოთ).<br><br>საყრდენის რეაქცია: $N=280+350-230=400$ ნ, ბერკეტი საყრდენს იმავე ძალით აწვება.<br><br><strong>პასუხი:</strong> ე) $400$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // Task 21
   {
@@ -274,7 +434,15 @@ const quizData = [
       "$1{,}6$ მ"
     ],
     correct: 1,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=2$ მ, $m_1=3$ კგ, $m_2=27$ კგ<br><strong>საძიებელია:</strong> მანძილი $x$ $3$ კგ-იანი ტვირთიდან<br><br>$m_1x=m_2(L-x)$: $3x=27(2-x)$, $30x=54$, $x=1{,}8$ მ.<br><br><strong>პასუხი:</strong> ბ) $1{,}8$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // Task 22
   {
@@ -287,7 +455,15 @@ const quizData = [
       "$2$ მ"
     ],
    correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $L=4$ მ, $M=10$ კგ, $m_1=15$ კგ, $m_2=25$ კგ<br><strong>საძიებელია:</strong> $x$ — მანძილი $15$ კგ-იანი ტვირთიდან<br><br>საყრდენის მიმართ: $15x=10(2-x)+25(4-x)$.<br><br>$15x=120-35x$, $50x=120$, $x=2{,}4$ მ.<br><br><strong>პასუხი:</strong> დ) $2{,}4$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // Task 23
   {
@@ -300,7 +476,15 @@ const quizData = [
       "$360$ ნ"
     ],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $M=10$ კგ, $m_1=15$ კგ, $m_2=25$ კგ<br><strong>საძიებელია:</strong> დაწოლის ძალების ჯამი<br><br>წონასწორობისას საყრდენების რეაქციების ჯამი მთელი სისტემის წონის ტოლია: $(10+15+25)\\cdot10=500$ ნ.<br><br><strong>პასუხი:</strong> გ) $500$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 24
   {image: "physics-quizzes/class-8/images/image-10.png",
@@ -313,7 +497,15 @@ const quizData = [
       "$0{,}5$ ნ $\\cdot$ მ"
     ],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $F_1=50$ ნ, $F_2=F_3=20$ ნ, გვერდი $a=0{,}1$ მ<br><strong>საძიებელია:</strong> მომენტების ჯამი<br><br>ყოველი ძალის მხარი $O$-დან $\\frac a2=0{,}05$ მ-ია.<br><br>$F_1$ (ზემოთ, მარჯვნივ) ფირფიტას საათის ისრის საწინააღმდეგოდ აბრუნებს: $50\\cdot0{,}05=2{,}5$ ნ·მ.<br><br>$F_2$ (მარჯვნივ, ზედა კუთხეში) და $F_3$ (მარცხნივ, ქვედა კუთხეში) — საათის ისრის მიმართულებით: $2\\cdot20\\cdot0{,}05=2$ ნ·მ.<br><br>ჯამი: $2{,}5-2=0{,}5$ ნ·მ.<br><br><strong>პასუხი:</strong> ე) $0{,}5$ ნ $\\cdot$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["torque"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // Task 25
   {
@@ -326,6 +518,14 @@ const quizData = [
       "ტვირთებიდან ერთ - ერთის სიღრუე"
     ],
     correct: 0,
-    tags: []
+    solution: "ტვირთები ტოლია და ტოლ მხრებზეა, ამიტომ მათი მომენტები ერთმანეთს აწონასწორებს.<br><br>ბერკეტი არ წონასწორდება, თუ მისი სიმძიმის ცენტრი საყრდენზე არ არის — ანუ ბერკეტი არაერთგვაროვანია. ტვირთების მოცულობა ან სიღრუე მასას არ ცვლის.<br><br><strong>პასუხი:</strong> ა) ბერკეტის არაერთვაროვნება",
+    tags: [],
+    area: "mechanics",
+    topics: ["lever","center-of-gravity"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual","experiment"],
+    method: [],
+    tagsReviewed: false
   }
 ];

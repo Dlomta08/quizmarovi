@@ -6,140 +6,300 @@ const quizData = [
     question: "განსაზღვრეთ $AB$ უბნის წინაღობა",
    options: ["$1\\text{ომი}$", "$2{,}5\\text{ ომი}$", "$4{,}5\\text{ ომი}$", "$5\\text{ ომი}$", "$6\\text{ომი}$"],
  correct: 2,
-    tags: []
+    solution: "ვოლტმეტრი $R_2$-ზეა, ამიტომ $U_{AC}=3$ ვ; $R_1$-ის შტოში ამპერმეტრი $1$ ა-ს აჩვენებს ⇒ $R_1=\\frac31=3$ ომი, ანუ $R_1=R_2=R_3=3$ ომი.<br><br>$R_{AB}=\\frac{3\\cdot3}{3+3}+3=1{,}5+3=4{,}5$ ომი.<br><br><strong>პასუხი:</strong> გ) $4{,}5\\text{ ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 2
   {image: "physics-quizzes/class-8/images/image--29.png",
     question: "განსაზღვრეთ $AB$ უბნის ძაბვა",
    options: ["$1{,}5\\text{ვ}$", "$3\\text{ვ}$", "$6\\text{ვ}$", "$9\\text{ვ}$", "$12\\text{ვ}$"],
  correct: 3,
-    tags: []
+    solution: "$R_2$-ში დენი $\\frac33=1$ ა, მთლიანი დენი $I=1+1=2$ ა.<br><br>$U_{AB}=IR_{AB}=2\\cdot4{,}5=9$ ვ.<br><br><strong>პასუხი:</strong> დ) $9\\text{ვ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 3
   {
     question: "$220$ვ ძაბვაზე გაანგარიშებული $40$ვტ და $60$ვტ სიმძლავრის ნათურები პარალელურად ჩართეს $220$ვ ძაბვის ქსელში. გამოთვალეთ მიღებული წრედის სიმძლავრე.",
     options: ["$100\\text{ვტ}$", "$60\\text{ვტ}$", "$40\\text{ვტ}$", "$120\\text{ვტ}$", "$20\\text{ვტ}$"],
  correct: 0,
-    tags: []
+    solution: "პარალელურად ორივე ნათურა თავის ნომინალურ ძაბვაზეა და ნომინალურ სიმძლავრეს გამოყოფს: $P=40+60=100$ ვტ.<br><br><strong>პასუხი:</strong> ა) $100\\text{ვტ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {image: "physics-quizzes/class-8/images/image--29.png",
     question: "სურათზე გამოსახულ წრედში $R_{1} = 5$ომი, $R_{2} = 8$ომი. ვოლტმეტრის ჩვენებაა $12$ვ. განსაზღვრეთ ამპერმეტრის ჩვენება.",
    options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2{,}4\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
 correct: 2,
-    tags: []
+    solution: "ვოლტმეტრი $R_2$-ის, ანუ $AC$ უბნის ძაბვას ზომავს, და იგივე ძაბვაა $R_1$-ზე.<br><br>ამპერმეტრი $R_1$-ის შტოშია: $I_1=\\frac{12}{5}=2{,}4$ ა.<br><br><strong>პასუხი:</strong> გ) $2{,}4\\text{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["diagram","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "ხუთი პარალელურად შეერთებული ნათურა ჩართულია ქსელში. როგორ შეიცვლება ამ ნათურების საერთო სიმძლავრე, თუ მათ შევაერთებთ მიმდევრობით და იმავე ქსელში ჩავრთავთ?",
    options: ["გაიზრდება $5$ ჯერ", "გაიზრდება $25$ ჯერ", "შემცირდება $5$ ჯერ", "შემცირდება $25$ ჯერ", "არ შეიცვლება"],
  correct: 3,
-    tags: []
+    solution: "ნათურის წინაღობა $R$. პარალელურად: $R_პ=\\frac R5$, $P_პ=\\frac{5U^2}{R}$. მიმდევრობით: $R_მ=5R$, $P_მ=\\frac{U^2}{5R}$.<br><br>$\\frac{P_პ}{P_მ}=25$ — სიმძლავრე $25$-ჯერ შემცირდება.<br><br><strong>პასუხი:</strong> დ) შემცირდება $25$ ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 6
   {
     question: "მუდმივი ძაბვის წყაროსთან მიერთებულია მიმდევრობით შეერთებული ნათურა და რეოსტატი. რეოსტატის წინაღობის გადიდებისას ძაბვა ნათურაზე და რეოსტატზე შესაბამისად:",
   options: ["იზრდება, იზრდება", "მცირდება, მცირდება", "მცირდება, იზრდება", "არ იცვლება, არ იცვლება", "იზრდება, მცირდება"],
   correct: 2,
-    tags: []
+    solution: "რეოსტატის წინაღობის გაზრდით სრული წინაღობა იზრდება და დენი მცირდება.<br><br>ნათურაზე ძაბვა $U_ნ=IR_ნ$ მცირდება; რადგან $U_ნ+U_რ=U$ მუდმივია, რეოსტატზე ძაბვა იზრდება.<br><br><strong>პასუხი:</strong> გ) მცირდება, იზრდება",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "მიმდევრობით შეერთებული $5$ ომი და $20$ ომი წინაღობები ჩართულია $25$ვ ძაბვის წრედში. რა ძაბვის წრედში უნდა ჩავრთოთ ეს წინაღობები პარალელურად, რომ წრედში გამოყოფილი სიმძლავრე იგივე იყოს?",
    options: ["$8\\text{ვ}$", "$10\\text{ვ}$", "$14\\text{ვ}$", "$15\\text{ვ}$", "$22\\text{ვ}$"],
  correct: 1,
-    tags: []
+    solution: "მიმდევრობით $25$ ომი: $P=\\frac{25^2}{25}=25$ ვტ.<br><br>პარალელურად $R=\\frac{5\\cdot20}{25}=4$ ომი: $\\frac{U^2}{4}=25$ ⇒ $U=10$ ვ.<br><br><strong>პასუხი:</strong> ბ) $10\\text{ვ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {image: "physics-quizzes/class-8/images/image--30.png",
     question: "მოცემულია გამტარში გამავალი დენის ძალის ამ გამტარის ბოლოებზე მოდებულ ძაბვაზე დამოკიდებულების გრაფიკი. რა სითბო გამოიყოფა ამ გამტარში $15$ წამში, თუ მის მომჭერებს მიეწოდება $8$ვ ძაბვა?",
     options: ["$48\\text{ჯ}$", "$100\\text{ჯ}$", "$128\\text{ჯ}$", "$150\\text{ ჯ}$", "$180\\text{ჯ}$"],
 correct: 0,
-    tags: []
+    solution: "გრაფიკიდან $U=4$ ვ-ზე $I=0{,}2$ ა ⇒ $R=20$ ომი; $8$ ვ-ზე $I=0{,}4$ ა.<br><br>$Q=UIt=8\\cdot0{,}4\\cdot15=48$ ჯ.<br><br><strong>პასუხი:</strong> ა) $48\\text{ჯ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "ელექტროძრავა ჩართულია მუდმივი დენის წრედში, რომელშიც $3$ა დენი გადის. განსაღვრეთ, რა მუხტი გაივლის მასში $2$ წუთში.",
    options: ["$24\\text{კ}$", "$100\\text{კ}$", "$6\\text{კ}$", "$3\\text{კ}$", "$360\\text{კ}$"],
  correct: 4,
-    tags: []
+    solution: "$q=It=3\\cdot120=360$ კ.<br><br><strong>პასუხი:</strong> ე) $360\\text{კ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "$10$ ომი წინაღობის ელექტროქურა $100$ წამში $16$კჯ სითბოს გამოყოფს. განსაზღვრეთ მასზე მოდებული ძაბვა.",
    options: ["$20\\text{ვ}$", "$25\\text{ვ}$", "$40\\text{ვ}$", "$60\\text{ვ}$", "$80\\text{ვ}$"],
  correct: 2,
-    tags: []
+    solution: "$P=\\frac Qt=\\frac{16000}{100}=160$ ვტ; $P=\\frac{U^2}{R}$ ⇒ $U=\\sqrt{160\\cdot10}=40$ ვ.<br><br><strong>პასუხი:</strong> გ) $40\\text{ვ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "$1000$ვ ძაბვის წყაროსთან მიერთებულ ელექტრულ წრედში გაიარა $3\\cdot10^{-3}$ კ მუხტმა. განსაზღვრეთ მუხტის გადატანაზე შესრულებული მუშაობა.",
-  options: ["$6\\text{ჯ}$", "$5\\text{ჯვ}$", "$4\\text{ჯ ვ}$", "$3\\text{ჯ}$", "$2\\text{ჯ}$"],
+  options: ["$6\\text{ჯ}$", "$5\\text{ჯ}$", "$4\\text{ჯ}$", "$3\\text{ჯ}$", "$2\\text{ჯ}$"],
  correct: 3,
-    tags: []
+    solution: "$A=qU=3\\cdot10^{-3}\\cdot1000=3$ ჯ.<br><br><strong>პასუხი:</strong> დ) $3\\text{ჯ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {
     question: "თუ ელექტრულ წრედში $q$ მუხტის გადატანისას ელექტრული ველი ასრულებს $A$ მუშაობას, $21$ კულონით მეტი მუხტის გადატანისას კი $4A$ მუშაობას. მაშინ $q$ არის:",
    options: ["$1\\text{ კ}$", "$7\\text{ კ}$", "$4\\text{ კ}$", "$6\\text{ კ}$", "$24\\text{ კ}$"],
  correct: 1,
-    tags: []
+    solution: "$A=qU$, $4A=(q+21)U$ ⇒ $4q=q+21$ ⇒ $q=7$ კ.<br><br><strong>პასუხი:</strong> ბ) $7\\text{ კ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-voltage"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {
     question: "$100$ომი წინაღობის მქონე სპილენძის მავთული გადაადნეს და მთელი მიღებული მასალიდან დაამზადეს $10$ ჯერ მეტი განივკვეთის ფართობის მავთული. რა წინაღობისაა მიღებული მავთული?",
    options: ["$1\\text{ომი}$", "$10\\text{ომი}$", "$100\\text{ომი}$", "$1\\text{კომი}$", "$10\\text{კომი}$"],
 correct: 0,
-    tags: []
+    solution: "მოცულობა იგივეა: ფართობი $10$-ჯერ გაიზარდა ⇒ სიგრძე $10$-ჯერ შემცირდა.<br><br>$R=\\rho\\frac lS$ — $10\\cdot10=100$-ჯერ ნაკლები: $\\frac{100}{100}=1$ ომი.<br><br><strong>პასუხი:</strong> ა) $1\\text{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 14
   {
     question: "როგორ შეიცვლება ელექტრული წრედის წინაღობა, თუ მის ბოლოებზე ძაბვას გავზრდით $4$-ჯერ ?",
    options: ["$2$-ჯერ გაიზრდება", "$12$-ჯერ შემცირდება", "არ შეიცვლება.", "$4$-ჯერ შემცირდება", "$4$ ჯერ გაიზრდება"],
  correct: 2,
-    tags: []
+    solution: "წინაღობა გამტარის მახასიათებელია (მასალა, სიგრძე, განივკვეთი) და ძაბვაზე არ არის დამოკიდებული: ძაბვის გაზრდისას დენი იზრდება, $R=\\frac UI$ კი იგივე რჩება.<br><br><strong>პასუხი:</strong> გ) არ შეიცვლება.",
+    tags: [],
+    area: "electricity",
+    topics: ["resistance","ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-8/images/image--31.png",
     question: "$AB$ უბნის ძაბვაა $36$ვ. $R=4$ომი. განსაზღვრეთ დენის ძალა $R_{2}$ რეზისტორში.",
   options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
  correct: 2,
-    tags: []
+    solution: "$R_2\\parallel R_3$: $\\frac{3R\\cdot6R}{9R}=2R$; სულ $R_{AB}=R+2R=3R=12$ ომი.<br><br>$I=\\frac{36}{12}=3$ ა; პარალელურ უბანზე $U=3\\cdot2R=24$ ვ.<br><br>$I_2=\\frac{24}{3R}=\\frac{24}{12}=2$ ა.<br><br><strong>პასუხი:</strong> გ) $2\\text{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 16
   {image: "physics-quizzes/class-8/images/image--31.png",
     question: "$AB$ უბნის ძაბვაა $36$ვ. $R=4$ომი. განსაზღვრეთ დენის ძალა $R_{1}$ რეზისტორში.",
    options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
  correct: 4,
-    tags: []
+    solution: "$R_1$-ში მთლიანი დენი გადის: $I_1=\\frac{U_{AB}}{3R}=\\frac{36}{12}=3$ ა.<br><br><strong>პასუხი:</strong> ე) $3\\text{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 17
   {image: "physics-quizzes/class-8/images/image--31.png",
     question: "წრედში გადის $3$ა დენი. განსაზღვრეთ $A$ და $B$ წერტილებს შორის ძაბვა, თუ $R=1$ომი",
  options: ["$24\\text{ვ}$", "$18\\text{ვ}$", "$12\\text{ვ}$", "$9\\text{ვ}$", "$6\\text{ვ}$"],
  correct: 3,
-    tags: []
+    solution: "$R_{AB}=3R=3$ ომი; $U_{AB}=IR_{AB}=3\\cdot3=9$ ვ.<br><br><strong>პასუხი:</strong> დ) $9\\text{ვ}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel","ohm-section"],
+    grade: 8,
+    difficulty: 1,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 18
   {image: "physics-quizzes/class-8/images/image--31.png",
     question: "წრედის წინაღობაა $12$ომი. განსაზღვრეთ $R$",
   options: ["$2\\text{ომი}$", "$3\\text{ომი}$", "$4\\text{ომი}$", "$5\\text{ომი}$", "$6\\text{ომი}$"],
   correct: 2,
-    tags: []
+    solution: "$R_{AB}=R+2R=3R=12$ ⇒ $R=4$ ომი.<br><br><strong>პასუხი:</strong> გ) $4\\text{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 1,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 19
   {image: "physics-quizzes/class-8/images/image--32.png",
     question: "$AB$ უბნის წინაღობაა $8$ ომი. სქემაში ნაჩვენები წინაღობები ტოლია $R_{1}=R_{2}=R_{3}=R_{4}=R.$ განსაზღვრეთ $R$",
  options: ["$2\\text{ომი}$", "$3\\text{ომი}$", "$4\\text{ომი}$", "$5\\text{ომი}$", "$6\\text{ომი}$"],
  correct: 4,
-    tags: []
+    solution: "სამი ტოლი წინაღობა პარალელურად: $\\frac R3$; $R_{AB}=R+\\frac R3=\\frac{4R}{3}=8$ ⇒ $R=6$ ომი.<br><br><strong>პასუხი:</strong> ე) $6\\text{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["diagram","compute"],
+    method: ["equivalent-circuit"],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-8/images/image--33.png",
     question: "დიაგრამაზე გამოსახულია ოთხი გამტარის წინაღობა და მათზე მოდებული ძაბვები. რამდენჯერ აღემატება მესამე გამტარში გამოყოფილი სიმძლავრე მეორე გამტარში გამოყოფილ სიმძლავრეს?",
 options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$ჯერ"],
  correct: 3,
-    tags: []
+    solution: "ბადის უჯრებით: მეორე — $R=2$, $U=2$; მესამე — $R=1$, $U=4$.<br><br>$P=\\frac{U^2}{R}$: $P_2=\\frac42=2$, $P_3=\\frac{16}{1}=16$ ⇒ $\\frac{P_3}{P_2}=8$.<br><br><strong>პასუხი:</strong> დ) $8$ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 21
   {image: "physics-quizzes/class-8/images/image--33.png",
@@ -147,34 +307,74 @@ options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$�
   options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$ჯერ"],
 
  correct: 1,
-    tags: []
+    solution: "$I=\\frac UR$: $I_2=\\frac22=1$, $I_3=\\frac41=4$ ⇒ $4$-ჯერ.<br><br><strong>პასუხი:</strong> ბ) $4$ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["ohm-section"],
+    grade: 8,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 22
   {
     question: "$100$ვ ძაბვაზე ჩართვისას ნათურას სიმძლავრეა $40$ვტ. რა დენი გადის ამ დროს ნათურაში?",
    options: ["$0{,}4\\text{ა}$", "$1{,}25\\text{ა}$", "$2{,}5\\text{ა}$", "$5\\text{ა}$", "$6{,}25\\text{ა}$"],
  correct: 0,
-    tags: []
+    solution: "$P=UI$ ⇒ $I=\\frac{40}{100}=0{,}4$ ა.<br><br><strong>პასუხი:</strong> ა) $0{,}4\\text{ა}$",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
     question: "ერთი რეზისტორის წინაღობა $4$ ჯერ აღემატება მეორისას. ამ რეზისტორების პარალელური შეერთებისას მიიღეს $20$ომი წინაღობა. რისი ტოლია ამ რეზისტორების წინაღობების ჯამი?",
    options: ["$50\\text{ომი}$", "$80\\text{ომი}$", "$100\\text{ომი}$", "$125\\text{ომი}$", "$150\\text{ომი}$"],
  correct: 3,
-    tags: []
+    solution: "$R$ და $4R$ პარალელურად: $\\frac{4R^2}{5R}=0{,}8R=20$ ⇒ $R=25$ ომი.<br><br>ჯამი $R+4R=125$ ომი.<br><br><strong>პასუხი:</strong> დ) $125\\text{ომი}$",
+    tags: [],
+    area: "electricity",
+    topics: ["series-parallel"],
+    grade: 8,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "ელექტროჩაიდანს აქვს ორი სპირალი. თუ ჩავრთავთ პირველ სპირალს, ის აადუღებს ჩაიდანს $5$ წუთში, თუ ჩავრთავთ მეორე სპირალს, ის აადუღებს ჩაიდანს $20$ წუთში. რა დროში ადუღდება ჩაიდანი, თუ ამ სპირალებს ჩავრთავთ მიმდევრობით?",
     options: ["$4$ წუთში", "$5$ წუთში", "$8$ წუთში", "$20$ წუთში", "$25$ წუთში"],
  correct: 4,
-    tags: []
+    solution: "წყლის ასადუღებლად ერთი და იგივე სითბოა საჭირო: $Q=\\frac{U^2}{R}t$ ⇒ $t\\sim R$.<br><br>$R_1\\sim5$, $R_2\\sim20$; მიმდევრობით $R_1+R_2\\sim25$ ⇒ $t=25$ წთ.<br><br><strong>პასუხი:</strong> ე) $25$ წუთში",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power","series-parallel"],
+    grade: 8,
+    difficulty: 3,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 25
   {
     question: "რამდენჯერ უნდა გავზარდოთ ძაბვა, რომ სიმძლავრე $4$ ჯერ გაიზარდოს?",
    options: ["$\\sqrt{2}$ ჯერ", "$2$ ჯერ", "$2\\sqrt{2}$ ჯერ", "$4$ ჯერ", "$8$ ჯერ"],
     correct: 1,
-    tags: []
+    solution: "$P=\\frac{U^2}{R}$ — სიმძლავრის $4$-ჯერ გასაზრდელად ძაბვა $\\sqrt4=2$-ჯერ უნდა გავზარდოთ.<br><br><strong>პასუხი:</strong> ბ) $2$ ჯერ",
+    tags: [],
+    area: "electricity",
+    topics: ["current-work-power"],
+    grade: 8,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   }
 ];

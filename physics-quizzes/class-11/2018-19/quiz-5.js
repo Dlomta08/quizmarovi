@@ -4,49 +4,105 @@ const quizData = [
     question: "თუ თორიუმის ${}^{230}_{90}\\text{Th}$ ატომის ბირთვიდან წარმოიქმნა რადიუმი ${}^{226}_{88}\\text{Ra}$, მაშინ თორიუმის ბირთვიდან გამოსულა",
     options: ["ელექტრონი", "პროტონი", "ნეიტრონი", "$\\alpha$-ნაწილაკი", "ორი პროტონი"],
     correct: 3,
-    tags: []
+    solution: "მასური რიცხვი $4$-ით, მუხტური რიცხვი $2$-ით შემცირდა: $230-226=4$, $90-88=2$ ⇒ გამოვიდა ${}^4_2\\text{He}$ — $\\alpha$-ნაწილაკი.<br><br><strong>პასუხი:</strong> დ) $\\alpha$-ნაწილაკი",
+    tags: [],
+    area: "modern",
+    topics: ["radioactivity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //2
   {
     question: "${}^{A}_{Z}\\text{X}$ ელემენტიდან $\\alpha$-ნაწილაკების გამოსხივების რეაქცია შემდეგნაირად ჩაიწერება",
     options: ["${}^{A}_{Z}\\text{X}\\to{}^{A-4}_{Z-2}\\text{Y}+{}^{2}_{2}\\text{He}$", "${}^{A}_{Z}\\text{X}\\to{}^{A-4}_{Z-2}\\text{Y}+{}^{2}_{4}\\text{He}$", "${}^{A}_{Z}\\text{X}\\to{}^{A-4}_{Z-2}\\text{Y}+{}^{4}_{2}\\text{He}$", "${}^{A}_{Z}\\text{X}\\to{}^{A}_{Z-2}\\text{Y}+{}_{2}\\text{He}$", "${}^{A}_{Z}\\text{X}\\to{}^{A-2}_{Z-1}\\text{Y}+{}^{2}_{1}\\text{He}$"],
     correct: 2,
-    tags: []
+    solution: "$\\alpha$-ნაწილაკი ჰელიუმის ბირთვია ${}^4_2\\text{He}$: მასური რიცხვი $4$, მუხტური $2$. დაშლისას ორივე რიცხვის ჯამი ინახება: ${}^A_Z\\text{X}\\to{}^{A-4}_{Z-2}\\text{Y}+{}^4_2\\text{He}$.<br><br><strong>პასუხი:</strong> გ) ${}^{A}_{Z}\\text{X}\\to{}^{A-4}_{Z-2}\\text{Y}+{}^{4}_{2}\\text{He}$",
+    tags: [],
+    area: "modern",
+    topics: ["radioactivity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //3
   {
     question: "ბორის დაკვანტვის წესია",
     options: ["ატომური სისტემა შეიძლება იმყოფებოდეს მხოლოდ განსაკუთრებულ სტაციონარულ ანუ კვანტურ მდგომარეობაში", "ატომი სტაციონარულ მდგომარეობაში არ ასხივებს", "ელექტრონის იმპულსის ნამრავლი ორბიტის რადიუსზე პლანკის მუდმივას ჯერადია", "ატომი შედგება დადებითად დამოხტული ატომბირთვისა და მის გარშემო მბრუნავი ელექტრონებისგან", "ზემოთ მოყვანილებს შორის არ არის დაკვანტვის წესი"],
     correct: 2,
-    tags: []
+    solution: "დაკვანტვის წესი სტაციონარულ ორბიტებს არჩევს: ელექტრონის იმპულსის ნამრავლი ორბიტის რადიუსზე $\\frac h{2\\pi}$-ის მთელი ჯერადია: $mvr=n\\frac h{2\\pi}$. ა) და ბ) ბორის პოსტულატებია, მაგრამ დაკვანტვის წესი არ არის.<br><br><strong>პასუხი:</strong> გ) ელექტრონის იმპულსის ნამრავლი ორბიტის რადიუსზე პლანკის მუდმივას ჯერადია",
+    tags: [],
+    area: "modern",
+    topics: ["bohr"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //4
   {
     question: "წყალბადის ატომში ელექტრონის დასაშვები ენერგიები განისაზღვრება ფორმულით: $E_n=-\\dfrac{E_1}{n^2}$, სადაც $n$ ნატურალური რიცხვია. პლანკის მუდმივაა $h$. წყალბადის ატომი აღგზნებულია $n=2$ დონეზე. ძირითად მდგომარეობაში დაბრუნებისას გამოსხივებული ფოტონის სიხშირეა",
     options: ["$\\dfrac{E_1}{4h}$", "$\\dfrac{E_1}{2h}$", "$\\dfrac{3E_1}{4h}$", "$\\dfrac{E_1}{h}$", "$\\dfrac{4E_1}{h}$"],
     correct: 2,
-    tags: []
+    solution: "$h\\nu=E_2-E_1=-\\frac{E_1}4+E_1=\\frac34E_1$ ⇒ $\\nu=\\frac{3E_1}{4h}$.<br><br><strong>პასუხი:</strong> გ) $\\dfrac{3E_1}{4h}$",
+    tags: [],
+    area: "modern",
+    topics: ["bohr"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   //5
   {
     question: "თუ ${}^{3}_{2}\\text{He}$ იზოტოპში ყველა პროტონს შევცვლით ნეიტრონებით, ხოლო ყველა ნეიტრონს პროტონებით, მივიღებთ",
     options: ["${}^{2}_{1}\\text{H}$ ბირთვს", "${}^{3}_{1}\\text{H}$ ბირთვს", "${}^{4}_{2}\\text{He}$ ბირთვს", "${}^{5}_{3}\\text{Li}$ ბირთვს", "${}^{2}_{3}\\text{Li}$ ბირთვს"],
     correct: 1,
-    tags: []
+    solution: "${}^3_2\\text{He}$: $2$ პროტონი და $1$ ნეიტრონი. გაცვლის შემდეგ — $1$ პროტონი და $2$ ნეიტრონი: $Z=1$, $A=3$ — ტრიტიუმი ${}^3_1\\text{H}$.<br><br><strong>პასუხი:</strong> ბ) ${}^{3}_{1}\\text{H}$ ბირთვს",
+    tags: [],
+    area: "modern",
+    topics: ["nucleus"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //6
   {
     question: "რადიოაქტიური ბირთვების ნახევარდაშლის პერიოდია $T$. ბირთვების რა ნაწილი დაიშლება $2T$ დროში?",
     options: ["ყველა დაიშლება", "$1/4$", "$3/4$", "$7/8$", "$15/16$"],
     correct: 2,
-    tags: []
+    solution: "$2T$-ში დაუშლელი რჩება $\\left(\\frac12\\right)^2=\\frac14$ ⇒ დაიშალა $\\frac34$.<br><br><strong>პასუხი:</strong> გ) $3/4$",
+    tags: [],
+    area: "modern",
+    topics: ["half-life"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //7
   {
     question: "$\\alpha$ და $\\beta$ დაშლის შედეგად ურანის ${}^{238}_{92}\\text{U}$ ბირთვი გარდაიქმნა ტყვიის ${}^{206}_{82}\\text{Pb}$ ბირთვად. განსაზღვრეთ, რამდენი $\\beta$ დაშლა მოხდა.",
     options: ["$6$", "$8$", "$10$", "$22$", "$32$"],
     correct: 0,
-    tags: []
+    solution: "მასური რიცხვი მხოლოდ $\\alpha$-დაშლისას იცვლება ($-4$): $\\frac{238-206}4=8$ $\\alpha$-დაშლა.<br><br>$8$ $\\alpha$-დაშლა მუხტურ რიცხვს $16$-ით ამცირებს: $92-16=76$. ტყვიისთვის $82$ საჭიროა, ყოველი $\\beta$-დაშლა კი $Z$-ს $1$-ით ზრდის ⇒ $82-76=6$.<br><br><strong>პასუხი:</strong> ა) $6$",
+    tags: [],
+    area: "modern",
+    topics: ["radioactivity"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //8
   {
@@ -54,70 +110,150 @@ const quizData = [
     image: "physics-quizzes/class-11/images/2018-19-q5-1.png",
     options: ["$3$", "$2$", "$1$", "$4$", "$5$"],
     correct: 0,
-    tags: []
+    solution: "წონასწორობისკენ მოძრაობისას სხეულის სიჩქარე იზრდება ⇒ აჩქარებას აქვს მხები მდგენელი მოძრაობის მიმართულებით (მარცხნივ, ძაფის მართობულად).<br><br>ამასთან სხეული რკალზე მოძრაობს ⇒ არის ცენტრისკენული მდგენელიც, ძაფის გასწვრივ საკიდისკენ (ისარი $4$-ის მიმართულებით).<br><br>ამ ორის ჯამი მათ შორისაა — ისარი $3$.<br><br><strong>პასუხი:</strong> ა) $3$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum","circular-dynamics"],
+    grade: 11,
+    difficulty: 2,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //9
   {
     question: "როდესაც სინუსის კანონით მერხევი სხეულის ციკლური სიხშირე $5$ წმ$^{-1}$, ხოლო ამპლიტუდა $6$ სმ, მაშინ მისი მაქსიმალური აჩქარების მოდულია",
     options: ["$11{,}25$ მ/წმ$^2$", "$7{,}5$ მ/წმ$^2$", "$1{,}75$ მ/წმ$^2$", "$0{,}75$ მ/წმ$^2$", "$1{,}5$ მ/წმ$^2$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\omega=5$ წმ$^{-1}$, $A=0{,}06$ მ<br><strong>საძიებელია:</strong> $a_{max}$<br><br>$a_{max}=\\omega^2A=25\\cdot0{,}06=1{,}5$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ე) $1{,}5$ მ/წმ$^2$",
+    tags: [],
+    area: "oscillations",
+    topics: ["osc-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //10
   {
     question: "გრძივი ტალღა ვრცელდება",
     options: ["მხოლოდ აირებში", "მხოლოდ სითხეებში", "მხოლოდ მყარ სხეულებში", "აირებსა და სითხეებში", "ყოველგვარ გარემოში"],
     correct: 4,
-    tags: []
+    solution: "გრძივ ტალღაში ნაწილაკები გავრცელების მიმართულებით ირხევა და გარემო იკუმშება-იშლება. კუმშვის დრეკადობა ყველა გარემოს — აირს, სითხესა და მყარ სხეულს — აქვს (განივი ტალღა კი მხოლოდ მყარ სხეულში ვრცელდება).<br><br><strong>პასუხი:</strong> ე) ყოველგვარ გარემოში",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //11
   {
     question: "როდესაც ტალღის ორ უახლოეს ბურცობს შორის მანძილი $1{,}2$ მ-ია და ტივტივა $10$ წმ-ში ასრულებს $20$ რხევას, მაშინ ტალღა ვრცელდება",
     options: ["$2{,}4$ მ/წმ სიჩქარით", "$1{,}8$ მ/წმ სიჩქარით", "$1{,}2$ მ/წმ სიჩქარით", "$0{,}6$ მ/წმ სიჩქარით", "$3{,}6$ მ/წმ სიჩქარით"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\lambda=1{,}2$ მ, $N=20$, $t=10$ წმ<br><strong>საძიებელია:</strong> $v$<br><br>$\\nu=\\frac Nt=2$ ჰც ⇒ $v=\\lambda\\nu=2{,}4$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $2{,}4$ მ/წმ სიჩქარით",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //12
   {
     question: "ბგერის სიჩქარე წყალში $1460$ მ/წმ-ია, ჰაერში კი – $340$ მ/წმ. ჰაერიდან წყალში გადასვლისას ბგერის სიხშირე",
     options: ["იზრდება $2{,}1$-ჯერ", "მცირდება $2{,}1$-ჯერ", "არ იცვლება", "მცირდება $4{,}3$-ჯერ", "იზრდება $4{,}3$-ჯერ"],
     correct: 2,
-    tags: []
+    solution: "სიხშირეს წყარო განსაზღვრავს: საზღვარზე გარემოს ნაწილაკები იმავე სიხშირით ირხევა. გარემოს ცვლილებისას იცვლება სიჩქარე და ტალღის სიგრძე ($\\lambda=\\frac v\\nu$), სიხშირე კი არა.<br><br><strong>პასუხი:</strong> გ) არ იცვლება",
+    tags: [],
+    area: "oscillations",
+    topics: ["sound"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //13
   {
     question: "როდესაც მათემატიკურ ქანქარაზე დამაგრებული მაგნიტი ირხევა, მაშინ",
     options: ["გამოსხივდება ელექტრომაგნიტური ტალღა", "არ გამოსხივდება ელექტრომაგნიტური ტალღა", "თუ რხევის სიხშირე მცირეა, მხოლოდ მაშინ გამოსხივდება ელექტრომაგნიტური ტალღა", "თუ რხევის სიხშირე დიდია, მხოლოდ მაშინ გამოსხივდება ელექტრომაგნიტური ტალღა", "შეუძლებელია დავადგინოთ, გამოსხივდება თუ არა ელექტრომაგნიტური ტალღა"],
     correct: 0,
-    tags: []
+    solution: "მერხევი მაგნიტი თავის ირგვლივ ცვლად მაგნიტურ ველს ქმნის. ცვლადი მაგნიტური ველი ცვლად ელექტრულს აღძრავს და პირიქით — სივრცეში ვრცელდება ელექტრომაგნიტური ტალღა (ძალიან სუსტი, რადგან სიხშირე მცირეა, მაგრამ ნებისმიერი სიხშირისას).<br><br><strong>პასუხი:</strong> ა) გამოსხივდება ელექტრომაგნიტური ტალღა",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //14
   {
     question: "ჩამოთვლილი ელექტრომაგნიტური ტალღებიდან უმცირესი ტალღის სიგრძე აქვს",
     options: ["რადიოტალღებს", "ხილულ სინათლეს", "ინფრაწითელ სხივებს", "ულტრაიისფერ სხივებს", "გამა სხივებს"],
     correct: 4,
-    tags: []
+    solution: "სკალა ტალღის სიგრძის კლებით: რადიოტალღები → ინფრაწითელი → ხილული → ულტრაიისფერი → რენტგენი → გამა სხივები. უმცირესი სიგრძე გამა სხივებს აქვს.<br><br><strong>პასუხი:</strong> ე) გამა სხივებს",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //15
   {
     question: "თუ ზამბარაზე დაკიდებული ტვირთის მასას გავზრდით $4$-ჯერ, მაშინ ზამბარიანი ქანქარის რხევის სიხშირე",
     options: ["შემცირდება $2$-ჯერ", "გაიზრდება $2$-ჯერ", "შემცირდება $16$-ჯერ", "გაიზრდება $16$-ჯერ", "შემცირდება $4$-ჯერ"],
     correct: 0,
-    tags: []
+    solution: "$\\nu=\\frac1{2\\pi}\\sqrt{\\frac km}$ ⇒ მასის $4$-ჯერ გაზრდით სიხშირე $\\sqrt4=2$-ჯერ მცირდება.<br><br><strong>პასუხი:</strong> ა) შემცირდება $2$-ჯერ",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   //16
   {
     question: "თუ რხევითი კონტურის კონდენსატორს პარალელურად შევუერთებთ $3$-ჯერ მეტი ტევადობის კონდენსატორს, მაშინ კონტურში ელექტრომაგნიტური რხევის სიხშირე",
     options: ["გაიზრდება ორჯერ", "გაიზრდება სამჯერ", "შემცირდება ორჯერ", "შემცირდება სამჯერ", "არ შეიცვლება"],
     correct: 2,
-    tags: []
+    solution: "პარალელურად შეერთებისას ტევადობები იკრიბება: $C+3C=4C$.<br><br>$\\nu=\\frac1{2\\pi\\sqrt{LC}}$ ⇒ სიხშირე $\\sqrt4=2$-ჯერ მცირდება.<br><br><strong>პასუხი:</strong> გ) შემცირდება ორჯერ",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","capacitor-circuits"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   //17
   {
     question: "თუ $\\omega$ ციკლური სიხშირის და $U$ ეფექტური მნიშვნელობის მქონე ცვლადი ძაბვის წრედში მიმდევრობით შეერთებულია $R$ წინაღობის რეზისტორი, $C$ ტევადობის კონდენსატორი და $L$ ინდუქციურობის კოჭა, მაშინ წრედში გამავალი დენის ძალის ეფექტური მნიშვნელობაა",
     options: ["$I=\\dfrac{U}{R}$", "$I=\\dfrac{U}{\\sqrt{2}R}$", "$I=\\dfrac{U}{\\sqrt{R^2+\\left(\\omega L-\\dfrac{1}{\\omega C}\\right)^2}}$", "$I=\\dfrac{U}{\\sqrt{R^2+\\left(\\dfrac{1}{\\omega C}\\right)^2+(\\omega L)^2}}$", "$I=\\dfrac{\\sqrt{2}U}{R}$"],
     correct: 2,
-    tags: []
+    solution: "მიმდევრობით $RLC$ წრედის სრული წინაღობა $Z=\\sqrt{R^2+\\left(\\omega L-\\frac1{\\omega C}\\right)^2}$ (კოჭისა და კონდენსატორის რეაქტიული წინაღობები საპირისპირო ფაზაშია და ერთმანეთს აკლდება).<br><br>$I=\\frac UZ$.<br><br><strong>პასუხი:</strong> გ) $I=\\dfrac{U}{\\sqrt{R^2+\\left(\\omega L-\\dfrac{1}{\\omega C}\\right)^2}}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   //18
   {
@@ -125,55 +261,119 @@ const quizData = [
     image: "physics-quizzes/class-11/images/2018-19-q5-2.png",
     options: ["$\\dfrac{U_0}{\\sqrt{2}}$", "$\\dfrac{U_0}{\\sqrt{6}}$", "$\\dfrac{U_0}{2}$", "$\\dfrac{U_0}{3}$", "$\\dfrac{U_0}{\\sqrt{3}}$"],
     correct: 4,
-    tags: []
+    solution: "ეფექტური ძაბვა ის მუდმივი ძაბვაა, რომელიც რეზისტორში საშუალოდ იმავე სიმძლავრეს გამოყოფს: $U_{ეფ}^2=\\overline{U^2}$.<br><br>ერთ პერიოდში $U^2=U_0^2$ სულ $\\frac T6+\\frac T6=\\frac T3$ დროის განმავლობაშია, დანარჩენში ნულია ⇒ $\\overline{U^2}=\\frac{U_0^2}3$.<br><br>$U_{ეფ}=\\frac{U_0}{\\sqrt3}$.<br><br><strong>პასუხი:</strong> ე) $\\dfrac{U_0}{\\sqrt{3}}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   //19
   {
     question: "გამოთვალეთ აირის ტემპერატურა დახშულ ჭურჭელში, თუ ტემპერატურის $30^\\circ$C-ით გაზრდა წნევის $10\\%$-ით გაზრდას იწვევს.",
     options: ["$60^\\circ$C", "$150$ K", "$150^\\circ$C", "$300^\\circ$C", "$300$ K"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\Delta T=30$ K, $\\frac{\\Delta p}p=0{,}1$<br><strong>საძიებელია:</strong> $T$<br><br>დახშულ ჭურჭელში ($V$ მუდმივია) $p\\sim T$ ⇒ $\\frac{\\Delta p}p=\\frac{\\Delta T}T$ ⇒ $T=\\frac{30}{0{,}1}=300$ K.<br><br><strong>პასუხი:</strong> ე) $300$ K",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //20
   {
     question: "ჰერმეტულ ოთახში, რომლის ზომებია $5\\text{ მ}\\times4\\text{ მ}\\times3\\text{ მ}$, ჰაერის ტემპერატურა $18^\\circ$C-ია, ფარდობითი ტენიანობა კი $60\\%$-ია. $18^\\circ$C ტემპერატურაზე წყლის ნაჯერი ორთქლის სიმკვრივეა $15{,}4$ გ/მ$^3$. რამდენი გრამი წყალი უნდა ავაორთქლოთ, რომ ჰაერი ოთახში წყლის ორთქლით გაჯერდეს?",
     options: ["$210$ გ", "$120$ გ", "$280$ გ", "$370$ გ", "$324$ გ"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $V=60$ მ$^3$, $\\varphi=60\\%$, $\\rho_ნ=15{,}4$ გ/მ$^3$<br><strong>საძიებელია:</strong> $\\Delta m$<br><br>ახლა ორთქლის სიმკვრივე $\\rho=0{,}6\\cdot15{,}4=9{,}24$ გ/მ$^3$; გაჯერებისთვის აკლია $15{,}4-9{,}24=6{,}16$ გ/მ$^3$.<br><br>$\\Delta m=6{,}16\\cdot60\\approx370$ გ.<br><br><strong>პასუხი:</strong> დ) $370$ გ",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //21
   {
     question: "იდეალურმა აირმა გაფართოებისას მიიღო $Q$ სითბოს რაოდენობა და შეასრულა $A$ მუშაობა. ამ დროს აირის აბსოლუტური ტემპერატურა $n$-ჯერ გაიზარდა. რისი ტოლი იყო აირის საწყისი შინაგანი ენერგია?",
     options: ["$\\dfrac{Q-A}{n-1}$", "$\\dfrac{Q-A}{n}$", "$\\dfrac{Q-A}{n+1}$", "$\\dfrac{Q+A}{n}$", "$\\dfrac{Q+A}{n-1}$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $Q$, $A$, $T_2=nT_1$<br><strong>საძიებელია:</strong> $U_1$<br><br>იდეალური აირის შინაგანი ენერგია აბსოლუტური ტემპერატურის პროპორციულია ⇒ $U_2=nU_1$.<br><br>თერმოდინამიკის I კანონი: $Q=\\Delta U+A$ ⇒ $(n-1)U_1=Q-A$.<br><br><strong>პასუხი:</strong> ა) $\\dfrac{Q-A}{n-1}$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   //22
   {
     question: "ცეზიუმიდან ელექტრონის გამოსვლის მუშაობა $1{,}8$ ევ-ია ($1$ ევ $=1{,}6\\cdot10^{-19}$ ჯ). პლანკის მუდმივაა $6{,}63\\cdot10^{-34}$ ჯ$\\cdot$წმ. სინათლის ტალღის სიგრძე, რომელმაც ცეზიუმიდან $1{,}3$ ევ კინეტიკური ენერგიის ელექტრონი ამოაგდო, მიახლოებით არის",
     options: ["$760$ ნმ", "$640$ ნმ", "$520$ ნმ", "$400$ ნმ", "$350$ ნმ"],
     correct: 3,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $A_{გამ}=1{,}8$ ევ, $E_k=1{,}3$ ევ<br><strong>საძიებელია:</strong> $\\lambda$<br><br>აინშტაინის განტოლება: $h\\nu=A_{გამ}+E_k=3{,}1$ ევ $\\approx4{,}96\\cdot10^{-19}$ ჯ.<br><br>$\\lambda=\\frac{hc}{h\\nu}=\\frac{6{,}63\\cdot10^{-34}\\cdot3\\cdot10^8}{4{,}96\\cdot10^{-19}}\\approx4{,}0\\cdot10^{-7}$ მ $=400$ ნმ.<br><br><strong>პასუხი:</strong> დ) $400$ ნმ",
+    tags: [],
+    area: "modern",
+    topics: ["photoeffect"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //23
   {
     question: "განსხვავებული ტალღის სიგრძის სინათლის ორი კონის ინტერფერენცია",
     options: ["მოხდება, თუ მათ რხევის ერთნაირი ამპლიტუდა აქვთ", "მოხდება თუ მათ ერთნაირი საწყისი ფაზა აქვთ", "მოხდება, თუ მათ ერთნაირი ამპლიტუდა და საწყისი ფაზა აქვთ", "მოხდება, თუ მათ მუდმივი სვლათა სხვაობა აქვთ", "ჩამოთვლილთაგან არცერთ შემთხვევაში არ მოხდება"],
     correct: 4,
-    tags: []
+    solution: "მდგრადი ინტერფერენციული სურათისთვის ტალღები კოჰერენტული უნდა იყოს — ტოლი სიხშირით (ტალღის სიგრძით) და მუდმივი ფაზათა სხვაობით. სხვადასხვა ტალღის სიგრძისას ფაზათა სხვაობა დროში იცვლება, ამიტომ ინტერფერენცია ვერ დაიკვირვება.<br><br><strong>პასუხი:</strong> ე) ჩამოთვლილთაგან არცერთ შემთხვევაში არ მოხდება",
+    tags: [],
+    area: "optics",
+    topics: ["interference"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //24
   {
     question: "როდესაც რხევის წყაროს რხევის პერიოდი $0{,}04$ წმ-ია, ხოლო ტალღის გავრცელების სიჩქარე $300$ მ/წმ, მაშინ რხევის წყაროდან $16$ მ-ით და $12$ მ-ით დაშორებულ წერტილებს შორის ფაზათა სხვაობაა",
     options: ["$\\dfrac{\\pi}{2}$", "$\\pi$", "$\\dfrac{2}{3}\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{4}$"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $T=0{,}04$ წმ, $v=300$ მ/წმ, $\\Delta x=16-12=4$ მ<br><strong>საძიებელია:</strong> $\\Delta\\varphi$<br><br>$\\lambda=vT=12$ მ ⇒ $\\Delta\\varphi=2\\pi\\frac{\\Delta x}\\lambda=2\\pi\\cdot\\frac4{12}=\\frac{2\\pi}3$.<br><br><strong>პასუხი:</strong> გ) $\\dfrac{2}{3}\\pi$",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //25
   {
     question: "რხევით კონტურში კონდენსატორის მუხტის რხევის ამპლიტუდაა $q_0$, ხოლო კოჭაში დენის ძალის რხევის ამპლიტუდაა $I_0$. რისი ტოლია კონტურში ელექტრომაგნიტური რხევის პერიოდი?",
     options: ["მოცემული სიდიდეებით რხევის პერიოდს ვერ ვიპოვით", "$\\dfrac{2\\pi q_0}{I_0}$", "$\\dfrac{2\\pi I_0}{q_0}$", "$2\\pi\\sqrt{\\dfrac{q_0}{I_0}}$", "$2\\pi\\sqrt{\\dfrac{I_0}{q_0}}$"],
     correct: 1,
-    tags: []
+    solution: "მუხტი $q=q_0\\cos\\omega t$ ⇒ დენი $I=q'$ და მისი ამპლიტუდა $I_0=\\omega q_0$.<br><br>$\\omega=\\frac{I_0}{q_0}$ ⇒ $T=\\frac{2\\pi}\\omega=\\frac{2\\pi q_0}{I_0}$.<br><br><strong>პასუხი:</strong> ბ) $\\dfrac{2\\pi q_0}{I_0}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   }
 ];

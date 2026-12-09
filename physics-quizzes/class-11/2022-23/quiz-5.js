@@ -5,174 +5,374 @@ const quizData = [
     question: "მცირე ზომის ბურთულა, რომელიც $2{,}25~მ$ სიგრძის უმასო ძაფზეა დაკიდებული, ვერტიკალიდან მცირე კუთხით გადახარეს და ხელი გაუშვეს. $A$ წერტილში ($OA=1{,}25~მ$) კედელში ჩასობილია ლურსმანი. განსაზღვრეთ მიღებული ქანქარას რხევების პერიოდი. ჩათვალეთ, რომ $\\pi^{2}\\approx g$.",
     options: ["$5~წმ$", "$3{,}25~წმ$", "$2{,}5~წმ$", "$1{,}5~წმ$", "$1{,}25~წმ$"],
     correct: 2,
-    tags: []
+    solution: "ნახევარ რხევას ბურთულა $l_1=2{,}25$ მ სიგრძის ქანქარად ასრულებს, მეორე ნახევარს — ლურსმნის ქვემოთ $l_2=2{,}25-1{,}25=1$ მ სიგრძით.<br><br>$T=\\pi\\sqrt{\\frac{l_1}{g}}+\\pi\\sqrt{\\frac{l_2}{g}}$; $\\pi^2=g$-ისას $\\frac{\\pi}{\\sqrt g}=1$: $T=\\sqrt{2{,}25}+\\sqrt1=1{,}5+1=2{,}5$ წმ.<br><br><strong>პასუხი:</strong> გ) $2{,}5~წმ$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {image: "physics-quizzes/class-11/images/image.7.png",
     question: "გლუვ ჰორიზონტალურ ზედაპირზე განლაგებულია ერთმანეთთან $75~ნ/მ$ სიხისტის ზამბარით შეერთებული ორი ძელაკი მასებით $1{,}2~კგ$ და $0{,}4~კგ$. განსაზღვრეთ სისტემის რხევების პერიოდი. ჩათვალეთ, რომ $\\pi^{2}\\approx 10$.",
     options: ["$0{,}2~წმ$", "$0{,}4~წმ$", "$0{,}5~წმ$", "$1~წმ$", "$1{,}25~წმ$"],
     correct: 1,
-    tags: []
+    solution: "მასათა ცენტრი უძრავია; ძელაკები მის გარშემო ერთნაირი სიხშირით ირხევა. ზამბარა მასათა ცენტრში „იყოფა“ — სისტემა $\\mu=\\frac{m_1m_2}{m_1+m_2}$ მასის სხეულის რხევის ტოლფასია.<br><br>$\\mu=\\frac{1{,}2\\cdot0{,}4}{1{,}6}=0{,}3$ კგ; $T=2\\pi\\sqrt{\\frac{\\mu}{k}}=2\\pi\\sqrt{\\frac{0{,}3}{75}}=2\\pi\\cdot\\sqrt{0{,}004}=0{,}4$ წმ.<br><br><strong>პასუხი:</strong> ბ) $0{,}4~წმ$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","center-of-mass"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "მიწისძვრის ეპიცენტრიდან გრუნტში ვრცელდება როგორც განივი, ასევე გრძივი ტალღა. განივი ტალღის გავრცელების სიჩქარეა $4~კმ/წმ$, ხოლო გრძივის $6~კმ/წმ$. სეისმურ სადგურში განივი ტალღა დაფიქსირდა $30~წმ$ დაგვიანებით გრძივთან შედარებით. რა მანძილითაა დაშორებული ეპიცენტრი სადგურიდან?",
     options: ["$60~კმ$", "$120~კმ$", "$180~კმ$", "$300~კმ$", "$360~კმ$"],
     correct: 4,
-    tags: []
+    solution: "$\\frac s{v_1}-\\frac s{v_2}=\\Delta t$ ⇒ $\\frac s4-\\frac s6=30$ ⇒ $\\frac{s}{12}=30$ ⇒ $s=360$ კმ.<br><br><strong>პასუხი:</strong> ე) $360~კმ$",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "იდეალურ რხევით კონტურში დენის ძალა იცვლება კანონით: $I=0,4 \\cdot \\cos 500t$. განსაზღვრეთ კონდენსატორის მაქსიმალური მუხტი.",
     options: ["$2{,}5 \\cdot 10^{-4}~კ$", "$4 \\cdot 10^{-4}~კ$", "$5 \\cdot 10^{-4}~კ$", "$8 \\cdot 10^{-4}~კ$", "$10^{-4}~კ$"],
     correct: 3,
-    tags: []
+    solution: "$I_0=\\omega q_0$ ⇒ $q_0=\\frac{0{,}4}{500}=8\\cdot10^{-4}$ კ.<br><br><strong>პასუხი:</strong> დ) $8 \\cdot 10^{-4}~კ$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {image: "physics-quizzes/class-11/images/image.8.png",
     question: "წრედის ბოლოებზე ძაბვა იცვლება კანონით $U=0,4 \\cdot \\cos 500t$. განსაზღვრეთ ამ უბნის წინაღობა, თუ $R=30~ომი$, $L=0,2~ჰნ$, $C=2 \\cdot 10^{-5}~ფ$.",
     options: ["$10~ომი$", "$20~ომი$", "$30~ომი$", "$40~ომი$", "$50~ომი$"],
     correct: 2,
-    tags: []
+    solution: "$X_L=\\omega L=500\\cdot0{,}2=100$ ომი, $X_C=\\frac{1}{\\omega C}=\\frac{1}{500\\cdot2\\cdot10^{-5}}=100$ ომი.<br><br>$X_L=X_C$ — რეზონანსია: $Z=\\sqrt{R^2+(X_L-X_C)^2}=R=30$ ომი.<br><br><strong>პასუხი:</strong> გ) $30~ომი$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {image: "physics-quizzes/class-11/images/image.9.png",
     question: "ორი კოჰერენტული $S_{1}$ და $S_{2}$ წყარო სინფაზურად (საწყისი ფაზა ერთნაირია) ასხივებს $6 \\cdot 10^{-7}~მ$ სიგრძის სინათლის ტალღებს. ეკრანზე $O$ წერტილიდან რა მანძილზე მიიღება განათებულობის პირველი ინტერფერენციული მინიმუმი? $OD = 4~მ$, $S_{1}S_{2}=1~მმ$. $S_{1}S_{2}$ მონაკვეთი ეკრანის პარალელურია. $OD$ მონაკვეთი $S_{1}S_{2}$ მონაკვეთის შუა მართობია.",
     options: ["$1{,}2~მმ$", "$1~მმ$", "$0{,}8~მმ$", "$0{,}6~მმ$", "$0{,}4~მმ$"],
     correct: 0,
-    tags: []
+    solution: "სვლათა სხვაობა $\\Delta=\\frac{dx}{L}$; პირველი მინიმუმი: $\\Delta=\\frac\\lambda2$.<br><br>$x=\\frac{\\lambda L}{2d}=\\frac{6\\cdot10^{-7}\\cdot4}{2\\cdot10^{-3}}=1{,}2\\cdot10^{-3}$ მ.<br><br><strong>პასუხი:</strong> ა) $1{,}2~მმ$",
+    tags: [],
+    area: "optics",
+    topics: ["interference"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "განსაზღვრეთ $1000~K$ ტემპერატურისა და $2760~პა$ წნევის $1~სმ^3$ იდეალურ აირში მოლეკულების რაოდენობა. ბოლცმანის მუდმივა $k=1{,}38 \\cdot 10^{-23}~ჯ/K$.",
     options: ["$2 \\cdot 10^{22}$", "$2 \\cdot 10^{17}$", "$4 \\cdot 10^{22}$", "$10^{18}$", "$5 \\cdot 10^{20}$"],
     correct: 1,
-    tags: []
+    solution: "$N=\\frac{pV}{kT}=\\frac{2760\\cdot10^{-6}}{1{,}38\\cdot10^{-23}\\cdot1000}=2\\cdot10^{17}$.<br><br><strong>პასუხი:</strong> ბ) $2 \\cdot 10^{17}$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
     question: "განსაზღვრეთ წყლის მოლეკულის მასა, თუ წყლის მოლური მასაა $18~გ/მოლი$. ავოგადროს რიცხვი $N=6 \\cdot 10^{23}~მოლი^{-1}$.",
     options: ["$3 \\cdot 10^{-24}~კგ$", "$1{,}8 \\cdot 10^{-24}~კგ$", "$1{,}08 \\cdot 10^{-24}~კგ$",  "$1{,}8 \\cdot 10^{-25}~კგ$", "$3 \\cdot 10^{-26}~კგ$"],
     correct: 4,
-    tags: []
+    solution: "$m_0=\\frac{M}{N_A}=\\frac{0{,}018}{6\\cdot10^{23}}=3\\cdot10^{-26}$ კგ.<br><br><strong>პასუხი:</strong> ე) $3 \\cdot 10^{-26}~კგ$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "ბალონიდან, რომელშიც იდეალური აირის წნევა იყო $2~მგპა$, აბსოლუტური ტემპერატურა კი $400~K$, გამოუშვეს მასში მყოფი აირის $20\\%$. ამ დროს აირის წნევა ბალონში გახდა $0{,}5~მგპა$. განსაზღვრეთ, რამდენით შემცირდა აირის ტემპერატურა ბალონში.",
     options: ["$125~K$-ით", "$200~K$-ით", "$250~K$-ით", "$275~K$-ით", "$300~K$-ით"],
     correct: 3,
-    tags: []
+    solution: "$pV=\\nu RT$, $V$ მუდმივია: $\\frac{p_2}{p_1}=\\frac{\\nu_2T_2}{\\nu_1T_1}$ ⇒ $\\frac{0{,}5}{2}=0{,}8\\frac{T_2}{400}$ ⇒ $T_2=125$ K.<br><br>$\\Delta T=400-125=275$ K.<br><br><strong>პასუხი:</strong> დ) $275~K$-ით",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation","gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "როდესაც გარკვეული მასის იდეალური აირი იზოთერმულად $2~მ^3$-ით შეკუმშეს, მისი წნევა $3$-ჯერ გაიზარდა. განსაზღვრეთ აირის საწყისი მოცულობა.",
     options: ["$5~მ^3$", "$4~მ^3$", "$4{,}5~მ^3$", "$3~მ^3$", "$3{,}5~მ^3$"],
     correct: 3,
-    tags: []
+    solution: "$pV=3p(V-2)$ ⇒ $V=3$ მ$^3$.<br><br><strong>პასუხი:</strong> დ) $3~მ^3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {
     question: "გარკვეული მასის ერთატომიანი იდეალური აირის სითბოტევადობა იზობარულ პროცესში არის $C_p = 35~ჯ/K$. განსაზღვრეთ ამ აირის სითბოტევადობა იზოქორულ პროცესში.",
     options: ["$32~ჯ/K$", "$30~ჯ/K$", "$28~ჯ/K$", "$25~ჯ/K$", "$21~ჯ/K$"],
     correct: 4,
-    tags: []
+    solution: "ერთატომიანისთვის $C_V=\\frac32\\nu R$, $C_p=\\frac52\\nu R$ ⇒ $C_V=\\frac35\\cdot35=21$ ჯ/K.<br><br><strong>პასუხი:</strong> ე) $21~ჯ/K$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-heat-capacity"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {task:"მოცემული მასის ერთატომიანი იდეალური აირის მოცულობა იზრდება $V_{1}=2 \\cdot 10^{-3}~მ^{3}$ დან $V_{2}=5 \\cdot 10^{-3}~მ^{3}$ მდე. ამ დროს აირის წნევა იცვლება კანონით $P=2 \\cdot 10^{5}V$. სიდიდეები მოყვანილია $SI$-სისტემაში. უპასუხეთ კითხვებს $12-14$:",
     question: " რა მუშაობა შეასრულა აირმა ამ პროცესში?",
     options: ["$2{,}1~ჯ$", "$4{,}2~ჯ$", "$6{,}3~ჯ$", "$8{,}4~ჯ$", "$12~ჯ$"],
     correct: 0,
-    tags: []
+    solution: "მუშაობა $p(V)$ წრფის ქვეშ მოთავსებული ტრაპეციის ფართობია: $p_1=400$ პა, $p_2=1000$ პა.<br><br>$A=\\frac{400+1000}{2}\\cdot3\\cdot10^{-3}=2{,}1$ ჯ.<br><br><strong>პასუხი:</strong> ა) $2{,}1~ჯ$",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   // 13
   {
     question: "რამდენჯერ გაიზარდა აირის აბსოლუტური ტემპერატურა ამ პროცესში?",
     options: ["$14~ჯერ$", "$6{,}25~ჯერ$", "$4~ჯერ$", "$2{,}5~ჯერ$", "$1{,}5~ჯერ$"],
     correct: 1,
-    tags: []
+    solution: "$T\\sim pV\\sim V^2$ ⇒ $\\frac{T_2}{T_1}=\\left(\\frac52\\right)^2=6{,}25$.<br><br><strong>პასუხი:</strong> ბ) $6{,}25~ჯერ$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "რამდენი ჯოულით გაიზარდა აირის შინაგანი ენერგია ამ პროცესში?",
     options: ["$2{,}1~ჯ$", "$4{,}2~ჯ$", "$6{,}3~ჯ$", "$8{,}4~ჯ$", "$12~ჯ$"],
     correct: 2,
-    tags: []
+    solution: "$\\Delta U=\\frac32\\Delta(pV)=\\frac32(1000\\cdot5\\cdot10^{-3}-400\\cdot2\\cdot10^{-3})=\\frac32\\cdot4{,}2=6{,}3$ ჯ.<br><br><strong>პასუხი:</strong> გ) $6{,}3~ჯ$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "აირის ადიაბატური გაფართოებისას",
     options: ["წნევა იზრდება, ტემპერატურა მცირდება", "წნევა იზრდება, ტემპერატურა იზრდება", "წნევა მცირდება, ტემპერატურა იზრდება", "წნევა მცირდება, ტემპერატურა მცირდება", "წნევა არ იცვლება, ტემპერატურა მცირდება"],
     correct: 3,
-    tags: []
+    solution: "ადიაბატური გაფართოებისას აირი მუშაობას შინაგანი ენერგიის ხარჯზე ასრულებს — ტემპერატურა მცირდება; მოცულობა იზრდება და ტემპერატურა ეცემა, ამიტომ წნევაც მცირდება.<br><br><strong>პასუხი:</strong> დ) წნევა მცირდება, ტემპერატურა მცირდება",
+    tags: [],
+    area: "thermal",
+    topics: ["adiabatic"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "აირი ასრულებს ციკლურ პროცესს. ერთი ციკლის განმავლობაში აირმა შეასრულა $5~ჯ$ მუშაობა და მაცივარს გადასცა $5~ჯ$ სითბოს რაოდენობა. განსაზღვრეთ პროცესის მქკ",
     options: ["$50\\%$", "$45\\%$", "$40\\%$", "$25\\%$", "$12{,}5\\%$"],
     correct: 0,
-    tags: []
+    solution: "$Q_1=A+Q_2=10$ ჯ; $\\eta=\\frac{A}{Q_1}=\\frac{5}{10}=50\\%$.<br><br><strong>პასუხი:</strong> ა) $50\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "ოთახში წყლის ორთქლის სიმკვრივე $8~გ/მ^3$-ია, ფარდობითი ტენიანობა $40\\%$. რამდენი გრამი წყალი უნდა ავაორთქლოთ ოთახში ტემპერატურის შეუცვლელად რომ ჰაერი ორთქლით გაჯერდეს? ოთახის მოცულობა $50~მ^3$-ია.",
     options: ["$1000~გ$", "$945~გ$", "$600~გ$", "$4000~გ$", "$250~გ$"],
     correct: 2,
-    tags: []
+    solution: "$\\rho_ნ=\\frac{8}{0{,}4}=20$ გ/მ$^3$; $m=(20-8)\\cdot50=600$ გ.<br><br><strong>პასუხი:</strong> გ) $600~გ$",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {
     question: "წყლის ორთქლის წნევა მოცემულ ტემპერატურაზე $4$ ჯერ ნაკლებია ამავე ტემპერატურაზე ნაჯერი ორთქლის წნევასთან შედარებით. განსაზღვრეთ ჰაერის ფარდობითი ტენიანობა.",
     options: ["$50\\%$", "$40\\%$", "$25\\%$", "$20\\%$", "$12{,}5\\%$"],
     correct: 2,
-    tags: []
+    solution: "$\\varphi=\\frac{p}{p_ნ}=\\frac14=25\\%$.<br><br><strong>პასუხი:</strong> გ) $25\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {
     question: "ფოტოეფექტის დროს ლითონიდან ამოტყორცნილი ელექტრონის კინეტიკური ენერგია $50\\%$-ით აღემატება ამ ლითონიდან ელექტრონის გამოსვლის მუშაობას. რამდენჯერ აღემატება ლითონზე დაცემული სინათლის სიხშირე ფოტოეფექტის წითელი საზღვრის შესაბამის სიხშირეს?",
     options: ["$2~ჯერ$", "$2{,}5~ჯერ$", "$3~ჯერ$", "$3{,}5~ჯერ$", "$4~ჯერ$"],
     correct: 1,
-    tags: []
+    solution: "$h\\nu=A+1{,}5A=2{,}5A=2{,}5h\\nu_{წ}$ ⇒ $\\frac{\\nu}{\\nu_{წ}}=2{,}5$.<br><br><strong>პასუხი:</strong> ბ) $2{,}5~ჯერ$",
+    tags: [],
+    area: "modern",
+    topics: ["photoeffect"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {
     question: "ლითონი დაასხივეს ჯერ $\\lambda=3 \\cdot 10^{-7}~მ$ ტალღის სიგრძის სინათლით, შემდეგ $\\lambda=6 \\cdot 10^{-7}~მ$ ტალღის სიგრძის სინათლით. პირველ შემთხვევაში ლითონიდან ამოტყორცნილი ელექტრონების კინეტიკური ენერგია აღმოჩნდა $4$ ჯერ მეტი, ვიდრე მეორე შემთხვევაში. განსაზღვრეთ ამ ლითონისთვის წითელი საზღვრის ტალღის სიგრძე.",
     options: ["$8 \\cdot 10^{-7}~მ$", "$9 \\cdot 10^{-7}~მ$", "$10 \\cdot 10^{-7}~მ$", "$11 \\cdot 10^{-7}~მ$", "$12 \\cdot 10^{-7}~მ$"],
     correct: 1,
-    tags: []
+    solution: "$\\frac{hc}{\\lambda_1}-A=4\\left(\\frac{hc}{\\lambda_2}-A\\right)$ ⇒ $3A=hc\\left(\\frac{4}{6\\cdot10^{-7}}-\\frac{1}{3\\cdot10^{-7}}\\right)=\\frac{hc}{3\\cdot10^{-7}}$.<br><br>$A=\\frac{hc}{9\\cdot10^{-7}}$ ⇒ $\\lambda_{წ}=9\\cdot10^{-7}$ მ.<br><br><strong>პასუხი:</strong> ბ) $9 \\cdot 10^{-7}~მ$",
+    tags: [],
+    area: "modern",
+    topics: ["photoeffect"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {task:"ურანის $^{238}_{92}U$ ბირთვის სპონტანური დაშლისას მიიღება ტყვიის ატომბირთვი $^{198}_{82}Pb$ და გამოსხივდება $\\alpha$ და $\\beta$ ნაწილაკები. როგორც ვიცით $\\alpha$ ნაწილაკი არის ჰელიუმის ატომბირთვი, რომელშიც $2$ პროტონი და $2$ ნეიტრონია, $\\beta$ ნაწილაკი არის ელექტრონი. უპასუხეთ კითხვებს $21, 22$",
     question: " რამდენი $\\alpha$ ნაწილაკი გამოსხივდა?",
     options: ["$6$", "$8$", "$10$", "$20$", "$40$"],
     correct: 2,
-    tags: []
+    solution: "მასური რიცხვი მხოლოდ $\\alpha$-დაშლისას იცვლება ($-4$): $n_\\alpha=\\frac{238-198}{4}=10$.<br><br><strong>პასუხი:</strong> გ) $10$",
+    tags: [],
+    area: "modern",
+    topics: ["radioactivity","nucleus"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "რამდენი $\\beta$ ნაწილაკი გამოსხივდა?",
     options: ["$6$", "$8$", "$10$", "$20$", "$40$"],
     correct: 2,
-    tags: []
+    solution: "$10$ $\\alpha$-ნაწილაკი მუხტს $20$-ით ამცირებს: $92-20=72$; თითო $\\beta$ მას $1$-ით ზრდის: $72+n_\\beta=82$ ⇒ $n_\\beta=10$.<br><br><strong>პასუხი:</strong> გ) $10$",
+    tags: [],
+    area: "modern",
+    topics: ["radioactivity","nucleus"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {task:"ფოტონის შთანთქმის შედეგად წყალბადის ატომის ელექტრონი გადავიდა პირველი (ძირითადი) სტაციონალური მდგომარეობიდან მეორეზე. უპასუხეთ კითხვებს $23, 24$",
     question: "რამდენჯერ აღემატება პირველ ორბიტაზე მყოფი ელექტრონის კინეტიკური ენერგია შთანთქმული ფოტონის ენერგიას?",
     options: ["$4~ჯერ$", "$2{,}5~ჯერ$", "$\\frac{7}{6}~ჯერ$", "$1{,}8~ჯერ$", "$\\frac{4}{3}~ჯერ$"],
     correct: 4,
-    tags: []
+    solution: "$E_n=\\frac{E_1}{n^2}$; ფოტონის ენერგია $E_2-E_1=\\frac34|E_1|$; პირველ ორბიტაზე $E_k=|E_1|$.<br><br>$\\frac{E_k}{E_ფ}=\\frac43$.<br><br><strong>პასუხი:</strong> ე) $\\frac{4}{3}~ჯერ$",
+    tags: [],
+    area: "modern",
+    topics: ["bohr"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "რამდენჯერ აღემატება პირველ ორბიტაზე მყოფი ელექტრონის კინეტიკური ენერგია მეორე ორბიტაზე მყოფი ელექტრონის კინეტიკურ ენერგიას?",
     options: ["$4~ჯერ$", "$2{,}5~ჯერ$", "$\\frac{7}{6}~ჯერ$", "$1{,}8~ჯერ$", "$\\frac{4}{3}~ჯერ$"],
     correct: 0,
-    tags: []
+    solution: "$E_k=\\frac{|E_1|}{n^2}$ ⇒ $\\frac{E_{k1}}{E_{k2}}=4$.<br><br><strong>პასუხი:</strong> ა) $4~ჯერ$",
+    tags: [],
+    area: "modern",
+    topics: ["bohr"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "რადიოაქტიური ნივთიერების ნახევარდაშლის პერიოდია $15~წთ$. ნივთიერების რა ნაწილი დაიშლება $45~წთ$-ში?",
     options: ["$\\frac{1}{8}$", "$\\frac{1}{4}$", "$\\frac{1}{3}$", "$\\frac{3}{4}$", "$\\frac{7}{8}$"],
     correct: 4,
-    tags: []
+    solution: "$45$ წთ $=3T_{1/2}$: დარჩება $\\frac18$, დაიშლება $\\frac78$.<br><br><strong>პასუხი:</strong> ე) $\\frac{7}{8}$",
+    tags: [],
+    area: "modern",
+    topics: ["half-life"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

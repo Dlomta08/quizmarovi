@@ -4,63 +4,135 @@ const quizData = [
     question: "მოცემული მასის იდეალური აირის შეკუმშვისას მუდმივი ტემპერატურის პირობებში მცირდება",
     options: ["წნევა", "მასა", "სიმკვრივე", "ტემპერატურა", "მოლეკულებს შორის საშუალო მანძილი"],
     correct: 4,
-    tags: []
+    solution: "იზოთერმული შეკუმშვისას მოცულობა მცირდება, მოლეკულების რიცხვი კი იგივეა — ისინი ერთმანეთს უახლოვდება. წნევა და სიმკვრივე იზრდება, მასა და ტემპერატურა არ იცვლება.<br><br>მცირდება მოლეკულებს შორის საშუალო მანძილი.<br><br><strong>პასუხი:</strong> ე) მოლეკულებს შორის საშუალო მანძილი",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws","mkt-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "იზოთერმული პროცესისას მოცემული მასის იდეალური აირის მდგომარეობის დამახასიათებელ პარამეტრებს შორის მართებულია დამოკიდებულება",
     options: ["$\\frac{P_{1}}{T_{1}}=\\frac{P_{2}}{T_{2}}$", "$\\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}}$", "$P_{1}V_{1}=P_{2}V_{2}$", "$\\frac{PT}{V}=const$", "არცერთი პასუხი არ არის სწორი"],
     correct: 2,
-    tags: []
+    solution: "$pV=\\nu RT$; $T$ მუდმივია ⇒ $p_1V_1=p_2V_2$ (ბოილ–მარიოტის კანონი).<br><br><strong>პასუხი:</strong> გ) $P_{1}V_{1}=P_{2}V_{2}$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "აირის ადიაბატური შეკუმშვისას",
     options: ["წნევა არ იცვლება", "ტემპერატურა იზრდება", "ტემპერატურა არ იცვლება", "ტემპერატურა მცირდება", "მოცულობა იზრდება"],
     correct: 1,
-    tags: []
+    solution: "$Q=0$ ⇒ $\\Delta U=A_{გარე}>0$ შეკუმშვისას — ტემპერატურა იზრდება.<br><br><strong>პასუხი:</strong> ბ) ტემპერატურა იზრდება",
+    tags: [],
+    area: "thermal",
+    topics: ["adiabatic","first-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "იდეალურ აირს გადაცეს $10$ კჯ სითბოს რაოდენობა, რის შედაგადაც ის იზოთერმულად გაფართოვდა. განსაზღვრეთ აირის შინაგანი ენერგიის ცვლილება ამ პროცესში.",
     options: ["$10$ კჯ", "$-10$ კჯ", "$5$ კჯ", "$-5$ კჯ", "$0$"],
     correct: 4,
-    tags: []
+    solution: "იზოთერმულად იდეალური აირის შინაგანი ენერგია არ იცვლება: $\\Delta U=0$.<br><br><strong>პასუხი:</strong> ე) $0$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
     question: "რისი ტოლია ისეთი ნივთიერების ერთი მოლეკულის მასა, რომლის მოლური მასაც $3{,}01$ გ/მოლი-ია?",
     options: ["$2\\cdot10^{-23}$ გ", "$5\\cdot10^{-24}$ გ", "$6\\cdot10^{-22}$ გ", "$5\\cdot10^{-20}$ გ", "$2\\cdot10^{-21}$ გ"],
     correct: 1,
-    tags: []
+    solution: "$m_0=\\frac{M}{N_A}=\\frac{3{,}01}{6{,}02\\cdot10^{23}}=5\\cdot10^{-24}$ გ.<br><br><strong>პასუხი:</strong> ბ) $5\\cdot10^{-24}$ გ",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "განსაზღვრეთ ჭურჭელში მოთავსებული აირის სიმკვრივე თუ მისი ნაწილაკის მასაა $m_{0}=6\\cdot10^{-22}$ გ, ხოლო ნაწილაკების კონცენტრაცია $n=0{,}4\\cdot10^{23}$ $1/დმ^{3}$",
     options: ["$12$ გ/სმ$^{3}$", "$12$ კგ/მ$^{3}$", "$3$ გ/დმ$^{3}$", "$2$ გ/სმ$^{3}$", "$24$ კგ/მ$^{3}$"],
     correct: 4,
-    tags: []
+    solution: "$\\rho=m_0n=6\\cdot10^{-22}\\cdot0{,}4\\cdot10^{23}=24$ გ/დმ$^3$ $=24$ კგ/მ$^3$.<br><br><strong>პასუხი:</strong> ე) $24$ კგ/მ$^{3}$",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-basics"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "კოლბაში იდეალური აირის ნაწილაკების კონცენტრაციის $4$-ჯერ გაზრდამ აირის მიერ წარმოებული წნევა $6000$ პასკალი გახადა. განსაზღვრეთ თავდაპირველი წნევა, თუ პროცესი იზოთერმულია.",
     options: ["$500$ პა", "$1000$ პა", "$1500$ პა", "$2000$ პა", "$4000$ პა"],
     correct: 2,
-    tags: []
+    solution: "$p=nkT$; $T$ მუდმივია ⇒ $p\\sim n$: $p_0=\\frac{6000}{4}=1500$ პა.<br><br><strong>პასუხი:</strong> გ) $1500$ პა",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 8
   {
     question: "რამდენჯერ შეიცვლება იდეალური აირის მიერ წარმოებული წნევა ჭურჭელში თუ ნაწილაკების კონცენტრაციას გავზრდით $3$-ჯერ, ტემპერატურას კი $27^{\\circ}C$-დან გავზრდით $127^{\\circ}C$-მდე.",
     options: ["შემცირდება $4$-ჯერ", "არ შეიცვლება", "გაიზრდება $4$-ჯერ", "შემცირდება $2$-ჯერ", "გაიზრდება $8$-ჯერ"],
     correct: 2,
-    tags: []
+    solution: "$p=nkT$: $\\frac{p_2}{p_1}=3\\cdot\\frac{400}{300}=4$.<br><br><strong>პასუხი:</strong> გ) გაიზრდება $4$-ჯერ",
+    tags: [],
+    area: "thermal",
+    topics: ["mkt-equation"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 9
   {image: "physics-quizzes/class-11/images/image.16.png",
     question: "მუდმივი მასის იდეალური აირი გადაიყვანეს $1$-$2$-$3$ მდგომარეობაში $PT$ დიაგრამაზე ნაჩვენები პროცესის მიხედვით. რომელ მდგომარეობას შეესაბამება მაქსიმალური მოცულობა?",
     options: ["მოცულობები ტოლია", "$1$", "$2$", "$3$", "დადგენა შეუძლებელია"],
     correct: 1,
-    tags: []
+    solution: "$V\\sim\\frac Tp$. $1$-დან $3$-მდე ტემპერატურა მცირდება, წნევა იზრდება — მოცულობა სულ მცირდება.<br><br>მაქსიმალური მოცულობა $1$-ში იყო.<br><br><strong>პასუხი:</strong> ბ) $1$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {task:"მოცემულია ორატომიანი იდეალური აირის $1-2-3-1$ პროცესის $PV$ დიაგრამა გამოსახულია სურათზე. მოცემული პირობის მიხედვით შეასრულეთ $10 – 14$ დავალებები",
@@ -68,111 +140,239 @@ const quizData = [
     question: "იპოვეთ აირის მიერ $1$-$2$ პროცესის დროს შესრულებული მუშაობა",
     options: ["$5$ $PV$", "$18$ $PV$", "$21$ $PV$", "$25$ $PV$", "$40$ $PV$"],
     correct: 1,
-    tags: []
+    solution: "$A_{12}$ — გრაფიკის ქვეშ ტრაპეციის ფართობი: $\\frac{2p+4p}{2}\\cdot(8V-2V)=18pV$.<br><br><strong>პასუხი:</strong> ბ) $18$ $PV$",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-11/images/image.17.png",
     question: "იპოვეთ აირის მიერ შესრულებული მუშაობა $2$-$3$ პროცესში",
     options: ["$15$ $PV$", "$11$ $PV$", "$0$","$5$ $PV$", "$4$ $PV$"],
     correct: 2,
-    tags: []
+    solution: "$2\\to3$ იზოქორაა ($V=8V$): მოცულობა არ იცვლება, $A=0$.<br><br><strong>პასუხი:</strong> გ) $0$",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-11/images/image.17.png",
     question: "იპოვეთ აირის შინაგანი ენერგიის ცვლილება $3$-$1$ პროცესის დროს",
     options: ["$-50$ $PV$", "$-17$ $PV$", "$-21$ $PV$", "$25$ $PV$", "$-30$ $PV$"],
     correct: 4,
-    tags: []
+    solution: "ორატომიანი აირისთვის $U=\\frac52pV$.<br><br>$\\Delta U_{31}=\\frac52(p_1V_1-p_3V_3)=\\frac52(2p\\cdot2V-2p\\cdot8V)=\\frac52\\cdot(-12pV)=-30pV$.<br><br><strong>პასუხი:</strong> ე) $-30$ $PV$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-11/images/image.17.png",
     question: "რისი ტოლია აირის მიერ მიღებული სითბოს რაოდენობა $1$-$2$ პროცესის დროს",
     options: ["$50$ $PV$", "$71$ $PV$", "$88$ $PV$", "$128$ $PV$", "$40$ $PV$"],
     correct: 2,
-    tags: []
+    solution: "$\\Delta U_{12}=\\frac52(4p\\cdot8V-2p\\cdot2V)=\\frac52\\cdot28pV=70pV$.<br><br>$Q_{12}=\\Delta U_{12}+A_{12}=70pV+18pV=88pV$.<br><br><strong>პასუხი:</strong> გ) $88$ $PV$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {image: "physics-quizzes/class-11/images/image.17.png",
     question: "რისი ტოლია აირის მიერ მიღებული სითბოს რაოდენობა $2$-$3$ პროცესის დროს",
     options: ["$-30$ $PV$", "$17$ $PV$", "$-21$ $PV$", "$25$ $PV$", "$-40$ $PV$"],
     correct: 4,
-    tags: []
+    solution: "$2\\to3$: $A=0$, $Q=\\Delta U=\\frac52(2p\\cdot8V-4p\\cdot8V)=-40pV$ (აირი სითბოს გასცემს).<br><br><strong>პასუხი:</strong> ე) $-40$ $PV$",
+    tags: [],
+    area: "thermal",
+    topics: ["first-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {
     question: "იდეალურ სითბურ ძრავში სახურებლის აბსოლუტური ტემპერატურა $400K$-ია, მაცივრის კი $300K$. იპოვეთ ძრავის მარგი ქმედების კოეფიციენტი.",
     options: ["$100\\%$", "$75\\%$", "$50\\%$", "$25\\%$", "$10\\%$"],
     correct: 3,
-    tags: []
+    solution: "$\\eta=1-\\frac{T_2}{T_1}=1-\\frac{300}{400}=25\\%$.<br><br><strong>პასუხი:</strong> დ) $25\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["heat-engines"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 16
   {
     question: "განსაზღვრეთ აირის საწყისი ტემპერატურა, თუ $20K$-ით იზობარული გათბობისას მისი მოცულობა გაიზარდა $1{,}05$ ჯერ?",
     options: ["$400$ $K$", "$300$ $K$", "$250$ $K$", "$273$ $K$", "$150$ $K$"],
     correct: 0,
-    tags: []
+    solution: "იზობარულად $V\\sim T$: $1{,}05T=T+20$ ⇒ $T=400$ K.<br><br><strong>პასუხი:</strong> ა) $400$ $K$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 17
   {
     question: "იპოვეთ იდეალური ერთატომიანი აირის ადიაბატის მაჩვენებელი სადაც $c_{p}$ და $c_{v}$ კუთრი სითბოტევადობებია მუდმივი წნევის და მოცულობის პირობებში. $\\gamma=c_{p}/c_{v}$",
     options: ["$1$", "$5/3$", "$7/5$", "$4/3$", "$9/4$"],
     correct: 1,
-    tags: []
+    solution: "ერთატომიანი აირისთვის $c_V=\\frac32\\frac RM$, $c_p=\\frac52\\frac RM$ ⇒ $\\gamma=\\frac53$.<br><br><strong>პასუხი:</strong> ბ) $5/3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-heat-capacity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {image: "physics-quizzes/class-11/images/image.18.png",
     question: "სურათზე მოყვანილ $PV$ დიაგრამაზე გამოსახულია მასის იდეალური აირის ოთხი მდგომარეობა. რომელ ორ მდგომარეობაში შეიძლება იყოს ტოლი აირის ტემპერატურა?",
     options: ["$1$ და $2$", "$1$ და $3$", "$1$ და $4$", "$2$ და $3$", "არცერთ ორ მდგომარეობაში არ შეიძლება იყოს ტოლი ტემპერატურა"],
     correct: 1,
-    tags: []
+    solution: "ტემპერატურები ტოლია, როცა ტოლია $pV$. $1$-ში წნევა დიდია, მოცულობა მცირე; $3$-ში პირიქით — ნამრავლები შეიძლება ტოლი იყოს.<br><br>$2$-ში ორივე მეტია, $4$-ში ორივე ნაკლები, ამიტომ სხვა წყვილი არ გამოდგება.<br><br><strong>პასუხი:</strong> ბ) $1$ და $3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {image: "physics-quizzes/class-11/images/image.19.png",
     question: "$2V$ მოცულობის $I$ ჭურჭელი და $V$ მოცულობის $II$ ჭურჭელი შეერთებულია მილით. $I$ ჭურჭელში იმყოფება $p$ წნევის იდეალური აირი, ხოლო $II$ ჭურჭელი ცარიელია. განსაზღვრეთ $K$ ონკანის გახსნის შემდეგ დამყარებული წნევა, თუ პროცესი იზოთერმულია.",
     options: ["$p/3$", "$p/2$", "$2p/3$", "$2$", "$3p/2$"],
     correct: 2,
-    tags: []
+    solution: "იზოთერმულად: $p\\cdot2V=p'\\cdot3V$ ⇒ $p'=\\frac{2p}{3}$.<br><br><strong>პასუხი:</strong> გ) $2p/3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 20
   {image: "physics-quizzes/class-11/images/image.20.png",
     question: "განსაზღვრეთ იდეალური აირის მიერ $a$-$b$ პროცესში შესრულებული მუშაობა",
     options: ["$-12$ კჯ", "$-6$ კჯ", "$-3$ კჯ", "$3$ კჯ", "$6$ კჯ"],
     correct: 0,
-    tags: []
+    solution: "ფართობი გრაფიკის ქვეშ: $\\frac{6+2}{2}\\cdot(4-1)=12$ მპა·ლ $=12\\cdot10^6\\cdot10^{-3}=12$ კჯ.<br><br>აირი იკუმშება, ამიტომ მის მიერ შესრულებული მუშაობა უარყოფითია: $-12$ კჯ.<br><br><strong>პასუხი:</strong> ა) $-12$ კჯ",
+    tags: [],
+    area: "thermal",
+    topics: ["thermo-work"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   // 21
   {image: "physics-quizzes/class-11/images/image.21.png",
     question: "იდეალური აირი შეკუმშეს $PV$ დიაგრამაზე ნაჩვენები $a$ მდგომარეობიდან $b$ მდგომარეობამდე. იპოვეთ აბსოლუტური ტემპერატურების $T_{b}/T_{a}$ ფარდობა.",
     options: ["$1/4$", "$1/3$", "$3/4$", "$4/3$", "$3$"],
     correct: 3,
-    tags: []
+    solution: "ბადიდან: $a$ — $V=1{,}5$, $p=0{,}5$; $b$ — $V=0{,}5$, $p=2$ (პირობით ერთეულებში).<br><br>$T\\sim pV$ ⇒ $\\frac{T_b}{T_a}=\\frac{2\\cdot0{,}5}{0{,}5\\cdot1{,}5}=\\frac{1}{0{,}75}=\\frac43$.<br><br><strong>პასუხი:</strong> დ) $4/3$",
+    tags: [],
+    area: "thermal",
+    topics: ["gas-laws"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   // 22
   {
     question: "ოთახში წყლის ორთქლის სიმკვრივე $10{,}5$ გ/მ$^{3}$-ია. ფარდობითი ტენიანობა $25\\%$. რამდენი გრამი წყალი უნდა ავაორთქლოთ ოთახში რომ ჰაერი ორთქლით გაჯერდეს? ოთახის მოცულობა $30$ მ$^{3}$-ია.",
     options: ["$750$ გ", "$945$ გ", "$1000$ გ", "$250$ გ", "$1025$ გ"],
     correct: 1,
-    tags: []
+    solution: "$\\rho_ნ=\\frac{10{,}5}{0{,}25}=42$ გ/მ$^3$. საჭიროა $(42-10{,}5)\\cdot30=945$ გ.<br><br><strong>პასუხი:</strong> ბ) $945$ გ",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 23
   {
     question: "თბილისში შუადღისას ტემპერატურა $35^{\\circ}C$-ია ფარდობითი ტენიანობა კი $40\\%$. განსაზღვრეთ აბსოლუტური ტენიანობა ამ დროისთვის თუ ნაჯერი ორთქლის სიმკვრივე მოცემულ ტემპერატურაზე $35$ გ/მ$^{3}$-ია.",
     options: ["$14$ გ/მ$^{3}$", "$15$ გ/მ$^{3}$", "$9$ გ/მ$^{3}$", "$13{,}4$ გ/მ$^{3}$", "$11$ გ/მ$^{3}$"],
     correct: 0,
-    tags: []
+    solution: "$\\rho=\\varphi\\rho_ნ=0{,}4\\cdot35=14$ გ/მ$^3$.<br><br><strong>პასუხი:</strong> ა) $14$ გ/მ$^{3}$",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 24
   {
     question: "ნაჯერი ორთქლის წნევა მოცემულ პირობებში $4$-ჯერ აღემატება წყლის ორთქლის პარციალურ (მხოლოდ მის მიერ შექმნილ) წნევას ჰაერში. იპოვეთ ფარდობითი ტენიანობა.",
     options: ["$20\\%$", "$30\\%$", "$18\\%$", "$25\\%$", "$40\\%$"],
     correct: 3,
-    tags: []
+    solution: "$\\varphi=\\frac{p}{p_ნ}=\\frac14=25\\%$.<br><br><strong>პასუხი:</strong> დ) $25\\%$",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "დგუშის ქვეშ მოთავსებული ჰაერის ფარდობითი ტენიანობა $60\\%$-ია. ორთქლის რა ნაწილი კონდენსირდება თუ ჰაერის მოცულობას $2$-ჯერ შევამცირებთ იზოთერმულად?",
     options: ["$1/12$", "$1/6$", "$3/5$", "$5/7$", "$1/2$"],
     correct: 1,
-    tags: []
+    solution: "თავიდან ორთქლის მასა $m=0{,}6\\rho_ნV$. $2$-ჯერ შეკუმშვისას სიმკვრივე $1{,}2\\rho_ნ$ უნდა გამხდარიყო — მეტი ნაჯერზე, ამიტომ დარჩება $\\rho_ნ\\frac V2=0{,}5\\rho_ნV$.<br><br>კონდენსირდა $\\frac{0{,}6-0{,}5}{0{,}6}=\\frac16$.<br><br><strong>პასუხი:</strong> ბ) $1/6$",
+    tags: [],
+    area: "thermal",
+    topics: ["humidity"],
+    grade: 11,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   }
 ];

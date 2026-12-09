@@ -4,28 +4,60 @@ const quizData = [
     question: "სხეული მოძრაობს წრფივად და თანაბარაჩქარებულად $X$ ღერძის გასწვრივ ისე, რომ მისი კოორდინატის დროზე დამოკიდებულება აღიწერება $X(t)=t^{2}-10t+12$ განტოლებით ($X$ გაზომილია მეტრებში, ხოლო $t$ კი წამებში). იპოვეთ სხეულის მიერ პირველ $20$ წამში გავლილი მანძილი.",
     options: ["$212$ $მ$", "$200$ $მ$", "$24$ $მ$", "$250$ $მ$", "$120$ $მ$"],
      correct: 3,
-    tags: []
+    solution: "$v=2t-10$ — სხეული $t=5$ წმ-ზე ჩერდება და უკან ბრუნდება.<br><br>$x(0)=12$, $x(5)=-13$, $x(20)=212$ მ.<br><br>მანძილი: $|{-13}-12|+|212-(-13)|=25+225=250$ მ.<br><br><strong>პასუხი:</strong> დ) $250$ $მ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 2
   {
     question: "ისრებიან საათში „წამების ისრის“ წვერო ბრუნვის ღერძიდან $15$ $\\text{სმ}$ მანძილზეა, გამოთვალეთ ამ წვეროს საშუალო წირითი სიჩქარის მოდული. (საათი სტანდარტულად მომუშავედ ჩათვალედ)",
     options: ["$0{,}5 \\pi$ $\\text{სმ}/\\text{წმ}$", "$1{,}5\\pi$ $\\text{სმ}/\\text{წმ}$", "$\\pi$ $\\text{სმ}/\\text{წმ}$", "$15\\pi$ $\\text{სმ}/\\text{წმ}$", "$2\\pi$ $\\text{სმ}/\\text{წმ}$"],
     correct: 0,
-    tags: []
+    solution: "წამების ისარი ერთ ბრუნს $60$ წმ-ში ასრულებს.<br><br>$v=\\frac{2\\pi R}{T}=\\frac{2\\pi\\cdot15}{60}=0{,}5\\pi$ სმ/წმ.<br><br><strong>პასუხი:</strong> ა) $0{,}5 \\pi$ $\\text{სმ}/\\text{წმ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 3
   {
     question: "სხეული $80$ $\\text{მ}$ სიმაღლიდან, უსაწყისო სიჩქარით იწყებს თავისუფალ ვარდნას, განსაზღვრეთ მის დაცემამდე ბოლო $1$ წამში გავლილი მანძილი. $g=10$ $\\text{მ}/\\text{წმ}^{2};$",
     options: ["$40$ $\\text{მ}$", "$35$ $\\text{მ}$", "$20$ $\\text{მ}$", "$15$ $\\text{მ}$", "$5$ $\\text{მ}$"],
     correct: 1,
-    tags: []
+    solution: "$t=\\sqrt{\\frac{2\\cdot80}{10}}=4$ წმ. პირველ $3$ წამში: $45$ მ, ბოლო წამში $80-45=35$ მ.<br><br><strong>პასუხი:</strong> ბ) $35$ $\\text{მ}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 4
   {
     question: "სხეული მოძრაობს წრეწირზე $60$ $\\text{რად}/\\text{წმ}$ კუთხური სიჩქარით. სასტვენის ხმაზე სხეულმა დაიწყო დამუხრუჭება. დამუხრუჭების დაწყებიდან რა დროში განახევრდება სხეულის წირითი სიჩქარე, თუ დამუხრუჭებისას სხეული მოძრაობს მუდმივი $\\epsilon=-2$ $\\text{რად}/\\text{წმ}^{2}$ კუთხური აჩქარებით.",
      options: ["$5$ $წამში$", "$10$ $წამში$", "$15$ $წამში$", "$20$ $წამში$", "$30$ $წამში$"],
     correct: 2,
-    tags: []
+    solution: "წირითი სიჩქარე $v=\\omega R$ განახევრდება, როცა $\\omega=30$ რად/წმ.<br><br>$t=\\frac{60-30}{2}=15$ წმ.<br><br><strong>პასუხი:</strong> გ) $15$ $წამში$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-nonuniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 5
   {
@@ -33,91 +65,195 @@ const quizData = [
     question: "ჰორიზონტალურ მინდორზე აღმართულია $60$ $\\text{მ}$ სიმაღლის მქონე ვერტიკალური ბოძი, რომლის წვეროდან, ჰორიზონტისადმი $30^{\\circ}$ -იანი კუთხით, $40$ $\\text{მ}/\\text{წმ}$ სიჩქარით გაისროლეს სხეული. განსაზღვრეთ, ამ ბოძის ფუძიდან რა მანძილზე შეიძლება დაეცეს სხული. ჰაერის წინააღმდეგობა არ გაითვალისწინოთ. $g=10$ $\\text{მ}/\\text{წმ}^{2}$",
     options: ["$240$ $მ$", "$120\\sqrt3$ $მ$", "$120$ $მ$", "$80\\sqrt3$ $მ$", "$60$ $მ$"],
     correct: 1,
-    tags: []
+    solution: "$v_x=40\\cos30^\\circ=20\\sqrt3$ მ/წმ, $v_y=20$ მ/წმ.<br><br>ღერძი ზევით, სათავე ბოძის წვეროზე: $-60=20t-5t^2$ ⇒ $t^2-4t-12=0$ ⇒ $t=6$ წმ.<br><br>$x=20\\sqrt3\\cdot6=120\\sqrt3$ მ.<br><br><strong>პასუხი:</strong> ბ) $120\\sqrt3$ $მ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 6
   {
     question: "მზის გარშემო $100R$ რაიუსიან წრიულ ორბიტაზე მოძრაობს პლანეტა, ხოლო ამ პლანეტის გარშემო $R$ რადიუსიან წრიულ ორბიტაზე მოძრაობს ამ პლანეტის თანამგზავრი. ცნობილია რომ პლანეტა მზის გარშემოვლას ანდომებს $100T$ დროს. განსაზღვრეთ რა დროს ანდომებს თანამგზავრი პლანეტის გარშემოვლას? თანამგზავრის მასა პლანეტის მასასთან შედარებით ბევრად მცირეა.",
     options: ["$T$", "$10T$", "$0{,}1T$", "$0{,}01T$", "$ამ$ $მონაცემებით$ $დადგენა$ $შეუძლებელია$"],
    correct: 4,
-    tags: []
+    solution: "კეპლერის III კანონი $\\frac{T^2}{R^3}=\\frac{4\\pi^2}{GM}$ მოიცავს ცენტრალური სხეულის მასას.<br><br>პლანეტა მზის გარშემო ბრუნავს, თანამგზავრი — პლანეტის გარშემო; პლანეტის მასა უცნობია, ამიტომ თანამგზავრის პერიოდს ვერ ვიპოვით.<br><br><strong>პასუხი:</strong> ე) $ამ$ $მონაცემებით$ $დადგენა$ $შეუძლებელია$",
+    tags: [],
+    area: "mechanics",
+    topics: ["kepler","satellites"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 7
   {
     question: "დედამიწისთვის პირველი კოსმოსური სიჩქარე არის $V$, რისი ტოლი იქნება პირველი კოსმოსური სიჩქარე პლანეტისთვის რომელსაც დედამიწასთან შედარებით $24$-ჯერ მეტი მასა და $6$-ჯერ მეტი რადიუსი აქვს.",
     options: ["$2V$", "$0{,}5V$", "$V$", "$12V$", "$V/12$"],
     correct: 0,
-    tags: []
+    solution: "$v=\\sqrt{\\frac{GM}{R}}$: $\\sqrt{\\frac{24}{6}}=2$ ⇒ $2V$.<br><br><strong>პასუხი:</strong> ა) $2V$",
+    tags: [],
+    area: "mechanics",
+    topics: ["satellites"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
   // 8
   {
     question: "ლიფტის ჭერზე ძაფზე დაკიდებულია $m$ მასის ბურთულა. როცა ლიფტი მოძრაობს ქვევით მიმართული $3$ $\\text{მ}/\\text{წმ}^{2}$ აჩქარებით, მაშინ ძაფის დაჭიმულობის ძალა არის $F$, ხოლო როცა ლიფტი მოძრაობს ზევით მიმართული $4$ $\\text{მ}/\\text{წმ}^{2}$ აჩქარებით, მაშინ ძაფის დაჭიმულობის ძალა არის ($F+5{,}6$ $\\text{ნ}$). იპოვეთ $m$. სიდიდეები მოცემულია $SI$ სისტემაში. $g=10$ $\\text{მ}/\\text{წმ}^{2};$",
     options: ["$0{,}6$ $კგ$", "$0{,}06$ $კგ$", "$0{,}08$ $კგ$", "$0{,}8$ $კგ$", "$0{,}7$ $კგ$"],
      correct: 3,
-    tags: []
+    solution: "ქვევით აჩქარებისას $T_1=m(g-3)=7m$, ზევით — $T_2=m(g+4)=14m$.<br><br>$14m-7m=5{,}6$ ⇒ $m=0{,}8$ კგ.<br><br><strong>პასუხი:</strong> დ) $0{,}8$ $კგ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["weight"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 9
   {
     question: "$k$ და $2k$ სიხისტის ზამბარები შეაერთეს ჯერ მიმდევრობით, შემდეგ კი პარალელურად. მიმდევრობით შეერთებით მიღებულ სიტემას მასზე დაკიდებული $3{,}6$ $\\text{კგ}$ მასის ტვირთი ჭიმავს $90$ $\\text{სმ}$ - ით, რამდენი $\\text{სმ}$ - ით დაჭიმავს პარალელურად შეერთებით მიღებულ სისტემას მასზე დაკიდებული იგივე ტვირთი.",
      options: ["$5$ $\\text{სმ}$-ით", "$50$ $\\text{სმ}$-ით", "$20$ $\\text{სმ}$-ით", "$30$ $\\text{სმ}$-ით", "$25$ $\\text{სმ}$-ით"],
     correct: 2,
-    tags: []
+    solution: "მიმდევრობით $k_მ=\\frac{k\\cdot2k}{3k}=\\frac23k$; $\\frac23k\\cdot0{,}9=36$ ⇒ $k=60$ ნ/მ.<br><br>პარალელურად $3k=180$ ნ/მ: $x=\\frac{36}{180}=0{,}2$ მ $=20$ სმ.<br><br><strong>პასუხი:</strong> გ) $20$ $\\text{სმ}$-ით",
+    tags: [],
+    area: "mechanics",
+    topics: ["elastic-force"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 10
   {
     question: "$30^{\\circ}$ - ით დახრილ სიბრტყეზე საწყისი $20$ $\\text{მ}/\\text{წმ}$ სიჩქარით ასრიალდა ძელაკი, ხახუნის კოეფიციენტი სხეულსა და დახრილი სიბრტყის ზედაპირს შორის არის $\\frac{\\sqrt{3}}{6}.$ ძელაკმა მაქსიმალურ სიმაღლეს $t_{1}$ დროში მიაღწია, ხოლო მაქსიმალური სიმაღლიდან საწყის წერტილში $t_{2}$ დროში დაბრუნდა. იპოვეთ ამ დროების შეფარდება $t_{1}/t_{2}$",
      options: ["$\\frac{\\sqrt3}{6}$", "$3$", "$\\frac{1}{3}$", "$\\sqrt3$", "$\\frac{\\sqrt3}{3}$"],
     correct: 4,
-    tags: []
+    solution: "$\\mu\\cos30^\\circ=\\frac{\\sqrt3}{6}\\cdot\\frac{\\sqrt3}{2}=0{,}25$.<br><br>ასვლა: $a_1=g(0{,}5+0{,}25)=7{,}5$; ჩამოსვლა: $a_2=g(0{,}5-0{,}25)=2{,}5$ მ/წმ$^2$.<br><br>ერთი და იგივე მანძილი: $\\frac{t_1}{t_2}=\\sqrt{\\frac{a_2}{a_1}}=\\frac{1}{\\sqrt3}=\\frac{\\sqrt3}{3}$.<br><br><strong>პასუხი:</strong> ე) $\\frac{\\sqrt3}{3}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["incline-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 11
   {image: "physics-quizzes/class-9/images/image--1.png",
     question: "უმასო თოკზე დაკიდებულ $m=2$ $\\text{კგ}$ მასის ტვირთზე ასევე უმასო თოკით არის ჩამოკიდებული $M=6$ $\\text{კგ}$ მასის მეორე ტვირთი. $m$ მასის ტვირთზე მოქმედებს ვერტიკალურად ზევით მიმართული $F = 96$ $\\text{ნ}$ ძალა. განსაზღვრეთ ტვირთებს შორის მოთავსებული თოკის დაჭიმულობის ძალა. $g=10$ $\\text{მ}/\\text{წმ}^{2};$",
      options: ["$12$ $ნ$", "$18$ $ნ$", "$32$ $ნ$", "$72$ $ნ$", "$84$ $ნ$"],
     correct: 3,
-    tags: []
+    solution: "სისტემის აჩქარება: $a=\\frac{F-(m+M)g}{m+M}=\\frac{96-80}{8}=2$ მ/წმ$^2$ (ზევით).<br><br>ქვედა ტვირთისთვის: $T-Mg=Ma$ ⇒ $T=6\\cdot12=72$ ნ.<br><br><strong>პასუხი:</strong> დ) $72$ $ნ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: ["free-body"],
+    tagsReviewed: false
   },
   // 12
   {image: "physics-quizzes/class-9/images/image--3.png",
     question: "მცირე ზომის $m$ მასის სხეული $H$ სიმაღლიდან იწყებს სრიალს გლუვ დახრილ ფერდობზე და ასრულებს “მკვდარ მარყუჟს”  $H\\ge2{,}5R$. სხეულზე მოქმედი რეაქციის ძალა $B$ წერტილში $3$-ჯერ უფრო მეტია, ვიდრე რეაქციის ძალა $A$ წერტილში. იპოვეთ $H/R$",
      options: ["$2{,}5$", "$3$", "$3{,}5$", "$4$", "$5$"],
      correct: 3,
-    tags: []
+    solution: "$B$-ში: $v_B^2=2gH$, $N_B=mg+\\frac{mv_B^2}{R}=mg\\left(1+\\frac{2H}{R}\\right)$.<br><br>$A$-ში: $v_A^2=2g(H-2R)$, $N_A=\\frac{mv_A^2}{R}-mg=mg\\left(\\frac{2H}{R}-5\\right)$.<br><br>$1+\\frac{2H}R=3\\left(\\frac{2H}R-5\\right)$ ⇒ $\\frac HR=4$.<br><br><strong>პასუხი:</strong> დ) $4$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-newton"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 13
   {image: "physics-quizzes/class-9/images/image--2.png",
     question: "ოთხი ერთნაირი ბურთულა გაისროლეს ერთი და იმავე სიმაღლიდან სხვადასხვა მიმართულებით მოდულით ტოლი სიჩქარეებით. რომელ ბურთულას ექნება ყველაზე მეტი კინეტიკური ენერგია ჰორიზონტალურ ზედაპირზე დაცემისას? ჰაერის წინააღმდეგობის ძალა არ გაითვალისწინოთ.",
       options: ["$1$", "$2$", "$3$", "$4$", "ოთხივეს ერთნაირი ექნება"],
    correct: 4,
-    tags: []
+    solution: "ყველა ბურთულას ერთნაირი საწყისი კინეტიკური და პოტენციური ენერგია აქვს, ხოლო ჰაერის წინააღმდეგობა არ მოქმედებს.<br><br>ენერგიის შენახვით დაცემისას ყველას ერთნაირი კინეტიკური ენერგია ექნება — მიმართულებას მნიშვნელობა არ აქვს.<br><br><strong>პასუხი:</strong> ე) ოთხივეს ერთნაირი ექნება",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   // 14
   {
     question: "$20$ $\\text{ნ}$ ძალის მოქმედებით სხეული გადაადგილდა $X$ ღერძის გასწვრივ $6$ $\\text{დმ}$ მანძილზე, იპოვეთ ამ $F$ ძალის მიერ შესრულებული მუშაობა, თუ ის $X$ ღერძისადმი $60^{\\circ}$ - იანი კუთხით იყო მიმართული.",
       options: ["$6$ $ჯ$", "$12$ $ჯ$", "$60$ $ჯ$", "$120$ $ჯ$", "$30$ $ჯ$"],
     correct: 0,
-    tags: []
+    solution: "$A=Fs\\cos60^\\circ=20\\cdot0{,}6\\cdot0{,}5=6$ ჯ.<br><br><strong>პასუხი:</strong> ა) $6$ $ჯ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["work"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 15
   {image: "physics-quizzes/class-9/images/image--4.png",
     question: "განსაზღვრეთ სურათზე გამოსახული ძალების ტოლქმედის მოდული, თუ თითოეული შესაკრები ძალის მოდული ერთნაირია და $12$ $\\text{ნ}$-ის ტოლია. მესამე და მეექვსე ძალები მიმართულია ჰორიზონტალურად, ხოლო პირველი და მეხუთე ძალები - ვერტიკალურად. $\\alpha$ კუთხე $30^{\\circ}$-ია.",
        options: ["$6$ $ნ$", "$4\\sqrt3$ $ნ$", "$12$ $ნ$", "$6\\sqrt3$ $ნ$", "$24$ $ნ$"],
    correct: 2,
-    tags: []
+    solution: "$F_1$ და $F_5$, ასევე $F_3$ და $F_6$ ერთმანეთს აბათილებს.<br><br>$F_2$ და $F_4$-ის ვერტიკალური მდგენელები ($12\\cos30^\\circ$) საპირისპიროა, ჰორიზონტალური ($12\\sin30^\\circ=6$ ნ) იკრიბება.<br><br>$F=2\\cdot6=12$ ნ.<br><br><strong>პასუხი:</strong> გ) $12$ $ნ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["vector-ops","newton-2"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: ["superposition"],
+    tagsReviewed: false
   },
   // 16
   {
     question: "გლუვ ჰორიზონტალურ ზედაპირზე $V$ სიჩქარით მისრიალებდა $3m$ მასის სხეული. მას ზევიდან ვერტიკალურად მიმართული $3V$ სიჩქარით დაეცა და შეეწება $m$ მასის სხეული. ამის შემდეგ სხეულებმა ერთად გააგრძელეს სრიალი ზედაპირზე. განსაზღვრეთ მათი ერთად მოძრაობის სიჩქარე .",
    options: ["$1{,}5V$", "$2V$", "$V$", "$0{,}5V$", "$0{,}75V$"],
    correct: 4,
-    tags: []
+    solution: "ჰორიზონტალური იმპულსი ინახება (ვერტიკალურ იმპულსს ზედაპირი შთანთქავს).<br><br>$3mV=4mv$ ⇒ $v=0{,}75V$.<br><br><strong>პასუხი:</strong> ე) $0{,}75V$",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
   // 17
   {
     question: "წყალსადენ მილს გაუჩნდა $2$ $\\text{სმ}^{2}$ ფართობის ხვრელი, საიდანაც წყლის ჭავლი ჩქეფს ვერტიკალურად ზევით და $1{,}25$ $\\text{მ}$ სიმაღლეს აღწევს. გამოთვალეთ წყლის დანაკარგი $1$ $\\text{სთ}$-ში. $g=10$ $\\text{მ}/\\text{წმ}^{2};$",
    options: ["$3{,}6$ $მ^3$", "$0{,}6$ $მ^3$", "$0{,}9$ $მ^3$", "$2{,}4$ $მ^3$", "$1{,}8$ $მ^3$"],
      correct: 0,
-    tags: []
+    solution: "ჭავლის სიჩქარე ხვრელთან: $v=\\sqrt{2gh}=\\sqrt{25}=5$ მ/წმ.<br><br>$V=Svt=2\\cdot10^{-4}\\cdot5\\cdot3600=3{,}6$ მ$^3$.<br><br><strong>პასუხი:</strong> ა) $3{,}6$ $მ^3$",
+    tags: [],
+    area: "mechanics",
+    topics: ["bernoulli","free-fall"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 18
   {image: "physics-quizzes/class-9/images/image--5.png",
@@ -125,14 +261,30 @@ const quizData = [
     question: "განსაზღვრეთ საწყის მომენტში ღეროს მასათა ცენტრის ($C$ წერტილი) აჩქარება.",
        options: ["$6$ $მ/წმ^2$", "$4{,}5$ $მ/წმ^2$", "$3$ $მ/წმ^2$", "$8$ $მ/წმ^2$", "$\\frac{10}{3}$ $მ/წმ^2$"],
       correct: 0,
-    tags: []
+    solution: "საწყის მომენტში სიჩქარე ნულია, აჩქარება მხოლოდ მხებია. ბრუნვა ზედა ბოლოს გარშემო: $mg\\frac L2\\sin\\alpha=\\frac{mL^2}{3}\\varepsilon$ ⇒ $\\varepsilon=\\frac{3g\\sin\\alpha}{2L}=6$ რად/წმ$^2$.<br><br>$a_C=\\varepsilon\\frac L2=6$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ა) $6$ $მ/წმ^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["rotation-dynamics"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 19
   {image: "physics-quizzes/class-9/images/image--5.png",
     question: "განსაზღვრეთ ღეროს წვეროს ($A$ წერტილის) სიჩქარე, როდესაც ღერო ვერტიკალურ მდგომარეობაში იქნება.",
     options: ["$2\\sqrt3$ $მ/წმ$", "$2\\sqrt6$ $მ/წმ$", "$\\sqrt6$ $მ/წმ$", "$6$ $მ/წმ$", "$3\\sqrt3$ $მ/წმ$"],
     correct: 1,
-    tags: []
+    solution: "მასათა ცენტრი ჩამოდის $\\frac L2(1-\\cos\\alpha)=1\\cdot0{,}4=0{,}4$ მ-ით.<br><br>$mg\\cdot0{,}4=\\frac12\\cdot\\frac{mL^2}{3}\\omega^2$ ⇒ $4=\\frac23\\omega^2$ ⇒ $\\omega=\\sqrt6$ რად/წმ.<br><br>$v_A=\\omega L=2\\sqrt6$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $2\\sqrt6$ $მ/წმ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["rotation-dynamics","energy-conservation"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute","diagram"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   // 20
   {
@@ -140,41 +292,89 @@ const quizData = [
     question: "განსაზღვრეთ სხეულთა მასათა ცენტრის მოძრაობის სიჩქარე შეჯახებამდე.",
     options: ["$0{,}5V$", "$V$", "$1{,}5V$", "$2V$", "$0$"],
     correct: 0,
-    tags: []
+    solution: "$v_c=\\frac{3MV-MV}{4M}=0{,}5V$ (დიდი სხეულის მიმართულებით).<br><br><strong>პასუხი:</strong> ა) $0{,}5V$",
+    tags: [],
+    area: "mechanics",
+    topics: ["center-of-mass"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   // 21
   {
     question: "განსაზღვრეთ რამდენჯერ შემცირდა სხეულთა ჯამური კინეტიკური ენერგია შეჯახების შემდეგ.",
      options: ["$2$-ჯერ", "$4$-ჯერ", "$\\frac{4}{3}$-ჯერ", "$\\frac{3}{2}$-ჯერ", "$6$-ჯერ"],
     correct: 1,
-    tags: []
+    solution: "შეჯახების შემდეგ ერთად მოძრაობენ მასათა ცენტრის სიჩქარით $0{,}5V$.<br><br>ადრე: $\\frac{4MV^2}{2}=2MV^2$; შემდეგ: $\\frac{4M(0{,}5V)^2}{2}=0{,}5MV^2$ — $4$-ჯერ შემცირდა.<br><br><strong>პასუხი:</strong> ბ) $4$-ჯერ",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
   // 22
   {image: "physics-quizzes/class-9/images/image--6.png",
     question: "$3$ $\\text{კგ}$ მასის ძელაკი $k=100$ $\\text{ნ}/\\text{მ}$ სიხისტის ჰორიზონტალური ზამბარით მიმაგრებულია კედელთან. თავდაპირველად ძელაკი უძრავია, ხოლო ზამბარა არაა დეფორმირებული. ამ ძელაკს ეჯახება და ეწებება ზამბარის გასწვრივ $5$ $\\text{მ}/\\text{წმ}$ სიჩქარით მოძრავი $1$ $\\text{კგ}$ მასის ძელაკი. დაჯახების დრო ძალზე მცირეა, ამიტომ დაჯახების დამთავრებამდე ზამბარა ვერ ასწრებს შეკუმშვას. ხახუნი უგულებელყავით. განსაზღვრეთ ზამბარის მაქსიმალური შეკუმშვა.",
     options: ["$20$ $სმ$", "$25$ $სმ$", "$30$ $სმ$", "$50$ $სმ$", "$50\\sqrt3$ $სმ$"],
    correct: 1,
-    tags: []
+    solution: "დაჯახება (იმპულსი): $1\\cdot5=4v$ ⇒ $v=1{,}25$ მ/წმ.<br><br>შემდეგ ენერგია ინახება: $\\frac{4\\cdot1{,}25^2}{2}=\\frac{100x^2}{2}$ ⇒ $x^2=0{,}0625$ ⇒ $x=0{,}25$ მ.<br><br><strong>პასუხი:</strong> ბ) $25$ $სმ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-momentum","kinetic-potential"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   },
   // 23
   {image: "physics-quizzes/class-9/images/image--7.png",
     question: "ერთგვაროვანი ღერო ეყრდნობა ორ საყრდენს, ისე როგორც სურათზეა ნაჩვენები. II საყრდენზე დაწოლის ძალა $50$ $\\text{ნ}$-ის ტოლია. განსაზღვრეთ ღეროს მასა. $g=10$ $\\text{მ}/\\text{წმ}^{2};$",
      options: ["$5$ $კგ$", "$7$ $კგ$", "$8$ $კგ$", "$10$ $კგ$", "$12$ $კგ$"],
     correct: 2,
-    tags: []
+    solution: "მომენტები I საყრდენის მიმართ: $N_2\\cdot0{,}8L=mg\\cdot0{,}5L$.<br><br>$mg=\\frac{50\\cdot0{,}8}{0{,}5}=80$ ნ ⇒ $m=8$ კგ.<br><br><strong>პასუხი:</strong> გ) $8$ $კგ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium","torque"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute","diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   // 24
   {image: "physics-quizzes/class-9/images/image--8.png",
     question: "განიერ დახშულ ჭურჭელს გაუჩნდა მცირე ზორმის ნახვრეტი, საიდანაც წყალმა დაიწყო გამოდინება. საწყის მომენტში ჭურჭელში არსებული ჰაერის წნევა $P=2{,}5P_{0}$ ის ტოლი იყო ($P_{0}$ ატმოსფერული წნევაა), ხოლო ნახვრეტიდან წყლის დონე კი $h=1{,}20$ $\\text{მ}.$ განსაზღვრეთ წყლის გამოდინების სიჩქარე საწყის მომენტში. ატომოსფერული წნევა $P_{0}=10^{5}$ $\\text{პა}.$ წყლის სიმკვრივე $\\rho=1000$ $\\text{კგ}/\\text{მ}^{3}.$",
     options: ["$14$ $მ/წმ$", "$15$ $მ/წმ$", "$16$ $მ/წმ$", "$17$ $მ/წმ$", "$18$ $მ/წმ$"],
     correct: 4,
-    tags: []
+    solution: "ბერნულის განტოლება ზედაპირიდან ნახვრეტამდე: $P+\\rho gh=P_0+\\frac{\\rho v^2}{2}$.<br><br>$1{,}5\\cdot10^5+12000=500v^2$ ⇒ $v^2=324$ ⇒ $v=18$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $18$ $მ/წმ$",
+    tags: [],
+    area: "mechanics",
+    topics: ["bernoulli"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
   // 25
   {
     question: "ერთი ვარსკვლავის გარშემო მოძრაობს ორი პლანეტა $R_{1}$ და $R_{2}$ რადიუსის წრიულ ორბიტებზე. პლანეტების ვარსკვლავის გარშემო მოძრაობის პერიოდებია შესაბამისად $T_{1}$ და $T_{2}.$ განსაზღვრეთ რისი ტოლია $T_{1}/T_{2},$ თუ ცნობილია რომ $R_{1}/R_{2}=3/2.$",
     options: ["$\\frac{9}{4}$", "$\\frac{\\sqrt3}{\\sqrt2}$", "$\\frac{4\\sqrt2}{3\\sqrt3}$", "$\\frac{3\\sqrt3}{2\\sqrt2}$", "$\\frac{27}{8}$"],
      correct: 3,
-    tags: []
+    solution: "$T^2\\sim R^3$: $\\frac{T_1}{T_2}=\\left(\\frac32\\right)^{3/2}=\\frac{3\\sqrt3}{2\\sqrt2}$.<br><br><strong>პასუხი:</strong> დ) $\\frac{3\\sqrt3}{2\\sqrt2}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["kepler"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   }
 ];

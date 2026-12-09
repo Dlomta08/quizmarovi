@@ -4,35 +4,75 @@ const quizData = [
     question: "როცა ეკრანსა და სინათლის წყაროს შორის არაგამჭვირვალე სხეულია და მანძილი სხეულსა და ეკრანს შორის იზრდება, მაშინ ნახევარჩრდილის ზომა",
     options: ["იზრდება", "მცირდება", "ჯერ მცირდება, შემდეგ იზრდება", "ჯერ იზრდება, შემდეგ მცირდება", "არ იცვლება"],
     correct: 0,
-    tags: []
+    solution: "ნახევარჩრდილს ქმნის წყაროს სხვადასხვა წერტილიდან სხეულის კიდეზე გამავალი სხივები, რომლებიც სხეულის შემდეგ ერთმანეთს შორდება. ეკრანის დაშორებით ნახევარჩრდილი იზრდება.<br><br><strong>პასუხი:</strong> ა) იზრდება",
+    tags: [],
+    area: "optics",
+    topics: ["shadow"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //2
   {
     question: "როდესაც სინათლის წერტილოვანი წყარო მოთავსებულია წყალში $1$ მ სიღრმეზე, მაშინ წყლის ზედაპირზე იმ წრის ფართობი, საიდანაც სინათლე ჰაერში გამოდის არის (წყლის გარდატეხის მაჩვენებელია $4/3$)",
     options: ["$\\dfrac{9\\pi}{7}$ მ$^2$", "$\\dfrac{4\\pi}{7}$ მ$^2$", "$\\dfrac{4\\pi}{3}$ მ$^2$", "$\\dfrac{16\\pi}{9}$ მ$^2$", "$\\dfrac{3\\pi}{7}$ მ$^2$"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=1$ მ, $n=\\frac43$<br><strong>საძიებელია:</strong> $S$<br><br>სხივები ჰაერში მხოლოდ მაშინ გამოდის, როცა დაცემის კუთხე ზღვრულზე ნაკლებია: $\\sin\\alpha_0=\\frac1n=\\frac34$ ⇒ $\\mathrm{tg}\\,\\alpha_0=\\frac3{\\sqrt7}$.<br><br>$r=h\\,\\mathrm{tg}\\,\\alpha_0=\\frac3{\\sqrt7}$ მ ⇒ $S=\\pi r^2=\\frac{9\\pi}7$ მ$^2$.<br><br><strong>პასუხი:</strong> ა) $\\dfrac{9\\pi}{7}$ მ$^2$",
+    tags: [],
+    area: "optics",
+    topics: ["refraction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //3
   {
     question: "თუ ორი პარალელური ბრტყელი სარკის შუაში მოთავსებული სინათლის წერტილოვანი წყარო მოძრაობას დაიწყებს სარკის მართობულად $3$ მ/წმ სიჩქარით, მაშინ სარკეებში წყაროს პირველი წარმოსახვითი გამოსახულებების ერთმანეთის მიმართ სიჩქარის მოდული არის",
     options: ["$0$ მ/წმ", "$1{,}5$ მ/წმ", "$3$ მ/წმ", "$6$ მ/წმ", "$12$ მ/წმ"],
     correct: 0,
-    tags: []
+    solution: "სარკეები $x=0$ და $x=D$ წრფეებზეა, წყარო $x$-ზე. გამოსახულებები: $-x$ და $2D-x$.<br><br>ორივე $-\\dot x$ სიჩქარით მოძრაობს — ერთნაირად ⇒ ერთმანეთის მიმართ უძრავია.<br><br><strong>პასუხი:</strong> ა) $0$ მ/წმ",
+    tags: [],
+    area: "optics",
+    topics: ["plane-mirror","relative-motion"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //4
   {
     question: "თუ მანძილი საგანსა და ლინზას შორის არის $L$, მაშინ ლინზის ფოკუსური მანძილი, რომელიც ეკრანზე საგნის $3$-ჯერ გადიდებულ გამოსახულებას მოგვცემს, არის",
     options: ["$\\dfrac{9L}{16}$", "$\\dfrac{3L}{8}$", "$\\dfrac{L}{4}$", "$\\dfrac{3L}{4}$", "$\\dfrac{3L}{16}$"],
     correct: 3,
-    tags: []
+    solution: "საგნიდან ლინზამდე $d=L$, $\\Gamma=\\frac fd=3$ ⇒ $f=3L$.<br><br>$F=\\frac{df}{d+f}=\\frac{3L^2}{4L}=\\frac{3L}4$.<br><br><strong>პასუხი:</strong> დ) $\\dfrac{3L}{4}$",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 2,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   //5
   {
     question: "ოპტიკური სისტემა შედგება ორი შემკრები ლინზისაგან, რომელთა ფოკუსური მანძილებია შესაბამისად $20$ სმ და $40$ სმ. ისინი განლაგებულია ისე, რომ აქვთ საერთო ოპტიკური ღერძი და ერთმანეთისაგან დაშორებული არიან $1{,}5$ მ-ით. თუ პირველი ლინზიდან $25$ სმ მანძილზე მის წინ მოთავსებულია სინათლის წყარო, მაშინ სისტემაში სინათლის გავლისას მიღებული გამოსახულება არის",
     options: ["მეორე ლინზიდან $2$ მ-ზე; ნამდვილი", "მეორე ლინზიდან $2$ მ-ზე; წარმოსახვითი", "მეორე ლინზიდან $1{,}5$ მ-ზე; ნამდვილი", "მეორე ლინზიდან $1{,}5$ მ-ზე; წარმოსახვითი", "მეორე ლინზიდან უსასრულოდ დიდ მანძილზე"],
     correct: 0,
-    tags: []
+    solution: "პირველი ლინზა: $d_1=25$ სმ, $F_1=20$ სმ ⇒ $f_1=\\frac{25\\cdot20}{5}=100$ სმ.<br><br>ეს გამოსახულება მეორე ლინზიდან $150-100=50$ სმ-ზეა: $f_2=\\frac{50\\cdot40}{10}=200$ სმ $=2$ მ, ნამდვილი.<br><br><strong>პასუხი:</strong> ა) მეორე ლინზიდან $2$ მ-ზე; ნამდვილი",
+    tags: [],
+    area: "optics",
+    topics: ["thin-lens"],
+    grade: 9,
+    difficulty: 3,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //6
   {
@@ -40,7 +80,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-1.png",
     options: ["$mg$", "$2mg$", "$\\dfrac{mg}{\\sqrt{2}}$", "$\\dfrac{mg}{2}$", "$\\sqrt{2}mg$"],
     correct: 2,
-    tags: []
+    solution: "მომენტები $A$-ს მიმართ: $T\\sin45^\\circ\\cdot l=mg\\frac l2$ ⇒ $T\\sin45^\\circ=T\\cos45^\\circ=\\frac{mg}2$.<br><br>სახსრის რეაქცია: ჰორიზონტალური მდგენელი $\\frac{mg}2$ (თოკის ჰორიზონტალურ მდგენელს აწონასწორებს), ვერტიკალური $mg-\\frac{mg}2=\\frac{mg}2$.<br><br>$N=\\sqrt{\\left(\\frac{mg}2\\right)^2+\\left(\\frac{mg}2\\right)^2}=\\frac{mg}{\\sqrt2}$.<br><br><strong>პასუხი:</strong> გ) $\\dfrac{mg}{\\sqrt{2}}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["equilibrium"],
+    grade: 9,
+    difficulty: 2,
+    type: ["diagram"],
+    method: ["torque-balance"],
+    tagsReviewed: false
   },
   //7
   {
@@ -48,14 +96,30 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-2.png",
     options: ["$15$ მ/წმ$^2$", "$-15$ მ/წმ$^2$", "$20$ მ/წმ$^2$", "$-20$ მ/წმ$^2$", "$-3$ მ/წმ$^2$"],
     correct: 1,
-    tags: []
+    solution: "$X$ ღერძი მარცხნივაა: $F_{2x}=0{,}5$ ნ, $F_{1x}=-2$ ნ.<br><br>$a_x=\\frac{0{,}5-2}{0{,}1}=-15$ მ/წმ$^2$.<br><br><strong>პასუხი:</strong> ბ) $-15$ მ/წმ$^2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-2"],
+    grade: 9,
+    difficulty: 1,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //8
   {
     question: "როდესაც ერთი ბოლოთი კედელზე დამაგრებული დინამომეტრის მეორე ბოლოს ეწევიან $70$ ნ ძალით, მაშინ დინამომეტრის ჩვენებაა",
     options: ["$0$ ნ", "$35$ ნ", "$70$ ნ", "$140$ ნ", "$105$ ნ"],
     correct: 2,
-    tags: []
+    solution: "კედელი დინამომეტრს საპირისპიროდ იმავე $70$ ნ-ით ექაჩება; დინამომეტრი ზამბარის დაჭიმულობას — $70$ ნ-ს აჩვენებს.<br><br><strong>პასუხი:</strong> გ) $70$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-3"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //9
   {
@@ -63,7 +127,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-3.png",
     options: ["$D$ წერტილისკენ", "$B$ წერტილისკენ", "$C$ წერტილისკენ", "ან $B$ ან $C$ წერტილისკენ", "ნებისმიერი მიმართულებით"],
     correct: 1,
-    tags: []
+    solution: "გადაკვეთის დრო დამოკიდებულია მხოლოდ ნაპირის მართობულ სიჩქარეზე: $t=\\frac d{v_{2\\perp}}$; დინება მას არ ცვლის.<br><br>დრო უმცირესია, როცა ნავი წყლის მიმართ ნაპირის მართობულად, $B$-სკენ მიემართება.<br><br><strong>პასუხი:</strong> ბ) $B$ წერტილისკენ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 1,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //10
   {
@@ -71,7 +143,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-4.png",
     options: ["$4$ მ", "$6$ მ", "$8$ მ", "$12$ მ", "$16$ მ"],
     correct: 1,
-    tags: []
+    solution: "$0$–$3$ წმ შუალედში სიჩქარე $-4$-დან $8$ მ/წმ-მდე იზრდება ($a=4$ მ/წმ$^2$) და $t=1$ წმ-ზე ნულია.<br><br>$0$–$1$ წმ: $-\\frac{1\\cdot4}2=-2$ მ; $1$–$3$ წმ: $\\frac{2\\cdot8}2=8$ მ ⇒ $s_x=6$ მ.<br><br><strong>პასუხი:</strong> ბ) $6$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 2,
+    type: ["graph"],
+    method: ["graph-area"],
+    tagsReviewed: false
   },
   //11
   {
@@ -79,7 +159,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-5.png",
     options: ["$8$ მ/წმ", "$4$ მ/წმ", "$4\\sqrt{2}$ მ/წმ", "$0$", "$4\\sqrt{3}$ მ/წმ"],
     correct: 2,
-    tags: []
+    solution: "წერტილის სიჩქარე = ცენტრის სიჩქარე ($4$ მ/წმ, მარჯვნივ) + ბრუნვის სიჩქარე ($4$ მ/წმ, რადგან ქვედა წერტილი უძრავია).<br><br>$D$ (მარცხენა) წერტილში ბრუნვის სიჩქარე ვერტიკალურია ⇒ $v=\\sqrt{4^2+4^2}=4\\sqrt2$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $4\\sqrt{2}$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion","vector-ops"],
+    grade: 9,
+    difficulty: 2,
+    type: ["diagram"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   //12
   {
@@ -87,7 +175,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-6.png",
     options: ["$0{,}3$ ნ", "$0{,}75$ ნ", "$1{,}5$ ნ", "$2{,}25$ ნ", "$3$ ნ"],
     correct: 2,
-    tags: []
+    solution: "მარცხენა ძაფი პირველ ძელაკს $2$-ე და $3$-ე ძელაკებთან აკავშირებს და მათ აჩქარებს: $T=2\\cdot0{,}3\\cdot2{,}5=1{,}5$ ნ.<br><br><strong>პასუხი:</strong> გ) $1{,}5$ ნ",
+    tags: [],
+    area: "mechanics",
+    topics: ["connected-bodies"],
+    grade: 9,
+    difficulty: 2,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //13
   {
@@ -95,7 +191,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-7.png",
     options: ["$v$", "$2v$", "$2v\\cos \\alpha$", "$\\dfrac{v}{\\cos \\alpha}$", "$0{,}5v$"],
     correct: 3,
-    tags: []
+    solution: "ტვირთი ვერტიკალურად $u$ სიჩქარით ადის; თოკის თითოეული დახრილი ნაწილი ვერტიკალთან $\\alpha$ კუთხეს ადგენს.<br><br>უჭიმვადი თოკის გამო ტვირთის სიჩქარის გეგმილი თოკზე თოკის ბოლოს სიჩქარის ტოლია: $u\\cos\\alpha=v$ ⇒ $u=\\frac v{\\cos\\alpha}$.<br><br><strong>პასუხი:</strong> დ) $\\dfrac{v}{\\cos \\alpha}$",
+    tags: [],
+    area: "mechanics",
+    topics: ["vector-ops","pulley"],
+    grade: 9,
+    difficulty: 3,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //14
   {
@@ -103,7 +207,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-8.png",
     options: ["$3/4$", "$4/5$", "$5/4$", "$4/3$", "$5/3$"],
     correct: 3,
-    tags: []
+    solution: "ბადიდან: წყალში სხივი $3$ უჯრით გვერდზე და $4$-ით ზევით მიდის ⇒ ნორმალთან კუთხის სინუსი $\\sin\\alpha=\\frac35$; ჰაერში $4$ უჯრა გვერდზე და $3$ ზევით ⇒ $\\sin\\beta=\\frac45$.<br><br>$n\\sin\\alpha=\\sin\\beta$ ⇒ $n=\\frac{4/5}{3/5}=\\frac43$.<br><br><strong>პასუხი:</strong> დ) $4/3$",
+    tags: [],
+    area: "optics",
+    topics: ["refraction"],
+    grade: 9,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   //15
   {
@@ -111,7 +223,15 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-9.png",
     options: ["$0$", "$1$ მ", "$2$ მ", "$12$ მ", "$6$ მ"],
     correct: 4,
-    tags: []
+    solution: "ნახაზიდან: $\\vec S_1$ — $(2;1)$-დან $(8;4)$-მდე: $(6;\\,3)$; $\\vec S_2$ — $(2;4)$-დან $(8;1)$-მდე: $(6;\\,-3)$.<br><br>$\\vec S_1-\\vec S_2=(0;\\,6)$ ⇒ მოდული $6$ მ.<br><br><strong>პასუხი:</strong> ე) $6$ მ",
+    tags: [],
+    area: "mechanics",
+    topics: ["vector-ops"],
+    grade: 9,
+    difficulty: 2,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   //16
   {
@@ -119,14 +239,30 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-10.png",
     options: ["სურათი ა", "სურათი ბ", "სურათი გ", "სურათი დ", "არც ერთი პასუხი სწორი არ არის"],
     correct: 3,
-    tags: []
+    solution: "აჩქარება მთელი მოძრაობისას მუდმივია და ქვევითაა: $a_y=-g$ — ჰორიზონტალური წრფე ღერძის ქვემოთ (სურათი დ).<br><br><strong>პასუხი:</strong> დ) სურათი დ",
+    tags: [],
+    area: "mechanics",
+    topics: ["free-fall"],
+    grade: 9,
+    difficulty: 1,
+    type: ["graph"],
+    method: [],
+    tagsReviewed: false
   },
   //17
   {
     question: "ველოსიპედის თანაბარი მოძრაობისას ბორბლის ღერძიდან $R$ და $\\dfrac{R}{2}$ მანძილებით დაშორებული წერტილების აჩქარების მოდულების შეფარდებაა",
     options: ["$1$", "$2$", "$0{,}5$", "$4$", "$\\dfrac{1}{4}$"],
     correct: 1,
-    tags: []
+    solution: "თანაბარი მოძრაობისას ბორბლის წერტილების (ღერძის მიმართ) აჩქარება ცენტრისკენულია: $a=\\omega^2r$, ხოლო $\\omega$ ყველა წერტილისთვის ერთია.<br><br>$\\frac{a_1}{a_2}=\\frac{R}{R/2}=2$.<br><br><strong>პასუხი:</strong> ბ) $2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-uniform"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //18
   {
@@ -134,21 +270,45 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-11.png",
     options: ["ბურთულებზე მოქმედი ძალები ხელის გაშვების მომენტში", "ბურთულების აჩქარებები ხელის გაშვების მომენტში", "ბურთულების აჩქარებების მოდულების შეფარდება ხელის გაშვების მომენტში", "ერთსა და იმავე დროში თითოეული ბურთულის მიერ შეძენილი სიჩქარე", "ერთსა და იმავე დროში თითოეული ბურთულის მიერ შეძენილი იმპულსი"],
     correct: 2,
-    tags: []
+    solution: "ზამბარა ორივე ბურთულაზე ტოლი და საპირისპირო ძალით მოქმედებს: $F=k\\Delta l$ — ის დაშორებაზეა დამოკიდებული, ამიტომ ორივე ძალა და აჩქარება იცვლება.<br><br>$\\frac{a_1}{a_2}=\\frac{F/m_1}{F/m_2}=\\frac{m_2}{m_1}$ — დამოკიდებულია მხოლოდ მასებზე, ამიტომ უცვლელია.<br><br><strong>პასუხი:</strong> გ) ბურთულების აჩქარებების მოდულების შეფარდება ხელის გაშვების მომენტში",
+    tags: [],
+    area: "mechanics",
+    topics: ["newton-3","newton-2"],
+    grade: 9,
+    difficulty: 2,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //19
   {
     question: "თუ ჰორიზონტალური ზედაპირიდან $30^\\circ$-იანი კუთხით გასროლილი სხეული $2$ წმ-ში დაეცა, მაშინ მისი საწყისი სიჩქარის მოდული ყოფილა",
     options: ["$20$ მ/წმ", "$15$ მ/წმ", "$10$ მ/წმ", "$5$ მ/წმ", "$1$ მ/წმ"],
     correct: 0,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $\\alpha=30^\\circ$, $t=2$ წმ<br><strong>საძიებელია:</strong> $v_0$<br><br>ფრენის დრო: $t=\\frac{2v_0\\sin\\alpha}g$ ⇒ $v_0=\\frac{gt}{2\\sin\\alpha}=\\frac{10\\cdot2}{2\\cdot0{,}5}=20$ მ/წმ.<br><br><strong>პასუხი:</strong> ა) $20$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["angled-launch"],
+    grade: 9,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
   //20
   {
     question: "ჰორიზონტისადმი $\\alpha$ კუთხით დახრილ სიბრტყეზე დადებული სხეული უძრავია. დარწმუნებით შეგვიძლია ვთქვათ, რომ სხეულზე მოქმედი ხახუნის ძალაა",
     options: ["$mg$", "$\\mu mg\\cos \\alpha$", "$mg\\cos \\alpha$", "$\\mu mg\\sin \\alpha$", "$mg\\sin \\alpha$"],
     correct: 4,
-    tags: []
+    solution: "უძრავ სხეულზე უძრაობის ხახუნის ძალა სიმძიმის ძალის სიბრტყის გასწვრივ მდგენელს აწონასწორებს: $F=mg\\sin\\alpha$ ($\\mu mg\\cos\\alpha$ მხოლოდ მისი მაქსიმალური მნიშვნელობაა).<br><br><strong>პასუხი:</strong> ე) $mg\\sin \\alpha$",
+    tags: [],
+    area: "mechanics",
+    topics: ["friction","incline-dynamics"],
+    grade: 9,
+    difficulty: 1,
+    type: ["conceptual"],
+    method: [],
+    tagsReviewed: false
   },
   //21
   {
@@ -156,34 +316,74 @@ const quizData = [
     image: "physics-quizzes/class-9/images/2018-19-q5-12.png",
     options: ["მოდულზე ორჯერ მეტია", "მოდულზე ორჯერ ნაკლებია", "მოდულის ტოლია", "მოდულზე ოთხჯერ მეტია", "მოდულზე ოთხჯერ ნაკლებია"],
     correct: 2,
-    tags: []
+    solution: "სხეულებს წრეზე უძრაობის ხახუნის ძალა ატარებს: $F=m\\omega^2r$, $\\omega$ ორივესთვის ერთია.<br><br>$F_A=2m\\cdot\\omega^2r$, $F_B=m\\cdot\\omega^2\\cdot2r$ ⇒ $F_A=F_B$.<br><br><strong>პასუხი:</strong> გ) მოდულის ტოლია",
+    tags: [],
+    area: "mechanics",
+    topics: ["circular-dynamics","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["diagram"],
+    method: [],
+    tagsReviewed: false
   },
   //22
   {
     question: "ნივთიერი წერტილი სიბრტყეზე მოძრაობს $x=4-3t+t^2$, $y=1+4t$ კანონით (საერთაშორისო ერთეულთა სისტემაში). ამ დამოკიდებულებებიდან ვადგენთ: ნივთიერი წერტილის სიჩქარის გეგმილები $X$ და $Y$ ღერძებზე, შესაბამისად, არის",
     options: ["$v_x=-3$ მ/წმ, $v_y=4$ მ/წმ", "$v_x=-3+2t$(მ/წმ), $v_y=4$ მ/წმ", "$v_x=-3+2t$(მ/წმ), $v_y=4t$(მ/წმ)", "$v_x=2t$ მ/წმ, $v_y=4$ მ/წმ", "$v_x=4$(მ/წმ), $v_y=-3+2t$(მ/წმ)"],
     correct: 1,
-    tags: []
+    solution: "$x=4-3t+t^2$ ⇒ $v_{0x}=-3$, $a_x=2$ ⇒ $v_x=-3+2t$.<br><br>$y=1+4t$ — თანაბარი მოძრაობა: $v_y=4$ მ/წმ.<br><br><strong>პასუხი:</strong> ბ) $v_x=-3+2t$(მ/წმ), $v_y=4$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["uniform-accel"],
+    grade: 9,
+    difficulty: 1,
+    type: ["formula"],
+    method: [],
+    tagsReviewed: false
   },
   //23
   {
     question: "როდესაც მატარებლები მოძრაობენ პარალელურ რელსებზე და პირველ მატარებელში მჯდომ მგზავრს მეორე მატარებელმა $t_1$ დროში ჩაუარა, ხოლო მეორე მატარებელში მჯდომ მგზავრს პირველმა მატარებელმა — $t_2$ დროში, მაშინ დროის შუალედი, რომელშიც მატარებლები ერთმანეთს ჩაუვლიან, ტოლია",
     options: ["$t_1+t_2$", "$\\dfrac{t_1t_2}{t_1+t_2}$", "$\\dfrac{2t_1t_2}{t_1+t_2}$", "$\\sqrt{t_1^2+t_2^2}$", "პასუხი დამოკიდებულია იმაზე, მატარებლები შემხვედრია, თუ ერთი მიმართულებით მოძრაობენ"],
     correct: 0,
-    tags: []
+    solution: "ფარდობითი სიჩქარე $u$, სიგრძეები $l_1$, $l_2$: $t_1=\\frac{l_2}u$, $t_2=\\frac{l_1}u$.<br><br>სრული ჩავლა: $\\frac{l_1+l_2}u=t_1+t_2$ — მოძრაობის მიმართულებების მიუხედავად.<br><br><strong>პასუხი:</strong> ა) $t_1+t_2$",
+    tags: [],
+    area: "mechanics",
+    topics: ["relative-motion"],
+    grade: 9,
+    difficulty: 3,
+    type: ["formula"],
+    method: ["frame-change"],
+    tagsReviewed: false
   },
   //24
   {
     question: "$10$ მ სიმაღლის მთის თოვლიან ფერდობზე ჩამოსრიალდა ბავშვი ციგით. მთის ძირში ბავშვის სიჩქარე $8$ მ/წმ იყო. განსაზღვრეთ საწყისი პოტენციალური ენერგიის რამდენი პროცენტია ფერდობზე სრიალისას გამოყოფილი სითბოს რაოდენობა? პოტენციალური ენერგია მთის ძირიდან აითვალეთ.",
     options: ["$32\\%$", "$36\\%$", "$56\\%$", "$64\\%$", "$68\\%$"],
     correct: 4,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $h=10$ მ, $v=8$ მ/წმ<br><strong>საძიებელია:</strong> $\\frac Q{E_p}$<br><br>$E_p=mgh=100m$, $E_k=\\frac{mv^2}2=32m$.<br><br>$Q=E_p-E_k=68m$ ⇒ $\\frac Q{E_p}=68\\%$.<br><br><strong>პასუხი:</strong> ე) $68\\%$",
+    tags: [],
+    area: "mechanics",
+    topics: ["energy-conservation","friction"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
   //25
   {
     question: "$4$ მ/წმ სიჩქარით მოძრავი $1$ კგ მასის სხეული შეეჯახა $5$ კგ მასის უძრავ სხეულს. შეჯახების შემდეგ მან გააგრძელა მოძრაობა $3$ მ/წმ სიჩქარით თავდაპირველი სიჩქარის მართობული მიმართულებით. რა სიჩქარე შეიძინა $5$ კგ მასის სხეულმა?",
     options: ["$0{,}2$ მ/წმ", "$0{,}5$ მ/წმ", "$1$ მ/წმ", "$1{,}4$ მ/წმ", "$1{,}5$ მ/წმ"],
     correct: 2,
-    tags: []
+    solution: "<strong>მოცემულია:</strong> $m_1=1$ კგ, $v_0=4$ მ/წმ, $m_2=5$ კგ, $v_1=3$ მ/წმ ($\\perp\\vec v_0$)<br><strong>საძიებელია:</strong> $v_2$<br><br>იმპულსი ინახება: $\\vec p_2=m_1\\vec v_0-m_1\\vec v_1$. ეს ორი ვექტორი მართობულია ⇒ $p_2=\\sqrt{4^2+3^2}=5$ კგ·მ/წმ.<br><br>$v_2=\\frac{p_2}{m_2}=\\frac55=1$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $1$ მ/წმ",
+    tags: [],
+    area: "mechanics",
+    topics: ["momentum"],
+    grade: 9,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["momentum-conservation"],
+    tagsReviewed: false
   }
 ];

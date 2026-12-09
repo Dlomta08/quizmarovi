@@ -13,7 +13,15 @@ const quizData = [
       "$0{,}01\\pi\\ \\text{ვბ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "$\\Phi_{max}=BS=0{,}2\\cdot0{,}25\\cdot0{,}2=0{,}01$ ვბ.<br><br><strong>პასუხი:</strong> დ) $0{,}01\\ \\text{ვბ}$",
+    tags: [],
+    area: "magnetism",
+    topics: ["motor-generator"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #2
@@ -27,7 +35,15 @@ const quizData = [
       "$10\\pi\\ \\text{ვ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "$\\mathcal{E}_0=NBS\\omega=100\\cdot0{,}01\\cdot100=100$ ვ.<br><br><strong>პასუხი:</strong> ბ) $100\\ \\text{ვ}$",
+    tags: [],
+    area: "magnetism",
+    topics: ["motor-generator","faraday-law"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #3
@@ -42,7 +58,15 @@ const quizData = [
       "$22\\ \\text{ვ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "ეფექტური ძაბვა იმ მუდმივი ძაბვის ტოლია, რომელიც პერიოდში იმავე სითბოს გამოყოფს: $U_{ef}^2T=U_0^2\\cdot2\\tau+\\frac{U_0^2}{4}\\cdot2\\tau$.<br><br>$T=6\\tau$ ⇒ $U_{ef}^2=U_0^2\\cdot\\frac{2{,}5}{6}=\\frac{5}{12}\\cdot540=225$ ⇒ $U_{ef}=15$ ვ.<br><br><strong>პასუხი:</strong> გ) $15\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["graph","compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #4
@@ -57,7 +81,15 @@ const quizData = [
       "$4\\ \\text{მკჯ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "$I_0=0{,}02$ ა; $W=\\frac{LI_0^2}{2}=\\frac{0{,}1\\cdot4\\cdot10^{-4}}{2}=2\\cdot10^{-5}$ ჯ $=20$ მკჯ.<br><br><strong>პასუხი:</strong> ა) $20\\ \\text{მკჯ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #5
@@ -71,7 +103,15 @@ const quizData = [
       "$10\\ \\text{მკკ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "$I_0=\\omega q_0$ ⇒ $q_0=\\frac{0{,}02}{2000}=10^{-5}$ კ $=10$ მკკ.<br><br><strong>პასუხი:</strong> ე) $10\\ \\text{მკკ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #6
@@ -85,7 +125,15 @@ const quizData = [
       "$0{,}08\\ \\text{ვ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "$C=\\frac{1}{\\omega^2L}=2{,}5\\cdot10^{-6}$ ფ; $U_0=\\frac{q_0}{C}=\\frac{10^{-5}}{2{,}5\\cdot10^{-6}}=4$ ვ.<br><br><strong>პასუხი:</strong> ბ) $4\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #7
@@ -99,7 +147,15 @@ const quizData = [
       "$15\\ \\text{მკფ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "$\\omega=\\frac1{\\sqrt{LC}}$ ⇒ $C=\\frac{1}{\\omega^2L}=\\frac{1}{4\\cdot10^6\\cdot0{,}1}=2{,}5\\cdot10^{-6}$ ფ.<br><br><strong>პასუხი:</strong> დ) $2{,}5\\ \\text{მკფ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #8
@@ -115,7 +171,15 @@ const quizData = [
       "$35\\ \\text{ვ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "$X_L=\\omega L=160$ ომი, $X_C=\\frac1{\\omega C}=\\frac{1}{400\\cdot25\\cdot10^{-6}}=100$ ომი.<br><br>$V_1$ მთელ წრედზე ძაბვას ზომავს: $Z=|X_L-X_C|=60$ ომი ⇒ $I=\\frac{30}{60}=0{,}5$ ა.<br><br>$V_3$ კოჭაზეა: $U_L=IX_L=80$ ვ.<br><br><strong>პასუხი:</strong> ა) $80\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #9
@@ -130,7 +194,15 @@ const quizData = [
       "$10\\ \\text{ვ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "$I=0{,}5$ ა (წინა ამოცანიდან); $V_2$ კონდენსატორზეა: $U_C=IX_C=0{,}5\\cdot100=50$ ვ.<br><br>(კოჭისა და კონდენსატორის ძაბვები საპირისპირო ფაზაშია: $80-50=30$ ვ.)<br><br><strong>პასუხი:</strong> გ) $50\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute","diagram"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #10
@@ -144,7 +216,15 @@ const quizData = [
       "$2{,}5\\cdot10^{-4}\\ \\text{ჰნ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "$\\lambda=cT=2\\pi c\\sqrt{LC}$ ⇒ $L=\\frac{\\lambda^2}{4\\pi^2c^2C}=\\frac{14400}{40\\cdot9\\cdot10^{16}\\cdot4\\cdot10^{-12}}=10^{-3}$ ჰნ.<br><br><strong>პასუხი:</strong> გ) $10^{-3}\\ \\text{ჰნ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["lc-circuit","em-waves"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #11
@@ -158,7 +238,15 @@ const quizData = [
       "$2{,}5\\cdot10^{6}\\ \\text{ჰც}$"
     ],
     correct: 4,
-    tags: []
+    solution: "$\\nu=\\frac c\\lambda=\\frac{3\\cdot10^8}{120}=2{,}5\\cdot10^6$ ჰც.<br><br><strong>პასუხი:</strong> ე) $2{,}5\\cdot10^{6}\\ \\text{ჰც}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["em-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #12
@@ -169,10 +257,18 @@ const quizData = [
       "$2{,}75\\ \\text{ვ}$",
       "$275\\ \\text{ვ}$",
       "$1100\\ \\text{ვ}$",
-      "$220\\ \\text{ვ}$"
+      "$110\\ \\text{ვ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "$\\frac{U_1}{U_2}=\\frac{N_1}{N_2}=20$ ⇒ $U_1=55\\cdot20=1100$ ვ.<br><br><strong>პასუხი:</strong> დ) $1100\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: ["ratio"],
+    tagsReviewed: false
   },
 
   // #13
@@ -186,7 +282,15 @@ const quizData = [
       "$8\\cdot10^{-5}\\sin(250t)$"
     ],
     correct: 2,
-    tags: []
+    solution: "$\\mathcal{E}=-N\\Phi'=100\\cdot0{,}02\\cdot250\\sin(250t)=500\\sin(250t)$.<br><br><strong>პასუხი:</strong> გ) $500\\sin(250t)$",
+    tags: [],
+    area: "magnetism",
+    topics: ["faraday-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #14
@@ -200,7 +304,15 @@ const quizData = [
       "$\\dfrac{T}{3}$"
     ],
     correct: 1,
-    tags: []
+    solution: "ნათურა ანათებს, როცა $|\\sin\\omega t|>\\frac12$: ყოველ ნახევარპერიოდში $\\omega t\\in\\left(\\frac\\pi6;\\frac{5\\pi}{6}\\right)$, ანუ ნახევარპერიოდის $\\frac23$.<br><br>სულ პერიოდში: $\\frac23T$.<br><br><strong>პასუხი:</strong> ბ) $\\dfrac{2T}{3}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-circuit"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #15
@@ -214,7 +326,15 @@ const quizData = [
       "$300\\sqrt{2}\\ \\text{ვტ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "$P=\\frac{U_0^2}{2R}=\\frac{90000}{600}=150$ ვტ.<br><br><strong>პასუხი:</strong> ა) $150\\ \\text{ვტ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["ac-power"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #16
@@ -228,7 +348,15 @@ const quizData = [
       "$16\\ \\text{ვ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "მეორად გრაგნილში აღძრული ე.მ.ძ. $\\frac{220}{10}=22$ ვ; ნაწილი გრაგნილის წინაღობაზე იკარგება.<br><br>$U_2=22-IR=22-2\\cdot2=18$ ვ.<br><br><strong>პასუხი:</strong> დ) $18\\ \\text{ვ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["transformer"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #17
@@ -242,7 +370,15 @@ const quizData = [
       "$\\dfrac{T}{3}$"
     ],
     correct: 2,
-    tags: []
+    solution: "ენერგიები ტოლია, როცა $|x|=\\frac{A}{\\sqrt2}$, ანუ $|\\cos\\omega t|=\\frac{1}{\\sqrt2}$.<br><br>პირველად $\\omega t=\\frac\\pi4$, მეორედ $\\omega t=\\frac{3\\pi}4$ ⇒ $t=\\frac{3T}{8}$.<br><br><strong>პასუხი:</strong> გ) $\\dfrac{3T}{8}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","osc-basics"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   },
 
   // #18
@@ -256,7 +392,15 @@ const quizData = [
       "$\\dfrac{\\text{კგ}}{\\text{ა}\\cdot\\text{მ}^2\\cdot\\text{წმ}^2}$"
     ],
     correct: 3,
-    tags: []
+    solution: "$\\Phi=BS$, $[B]=\\frac{\\text{ნ}}{\\text{ა}\\cdot\\text{მ}}$ ⇒ $[\\Phi]=\\frac{\\text{ნ}\\cdot\\text{მ}}{\\text{ა}}=\\frac{\\text{კგ}\\cdot\\text{მ}^2}{\\text{ა}\\cdot\\text{წმ}^2}$.<br><br><strong>პასუხი:</strong> დ) $\\dfrac{\\text{კგ}\\cdot\\text{მ}^2}{\\text{ა}\\cdot\\text{წმ}^2}$",
+    tags: [],
+    area: "magnetism",
+    topics: ["faraday-law"],
+    grade: 11,
+    difficulty: 2,
+    type: ["formula"],
+    method: ["dimensional"],
+    tagsReviewed: false
   },
 
   // #19
@@ -271,7 +415,15 @@ const quizData = [
       "$0{,}2\\ \\text{კგ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "$\\omega=5$ რად/წმ; $m=\\frac{k}{\\omega^2}=\\frac{25}{25}=1$ კგ.<br><br><strong>პასუხი:</strong> ბ) $1\\ \\text{კგ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #20
@@ -285,7 +437,15 @@ const quizData = [
       "$0{,}25\\ \\text{ჯ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "$E=\\frac{kA^2}{2}=\\frac{25\\cdot0{,}01}{2}=0{,}125$ ჯ.<br><br><strong>პასუხი:</strong> დ) $0{,}125\\ \\text{ჯ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #21
@@ -299,7 +459,15 @@ const quizData = [
       "$0{,}1\\ \\text{მ/წმ}$"
     ],
     correct: 2,
-    tags: []
+    solution: "$v_{max}=\\omega A=5\\cdot0{,}1=0{,}5$ მ/წმ.<br><br><strong>პასუხი:</strong> გ) $0{,}5\\ \\text{მ/წმ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #22
@@ -313,7 +481,15 @@ const quizData = [
       "$4\\ \\text{ნ}$"
     ],
     correct: 3,
-    tags: []
+    solution: "წონასწორობაში ზამბარა უკვე წაგრძელებულია $x_0=\\frac{mg}{k}=1$ სმ-ით.<br><br>$F=k(x_0+0{,}02)=mg+k\\cdot0{,}02=1+2=3$ ნ.<br><br><strong>პასუხი:</strong> დ) $3\\ \\text{ნ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum","elastic-force"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #23
@@ -327,7 +503,15 @@ const quizData = [
       "$1{,}5\\ \\text{მ/წმ}$"
     ],
     correct: 4,
-    tags: []
+    solution: "$\\nu=\\frac{30}{10}=3$ ჰც; $v=\\lambda\\nu=0{,}5\\cdot3=1{,}5$ მ/წმ.<br><br><strong>პასუხი:</strong> ე) $1{,}5\\ \\text{მ/წმ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["mech-waves"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #24
@@ -341,7 +525,15 @@ const quizData = [
       "$0{,}5\\ \\text{წმ}$"
     ],
     correct: 1,
-    tags: []
+    solution: "$T=2\\pi\\sqrt{\\frac{x_0}{g}}=2\\pi\\sqrt{0{,}016}=2\\pi\\cdot0{,}04\\sqrt{10}\\approx0{,}8$ წმ.<br><br><strong>პასუხი:</strong> ბ) $0{,}8\\ \\text{წმ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["spring-pendulum"],
+    grade: 11,
+    difficulty: 1,
+    type: ["compute"],
+    method: [],
+    tagsReviewed: false
   },
 
   // #25
@@ -355,7 +547,15 @@ const quizData = [
       "$45\\ \\text{ჯ}$"
     ],
     correct: 0,
-    tags: []
+    solution: "მცირე გადახრისას ტვირთის აწევა $h\\approx\\frac{A^2}{2l}=\\frac{1}{10}$ მ.<br><br>$E=mgh=20\\cdot10\\cdot0{,}1=20$ ჯ.<br><br><strong>პასუხი:</strong> ა) $20\\ \\text{ჯ}$",
+    tags: [],
+    area: "oscillations",
+    topics: ["pendulum"],
+    grade: 11,
+    difficulty: 2,
+    type: ["compute"],
+    method: ["energy-conservation"],
+    tagsReviewed: false
   }
 
 ];
