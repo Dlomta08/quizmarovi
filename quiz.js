@@ -602,10 +602,10 @@ function isAnswerCorrect(q, idx) {
 // Id for QuizProgress, or null when the problem can't be identified (physics, untagged, old random quiz).
 function problemIdFor(q, i) {
   if (!window.QuizProgress || !Array.isArray(q.topics)) return null;
+  if (window.QUIZ_SUBJECT) return null;   // physics problems have no ids (progress and the database are math only)
   // random quizzes: rand.js / problems.js add `origin` (problems' own `source` is the book reference)
   const o = q.origin;
   if (o && o.n) return QuizProgress.id(o.class, o.year, o.quiz, o.n);
-  if (window.QUIZ_SUBJECT) return null;
   const p = window.QuizSite ? QuizSite.params : new URLSearchParams(location.search);
   const g = p.get("class"), y = p.get("year"), n = p.get("number");
   return g && y && n ? QuizProgress.id(g, y, n, i + 1) : null;

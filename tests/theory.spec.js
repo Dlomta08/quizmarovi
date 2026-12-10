@@ -1,12 +1,12 @@
 // @ts-check
 /*
- * Theory pages in a real browser: every page in data/theory.json renders with no KaTeX errors,
- * no console errors and no sideways scrolling, on a phone (390 px) and a desktop (1280 px).
+ * Theory pages in a real browser: every page in data/theory.json and data/physics-theory.json renders with no
+ * KaTeX errors, no console errors and no sideways scrolling, on a phone (390 px) and a desktop (1280 px).
  *
  *     npx playwright test tests/theory.spec.js --project=chromium --reporter=list
  *     THEORY_SHOTS=quadratic-eq,vieta npx playwright test tests/theory.spec.js --project=chromium
  *       → also saves screenshots to test-results/theory-shots/
- *     THEORY_ONLY=algebra (area, group or topic ids, comma-separated) → check only those pages
+ *     THEORY_ONLY=algebra (area, group or topic ids, comma-separated; or "physics") → check only those pages
  *
  * It serves the repo itself on 127.0.0.1 (drafts are shown on localhost).
  */
@@ -16,9 +16,14 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(__dirname, '..');
-const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/theory.json'), 'utf8'));
+const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const rows = read('data/theory.json');
+const physicsRows = read('data/physics-theory.json');
+const all = rows.map(r => ({ ...r, subject: 'math' })).concat(physicsRows.map(r => ({ ...r, subject: 'physics' })));
 const only = (process.env.THEORY_ONLY || '').split(',').filter(Boolean);
-const pages = rows.filter(r => !only.length || only.some(o => o === r.id || o === r.area || o === r.group));
+const pages = all.filter(r => !only.length || only.some(o => o === r.id || o === r.area || o === r.group || o === r.subject));
+/** theory.html of a subject, with extra query parameters */
+const theoryPage = (subject, q) => `${base}/theory.html?${new URLSearchParams({ ...(subject === 'physics' ? { subject } : {}), ...q })}`;
 const shots = new Set((process.env.THEORY_SHOTS || '').split(',').filter(Boolean));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
@@ -69,10 +74,24 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       expect(errors).toEqual([]);
     });
 
+    test('physics theory list', async ({ page }) => {
+      test.skip(!physicsRows.length, 'no physics theory pages yet');
+      const errors = watchErrors(page);
+      await page.goto(`${base}/theory.html`);
+      await page.locator('.th-subjects a[href="theory.html?subject=physics"]').click();
+      await expect(page.locator('a.th-topic').first()).toBeVisible();
+      expect(await page.locator('a.th-topic').count()).toBe(physicsRows.length);
+      await expect(page.locator('html')).toHaveAttribute('data-subject', 'physics');
+      await page.locator('.th-grades button[data-grade="8"]').click();
+      await expect(page).toHaveURL(/subject=physics&grade=8/);
+      expect(await page.evaluate(() => document.querySelector('.th-wrap').scrollWidth)).toBeLessThanOrEqual(width);
+      expect(errors).toEqual([]);
+    });
+
     for (const row of pages) {
-      test(`topic ${row.id}`, async ({ page }) => {
+      test(`topic ${row.subject === 'math' ? '' : row.subject + ' '}${row.id}`, async ({ page }) => {
         const errors = watchErrors(page);
-        await page.goto(`${base}/theory.html?topic=${row.id}`);
+        await page.goto(theoryPage(row.subject, { topic: row.id }));
         await page.waitForSelector('body[data-theory-ready]');
         await expect(page.locator('.th-math-error')).toHaveCount(0);
         await expect(page.locator('.katex-error')).toHaveCount(0);
@@ -107,6 +126,18 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
     }
   });
 }
+
+test('physics "ივარჯიშე" opens the topic\'s problems as a practice quiz', async ({ page }) => {
+  const row = physicsRows.find(r => r.n > 0);
+  test.skip(!row, 'no physics theory page with problems yet');
+  await page.goto(theoryPage('physics', { topic: row.id }));
+  await page.waitForSelector('body[data-theory-ready]');
+  await page.locator('.th-meta [data-practice]').click();
+  await page.waitForURL(/random-quiz\.html\?subject=physics/);
+  await expect(page.locator('#quiz-title')).toContainText(`(${row.n} ამოცანა)`);
+  expect(await page.evaluate(() => window.PRACTICE_TOPIC)).toBe(row.id);
+  await expect(page.locator('#back-link')).toHaveAttribute('href', `theory.html?subject=physics&topic=${row.id}`);
+});
 
 test('problem cards link to the theory page', async ({ page }) => {
   const withProblems = rows.find(r => r.n > 0 && r.reviewed);   // drafts link to theory.html?topic=, not to a static page

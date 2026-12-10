@@ -4,6 +4,7 @@
  *     drafts (reviewed: false) are shown only in draft mode, like on the theory pages (TagUI.theoryDrafts)
  *   - filters: grade (?grade=8) and a search over topic and box titles (?q=...)
  *   - math is rendered like on the theory pages (TheoryLib.renderMath, KaTeX)
+ *   - formulas.html?subject=physics (subjects.js): the physics sheet, from data/physics-formulas.json + data/physics-theory.json
  */
 (function () {
   "use strict";
@@ -11,16 +12,22 @@
   const app = document.getElementById("app");
   const params = new URLSearchParams(location.search);
   const drafts = TagUI.theoryDrafts();
+  const { subject, pageUrl } = window.QuizSite;
+  const physics = subject.id === "physics";
+  const GRADES = physics ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
   const AREA_ICON = {
     algebra: "fa-square-root-variable", geometry: "fa-draw-polygon", solid: "fa-cube",
     calculus: "fa-wave-square", "prob-stats": "fa-dice",
+    mechanics: "fa-gear", thermal: "fa-temperature-half", electricity: "fa-bolt", magnetism: "fa-magnet",
+    oscillations: "fa-wave-square", optics: "fa-eye", modern: "fa-atom",
   };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const gradeLabel = g => `მე-${g} კლასი`;
   const getJson = url => fetch(url, { cache: "no-cache" }).then(r => (r.ok ? r.json() : Promise.reject(new Error(url + ": HTTP " + r.status))));
 
-  Promise.all([getJson("data/theory.json"), getJson("data/formulas.json"), TagUI.ready])
+  Promise.all([getJson(physics ? "data/physics-theory.json" : "data/theory.json"),
+               getJson(physics ? "data/physics-formulas.json" : "data/formulas.json"), TagUI.ready])
     .then(([theory, formulas, tags]) => show(theory, formulas, tags))
     .catch(e => {
       console.error(e);
@@ -41,20 +48,29 @@
     const byTopic = new Map();
     formulas.forEach(f => { if (pages.has(f.t)) (byTopic.get(f.t) || byTopic.set(f.t, []).get(f.t)).push(f); });
 
+    if (physics) document.title = "ფიზიკის ფორმულები";
     let grade = parseInt(params.get("grade"), 10);
-    if (!(grade >= 7 && grade <= 11)) grade = 0;
+    if (!GRADES.includes(grade)) grade = 0;
     let query = (params.get("q") || "").trim();
+    const subjectTab = (id, label, icon) =>
+      `<a href="${id === "math" ? "formulas.html" : "formulas.html?subject=" + id}"${subject.id === id ? ' aria-current="page"' : ""}>` +
+      `<i class="fas ${icon}" aria-hidden="true"></i>${label}</a>`;
 
     app.innerHTML = `<div class="th-index fm-page">
       <header class="th-index-head">
         <h1>ფორმულები</h1>
-        <p>ყველა ფორმულა და თეორემა თემების მიხედვით. თემის სახელზე დაჭერით გაიხსნება სრული თეორია.</p>
+        <nav class="th-subjects" aria-label="საგანი">
+          ${subjectTab("math", "მათემატიკა", "fa-square-root-variable")}${subjectTab("physics", "ფიზიკა", "fa-atom")}
+        </nav>
+        <p>${physics
+          ? "ფიზიკის ყველა კანონი და ფორმულა თემების მიხედვით. თემის სახელზე დაჭერით გაიხსნება სრული თეორია."
+          : "ყველა ფორმულა და თეორემა თემების მიხედვით. თემის სახელზე დაჭერით გაიხსნება სრული თეორია."}</p>
       </header>
       <div class="fm-tools">
         <label class="fm-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
           <input type="search" id="fmSearch" placeholder="მოძებნე თემა ან ფორმულა" value="${esc(query)}" autocomplete="off" aria-label="ძიება"></label>
         <div class="th-grades" role="group" aria-label="კლასი">
-          ${[0, 7, 8, 9, 10, 11].map(g => `<button type="button" data-grade="${g}">${g ? gradeLabel(g) : "ყველა"}</button>`).join("")}
+          ${[0].concat(GRADES).map(g => `<button type="button" data-grade="${g}">${g ? gradeLabel(g) : "ყველა"}</button>`).join("")}
         </div>
       </div>
       <p class="fm-count" id="fmCount" aria-live="polite"></p>
@@ -88,7 +104,7 @@
             topics++; boxes += hits.length;
             const inner = hits === all ? topicHtml(t.id) : hits.map(boxHtml).join("");
             return `<section class="fm-topic" data-area="${area.id}">
-              <h4><a href="theory.html?topic=${encodeURIComponent(t.id)}">${esc(row.title)}</a>
+              <h4><a href="${TagUI.theoryUrl(t.id) || pageUrl("theory.html", { topic: t.id })}">${esc(row.title)}</a>
                 <small>${row.grades.map(g => `${g}`).join(", ")} კლ.</small></h4>${inner}</section>`;
           }).join("");
           if (items.trim()) areaHtml += `<div class="th-group"><h3>${esc(group.ka)}</h3>${items}</div>`;
@@ -98,12 +114,15 @@
             <h2><i class="fas ${AREA_ICON[area.id] || "fa-book"}" aria-hidden="true"></i>${esc(area.ka)}</h2>${areaHtml}</section>`;
         }
       });
-      list.innerHTML = html || `<p class="th-empty">ასეთი ფორმულა ვერ მოიძებნა. სცადე სხვა სიტყვა ან კლასი.</p>`;
-      count.textContent = html ? `${topics} თემა · ${boxes} ფორმულა და თეორემა` : "";
+      list.innerHTML = html || (pages.size
+        ? `<p class="th-empty">ასეთი ფორმულა ვერ მოიძებნა. სცადე სხვა სიტყვა ან კლასი.</p>`
+        : `<p class="th-empty">ფორმულები მალე დაემატება.</p>`);
+      count.textContent = html ? `${topics} თემა · ${boxes} ფორმულა და ${physics ? "კანონი" : "თეორემა"}` : "";
     }
 
     function remember() {
       const q = new URLSearchParams();
+      if (physics) q.set("subject", subject.id);
       if (grade) q.set("grade", grade);
       if (query) q.set("q", query);
       history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));

@@ -50,14 +50,24 @@ function evalQuiz(source) {
 
 /** Every math quiz file: { file (relative), grade, year, quiz, source, problems[] } */
 function listMathQuizzes() {
+  return listQuizzes(MATH_DIR);
+}
+
+/** Every physics quiz file, same shape (used for data/physics-problems.json and the physics theory index). */
+function listPhysicsQuizzes() {
+  return listQuizzes("physics-quizzes");
+}
+
+/** Every quiz file under a subject folder (quizzes/ or physics-quizzes/). */
+function listQuizzes(dir) {
   const out = [];
-  const base = path.join(ROOT, MATH_DIR);
+  const base = path.join(ROOT, dir);
   for (const cls of fs.readdirSync(base).filter(n => /^class-\d+$/.test(n)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6)))) {
     const grade = Number(cls.slice(6));
     for (const year of fs.readdirSync(path.join(base, cls)).filter(n => /^\d{4}-\d{2}$/.test(n)).sort()) {
       for (const f of fs.readdirSync(path.join(base, cls, year)).filter(n => /^quiz-\d+\.js$/.test(n))
                          .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)))) {
-        const rel = `${MATH_DIR}/${cls}/${year}/${f}`;
+        const rel = `${dir}/${cls}/${year}/${f}`;
         const source = fs.readFileSync(path.join(ROOT, rel), "utf8");
         out.push({ file: rel, grade, year, quiz: parseInt(f.slice(5)), source, problems: evalQuiz(source) });
       }
@@ -156,4 +166,4 @@ function problemText(p) {
   return [p.intro, p.task, p.question].filter(x => typeof x === "string").join(" ");
 }
 
-module.exports = { ROOT, MATH_DIR, TAG_FIELDS, loadTags, evalQuiz, listMathQuizzes, findProblemObjects, writeTags, problemText };
+module.exports = { ROOT, MATH_DIR, TAG_FIELDS, loadTags, evalQuiz, listMathQuizzes, listPhysicsQuizzes, findProblemObjects, writeTags, problemText };

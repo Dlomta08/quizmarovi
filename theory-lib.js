@@ -8,7 +8,7 @@
  *   ...
  *   ---
  *   ## მთავარი იდეა             the six sections (SECTIONS), as "## " headings, in this order
- *   :::definition [title]       boxes: definition, theorem, formula, note
+ *   :::definition [title]       boxes: definition, theorem, formula, note, law (a physics law: "კანონი")
  *   :::example მარტივი           worked example; inside it a :::solution block (hidden until clicked)
  *   :::check                    self-check question; inside it an :::answer block (hidden)
  *   :::                         closes the innermost open block
@@ -33,8 +33,8 @@
     { ka: "გავრცელებული შეცდომები", required: true },
     { ka: "შეამოწმე თავი", required: true },
   ];
-  const BLOCKS = ["definition", "theorem", "formula", "note", "example", "solution", "check", "answer"];
-  const BOX_LABELS = { definition: "განმარტება", theorem: "თეორემა", formula: "ფორმულა", note: "შენიშვნა" };
+  const BLOCKS = ["definition", "theorem", "law", "formula", "note", "example", "solution", "check", "answer"];
+  const BOX_LABELS = { definition: "განმარტება", theorem: "თეორემა", law: "კანონი", formula: "ფორმულა", note: "შენიშვნა" };
   const LEVELS = ["მარტივი", "საშუალო", "რთული"];
 
   /** Splits "---\nkey: value\n---\n body" into { meta, body, errors }. */

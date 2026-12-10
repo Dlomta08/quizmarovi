@@ -18,7 +18,8 @@
       icon: icon('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>') },
     { href: "/problems.html", label: "ამოცანები", page: "problems", pages: ["problems"],
       icon: icon('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') },
-    { href: "/theory.html", label: "თეორია", page: "theory", pages: ["theory"],
+    // on physics pages (subjects.js sets QUIZ_SUBJECT) the theory tab opens the physics theory
+    { href: window.QUIZ_SUBJECT === "physics" ? "/theory.html?subject=physics" : "/theory.html", label: "თეორია", page: "theory", pages: ["theory"],
       icon: icon('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>') },
     { href: "/train.html", label: "ვარჯიში", page: "train", pages: ["train", "board", "formulas", "drills"],
       icon: icon('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>') },

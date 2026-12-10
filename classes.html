@@ -19,17 +19,17 @@
     <link rel="stylesheet" href="classes-style.css?v=5">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="theme.css?v=40">
+    <link rel="stylesheet" href="theme.css?v=41">
     <link rel="icon" type="image/png" href="paper.png">
     <script src="darkmode.js?v=9"></script>
-    <script src="nav.js?v=5" defer></script>
+    <script src="nav.js?v=6" defer></script>
     <script src="festive.js?v=1" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
     <script src="auth.js?v=9" defer></script>
     <script src="cloud.js?v=9" defer></script>
-    <script src="subjects.js?v=7"></script>
+    <script src="subjects.js?v=8"></script>
     <script src="feedback.js?v=8" defer></script>
     <script src="notice.js?v=8" defer></script>
 </head>
@@ -123,8 +123,8 @@
             return a;
         }
 
-        // Under the notes: the problem bank and the theory as two cards (math only; theory once at
-        // least one page is visible: reviewed, or drafts allowed, same rule as TagUI.theoryDrafts),
+        // Under the notes: the problem bank (math only) and the theory (math or physics, once at
+        // least one page is visible: reviewed, or drafts allowed, same rule as TagUI.theoryDrafts) as cards,
         // then a hand-written link to the random quiz.
         function sideCard(href, icon, title, text) {
             const a = document.createElement("a");
@@ -139,20 +139,22 @@
 
         function renderExtras() {
             if (subject.id === "math") {
-                const bank = sideCard("problems.html", "fa-magnifying-glass", "ამოცანების ბაზა", "ძიება თემის, კლასისა და სირთულის მიხედვით");
-                extras.appendChild(bank);
-
-                let drafts = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-                try { drafts = drafts || localStorage.getItem("theory-drafts") === "1"; } catch (e) {}
-                fetch("data/theory.json", { cache: "no-cache" })
-                    .then(r => (r.ok ? r.json() : []))
-                    .then(rows => {
-                        const visible = rows.filter(r => r.reviewed || drafts).length;
-                        if (!visible) return;
-                        bank.after(sideCard("theory.html", "fa-book-open", "თეორია", `${visible} თემა · განმარტებები და ამოხსნილი მაგალითები`));
-                    })
-                    .catch(() => {});
+                extras.appendChild(sideCard("problems.html", "fa-magnifying-glass", "ამოცანების ბაზა", "ძიება თემის, კლასისა და სირთულის მიხედვით"));
             }
+            // the theory card's place, filled once data/(physics-)theory.json says there is a visible page
+            const anchor = extras.appendChild(document.createElement("span"));
+
+            let drafts = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+            try { drafts = drafts || localStorage.getItem("theory-drafts") === "1"; } catch (e) {}
+            fetch(subject.id === "physics" ? "data/physics-theory.json" : "data/theory.json", { cache: "no-cache" })
+                .then(r => (r.ok ? r.json() : []))
+                .then(rows => {
+                    const visible = rows.filter(r => r.reviewed || drafts).length;
+                    if (!visible) return anchor.remove();
+                    anchor.replaceWith(sideCard(pageUrl("theory.html"), "fa-book-open", "თეორია",
+                        `${visible} თემა · ${subject.id === "physics" ? "კანონები, ფორმულები" : "განმარტებები"} და ამოხსნილი მაგალითები`));
+                })
+                .catch(() => anchor.remove());
             const random = document.createElement("a");
             random.href = pageUrl("random-quiz-generator.html");
             random.className = "hand-note";

@@ -632,7 +632,7 @@ html body .option-chip.is-wrong::after { content: '✗'; color: var(--red); }
 .th-wrap { margin-left: 0 !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
 .th-index { max-width: none !important; margin: 0 !important; }
 .th-box { background: var(--note-2) !important; color: var(--note-ink); border-radius: var(--r-note) !important; box-shadow: 2px 3px 0 rgba(0, 0, 0, .16); padding: .95rem 1.2rem !important; }
-.th-box--theorem { background: var(--note-4) !important; }
+.th-box--theorem, .th-box--law { background: var(--note-4) !important; }
 .th-box--formula { background: var(--note-1) !important; }
 .th-box--note { background: var(--note-3) !important; }
 :root[data-theme="dark"] .th-box { box-shadow: 2px 3px 0 rgba(0, 0, 0, .45) !important; }
@@ -648,6 +648,9 @@ a.th-topic:hover, a.th-topic:focus-visible {
 }
 .th-grades button { border: 2px solid var(--line) !important; border-radius: var(--r-note) !important; background: var(--card-bg) !important; color: var(--text-primary) !important; }
 .th-grades button[aria-pressed="true"] { background: var(--hl) !important; color: var(--on-hl) !important; }
+.th-subjects { background: transparent !important; padding: 0 !important; gap: .45rem !important; }
+.th-subjects a { border: 2px solid var(--line); border-radius: var(--r-note) !important; background: var(--card-bg); color: var(--text-primary) !important; }
+.th-subjects a[aria-current="page"] { background: var(--primary-color) !important; color: var(--card-bg) !important; box-shadow: var(--ink-2) !important; }
 
 /* =====================================================================
    Training (train.html hub, formulas.html): tools are sticky notes, the formula search a ruled field

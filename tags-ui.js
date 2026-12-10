@@ -1,7 +1,7 @@
 /*
  * Tag labels and chips, shared by quiz.html (chips under each problem) and problems.html (filters).
- * Loads data/tags.json once; every label shown to users comes from its Georgian "ka" field.
- * Also loads data/theory.json, so each topic chip gets a "თეორია" link (book icon) when that topic has a theory page
+ * Loads data/tags.json once (data/physics-tags.json on physics pages); every label shown to users comes from its
+ * Georgian "ka" field. Also loads data/theory.json (data/physics-theory.json), so each topic chip gets a "თეორია" link (book icon) when that topic has a theory page
  * (drafts only in draft mode, see theoryDrafts).
  *
  *   TagUI.ready.then(() => TagUI.renderChips(container, problem))
@@ -24,8 +24,11 @@
     return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   }
 
+  // physics pages (subjects.js sets QUIZ_SUBJECT) use their own taxonomy and theory index; they have no problem browser
+  const physics = window.QUIZ_SUBJECT === "physics";
+
   // theory pages are optional: if the file is missing, chips just have no theory link
-  const theoryReady = fetch("data/theory.json", { cache: "no-cache" })
+  const theoryReady = fetch(physics ? "data/physics-theory.json" : "data/theory.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : []))
     .catch(() => [])
     .then(rows => {
@@ -33,8 +36,6 @@
       rows.forEach(r => { if (r.reviewed || drafts) state.theory.set(r.id, r); });
     });
 
-  // physics pages (subjects.js sets QUIZ_SUBJECT) use their own taxonomy; they have no problem browser or theory pages yet
-  const physics = window.QUIZ_SUBJECT === "physics";
   const tagsReady = fetch(physics ? "data/physics-tags.json" : "data/tags.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then(tags => {
@@ -124,15 +125,16 @@
     return `problems.html?${kind}=${encodeURIComponent(id)}`;
   }
 
-  /** Link to the theory page of a topic, or null if it has none (yet).
-   *  Reviewed topics have their own static page (tools/build-theory-pages.js): /theory/<id> on the site,
-   *  /theory/<id>.html locally (a plain static server has no clean URLs). Drafts stay on theory.html?topic=. */
+  /** Link to the theory page of a topic of this page's subject, or null if it has none (yet).
+   *  Reviewed topics have their own static page (tools/build-theory-pages.js): /theory/<id> (physics:
+   *  /theory/physics/<id>) on the site, with ".html" locally (a plain static server has no clean URLs).
+   *  Drafts stay on theory.html?topic= (with drafts=1, so vercel.json doesn't redirect them to a static page). */
   function theoryUrl(id) {
-    const row = !physics && state.theory.get(id);
+    const row = state.theory.get(id);
     if (!row) return null;
-    if (!row.reviewed) return `theory.html?topic=${encodeURIComponent(id)}`;
+    if (!row.reviewed) return `theory.html?${physics ? "subject=physics&" : ""}topic=${encodeURIComponent(id)}&drafts=1`;
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    return `/theory/${encodeURIComponent(id)}${local ? ".html" : ""}`;
+    return `/theory/${physics ? "physics/" : ""}${encodeURIComponent(id)}${local ? ".html" : ""}`;
   }
 
   /** The chips for one problem, in display order. */

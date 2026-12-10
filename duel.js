@@ -1,7 +1,7 @@
 /*
  * duel.js — the duel page (duel.html). Math only; login required to play.
  *
- *   duel.html              -> create a duel, join by code, list of my duels
+ *   duel.html              -> create a duel, join by code, list of my duels, leaderboard
  *   duel.html?code=K7P2QX  -> that duel: invitation / start / play / result, depending on its state
  *
  * Everything that matters is decided in the database (supabase/duels.sql): the server picks the
@@ -224,9 +224,24 @@
       return;
     }
     content.textContent = "";
+    // two columns: new duel + my duels | join by code + leaderboard
+    // (on phones one column: new duel, join, my duels, leaderboard — see .duel-col in account.css)
     const top = h("div", "duel-top");
-    top.append(createBox(), joinBox());
-    content.append(top, listBox(duels));
+    const left = h("div", "duel-col");
+    const right = h("div", "duel-col");
+    const create = createBox(), join = joinBox(), list = listBox(duels);
+    create.classList.add("duel-o1");
+    join.classList.add("duel-o2");
+    list.classList.add("duel-o3");
+    left.append(create, list);
+    right.appendChild(join);
+    top.append(left, right);
+    content.appendChild(top);
+    leaderboardBox().then(box => {
+      if (!box || !content.contains(top)) return;
+      box.classList.add("duel-o4");
+      right.appendChild(box);
+    });
   }
 
   function chips(values, current, label, onPick) {
@@ -391,6 +406,82 @@
     return li;
   }
 
+  /* ---------------------------------------------------------------- leaderboard (duel_leaderboard()) */
+
+  const MEDALS = ["🥇", "🥈", "🥉"];
+  const LB_SHORT = 5;                    // rows shown before "show all"
+
+  // Resolves to the box, or null if the leaderboard can't be loaded (e.g. the SQL isn't run yet).
+  async function leaderboardBox() {
+    const cache = new Map();             // period -> duel_leaderboard() result
+    const load = period => {
+      if (!cache.has(period)) cache.set(period, rpc("duel_leaderboard", { p_period: period, p_limit: 50 }));
+      return cache.get(period);
+    };
+    let first;
+    try { first = await load("all"); } catch (e) {
+      console.warn("duel leaderboard:", e);
+      return null;
+    }
+
+    const box = h("div", "acc-box duel-lb-box");
+    box.appendChild(h("h2", null, "ლიდერბორდი"));
+    const body = h("div");
+    let current = "all";
+    let expanded = false;
+    const tabs = chips(["all", "month"], "all", v => (v === "all" ? "ყველა დროის" : "თვის"), async v => {
+      current = v;
+      try {
+        const res = await load(v);
+        if (current === v) fill(res, v);
+      } catch (e) {
+        console.warn("duel leaderboard:", e);
+        cache.delete(v);
+        if (current === v) body.replaceChildren(h("p", "empty", "ჩატვირთვა ვერ მოხერხდა."));
+      }
+    });
+    box.append(tabs, body,
+      h("p", "duel-small", "მოგება — 3 ქულა, ფრე — 1. ითვლება დუელები, რომლებიც ორივე მოთამაშემ ითამაშა."));
+
+    function row(x) {
+      const li = h("li", x.me ? "me" : "");
+      li.appendChild(h("span", "duel-lb-rank", x.rank <= 3 ? MEDALS[x.rank - 1] : String(x.rank)));
+      li.appendChild(avatar(x.avatar));
+      const mid = h("span", "duel-lb-name");
+      mid.append(h("b", null, x.username + (x.me ? " (შენ)" : "")),
+        h("small", null, `მ ${x.wins} · ფ ${x.draws} · წ ${x.losses}`));
+      li.append(mid, h("span", "duel-lb-pts", `${x.points} ქ.`));
+      return li;
+    }
+
+    function fill(res, period) {
+      const rows = (res && res.rows) || [];
+      if (!rows.length) {
+        body.replaceChildren(h("p", "empty", period === "month"
+          ? "ამ თვეში ჯერ არავის უთამაშია დუელი."
+          : "ჯერ არავის უთამაშია დუელი."));
+        return;
+      }
+      const shown = expanded ? rows : rows.slice(0, LB_SHORT);
+      const ol = h("ol", "duel-lb");
+      shown.forEach(x => ol.appendChild(row(x)));
+      if (res.me && !shown.some(x => x.me)) {
+        ol.appendChild(h("li", "duel-lb-gap", "…"));
+        ol.appendChild(row(res.me));
+      }
+      body.replaceChildren(ol);
+      if (rows.length > LB_SHORT) {
+        const more = h("button", "duel-lb-more", expanded ? "ნაკლების ჩვენება" : `ყველას ნახვა (${rows.length})`);
+        more.type = "button";
+        more.addEventListener("click", () => { expanded = !expanded; fill(res, period); });
+        body.appendChild(more);
+      }
+    }
+
+    fill(first, "all");
+    return box;
+  }
+
   /* ---------------------------------------------------------------- invitation (not a player yet) */
 
   function showInvite(d) {
@@ -450,6 +541,7 @@
       "მინიშნებები და ამოხსნები ჩანს მხოლოდ დასრულების შემდეგ.",
       "იგებს ვინც მეტს სწორად ამოხსნის; თანაბარ ქულაზე — ვინც ნაკლებ დროს დახარჯავს.",
       "მოგება +30 XP, ფრე +15, მონაწილეობა +5.",
+      "ლიდერბორდზე მოგება 3 ქულაა, ფრე — 1.",
     ].forEach(t => ul.appendChild(h("li", null, t)));
     return ul;
   }

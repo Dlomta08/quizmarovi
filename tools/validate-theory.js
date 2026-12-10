@@ -6,6 +6,8 @@
  *     node tools/validate-theory.js algebra          only one area (or several: algebra geometry)
  *     node tools/validate-theory.js quadratic-eq     only these topics / topic groups
  *     node tools/validate-theory.js --errors         hide warnings
+ *     node tools/validate-theory.js --physics [mechanics|<group>|<topic-id> ...]
+ *                                                    physics pages (theory/physics/, data/physics-tags.json)
  *
  * Errors (exit code 1):
  *   - a topic in scope has no file; a file in theory/ matches no topic
@@ -21,18 +23,19 @@
 const fs = require("fs");
 const path = require("path");
 const TheoryLib = require("../theory-lib.js");
-const { topicList } = require("./build-theory-index.js");
+const { topicList, SUBJECTS } = require("./build-theory-index.js");
 
 let katex = null;
 try { katex = require("katex"); } catch (e) { /* optional: npm install (devDependency) */ }
 
 const ROOT = path.resolve(__dirname, "..");
-const DIR = path.join(ROOT, "theory");
 const args = process.argv.slice(2);
 const onlyErrors = args.includes("--errors");
+const S = args.includes("--physics") ? SUBJECTS.physics : SUBJECTS.math;
+const DIR = path.join(ROOT, S.dir);
 const scopeArgs = args.filter(a => !a.startsWith("--"));
 
-const tags = JSON.parse(fs.readFileSync(path.join(ROOT, "data/tags.json"), "utf8"));
+const tags = JSON.parse(fs.readFileSync(path.join(ROOT, S.tags), "utf8"));
 const topics = topicList(tags);
 const byId = new Map(topics.map(t => [t.id, t]));
 const areaIds = new Set(tags.area.map(a => a.id));
@@ -56,7 +59,7 @@ const warn = (id, msg) => report(id, "warnings", msg);
 
 // ---------------------------------------------------------------- files
 const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.endsWith(".md")) : [];
-files.forEach(f => { if (!byId.has(f.slice(0, -3))) err(f, "no topic with this id in data/tags.json"); });
+files.forEach(f => { if (!byId.has(f.slice(0, -3))) err(f, `no topic with this id in ${S.tags}`); });
 const scoped = topics.filter(inScope);
 const missing = scoped.filter(t => !files.includes(t.id + ".md"));
 missing.forEach(t => err(t.id, "theory file is missing"));
@@ -190,7 +193,7 @@ Object.keys(problems).sort().forEach(id => {
   errors.forEach(e => console.log("  ✗ " + e));
   if (!onlyErrors) warnings.forEach(w => console.log("  ! " + w));
 });
-const scopeName = scopeArgs.length ? scopeArgs.join(", ") : "all topics";
+const scopeName = (S.id === "math" ? "" : S.id + " ") + (scopeArgs.length ? scopeArgs.join(", ") : "all topics");
 console.log(`\n${scopeName}: ${scoped.length} topics, ${docs.size} files checked, ${missing.length} missing` +
   ` · ${nErr} errors, ${nWarn} warnings` + (katex ? "" : " · KaTeX not installed (npm install), formulas not rendered"));
 process.exit(nErr ? 1 : 0);
