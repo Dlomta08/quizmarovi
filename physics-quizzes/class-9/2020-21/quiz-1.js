@@ -1,6 +1,6 @@
 const quizData = [
   // 1
-  {image: "physics-quizzes/class-9/images/image..13.png",
+  {image: "physics-quizzes/class-9/images/image..13.webp",
     question: "სურათზე გამოსახულია ჰორიზონტალურ ზედაპირზე მოთავსებული მსუბუქი ძაფით გადაბმული $m_{1}=10$ კგ და $m_{2}=8$ კგ მასის ორი სხეული. $8$ კგ-იან სხეულზე მოქმედება დაიწყო მარჯვნივ მიმართულმა, მოდულით $36 \\, N$-ის ტოლმა ჰორიზონტალურმა ძალამ. განსაზღვრეთ სხეულების შემაერთებელი ძაფის დაჭიმულობის ძალა. ზედაპირსა და სხეულებს შორის ხახუნს ნუ გაითვალისწინებთ.",
     options: ["$2 \\, \\text{ნ}$", "$5 \\, \\text{ნ}$", "$10 \\, \\text{ნ}$", "$20 \\, \\text{ნ}$", "$40 \\, \\text{ნ}$"],
     correct: 3,
@@ -15,7 +15,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 2
-  {image: "physics-quizzes/class-9/images/image..14.png",
+  {image: "physics-quizzes/class-9/images/image..14.webp",
     question: "სურათზე გამოსახულია უძრავ ჭოჭონაქზე გადადებულ მსუბუქ ძაფზე დაკიდებული ერთნაირი $m$ მასის სხეულები. ჭოჭონაქის ღერძთან ხახუნს ნუ გაითვალისწინებთ, თავისუფალი ვარდნის აჩქარება აღნიშნეთ $g$-თი და განსაზღვრეთ სხეულთა სისტემის აჩქარება.",
     options: ["$g$", "$2g$", "$\\frac{2g}{3}$", "$\\frac{g}{2}$", "$\\frac{g}{3}$"],
     correct: 4, 
@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-9/images/image..15.png",
+  {image: "physics-quizzes/class-9/images/image..15.webp",
     question: "სურათზე გამოსახულია ერთმანეთის პარალელურად დაკიდებული სამი ერთნაირი $k=1000 \\, ნ/მ$ სიხისტის მსუბუქი ზამბარა. რისი ტოლია თითოეული ზამბარის წაგრძელება, თუ მათზე ჩამოკიდებული ტვირთის მასა $60$ კგ-ია? მიიჩნიეთ, რომ $g=10 \\, \\text{მ/წმ}^{2}$ ",
     options: ["$2 \\text{ სმ}$", "$10 \\text{ სმ}$", "$60 \\text{ სმ}$", "$20 \\text{ სმ}$", "$40 \\text{ სმ}$"],
     correct: 3,
@@ -285,7 +285,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 20
-  {image: "physics-quizzes/class-9/images/image..16.png",
+  {image: "physics-quizzes/class-9/images/image..16.webp",
     question: "სურათზე მოცემულია წრფივ ლიანდაგზე მოძრავი მეტროს მატარებელის სიჩქარის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ მატარებლის გადაადგილების საშუალო სიჩქარე მოძრაობის დაწყებიდან $20$ წამის განმავლობაში.",
     options: ["$3 \\, \\text{მ/წმ}$", "$4{,}5 \\, \\text{მ/წმ}$", "$5 \\, \\text{მ/წმ}$", "$2 \\, \\text{მ/წმ}$", "$3{,}75 \\, \\text{მ/წმ}$"],
     correct: 4,
@@ -330,7 +330,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 23
-  {image: "physics-quizzes/class-9/images/image..16.png",
+  {image: "physics-quizzes/class-9/images/image..16.webp",
     question: "სურათზე გამოსახული გრაფიკის მიხედვით განსაზღვრეთ წრფივ გზაზე მოძრავი ავტომობილის აჩქარების მოდული მოძრაობის დაწყებიდან $5$ წამში",
     options: ["$1 \\, \\text{მ/წმ}^{2}$", "$2 \\, \\text{მ/წმ}^{2}$", "$3 \\, \\text{მ/წმ}^{2}$", "$2{,}5 \\, \\text{მ/წმ}^{2}$", "$3{,}75 \\, \\text{მ/წმ}^{2}$"],
     correct: 0,
@@ -345,7 +345,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-9/images/image..17.png",
+  {image: "physics-quizzes/class-9/images/image..17.webp",
     question: "სურათზე მოცემულია $X$ ღერძზე წრფივად და თანაბრად მოძრავი ავტომობილის კოორდინატის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ სხეულის საწყისი კოორდინატი",
     options: ["$400$ მ", "$750$ მ", "$600$ მ", "$200$ მ", "$100$ მ"],
     correct: 3,
@@ -360,7 +360,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-9/images/image..17.png",
+  {image: "physics-quizzes/class-9/images/image..17.webp",
     question: "სურათზე მოცემულია $X$ ღერძზე წრფივად და თანაბრად მოძრავი ავტომობილის კოორდინატის დროზე დამოკიდებულების გრაფიკი. განსაზღვრეთ სხეულის სიჩქარის გეგმილი $x$ ღერძზე",
     options: ["$-30 \\, \\text{მ/წმ}$", "$-45 \\, \\text{მ/წმ}$", "$-50 \\, \\text{მ/წმ}$", "$25 \\, \\text{მ/წმ}$", "$-25 \\, \\text{მ/წმ}$"],
     correct: 4,

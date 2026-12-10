@@ -153,7 +153,7 @@ const quizData = [
   },
   // #11
   {
-    image: "physics-quizzes/class-10/images/image1.png",
+    image: "physics-quizzes/class-10/images/image1.webp",
     question: "ორი ბრტყელი პარალელური ფირფიტით შედგენილი კონდენსატორის ტევადობაა $120$ ნფ. კონდენსატორის ფირფიტებს შორის სივრცის $\\frac{2}{3}$ ნაწილი შეავსეს $\\varepsilon=2$ დიელექტრიკული შეღწევადობის მქონე დიელექტრიკით. რისი ტოლია მიღებული კონდენსატორის ელექტროტევადობა?",
     options: ["$80$ ნფ", "$120$ ნფ", "$160$ ნფ", "$180$ ნფ", "$200$ ნფ"],
     correct: 4,
@@ -169,7 +169,7 @@ const quizData = [
   },
   // #12
   {
-    image: "physics-quizzes/class-10/images/image2.png",
+    image: "physics-quizzes/class-10/images/image2.webp",
     question: "სურათზე გამოსახული კონდენსატორებისგან შედგენილი წრედი $A$ და $B$ მომჭერებით ჩართულია მუდმივი ძაბვის ქსელში. $C$ ელექტროტევადობის კონდენსატორის მუხტია $q$, განსაზღვრეთ $4C$ ელექტროტევადობის კონდენსატორის ბოლოებზე ძაბვა.",
     options: ["$\\frac{7q}{5C}$", "$\\frac{4q}{3C}$", "$\\frac{q}{C}$", "$\\frac{2q}{3C}$", "$\\frac{2q}{C}$"],
     correct: 4,
@@ -185,7 +185,7 @@ const quizData = [
   },
   // #13
   {
-    image: "physics-quizzes/class-10/images/image3.png",
+    image: "physics-quizzes/class-10/images/image3.webp",
     question: "სურათზე გამოსახული კონდენსატორებისგან შედგენილი წრედი $A$ და $B$ მომჭერებით ჩართულია მუდმივი ძაბვის ქსელში. $2C$ ელექტროტევადობის კონდენსატორის მუხტია $q$. რამდენით განსხვავდება $3C$ ელექტროტევადობის კონდენსატორის ბოლოებზე ძაბვა $C$ ელექტროტევადობის კონდენსატორის ბოლოებზე ძაბვისგან?",
     options: ["$\\frac{q}{3C}$", "$\\frac{2q}{3C}$", "$\\frac{q}{2C}$", "$\\frac{2q}{C}$", "$\\frac{3q}{C}$"],
     correct: 2,
@@ -201,7 +201,7 @@ const quizData = [
   },
   // #14
   {
-    image: "physics-quizzes/class-10/images/image4.png",
+    image: "physics-quizzes/class-10/images/image4.webp",
     question: "სურათზე მოყვანილია $E$ ელექტრული ველის დაძაბულობის $R$ მანძილზე დამოკიდებულების ოთხი გრაფიკი. რომელი გრაფიკი შეიძლება შეესაბამებოდეს უსასრულო, თანაბრად დამუხტული სიბრტყის ელექტრული ველის დაძაბულობის ფირფიტიდან დაშორებაზე დამოკიდებულებას? (მანძილი ათვლილია სიბრტყის ზედაპირიდან)",
     options: ["$1$", "$2$", "$3$", "$4$", "$2$ და $4$"],
     correct: 0,
@@ -217,7 +217,7 @@ const quizData = [
   },
   // #15
   {
-    image: "physics-quizzes/class-10/images/image5.png",
+    image: "physics-quizzes/class-10/images/image5.webp",
     question: "სურათზე ორი უსასრულო $3\\sigma$ და $4\\sigma$ მუხტის ზედაპირული სიმკვრივის მქონე, თანაბრად დამუხტული სიბრტყე ერთმანეთს კვეთს მართობულად. განსაზღვრეთ რა ელექტრული ძალით იმოქმედებს ამ ორი სიბრტყის მიერ შექმნილი ელექტრული ველი $A$ წერტილში მოთავსებულ $q$ მუხტზე. ($\\varepsilon_0$ - ელექტრული მუდმივაა)",
     options: ["$\\frac{5q}{4\\varepsilon_0}$", "$\\frac{5\\sigma q}{2\\varepsilon_0}$", "$\\frac{7\\sigma q}{2\\varepsilon_0}$", "$\\frac{\\sigma q}{2\\varepsilon_0}$", "$\\frac{2\\sigma q}{\\varepsilon_0}$"],
     correct: 1,
@@ -233,7 +233,7 @@ const quizData = [
   },
   // #16
   {
-    image: "physics-quizzes/class-10/images/image6.png",
+    image: "physics-quizzes/class-10/images/image6.webp",
     question: "სურათზე მოცემულია გამტარში გამავალი დენის ძალის ძაბვაზე დამოკიდებულების დიაგრამა. ამ დიაგრამის მიხედვით, რა დროში გაივლის გამტარში $40$კ-ის ტოლი მუხტი იმ შემთხვევაში, თუ ძაბვა გამტარის მომჭერებზე $10$ვ-ის ტოლი იქნება?",
     options: ["$4$ წმ", "$8$ წმ", "$10$ წმ", "$12$ წმ", "$16$ წმ"],
     correct: 4,
@@ -264,7 +264,7 @@ const quizData = [
   },
   // #18
   {
-    image: "physics-quizzes/class-10/images/image7.png",
+    image: "physics-quizzes/class-10/images/image7.webp",
     question: "სურათზე გამოსახული წრედი $A$ და $B$ მომჭერებით ჩართულია მუდმივი $20$ვ ძაბვის ქსელში. შესაბამისი რეზისტორების წინაღობებია: $R_1=1$ ომი, $R_2=2$ ომი, $R_3=4$ ომი, $R_4=6$ ომი და $R_5=3$ ომი. განსაზღვრეთ ძაბვა $R_5$ წინაღობის რეზისტორის ბოლოებზე.",
     options: ["$5$ ვ", "$15$ ვ", "$10$ ვ", "$20$ ვ", "$3$ ვ"],
     correct: 1,
@@ -280,7 +280,7 @@ const quizData = [
   },
   // #19
   {
-    image: "physics-quizzes/class-10/images/image8.png",
+    image: "physics-quizzes/class-10/images/image8.webp",
     question: "$C$ ელექტროტევადობის კონდენსატორი დამუხტეს ისე, როგორც სურათზეა ნაჩვენები. განსაზღვრეთ ძაბვა კონდენსატორის შემონაფენებს შორის ($q$ მუხტია).",
     options: ["$\\frac{4q}{C}$", "$\\frac{2q}{C}$", "$\\frac{q}{3C}$", "$\\frac{3q}{C}$", "$\\frac{5q}{7C}$"],
     correct: 0,
@@ -326,7 +326,7 @@ const quizData = [
   },
   // #22
   {
-    image: "physics-quizzes/class-10/images/image9.png",
+    image: "physics-quizzes/class-10/images/image9.webp",
     question: "სურათზე გამოსახული წრედი ჩართულია $12$ვ ძაბვის ქსელში, განსაზღვრეთ წრედში გამოყოფილი სრული სიმძლავრე, თუ ყველა რეზისტორი ერთნაირია და თითოეულის წინაღობა $10$ ომია (სადენების წინაღობა არ გაითვალისწინოთ).",
     options: ["$1$ ვტ", "$3$ ვტ", "$12$ ვტ", "$6$ ვტ", "$9$ ვტ"],
     correct: 4,
@@ -342,7 +342,7 @@ const quizData = [
   },
   // #23
   {
-    image: "physics-quizzes/class-10/images/image10.png",
+    image: "physics-quizzes/class-10/images/image10.webp",
     question: "$P$ სიმძლავრესა და $U$ ძაბვაზე გაანგარიშებული $5$ ერთნაირი ნათურა $A$ და $B$ მომჭერებით ჩართულია $U$ ძაბვის ქსელში ისე როგორც სურათზეა გამოსახული. განსაზღვრეთ წრედში გამოყოფილი სრული სიმძლავრე (სადენების წინაღობა არ გაითვალისწინოთ).",
     options: ["$P$", "$\\frac{P}{2}$", "$5P$", "$\\frac{P}{4}$", "$12P$"],
     correct: 1,
@@ -358,7 +358,7 @@ const quizData = [
   },
   // #24
   {
-    image: "physics-quizzes/class-10/images/image10.png",
+    image: "physics-quizzes/class-10/images/image10.webp",
     question: "$P$ სიმძლავრესა და $U$ ძაბვაზე გაანგარიშებული $5$ ერთნაირი ნათურა $A$ და $B$ მომჭერებით ჩართულია $U$ ძაბვის ქსელში ისე როგორც სურათზეა გამოსახული. განსაზღვრეთ მე-$3$ ნათურაზე გამოყოფილი სითბო $T$ დროის განმავლობაში (სადენების წინაღობა არ გაითვალისწინოთ).",
     options: ["$\\frac{PT}{16}$", "$PT$", "$\\frac{PT}{5}$", "$3PT$", "$\\frac{PT}{4}$"],
     correct: 0,
@@ -374,7 +374,7 @@ const quizData = [
   },
     // #25
   {
-    image: "physics-quizzes/class-10/images/image6.png",
+    image: "physics-quizzes/class-10/images/image6.webp",
     question: "სურათზე მოცემულია გამტარში გამავალი დენის ძალის ძაბვაზე დამოკიდებულების გრაფიკი. რისი ტოლია გამტარზე გამოყოილი სიმძლავრე მის ბოლოებზე მოდებული $8$ვ ძაბვის შემთხვევაში.",
     options: ["$8$ ვტ", "$18$ ვტ", "$36$ ვტ", "$9$ ვტ", "$16$ ვტ"],
     correct: 4,

@@ -289,7 +289,7 @@ quizData = [
   },
   //19
   {
-    image: "quizzes/class-7/images/2019-20-q1-1.png",
+    image: "quizzes/class-7/images/2019-20-q1-1.webp",
     question: "ორი წრფის გადაკვეთით მიღებული კუთხეებიდან ერთ-ერთი დანარჩენი სამი კუთხის ჯამის $\\frac{2}{7}$-ია. იპოვეთ $3\\alpha - 2\\beta$ (იხ. ნახაზი).",
     options: ["$20^\\circ$", "$30^\\circ$", "$40^\\circ$", "$50^\\circ$", "$60^\\circ$", "$70^\\circ$"],
     correct: 2,
@@ -370,7 +370,7 @@ quizData = [
   },
   //24
   {
-    image: "quizzes/class-7/images/2019-20-q1-2.png",
+    image: "quizzes/class-7/images/2019-20-q1-2.webp",
     question: "მოცემულია $AB \\parallel CD$, $AC \\parallel BD$. $\\angle KCF = 48^\\circ$, $\\angle BDN$ $3$-ჯერ მეტია $\\angle MAP$-ზე. იპოვეთ $\\angle PAC$.",
     options: ["$32^\\circ$", "$50^\\circ$", "$64^\\circ$", "$45^\\circ$", "$60^\\circ$", "$70^\\circ$"],
     correct: 2,

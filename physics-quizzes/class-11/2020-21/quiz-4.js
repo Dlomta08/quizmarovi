@@ -19,7 +19,7 @@ const quizData = [
 
   // 2
   {
-    image: "physics-quizzes/class-11/images/image26.png",
+    image: "physics-quizzes/class-11/images/image26.webp",
     question: "სურათზე გამოსახულია იდეალური აირის $1-2-3-4-1$ ციკლური პროცესი. იპოვეთ რომელ წერტილს შეესაბამება აირის მაქსიმალური ტემპერატურა.",
     options: ["$1$", "$2$", "$3$", "$4$", "ყველა წერტილში ერთნაირია"],
     correct: 2,
@@ -244,7 +244,7 @@ const quizData = [
 
   // 16
   {
-    image: "physics-quizzes/class-11/images/image27.png",
+    image: "physics-quizzes/class-11/images/image27.webp",
     taskCount: 5,
     task:"$16-20$ ტესტები შეასრულეთ სურათზე გამოსახული ერთატომიანი იდეალური აირის $1-2-3-1$ ციკლური პროცესის მიხედვით. $V_0$ და $P_0$ მოცემული სიდიდეებია. $1$ მდგომარებაში აირის ტემპერატურა $T_0$-ის ტოლია.",
     question: "განსაზღვრეთ აირის აბსოლუტური ტემპერატურა მე-3 მდგომაროებაში.",
@@ -262,7 +262,7 @@ const quizData = [
   },
 
   // 17
-  {image: "physics-quizzes/class-11/images/image27.png",
+  {image: "physics-quizzes/class-11/images/image27.webp",
     question: "იპოვეთ ერთი ციკლის განმავლობაში აირის მიერ შესრულებული მუშაობა.",
     options: ["$0$", "$P_0V_0$", "$2P_0V_0$", "$4P_0V_0$", "$6P_0V_0$"],
     correct: 2,
@@ -278,7 +278,7 @@ const quizData = [
   },
 
   // 18
-  {image: "physics-quizzes/class-11/images/image27.png",
+  {image: "physics-quizzes/class-11/images/image27.webp",
     question: "იპოვეთ $1-2$ პროცესში მიღებული სითბოს რაოდენობა.",
     options: ["$2P_0V_0$", "$3P_0V_0$", "$1{,}5P_0V_0$", "$2{,}5P_0V_0$", "$6P_0V_0$"],
     correct: 1,
@@ -294,7 +294,7 @@ const quizData = [
   },
 
   // 19
-  {image: "physics-quizzes/class-11/images/image27.png",
+  {image: "physics-quizzes/class-11/images/image27.webp",
     question: "იპოვეთ $2-3$ პროცესში მიღებული სითბოს რაოდენობა.",
     options: ["$6P_0V_0$", "$9P_0V_0$", "$15P_0V_0$", "$18P_0V_0$", "$20P_0V_0$"],
     correct: 2,
@@ -310,7 +310,7 @@ const quizData = [
   },
 
   // 20
-  {image: "physics-quizzes/class-11/images/image27.png",
+  {image: "physics-quizzes/class-11/images/image27.webp",
     question: "იპოვეთ ამ ციკლით მომუშავე სითბური ძრავის მარგი ქმედების კოეფიციენტი.",
     options: ["$\\frac{2}{15}$", "$\\frac{1}{9}$", "$\\frac{2}{7}$", "$\\frac{1}{6}$", "$\\frac{2}{3}$"],
     correct: 1,
@@ -327,7 +327,7 @@ const quizData = [
 
   // 21
   {
-    image: "physics-quizzes/class-11/images/image26.png",
+    image: "physics-quizzes/class-11/images/image26.webp",
     question: "იპოვეთ სურათზე გამოსახული იდეალური აირის ციკლური $1-2-3-4-1$ პროცესის დროს შესრულებული მუშაობა.",
     options: ["$PV$", "$2PV$", "$3PV$", "$4PV$", "$6PV$"],
     correct: 1,

@@ -305,7 +305,7 @@ quizData = [
   },
   //20
   {
-    image: "quizzes/class-9/images/2019-20-q2-1.png",
+    image: "quizzes/class-9/images/2019-20-q2-1.webp",
     question: "$ABCDE$ ამოზნექილ ხუთკუთხედში (იხ. ნახაზი) $BC = CD = AE = 3$, $AB + DE = 3$ და $\\angle ABC = \\angle CDE = 90^\\circ$. იპოვეთ ამ ხუთკუთხედის ფართობი.",
     options: ["$6$", "$8$", "$9$", "$12$", "$15$", "$18$"],
     correct: 2,
@@ -338,7 +338,7 @@ quizData = [
   },
   //22
   {
-    image: "quizzes/class-9/images/2019-20-q2-2.png",
+    image: "quizzes/class-9/images/2019-20-q2-2.webp",
     question: "$ABCD$ რომბში $M$ წერტილი $CD$ გვერდის შუაწერტილია, $BM$ და $AC$ მონაკვეთები $K$ წერტილში იკვეთებიან. იპოვეთ $AKMD$ ოთხკუთხედის ფართობი, თუ $AK = 20$ და $KM = 6{,}5$.",
     options: ["$120$", "$130$", "$140$", "$150$", "$160$", "$180$"],
     correct: 3,

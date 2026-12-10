@@ -1,6 +1,6 @@
 const quizData = [
   // 1
-  {image: "physics-quizzes/class-10/images/image..22.png",
+  {image: "physics-quizzes/class-10/images/image..22.webp",
     question: "სურათზე წარმოდგენილია ოთხი უსასრულო, ერთმანეთთან ახლოს მყოფი, თანაბრად დამუხტული სიბრტყეთა სისტემა ისე, რომ $-σ$ და $5σ$ ზედაპირული სიმკვრივის პარალელურ სიბრტყეთა წყვილი მართობულია $4σ$ და $-4σ$ ზედაპირული სიმკვრივეების პარალელურ სიბრტყეთა წყვილის. განსაზღვრეთ რა ძალით მოქმედებს სისტემის ველი სიბრტყეებით შექმნილი შიგა სივრცის $A$ წერტილში მოთავსებულ $q$ წერტილოვან მუხტზე.",
     options: ["$\\frac{\\sigma q}{2\\varepsilon_0}$", "$\\frac{4\\sigma q}{\\varepsilon_0}$", "$\\frac{5\\sigma q}{\\varepsilon_0}$", "$\\frac{\\sigma q}{2\\varepsilon_0}$", "$0$"],
     correct: 2,
@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-10/images/image..23.png",
+  {image: "physics-quizzes/class-10/images/image..23.webp",
     question: "განსაზღვრეთ $q$ და $-q$ წერტილოვანი მუხტების მიერ შექმნილი ჯამური პოტენციალი $A$ წერტილში",
    options: ["$\\frac{k7q}{12r}$", "$\\frac{kq}{12r}$", "$\\frac{kq}{5r}$", "$\\frac{3kq}{4r}$", "$\\frac{9kq}{16r}$"],
      correct: 1,
@@ -151,7 +151,7 @@ const quizData = [
   },
   // 11
   {taskCount: 2, task:"მოცემულ წრედში $R=199$ ომი გარე წინაღობის რეზისტორი მიერთებულია სამ ცალ ელემენტთან. თითოეული ელემენტის შიგა წინაღობა $r=3$ ომია, ხოლო ე.მ.ძ. შესაბამისად: $\\epsilon_{1}=10$ვ, $\\epsilon_{2}=20$ვ, $\\epsilon_{3}=30$ვ-ია. ამ მონაცემებით შეასრულეთ მე-$11$ და მე-$12$ დავალებები:",
-    image: "physics-quizzes/class-10/images/image..24.png",
+    image: "physics-quizzes/class-10/images/image..24.webp",
     question: "განსაზღვრეთ დენის ძალა $R$ გარე წინაღობაში.",
    options: ["$0{,}9ა$", "$3{,}7ა$", "$2{,}2ა$", "$0{,}1ა$", "$4{,}5ა$"],
      correct: 3,
@@ -166,7 +166,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-10/images/image..24.png",
+  {image: "physics-quizzes/class-10/images/image..24.webp",
     question: "განსაზღვრეთ ძაბვა $\\epsilon_{2}$ ე.მ.ძ.-ის ელემენტის ბოლოებზე.",
      options: ["$20ვ$", "$17{,}4ვ$", "$19{,}9ვ$", "$12{,}8ვ$", "$18{,}2ვ$"],
     correct: 2,
@@ -256,7 +256,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 18
-  {image: "physics-quizzes/class-10/images/image..25.png",
+  {image: "physics-quizzes/class-10/images/image..25.webp",
     question: "მოცემული წრედში დენის წყაროს ემძ არის $\\epsilon=90$ვ. $R_{1}$ რეზისტორის ბოლოებზე ძაბვა $10$ვ-ია, $R_{4}$ რეზისტორის ბოლოებზე კი $5$ვ. განსაზღვრეთ $R_{5}$ რეზისტორის ბოლოებზე ძაბვა (მიმყვანი სადენების და ელემენტის წინაღობა უგულებელყავით)",
     options: ["$5ვ$", "$0$", "$15ვ$", "$80ვ$", "$75ვ$"],
      correct: 4,
@@ -271,7 +271,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 19
-  {image: "physics-quizzes/class-10/images/image..26.png",
+  {image: "physics-quizzes/class-10/images/image..26.webp",
     question: "მოცემულ, პირველ, მეორე და მესამე, ერთმანეთის პარალელურ და ერთ სიბრტყეში მყოფ უსასრულოდ გრძელ გამტარში შესაბამისად გადის $I_{1}=6$ა, $I_{2}=2$ა, $I_{3}=4$ა დენები. პირველ და მეორე გამტარს შორის მანძილი $r_{1}=3$სმ, ხოლო მეორე და მესამე გამტარს შორის მანძილი $r_{2}=4$სმ. განსაზღვრეთ ამპერის ძალა, რომელიც მოქმედებს მეორე გამტარის $1$სმ სიგრძის ნაწილზე. $\\mu_{0}$-მაგნიტური მუდმივაა (პასუხები მოცემულია $SI$-ში).",
      options: ["$\\frac{\\mu_0}{4\\pi}$", "$\\frac{\\mu_0}{\\pi}$", "$\\frac{5\\mu_0}{\\pi}$", "$\\frac{\\mu_0}{2\\pi}$", "$\\frac{3\\mu_0}{4\\pi}$"],
     correct: 1,

@@ -93,7 +93,7 @@ const quizData = [
   },
   // #7
   {
-    image: "physics-quizzes/class-11/images/image12.png",
+    image: "physics-quizzes/class-11/images/image12.webp",
     question: "ნახაზზე გამოსახულია ოთხი რხევითი კონტურის კონდენსატორების ტევადობები და კოჭების ინდუქციურობები. რომელ ორ კონტურშია რხევის სიხშირეები ერთმანეთის ტოლი?",
     options: ["$1$ და $2$", "$1$ და $3$", "$1$ და $4$", "$2$ და $3$", "$3$ და $4$"],
     correct: 0,
@@ -124,7 +124,7 @@ const quizData = [
   },
   // #9
   {
-    image: "physics-quizzes/class-11/images/image13.png",
+    image: "physics-quizzes/class-11/images/image13.webp",
     question: "ჰარმონიულად ცვლადი ძაბვის წრედში მიმდევრობით ჩართულია რეზისტორი და კონდენსატორი, განსაზღვრეთ კონდენსატორის ტევადობა თუ სიხშირე $50$ ჰც-ია. ვოლტმეტრებისა და ამპერმეტრის ჩვენება შესაბამისად ტოლია: $U = 125$ ვ, $U_R = 100$ ვ, $I = 2{,}5$ ა.",
     options: ["$\\frac{1}{5000\\pi}$ფ", "$\\frac{1}{4000\\pi}$ფ", "$\\frac{1}{3000\\pi}$ფ", "$\\frac{1}{2000\\pi}$ფ", "$\\frac{1}{1000\\pi}$ფ"],
     correct: 2,
@@ -140,7 +140,7 @@ const quizData = [
   },
   // #10
   {
-    image: "physics-quizzes/class-11/images/image14.png",
+    image: "physics-quizzes/class-11/images/image14.webp",
     question: "ნახაზის მიხედვით განსაზღვრეთ დენის ძალის ეფექტური მნიშვნელობა.",
     options: ["$\\frac{1}{\\sqrt{10}}$ა", "$\\sqrt{10}$ა", "$\\sqrt{5}$ა", "$\\frac{1}{\\sqrt{5}}$ა", "$2$ა"],
     correct: 1,

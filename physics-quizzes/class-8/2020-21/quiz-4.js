@@ -30,7 +30,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 3
-  {image: "physics-quizzes/class-8/images/image.10.png",
+  {image: "physics-quizzes/class-8/images/image.10.webp",
     taskCount: 2,
     task:"მოცემულ სქემაში ძაბვა $A$ და $B$ წერტილებს შორის $U_{AB}=12$ვ $R_{1} = 4$ომი, $R_{2}= 12$ომი, $R_{3}= 3$ომი. უპასუხეთ $3-4$ კითხვებს",
     question: "განსაზღვრეთ ამპერმეტრის ჩვენება",
@@ -47,7 +47,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 4
-  {image: "physics-quizzes/class-8/images/image.10.png",
+  {image: "physics-quizzes/class-8/images/image.10.webp",
     question: "განსაზღვრეთ ვოლტმეტრის ჩვენება",
     options: ["$2$ვ", "$3$ვ", "$4$ვ", "$6$ვ", "$8$ვ"],
     correct: 3,
@@ -62,7 +62,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 5
-  {image: "physics-quizzes/class-8/images/image.11.png",
+  {image: "physics-quizzes/class-8/images/image.11.webp",
     question: "განსაზღვრეთ $AB$ უბნის წინაღობა. $R_{1}= 2$ომი, $R_{2}= 18$ომი, $R_{3} = 9$ომი, $R_{4}= 6$ომი",
     options: ["$1$ომი", "$2$ომი", "$3$ომი", "$4$ომი", "$5$ომი"],
     correct: 4,
@@ -77,7 +77,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-8/images/image.12.png",
+  {image: "physics-quizzes/class-8/images/image.12.webp",
     question: "მოცემულ სქემაში ორივე ნათურა ერთნაერია. როდესაც $K$ ჩამრთველი გამორთულ მდგომარეობაშია, წრედის წინაღობა $12$ ომია. რისი ტოლი გახდება წრედის წინაღობა, როდესაც ჩამრთველს ჩავრთავთ?",
     options: ["$3$ომი", "$6$ომი", "$12$ომი", "$18$ომი", "$24$ომი"],
     correct: 1,
@@ -107,7 +107,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-8/images/image.13.png",
+  {image: "physics-quizzes/class-8/images/image.13.webp",
     question: "$16$ ომი წინაღობის მავთულისგან დამზადებულია რგოლი. სად შეიძლება მივუერთოთ რგოლს დენის წყაროს მომჭერები, რომ წინაღობა იყოს $3$ ომი? (მოცემულებიდან რისი ტოლი შეიძლება იყოს $x$ უბნის წინაღობა).",
     options: ["$6$ომი", "$5$ომი", "$4$ომი", "$3$ომი", "$2$ომი"],
     correct: 2,
@@ -152,7 +152,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-8/images/image.14.png",
+  {image: "physics-quizzes/class-8/images/image.14.webp",
     question: "სურათზე გამოსახულ წრედში $R_{1} = 5$ომი, $R_{2} = 8$ომი. ვოლტმეტრის ჩვენებაა $12$ვ. განსაზღვრეთ ამპერმეტრის ჩვენება.",
     options: ["$0{,}5$ა", "$1$ა", "$1{,}5$ა", "$2$ა", "$3$ა"],
     correct: 2,
@@ -212,7 +212,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-8/images/image.15.png",
+  {image: "physics-quizzes/class-8/images/image.15.webp",
     question: "განსაზღვრეთ $AB$ უბნის წინაღობა",
     options: ["$1{,}5$ომი", "$3$ომი", "$6$ომი", "$9$ომი", "$12$ომი"],
     correct: 1,
@@ -317,7 +317,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 22
-  {image: "physics-quizzes/class-8/images/image.16.png",
+  {image: "physics-quizzes/class-8/images/image.16.webp",
     question: "დიაგრამაზე გამოსახულია ოთხი გამტარის წინაღობა და მათზე მოდებული ძაბვები. რომელი გამტარი მოიხმარს უფრო მეტ სიმძლავრეს?",
     options: ["$1$", "$3$", "$2$", "$4$", "ყველა ერთნაირს"],
     correct: 1,
@@ -347,7 +347,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-8/images/image.16.png",
+  {image: "physics-quizzes/class-8/images/image.16.webp",
     question: "დიაგრამაზე გამოსახულია ოთხი გამტარის წინაღობა და მათზე მოდებული ძაბვები. რომელ გამტარებშია ტოლი დენის ძალები?",
     options: ["$1$ და $2$", "$1$ და $3$", "$1$ და $4$", "$2$ და $3$", "$2$ და $4$"],
     correct: 0,
@@ -362,7 +362,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-8/images/image.17.png",
+  {image: "physics-quizzes/class-8/images/image.17.webp",
     question: "გამტარში გამავალი დენის ძალის ძაბვაზე დამოკიდებულების გრაფიკის მიხედვით დაადგინეთ რისი ტოლია გამტარის წინაღობა.",
     options: ["$0{,}05$ ომი", "$0{,}5$ ომი", "$2$ ომი", "$5$ ომი", "$20$ ომი"],
     correct: 4,

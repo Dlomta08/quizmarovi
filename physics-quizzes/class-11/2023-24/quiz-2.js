@@ -23,7 +23,7 @@ const quizData = [
   },
 
   // #2
-  { image: "physics-quizzes/class-11/images/image5.png",
+  { image: "physics-quizzes/class-11/images/image5.webp",
     question: "სურათზე გამოსახულ წრედში ორი კონდენსატორი და ორი კოჭა ჩართულია $2000\\ \\text{წმ}^{-1}$ ციკლური სიხშირის ჰარმონიულად ცვლადი ძაბვის ქსელში. $c_1=10\\ \\text{მკფ}$, $c_2=40\\ \\text{მკფ}$, $L_1=L_2=0{,}01\\ \\text{ჰნ}$. რისი ტოლია წრედში სრული დენის ძალის ამპლიტუდა, თუ წრედის ბოლოებზე ძაბვის ამპლიტუდა $2\\ \\text{ვ}$-ია?",
     options: [
       "$4\\ \\text{ა}$",
@@ -46,7 +46,7 @@ const quizData = [
 
   // #3
   {
-    image: "physics-quizzes/class-11/images/image6.png",
+    image: "physics-quizzes/class-11/images/image6.webp",
     taskCount: 2,
     task:"სურათზე გამოსახულ წრედში ორი კონდენსატორი, კოჭა და აქტიური წინაღობა ჩართულია $100$ წმ$^{-1}$ ციკლური სიხშირის ჰარმონიულად ცვლადი ძაბვის ქსელში. $c_1=10\\ \\text{მკფ}$, $c_2=20\\ \\text{მკფ}$, $L=10\\ \\text{ჰნ}$, $R=100$ ომი. ამ პირობით უპასუხეთ მე-$3$ და მე-$4$ კითხვებს:",
     question: "რისი ტოლია წრედის სრული წინაღობა?",
@@ -71,7 +71,7 @@ const quizData = [
 
   // #4
   {
-    image: "physics-quizzes/class-11/images/image6.png",
+    image: "physics-quizzes/class-11/images/image6.webp",
     question: "რისი ტოლია წრედის სრულ დენის ძალასა და სრულ ძაბვას შორის ფაზათა სხვაობის შესაბამისი კუთხის ტანგენსი?",
     options: [
       "$1/2$",
@@ -95,7 +95,7 @@ const quizData = [
   // #5
 
   {
-    image: "physics-quizzes/class-11/images/image7.png",
+    image: "physics-quizzes/class-11/images/image7.webp",
     taskCount: 2,
     task:"სურათზე გამოსახულია რეზისტორზე მოდებული პერიოდულად ცვლადი ძაბვის დროზე დამოკიდებულების გრაფიკი. ამ პირობით უპასუხეთ მე-$5$ და მე-$6$ კითხვებს:",
     question: "რისი ტოლია ასეთი ძაბვის ეფექტური მნიშვნელობა $T$ პერიოდის განმავლობაში?",
@@ -120,7 +120,7 @@ const quizData = [
 
   // #6
   {
-    image: "physics-quizzes/class-11/images/image7.png",
+    image: "physics-quizzes/class-11/images/image7.webp",
     question: "რისი ტოლი უნდა იყოს ჰარმონიულად (სინუსოიდალურად) ცვლადი ძაბვის ამპლიტუდა, რომ მისი ეფექტური მნიშვნელობა დაემთხვეს სურათზე გამოსახული პერიოდულად ცვლადი ძაბვის ეფექტურ მნიშვნელობას $T$ პერიოდის განმავლობაში?",
     options: [
       "$\\dfrac{u_0}{\\sqrt{2}}$",
@@ -143,7 +143,7 @@ const quizData = [
 
   // #7
   {
-    image: "physics-quizzes/class-11/images/image8.png",
+    image: "physics-quizzes/class-11/images/image8.webp",
     question: "სურათზე მოცემულია პერიოდულად ცვლადი ძაბვის დროზე დამოკიდებულება. გრაფიკის უარყოფითი ნაწილი წარმოადგენს სინუსოიდას ნაწილს. რისი ტოლია ასეთი ძაბვის ეფექტური მნიშვნელობა $T$ პერიოდის განმავლობაში?",
     options: [
       "$\\dfrac{U_0}{2}\\sqrt{\\dfrac{19}{6}}$",
@@ -455,7 +455,7 @@ const quizData = [
 
   // #21
   {
-    image: "physics-quizzes/class-11/images/image9.png",
+    image: "physics-quizzes/class-11/images/image9.webp",
     question: "თოკის ბოლო დაიქნიეს, რის შედეგადაც მის გასწვრივ ვრცელდება განივი ტალღა. სურათზე გამოსახულ მომენტში, საითაა მიმართული თოკის $A,$ $B,$ $C$ და $D$ წერტილების სიჩქარეები?",
     options: [
       "ოთხივე წერტილის სიჩქარე მიმართულია ზევით",

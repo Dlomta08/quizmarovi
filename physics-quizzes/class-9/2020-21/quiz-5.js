@@ -127,7 +127,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-9/images/image--13.png",
+  {image: "physics-quizzes/class-9/images/image--13.webp",
     question: "$8$ კგ მასის ერთგვაროვანი ღერო ეყრდნობა ორ საყრდენს, ისე როგორც სურათზეა ნაჩვენები. საყრდენებს შორის მანძილი $0{,}8$ $L$-ის ტოლია, სადაც $L$ ღეროს სიგრძეა. განსაზღვრეთ $I$ საყრდენზე მოქმედი დაწოლის ძალა.( $I$ საყრდენი მარცხენა ბოლოშია, იხილეთ სურათზე)",
     options: ["$10$ ნ", "$20$ ნ", "$30$ ნ", "$50$ ნ", "$60$ ნ"],
 
@@ -143,7 +143,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-9/images/image--14.png",
+  {image: "physics-quizzes/class-9/images/image--14.webp",
     question: "განსაზღვრეთ $4$ კგ მასის ერთგვაროვანი ფიცრის ბოლოზე მის მართობულად მოქმედი ძალა, თუ იგი გაწონასწორებულია და ჰორიზონტალურ ზედაპირთან $30^{\\circ}$-იან კუთხეს ქმნის.",
        options: ["$15\\sqrt{2}$ ნ", "$20$ ნ", "$40$ ნ", "$10\\sqrt{2}$ ნ", "$10\\sqrt{3}$ ნ"],
 
@@ -221,7 +221,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-9/images/image--15.png",
+  {image: "physics-quizzes/class-9/images/image--15.webp",
     question: "ბრტყელ სარკეში სახაზავის გამოსახულების რა ნაწილს ხედავს დამკვირვებელი, თუ მისი თვალი $A$ წერტილშია?",
      options: ["საერთოდ ვერ ხედავს", "$\\dfrac{1}{4}$ - ს", "$\\dfrac{1}{2}$ - ს", "$\\dfrac{3}{4}$ - ს", "მთლიანად ხედავს."],
 
@@ -268,7 +268,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 18
-  {image: "physics-quizzes/class-9/images/image--16.png",
+  {image: "physics-quizzes/class-9/images/image--16.webp",
     question: "სინათლის სხივი გადადის $I$ გარემოდან $II$-ში. იპოვეთ მეორე გარემოს გარდატეხის მაჩვენებლის შეფარდება პირველი გარემოს გარდატეხის მაჩვენებელთან $n_{2}/n_{1}.$",
    options: ["$\\sqrt{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$2$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\sqrt{6}$"],
    correct: 1,
@@ -362,7 +362,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-9/images/image--17.png",
+  {image: "physics-quizzes/class-9/images/image--17.webp",
     question: "შეაფასეთ რომელ წერტილში მიიღება $A$ წერტილის გამოსახულება შემკრებ თხელ ლინზაში.",
        options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
 
@@ -378,7 +378,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-9/images/image--18.png",
+  {image: "physics-quizzes/class-9/images/image--18.webp",
     question: "ორ უძრავ ჭოჭონაქზე გადადებულ თოკზე დაკიდებული ტვირთები წონასწორობაშია. სურათის მიხედვით განსაზღვრეთ უცნობი $m$ მასა.",
    options: ["$1$ კგ", "$3$ კგ", "$4$ კგ", "$5$ კგ", "$7$ კგ"],
 

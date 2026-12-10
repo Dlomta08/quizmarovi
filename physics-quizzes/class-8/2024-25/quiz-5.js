@@ -45,7 +45,7 @@ const quizData = [
     tagsReviewed: false
   },
   // Task 4
-  {image: "physics-quizzes/class-8/images/image--1.png",
+  {image: "physics-quizzes/class-8/images/image--1.webp",
     question: "ნახაზზე მოცემულია თავიდან მყარი $200$ გ ნივთიერების ტემპერატურის გადაცემულ სითბოზე დამოკიდებულების გრაფიკი. განსაზღვრეთ ამ ნივთიერების კუთრი სითბოტევადობა თხევად მდგომარეობაში.",
   options: ["$625$ ჯ/კგ$^\\circ C$", "$4200$ ჯ/კგ$^\\circ C$", "$336$ ჯ/კგ$^\\circ C$", "$1200$ ჯ/კგ$^\\circ C$", "$750$ ჯ/კგ$^\\circ C$"],
  correct: 0,
@@ -150,7 +150,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 11
-  {image: "physics-quizzes/class-8/images/image--2.png",
+  {image: "physics-quizzes/class-8/images/image--2.webp",
     question: "ნახაზზე ყველა წინაღობა $2$ ომია, ძაბვა დენის წყაროს მომჭერებზე $5$ ვ. განსაზღვრეთ ამპერმეტრების ჩვენებების სხვაობის მოდული.",
   options: ["$0{,}25\\mathrm{ა}$", "$0{,}75\\mathrm{ა}$", "$0{,}5\\mathrm{ა}$", "$1\\mathrm{ა}$", "$1{,}5\\mathrm{ა}$"],
  correct: 2,
@@ -225,7 +225,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 16
-  {image: "physics-quizzes/class-8/images/image--3.png",
+  {image: "physics-quizzes/class-8/images/image--3.webp",
     question: "განსაზღვრეთ ნახაზზე მოცემული წრედის წინაღობა, როდესაც $K$ ჩამრთველი ჩართულია.",
    options: ["$4\\ \\mathrm{ომი}$", "$6\\ \\mathrm{ომი}$", "$8\\ \\mathrm{ომი}$", "$12\\ \\mathrm{ომი}$", "$10\\ \\mathrm{ომი}$"],
  correct: 0,
@@ -240,7 +240,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 17
-  {image: "physics-quizzes/class-8/images/image--4.png",
+  {image: "physics-quizzes/class-8/images/image--4.webp",
     question: "ნახაზზე ნაჩვენებ წრედის უბანზე პირველი ამპერმეტრის ჩვენება $0{,}1$ ა-ია. იპოვეთ მეორე ამპერმეტრის ჩვენება (ამპერმეტრები იდეალურია).",
   options: ["$0{,}1\\mathrm{ა}$", "$0{,}15\\mathrm{ა}$", "$0{,}5\\mathrm{ა}$", "$0{,}2\\mathrm{ა}$", "$0{,}3\\mathrm{ა}$"],
  correct: 1,
@@ -255,7 +255,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 18
-  {image: "physics-quizzes/class-8/images/image--5.png",
+  {image: "physics-quizzes/class-8/images/image--5.webp",
     question: "ნახაზზე ყველა რეზისტორი ერთნაირია, დენის წყაროს ძაბვა $9$ ვ-ია. იპოვეთ ნახაზზე ნაჩვენები იდეალური ვოლტმეტრის ჩვენება.",
   options: ["$1{,}2\\mathrm{ვ}$", "$1{,}6\\mathrm{ვ}$", "$2\\mathrm{ვ}$", "$2{,}2\\mathrm{ვ}$", "$1{,}8\\mathrm{ვ}$"],
   correct: 4,
@@ -270,7 +270,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 19
-  {image: "physics-quizzes/class-8/images/image--6.png",
+  {image: "physics-quizzes/class-8/images/image--6.webp",
     question: "ნახაზზე მოცემულ ელექტრულ სქემაზე, რომელი ნათურა(ები) არ ანათებს?",
   options: ["მხოლოდ $4$", "მხოლოდ $2$", "$1$; $3$ და $5$", "$2$ და $4$", "არცერთი არ ანათებს"],
   correct: 3,
@@ -300,7 +300,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 21
-  {image: "physics-quizzes/class-8/images/image--7.png",
+  {image: "physics-quizzes/class-8/images/image--7.webp",
     question: "რა მასის ტვირთი უნდა დავდოთ $0{,}2$ კგ მასის ერთგვაროვან ღეროს შუაში, რომ სისტემა წონასწორობაში იყოს? ჭოჭონაქზე გადადებული მცირე მასის ძაფის ბოლოზე დაკიდებული ტვირთის მასაა $0{,}3$ კგ",
    options: ["$0{,}1\\mathrm{კგ}$", "$0{,}2\\mathrm{კგ}$", "$0{,}3\\mathrm{კგ}$", "$0{,}4\\mathrm{კგ}$", "$0{,}5\\mathrm{კგ}$"],
 correct: 3,
@@ -330,7 +330,7 @@ correct: 3,
     tagsReviewed: false
   },
   // Task 23
-  {image: "physics-quizzes/class-8/images/image--8.png",
+  {image: "physics-quizzes/class-8/images/image--8.webp",
     question: "ნახაზზე ნაჩვენებ მოძრავ ჭოჭონაქზე ამოდებულ მსუბუქ თოკს მოსდეს რა $100$ ნ ძალა, ზევით თანაბრად წევენ $15$ კგ მასის სხეულს. ჭოჭონაქის მასაა $1$ კგ. რამდენით განსხვავდება ჭოჭონაქის მარჯვნივ და მარცხნივ თოკების დაჭიმულობის ძალები?",
    options: ["$10\\mathrm{ნ}$-ით", "$20\\mathrm{ნ}$-ით", "$30\\mathrm{ნ}$-ით", "$40\\mathrm{ნ}$-ით", "$50\\mathrm{ნ}$-ით"],
  correct: 3,

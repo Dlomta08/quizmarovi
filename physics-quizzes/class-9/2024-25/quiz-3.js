@@ -77,7 +77,7 @@ const quizData = [
   },
   // 6
   {taskCount: 2, task:"$60$კგ მასის ადამიანი დგას ჭოჭონაქზე გადაკიდებულ $10$კგ მასის ბაქანზ. სისტემა წონასწორობაშია. ჩათვალეთ, რომ $g=10$მ/წმ$^2$ და უპასუხეთ $N6$ და $N7$ კითხვებს: ",
-   image: "physics-quizzes/class-9/images/image-1.png",
+   image: "physics-quizzes/class-9/images/image-1.webp",
     question: "რა ძალით აწვება ადამიანი ბაქანს?",
      options: ["$250\\ \\text{ნ}$", "$225\\ \\text{ნ}$", "$200\\ \\text{ნ}$", "$175\\ \\text{ნ}$", "$150\\ \\text{ნ}$"],
  correct: 0,
@@ -92,7 +92,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 7
-  {image: "physics-quizzes/class-9/images/image-1.png",
+  {image: "physics-quizzes/class-9/images/image-1.webp",
     question: "ადამიანმა თოკზე მოქმედი ძალა ისე შეცვალა (მუხლებში მოუხრელად დაქაჩა თოკს), რომ მისი მხრიდან ბაქანზე დაწოლის ძალა $300$ ნ გახდა. რა აჩქარება შეიძინა ამ დროს ბაქანმა?",
    options: ["$0{,}5\\text{მ/წმ}^2$", "$1\\text{მ/წმ}^2$", "$1{,}5\\text{მ/წმ}^2$", "$2\\text{მ/წმ}^2$", "$2{,}5\\text{მ/წმ}^2$"],
  correct: 3,
@@ -122,7 +122,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-9/images/image-2.png",
+  {image: "physics-quizzes/class-9/images/image-2.webp",
     question: "გლუვ ჰორიზონტალურ ზედაპირზე მოძრავი $0{,}5$მ სიგრძის ერთგვაროვანი ძელაკი $2$მ/წმ სიჩქარით მართობულად უახლოვდება $L = 0{,}5$მ სიგანის მქისე უბანს. მქისე უბნის გავლის შემდეგ ძელაკის სიჩქარე გახდა $1$მ/წმ განსაზღვრეთ ხახუნის კოეფიციენტი ძელაკსა და მქისე უბნის ზედაპირს შორის. $g\\approx10$მ/წმ$^2$",
        options: ["$0{,}2$", "$0{,}3$", "$0{,}4$", "$0{,}5$", "$0{,}6$"],
 
@@ -138,7 +138,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-9/images/image-3.png",
+  {image: "physics-quizzes/class-9/images/image-3.webp",
     taskCount: 2,
     task:"$m_1=350$ გ და $m_2=250$ გ მასების გადაბმული ძელაკები მოძრაობენ ჰორიზონტალურ ზედაპირზე, პირველ ძელაკზე მოდებული $F=6$ ნ ჰორიზონტალური ძალის მოქმედებით. ხახუნის კოეფიციენტი ძელაკებსა და ზედაპირს შორის არის $0{,}3$. ჩათვალეთ, რომ $g\\approx10$მ/წმ$^2$ და უპასუხეთ $N10$ და $N11$ კითხვებს: ",
     question: "განსაზღვრეთ ძელაკების შემაერთებელი თოკის დაჭიმულობის ძალა",
@@ -156,7 +156,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-9/images/image-3.png",
+  {image: "physics-quizzes/class-9/images/image-3.webp",
     question: "რა აჩქარებით მოძრაობენ ძელაკები?",
      options: ["$5{,}5\\text{მ/წმ}^2$", "$6\\text{მ/წმ}^2$", "$6{,}5\\text{მ/წმ}^2$", "$7\\text{მ/წმ}^2$", "$7{,}5\\text{მ/წმ}^2$"],
  correct: 3,
@@ -248,7 +248,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 17
-  {image: "physics-quizzes/class-9/images/image-4.png",
+  {image: "physics-quizzes/class-9/images/image-4.webp",
     question: "გლუვ ჰორიზონტალურ ზედაპირზე მოთავსებულ $1$ კგ და $3$ კგ მასების სხეულებს შორის, სხეულებზე მიუმაგრებლად, ჩადებულია $54$ ჯ ენერგიის შეკუმშული უმასო ზამბარა. სხეულებს აკავებენ ხელით. ისინი ერთდროულად გაათავისუფლეს. განსაზღვრეთ, რა სიჩქარეს შეიძენს $3$ კგ მასის სხეული.",
         options: ["$3\\ \\text{მ/წმ}$", "$4\\ \\text{მ/წმ}$", "$6\\ \\text{მ/წმ}$", "$9\\ \\text{მ/წმ}$", "$12\\ \\text{მ/წმ}$"],
  correct: 0,
@@ -278,7 +278,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 19
-  {image: "physics-quizzes/class-9/images/image-5.png",
+  {image: "physics-quizzes/class-9/images/image-5.webp",
     question: "ბურთულა $V$ სიჩქარით დაეცა გლუვ ჰორიზონტალურ ზედაპირს $45^{\\circ}$ კუთხით და აირეკლა მისგან $30^{\\circ}$ კუთხით. რა სიჩქარით აირეკლა ბურთულა?",
     options: ["$\\frac{V}{\\sqrt{3}}$", "$\\sqrt{\\frac{2}{3}}V$", "$\\frac{\\sqrt{3}}{4}V$", "$\\frac{\\sqrt{2}}{2}V$", "$\\frac{V}{2}$"],
  correct: 1,
@@ -293,7 +293,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 20
-  {image: "physics-quizzes/class-9/images/image-6.png",
+  {image: "physics-quizzes/class-9/images/image-6.webp",
     question: "მცირე ზომის $m$ მასის სხეული $H=2{,}5R$ სიმაღლიდან იწყებს მოძრაობას $R$ რადიუსის გლუვ მკვდარ მარყუჟზე. განსაზღვრეთ მარყუჟის მხრიდან სხეულზე მოქმედი რეაქციის ძალა, როდესაც სხეული იმყოფება მარყუჟის წრიულ უბანზე $1{,}5R$ სიმაღლეზე",
    options: ["$0{,}5mg$", "$mg$", "$1{,}5mg$", "$2mg$", "$2{,}5mg$"],
   correct: 2,
@@ -308,7 +308,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-9/images/image-7.png",
+  {image: "physics-quizzes/class-9/images/image-7.webp",
     taskCount: 2,
     task:"უძრავ ჭოჭონაქზე გადაკიდებულ უჭიმვად ძაფზე ჩამოკიდებულია $m_1=0{,}6$ კგ მასისა და $m_2=0{,}2$ კგ მასის ცილინდრები, რომელთა სიმაღლეებია $h_1=60$ სმ და $h_2=20$ სმ. თავდაპირველად ცილინდრები უძრავია ნახატზე ნაჩვენებ მდებარეობებში. სისტემა გაათავისუფლეს და მან დაიწყო მოძრაობა. ჩათვალეთ, რომ $g\\approx10$მ/წმ$^2$ და უგულებელყავით ჭოჭონაქის და ძაფის მასები, აგრეთვე ხახუნის ძალები. უპასუხეთ $N21$ და $N22$ კითხვებს: ",
     question: "განსაზღვრეთ ძაფის დაჭიმულობის ძალა სისტემის გათავისუფლების შემდეგ",
@@ -326,7 +326,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 22
-  {image: "physics-quizzes/class-9/images/image-7.png",
+  {image: "physics-quizzes/class-9/images/image-7.webp",
     question: "განსაზღვრეთ, რა დროში ჩაუვლიან ცილინდრები ერთმანეთს",
      options: ["$0{,}2\\ \\text{წმ}$", "$0{,}25\\ \\text{წმ}$", "$0{,}3\\ \\text{წმ}$", "$0{,}35\\ \\text{წმ}$", "$0{,}4\\ \\text{წმ}$"],
  correct: 4,
@@ -342,7 +342,7 @@ const quizData = [
   },
   // 23
   {taskCount: 3, task:"გლუვ ჰორიზონტალურ ზედაპირზე მოთავსებული $0{,}8$კგ მასის ძელაკი $100$ ნ/მ სიხისტის ზამბარით მიმაგრებულია კედელთან. თავიდან ძელაკი უძრავია, ხოლო ზამბარა არაა დეფორმირებული. ამ ძელაკს ეჯახება და ეწებება ზამბარის გასწვრივ $3$მ/წმ სიჩქარით მოძრავი $0{,}2$ კგ მასის მეორე ძელაკი. დაჯახების პროცესში ზამბარა ვერ ასწრებს შეკუმშვას. უპასუხეთ $N23, N24$ და $N25$ კითხვებს: ",
-    image: "physics-quizzes/class-9/images/image-8.png",
+    image: "physics-quizzes/class-9/images/image-8.webp",
     question: "განსაზღვრეთ ძელაკების სიჩქარე მათი შეწებების შემდეგ, სანამ ზამბარამ შეკუმშვა დაიწყო",
       options: ["$2{,}4\\ \\text{მ/წმ}$", "$1{,}2\\ \\text{მ/წმ}$", "$0{,}8\\ \\text{მ/წმ}$", "$0{,}6\\ \\text{მ/წმ}$", "$0{,}4\\ \\text{მ/წმ}$"],
  correct: 3,
@@ -357,7 +357,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-9/images/image-8.png",
+  {image: "physics-quizzes/class-9/images/image-8.webp",
     question: "განსაზღვრეთ ზამბარას მაქსიმალური შეკუმშვა",
     options: ["$4\\ \\text{სმ}$", "$6\\ \\text{სმ}$", "$8\\ \\text{სმ}$", "$10\\ \\text{სმ}$", "$12\\ \\text{სმ}$"],
 
@@ -373,7 +373,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-9/images/image-8.png",
+  {image: "physics-quizzes/class-9/images/image-8.webp",
     question: "განსაზღვრეთ შეწებებული ძელაკების სიჩქარე, როდესაც ზამბარა შეკუმშულია $2$სმ-ით",
      options: ["$0{,}2\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}3\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}4\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}5\\sqrt{2}\\ \\text{მ/წმ}$", "$0{,}6\\sqrt{2}\\ \\text{მ/წმ}$"],
   correct: 2,

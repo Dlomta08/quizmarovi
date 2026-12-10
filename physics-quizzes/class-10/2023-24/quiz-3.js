@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-10/images/image-1.png",
+  {image: "physics-quizzes/class-10/images/image-1.webp",
     question: "სურათზე გამოსახული წრედის $A$ და $B$ წერტილებზე მოდებულია $U$ ძაბვა. რისი ტოლია $R/r$ შეფარდება თუ ვიცით რომ $r$ წინაღობის მქონე რეზისტორში დენის ძალა $0$-ის ტოლია.",
     options: ["$1$", "$2$", "$3$", "$1/2$", "$1/3$"],
     correct: 4,
@@ -90,7 +90,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 7
-  {image: "physics-quizzes/class-10/images/image-2.png",
+  {image: "physics-quizzes/class-10/images/image-2.webp",
     question: "სურათზე მოცემულია $\\mathcal{E}$ ე.მ. ძალისა და $r=15$ ომი შიგა წინაღობის მქონე დენის წყაროსთან მიერთებული წრედი. $R_{1}=5$ ომი, $R_{2}=30$ ომი, $R_{3}=20$ ომი და $R_{4}=40$ ომი. იპოვეთ $R_3$ რეზისტორზე გამოყოფილი სიმძლავრე. ცნობილია რომ მოცემული დენის წყაროს მოკლე ჩართვის დენი არის $8$ ა",
      options: ["$20$ ვტ", "$320$ ვტ", "$32$ ვტ", "$50$ ვტ", "$80$ ვტ"],
      correct: 0,
@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-10/images/image-2.png",
+  {image: "physics-quizzes/class-10/images/image-2.webp",
     question: "სურათზე მოცემულია $\\mathcal{E}=75$ ვ ე.მ. ძალისა და $r=5$ ომი შიგა წინაღობის მქონე დენის წყაროსთან მიერთებული წრედი. $R_{2}=R_{3}=10$ ომი და $R_{4}=5$ ომი. იპოვეთ $R_{1}$ რეზისტორის წინაღობა, თუ ცნობილია რომ $R_{3}$ რეზისტორზე გამოიყოფა $40$ ვტ სიმძლავრე.",
    options: ["$2$ ომი", "$4$ ომი", "$5$ ომი", "$6$ ომი", "$9$ ომი"],
    correct: 1,
@@ -120,7 +120,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-10/images/image-3.png",
+  {image: "physics-quizzes/class-10/images/image-3.webp",
     question: "სურათზე მოცემულია სამი იდეალური დენის წყაროსა და ოთხი ერთნაირი წინაღობის მქონე რეზისტორისაგან შედგენილი წრედი. $K$ ჩამრთველი გამორთულ მდგომარეობაშია. იპოვეთ დენის ძალა წრედში, თუ $\\mathcal{E} = 60$ ვ და $R=30$ ომი.",
      options: ["$10$ ა", "$5$ ა", "$3$ ა", "$2$ ა", "$1$ ა"],
     correct: 4,
@@ -135,7 +135,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-10/images/image-3.png",
+  {image: "physics-quizzes/class-10/images/image-3.webp",
     question: "სურათზე მოცემულია სამი იდეალური დენის წყაროსა და ოთხი ერთნაირი წინაღობის მქონე რეზისტორისაგან შედგენილი წრედი. იპოვეთ დენის ძალა $2\\mathcal{E}$ ე.მ. ძალის დენის წყაროში მას შემდეგ რაც $K$ ჩამრთველს ჩავრთავთ. $\\mathcal{E}=24$ ვ და $R=4$ ომი.",
     options: ["$18$ ა", "$12$ ა", "$6$ ა", "$0$ ა", "$2$ ა"],
      correct: 3,
@@ -150,7 +150,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-10/images/image-4.png",
+  {image: "physics-quizzes/class-10/images/image-4.webp",
     question: "სურათზე მოცემულია ორი დენის წყაროსა ერთი რეზისტორისაგან შედგენილი წრედი. იპოვეთ $R=8$ ომი წინაღობის რეზისტორში გამავალი დენის ძალა. $\\mathcal{E}_{1}=40$ ვ, $\\mathcal{E}_{2}=10$ ვ, $r_{1}=6$ ომი და $r_{2}=3$ ომი.",
     options: ["$1$ ა", "$2$ ა", "$1{,}2$ ა", "$2{,}5$ ა", "$0{,}5$ ა"],
     correct: 1,
@@ -165,7 +165,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-10/images/image-6.png",
+  {image: "physics-quizzes/class-10/images/image-6.webp",
     question: "$R$ რადიუსიან რგოლში გამავალი დენის ძალა $I$-ს ტოლია. რგოლის სიბრტყეში $V$ სიჩქარით მოძრაობს $q$ მუხტის მქონე მცირე ზომის ნაწილაკი. იპოვეთ ამ ნაწილაკზე, რგოლის მხრიდან მოქმედი, ძალის მოდული იმ მომენტში როდესაც ნაწილაკი რგოლის ცენტრში გაივლის.",
    options: ["$\\frac{qV\\mu_0 I}{2R}$", "$\\frac{qV\\mu_0 I}{2\\pi R}$", "$\\frac{qV\\mu_0 I}{R}$", "$\\frac{qV\\mu_0 I}{2\\pi R^2}$", "$\\frac{2qV\\mu_0 I}{R}$"],
      correct: 0,
@@ -300,7 +300,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-10/images/image-5.png",
+  {image: "physics-quizzes/class-10/images/image-5.webp",
     question: "სურათზე მოცემულია სამი ერთნაირი ნათურა და სამი ერთნაირი იდეალური დიოდისგან შემდგარი წრედი. წრედს რთავენ $U$ ძაბვის ქსელში. რომელი ნათურა/ნათურები აინთება, თუ თითოეული ნათურა ინთება მასზე მინიმუმ $U/4$ ძაბვის მოდებისას?",
      options: ["$1$ და $3$", "$1$ და $2$", "არცერთი", "მხოლოდ მე-$2$", "სამივე"],
     correct: 4,
@@ -360,7 +360,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-10/images/image-7.png",
+  {image: "physics-quizzes/class-10/images/image-7.webp",
     question: "სივრცის დიდ ნაწილში არსებულ $B$ ინდუქციის ერთგვაროვან მაგნიტური ველში $V$ სიჩქარით შეიჭრა ელექტრონი. $A$ წერტილის გავლისას მისი სიჩქარის მიმართულება ძალწირებთან $60^{\\circ}$ გრადუსიან კუთხეს ადგენს. ელექტრონის მასის და მუხტის მოდულის შეფარდება $m_{e}/q_{e}=k$ ტოლია. ჩამოთვლილთაგან რისი ტოლი შეიძლება იყოს $AB$ მონაკვეთის სიგრძე, რომ ელექტრონმა $B$ წერტილში გაიაროს? $AB$ მონაკვეთი მაგნიტური ველის ძალწირების პარალელურია.",
      options: ["$\\frac{9\\pi kV}{2B}$", "$\\frac{\\pi kV}{3B}$", "$\\frac{3\\pi kV}{2B}$", "$\\frac{13\\pi kV}{B}$", "ჩამოთვლილთაგან ნებისმიერი შეიძლება იყოს"],
     correct: 3,

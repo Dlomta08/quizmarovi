@@ -15,7 +15,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 2
-  {image: "physics-quizzes/class-9/images/image.13.png",
+  {image: "physics-quizzes/class-9/images/image.13.webp",
     question: "სხეული დაეშვა გარკვეული სიმაღლიდან და შემოწერა $R$ რადიუსის მკვდარი მარყუჟი. განსაზღვრეთ რა მინიმალური სიჩქარე უნდა ჰქონდეს სხეულს მკვდარი მარყუჟის ზედა წერტილში, რომ არ მოწყდეს ღარს.",
     options: ["$\\sqrt{gR}$", "$2\\sqrt{gR}$", "$0{,}5\\sqrt{gR}$", "$\\sqrt{0{,}5gR}$", "$\\sqrt{2gh}$"],
     correct: 0,
@@ -30,7 +30,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 3
-  {image: "physics-quizzes/class-9/images/image.14.png",
+  {image: "physics-quizzes/class-9/images/image.14.webp",
     question: "ერთგვაროვანი ფირფიტიდან გამოჭრილი $15$ სმ რადიუსის წრიდან ამოჭრეს $5$ სმ რადიუსის პატარა წრე ისე, რომ ამ წრეების შემომსაზრვრელი წრეწირები ერთმანეთს ეხებიან. იპოვეთ მიღებული ფიგურის მასათა ცენტრის დაშორება დიდი წრის ცენტრიდან",
     options: ["$12{,}5$ სმ", "$8{,}5$ სმ", "$5$ სმ", "$2$ სმ", "$1{,}25$ სმ"],
     correct: 4,
@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-9/images/image.15.png",
+  {image: "physics-quizzes/class-9/images/image.15.webp",
     question: "მაგიდის ჰორიზონტალურ ზედაპირზე აკავებენ $m_{3} = 4$კგ მასის ძელაკს, რომელზეც ჭოჭონაქებზე გადაკიდებული უმასო თოკებით მიბმულია $m_{1} = 3{,}2$ კგ და $m_{2} = 0{,}8$ კგ მასის ტვირთები. ძელაკსა და მაგიდის ზედაპირს შორის ხახუნის კოეფიციენტია $0{,}2$. ძელაკის განთავისუფლების შემდეგ $1$ წამში მისი იმპულსი გახდება",
     options: ["$6$ კგ მ/წმ", "$8$ კგ მ/წმ", "$10$ კგ მ/წმ", "$12$ კგ მ/წმ", "$14$ კგ მ/წმ"],
     correct: 1,
@@ -90,7 +90,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 7
-  {image: "physics-quizzes/class-9/images/image.16.png",
+  {image: "physics-quizzes/class-9/images/image.16.webp",
     question: "ჭერზე დაკიდებულია ჭოჭონაქების სისტემა. ტვირთების მასებია $m_{1} = 100$ გ, $m_{2} = 600$ გ. განსაზღვრეთ იმ ძაფის დაჭიმულობის ძალა, რომელზეც $m$ მასის ტვირთი კიდია. ხახუნი უმნიშვნელოა.",
     options: ["$1{,}8$ ნ", "$1{,}6$ნ", "$1{,}4$ ", "$1{,}2$ნ", "$1$ნ"],
     correct: 0,

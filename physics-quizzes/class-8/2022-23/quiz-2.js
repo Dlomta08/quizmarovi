@@ -85,7 +85,7 @@ const quizData = [
 
   // #6
   {
-    image: "physics-quizzes/class-8/images/image11.png",
+    image: "physics-quizzes/class-8/images/image11.webp",
     question: "სურათზე გამოსახული სისტემის წონასწორობისას, როცა ჭოჭონაქების მასა და ხახუნი უმნიშვნელოა, მაშინ:",
     options: ["$F = mg$", "$F = \\frac{mg}{2}$", "$F = 2mg$", "$F = \\frac{m}{2}$", "$F = \\frac{2mg}{3}$"],
     correct: 1,
@@ -102,7 +102,7 @@ const quizData = [
 
   // #7
   {
-    image: "physics-quizzes/class-8/images/image12.png",
+    image: "physics-quizzes/class-8/images/image12.webp",
     question: "თუ ჭოჭონაქების მასები და ხახუნი უმნიშვნელოა და მოძრავი ჭოჭონაქის თანაბრად ქვევით მოძრაობით $0{,}4$ კგ მასის სხეულმა $60$ სმ გაიარა, მაშინ მოძრავი ჭოჭონაქის მიერ გავლილი მანძილი და მის ღერძზე მოქმედი ძალა არის",
     options: ["$120$ სმ და $8$ ნ", "$30$ სმ და $4$ ნ", "$60$ სმ და $8$ ნ", "$30$ სმ და $8$ ნ", "$120$ სმ და $4$ ნ"],
     correct: 3,
@@ -155,7 +155,7 @@ const quizData = [
   {
     taskCount: 2,
     task:"დინამომეტრზე დაკიდებული მსუბუქი ბერკეტი მასზე დაკიდებული $m_1$ და $m_2$ მასის ტვირთებით წონასწორობაშია. $m_2 = 400$გ. უპასუხეთ კითხვებს $10, 11$",
-    image: "physics-quizzes/class-8/images/image13.png",
+    image: "physics-quizzes/class-8/images/image13.webp",
     question: "განსაზღვრეთ $m_1$ მასა",
     options: ["$120$ გ", "$600$ გ", "$250$ გ", "$300$ გ", "$750$ გ"],
     correct: 3,
@@ -172,7 +172,7 @@ const quizData = [
 
   // #11
   {
-    image: "physics-quizzes/class-8/images/image13.png",
+    image: "physics-quizzes/class-8/images/image13.webp",
     question: "განსაზღვრეთ დინამომეტრის ჩვენება",
     options: ["$7$ ნ", "$5{,}2$ ნ", "$10$ ნ", "$8$ ნ", "$6{,}5$ ნ"],
     correct: 0,
@@ -191,7 +191,7 @@ const quizData = [
   {
     taskCount: 2,
     task:"$m_1$ მასის ერთგვაროვანი ბერკეტი მასზე დაკიდებული $m_2 = 5$კგ და $m_3 = 2$კგ მასის ტვირთებით წონასწორობაშია. უპასუხეთ კითხვებს $12, 13$",
-    image: "physics-quizzes/class-8/images/image14.png",
+    image: "physics-quizzes/class-8/images/image14.webp",
     question: "განსაზღვრეთ ბერკეტის მასა $m_1$",
     options: ["$1$ კგ", "$3$ კგ", "$4{,}5$ კგ", "$5$ კგ", "$7{,}5$ კგ"],
     correct: 3,
@@ -208,7 +208,7 @@ const quizData = [
 
   // #13
   {
-    image: "physics-quizzes/class-8/images/image14.png",
+    image: "physics-quizzes/class-8/images/image14.webp",
     question: "რა ძალით აწვება ბერკეტი საყრდენს",
     options: ["$80$ ნ", "$120$ ნ", "$100$ ნ", "$115$ ნ", "$145$ ნ"],
     correct: 1,
@@ -225,7 +225,7 @@ const quizData = [
 
   // #14
   {
-    image: "physics-quizzes/class-8/images/image15.png",
+    image: "physics-quizzes/class-8/images/image15.webp",
     question: "განსაზღვრეთ ჭოჭონაქების სისტემის მ.ქ. კოეფიციენტი, თუ პირველი ჭოჭონაქის მ.ქ. კოეფიციენტი არის $90\\%$, მეორის $80\\%$, მესამესი $75\\%$",
     options: ["$60{,}5\\%$", "$64\\%$", "$48\\%$", "$62{,}5\\%$", "$54\\%$"],
     correct: 4,

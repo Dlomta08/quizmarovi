@@ -15,7 +15,7 @@ correct: 4,
     tagsReviewed: false
   },
   // 2
-  {image: "physics-quizzes/class-8/images/image--14.png",
+  {image: "physics-quizzes/class-8/images/image--14.webp",
     question: "ერთგვაროვანი ძელი სიმეტრიულად დევს ორ $A$ და $B$ საყრდენზე. $B$ საყრდენი გავასრიალეთ მარცხნივ. რა დაემართა საყრდენებზე დაწოლის ძალებს?",
   options: ["$A$ საყრდენზე შემცირდა, $B$ საყრდენზე გაიზარდა", "$A$ საყრდენზე არ შეიცვალა, $B$ საყრდენზე შემცირდა", "$A$ საყრდენზე არ შეიცვალა, $B$ საყრდენზე გაიზარდა", "$A$ საყრდენზე გაიზარდა, $B$ საყრდენზე შემცირდა", "ორივე საყრდენზე გაიზარდა"],
   correct: 0,
@@ -30,7 +30,7 @@ correct: 4,
     tagsReviewed: false
   },
   // 3
-  {image: "physics-quizzes/class-8/images/image--15.png",
+  {image: "physics-quizzes/class-8/images/image--15.webp",
     question: "ნახაზზე მოცემულია გამტარში გამავალი დენის ძალის ძაბვაზე დამოკიდებულების გრაფიკი. განსაზღვრეთ გამტარში გამოყოფილი სიმძლავრე, როდესაც ძაბვა $12$ ვ-ის ტოლია.",
    options: ["$12\\ \\mathrm{ვტ}$", "$16\\ \\mathrm{ვტ}$", "$24\\ \\mathrm{ვტ}$", "$36\\ \\mathrm{ვტ}$", "$48\\ \\mathrm{ვტ}$"],
 correct: 3,
@@ -75,7 +75,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-8/images/image--16.png",
+  {image: "physics-quizzes/class-8/images/image--16.webp",
     question: "დიაგრამის ხუთი წერტილი გამოხატავს ხუთ სხვადასხვა რეზისტორზე მოდებულ ძაბვებს და მათში გამავალ დენის ძალებს. რომელი რეზისტორის წინაღობაა უდიდესი?",
    options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
  correct: 4,
@@ -90,7 +90,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 7
-  {image: "physics-quizzes/class-8/images/image--17.png",
+  {image: "physics-quizzes/class-8/images/image--17.webp",
     taskCount: 3,
     task:"ნახაზზე გამოსახულ სქემაში დენის წყაროს ბოლოებზე ძაბვა $36$ ვ-ია, ისარგებლეთ ნახაზზე მითითებული მონაცემებით (დენის წყაროსა და მიმყვანი სადენების წინაღობა უგულებელყავით) და უპასუხეთ $7$, $8$, $9$ კითხვებს: ",
     question: "რისი ტოლია წრედის სრული წინაღობა?",
@@ -152,7 +152,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-8/images/image--18.png",
+  {image: "physics-quizzes/class-8/images/image--18.webp",
     question: "ნახაზზე მოცემულ წრედში ამპერმეტრის ჩვენებაა $I$. რისი ტოლი გახდება ამპერმეტრის ჩვენება ჩამრთველის ჩართვის შემდეგ, თუ წრედის მომჭერებზე ძაბვა მუდმივია? რეზისტორებამდე მიმყვანი სადენებისა და ამპერმეტრის წინაღობა არ გაითვალისწინოთ.",
    options: ["$I/3$", "$I/2$", "$2I/3$", "$3I/2$", "$I$"],
  correct: 4,
@@ -167,7 +167,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-8/images/image--19.png",
+  {image: "physics-quizzes/class-8/images/image--19.webp",
     question: "გლუვ დახრილ სიბრტყეზე უსაწყისო სიჩქარით ჩამოსრიალებული ძელაკის სიჩქარემ სიბრტყის ფუძესთან მიაღწია $4$ მ/წმ-ს. განსაზღვრეთ დახრილი სიბრტყის სიმაღლე $h$. ჩათვალეთ, რომ $g=10~\\text{ნ/კგ}$. ჰაერის წინააღმდეგობას ნუ გაითვალისწინებთ.",
  options: ["$0{,}2\\ \\mathrm{მ}$", "$0{,}4\\ \\mathrm{მ}$", "$0{,}5\\ \\mathrm{მ}$", "$0{,}6\\ \\mathrm{მ}$", "$0{,}8\\ \\mathrm{მ}$"],
    correct: 4,
@@ -182,7 +182,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-8/images/image--20.png",
+  {image: "physics-quizzes/class-8/images/image--20.webp",
     question: "ნახაზზე გამოსახულ წრედში $2R$ წინაღობის რეზისტორზე გამოიყო $P$ სიმძლავრე. რისი ტოლია $R$ წინაღობის რეზისტორზე გამოყოფილი სიმძლავრე?",
   options: ["$P/2$", "$25P/18$", "$2P$", "$25P/8$", "$4P$"],
   correct: 1,
@@ -227,7 +227,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-8/images/image--21.png",
+  {image: "physics-quizzes/class-8/images/image--21.webp",
     question: "ნახაზზე გამოსახული სისტემა წონასწორობაშია. განსაზღვრეთ ძელის და მასზე მიმაგრებული ჭოჭონაქების საერთო მასა, თუ ტვირთის მასა $m$-ის ტოლია. თოკის მასა და ჭოჭონაქების ხახუნი ღერძებთან უგულებელყავით.",
    options: ["$2m$", "$2{,}5m$", "$3m$", "$4m$", "$5m$"],
  correct: 4,
@@ -362,7 +362,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 25
-  {image: "physics-quizzes/class-8/images/image--22.png",
+  {image: "physics-quizzes/class-8/images/image--22.webp",
     question: "ნახაზზე მოცემული წრედი შედგებოდან მუდმივი დენის წყაროსთან მიერთებული ხუთი: $AB$, $BC$, $CD$, $DE$, $EF$ ერთნაირი სიგრძისა და განივკვეთის მქონე სპილენძის გამტარებისგან. მოგვიანებით წრედს დაამატეს $BD$ და $CE$ სპილენძის გამტარები (იგივე განივკვეთის) ისე, რომ $BDEC$ ფიგურა რომბი გამოვიდა. რამდენჯერ გაიზარდა $AB$ გამტარში გამოყოფილი სიმძლავრე?",
    options: ["$5/3$-ჯერ", "$25/9$-ჯერ", "$7/5$-ჯერ", "$1/3$-ჯერ", "$3/4$-ჯერ"],
     correct: 1,

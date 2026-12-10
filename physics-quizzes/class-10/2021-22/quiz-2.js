@@ -138,7 +138,7 @@ const quizData = [
 
   // #9
   {
-    image: "physics-quizzes/class-10/images/image25.png",
+    image: "physics-quizzes/class-10/images/image25.webp",
     taskCount: 3,
     task:"სურათზე გამოსახულია კონდენსატორების ბატარეა, რომელიც მიერთებულია მუდმივ ძაბვასთან. თითოეულ კონდენსატორს აწერია შესაბამისი ელექტრული ტევადობა. ცნობილია, რომ $C$ ტევადობის მქონე კონდენსატორი დამუხტულია $Q$ მუხტით. მოცემული პირობის მიხედვით უპასუხეთ $9-11$ კითხვებს",
     question:"განსაზღვრეთ კონდენსატორების ბატარეის სრული ტევადობა.",
@@ -157,7 +157,7 @@ const quizData = [
 
   // #10
   {
-   image: "physics-quizzes/class-10/images/image25.png",
+   image: "physics-quizzes/class-10/images/image25.webp",
     question:"განსაზღვრეთ $2C$ ტევადობის კონდენსატორის მუხტი.",
     options: ["$Q$", "$2Q$", "$\\frac{Q}{2}$", "$\\frac{Q}{3}$", "$\\frac{Q}{4}$"],
     correct: 0,
@@ -174,7 +174,7 @@ const quizData = [
 
   // #11
   {
-    image: "physics-quizzes/class-10/images/image25.png",
+    image: "physics-quizzes/class-10/images/image25.webp",
     question: "განსაზღვრეთ $3C$ ტევადობის კონდენსატორზე მოდებული ძაბვა.",
     options: [
       "$\\frac{2Q}{C}$",
@@ -245,7 +245,7 @@ const quizData = [
 
   // #15
   {
-    image: "physics-quizzes/class-10/images/image26.png",
+    image: "physics-quizzes/class-10/images/image26.webp",
     question:"ჰაერიან $C$ ტევადობის ბრტყელ კონდენსატორში, მისი შიდა სივრცის $2/3$ შეავსეს $\\varepsilon$ შეღწევადობის მქონე დიელექტრიკით, ისე როგორც სურათზეა ნაჩვენები. მისი სისქე ფირფიტებს შორის მანძილის ტოლია. განსაზღვრეთ როგორ შეიცვალა კონდენსატორის ტევადობა. ",
     options: [
       "$\\frac{2\\varepsilon+1}{3}C$",
@@ -284,7 +284,7 @@ const quizData = [
 
   // #17
   {
-    image: "physics-quizzes/class-10/images/image27.png",
+    image: "physics-quizzes/class-10/images/image27.webp",
     question:"$3C$ ტევადობის კონდენსატორი დამუხტულია $U$ ძაბვამდე, ხოლო $2C$ ტევადობის კონდენსატორი კი დაუმუხტავია. რისი ტოლი გახდება მუხტი $3C$ კონდენსატორზე $K$ ჩამრთველის ჩართვის შემდეგ?",
     options: ["$0{,}8CU$", "$1{,}2CU$", "$1{,}6CU$", "$1{,}8CU$", "$2{,}4CU$"],
     correct: 3,
@@ -419,7 +419,7 @@ const quizData = [
 
   // #25
   {
-    image: "physics-quizzes/class-10/images/image28.png",
+    image: "physics-quizzes/class-10/images/image28.webp",
     question: "განსაზღვრეთ სურათზე მოცემული წრედის სრული წინაღობა, თუ $R=3$ ომი.",
     options: ["$12$ ომი", "$14$ ომი", "$18$ ომი", "$21$ ომი", "$24$ ომი"],
     correct: 1,

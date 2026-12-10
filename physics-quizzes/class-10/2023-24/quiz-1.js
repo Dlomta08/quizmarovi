@@ -30,7 +30,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 3
-  {image: "physics-quizzes/class-10/images/image..6.png",
+  {image: "physics-quizzes/class-10/images/image..6.webp",
     question: "თანაბრად დამუხტული უსასრულო სიბრტყის სხვადასხვა მხარეს ერთგვაროვანი ელეტრული ველებია და მათი დაძაბულობები არის $\\vec{E_{1}}$ და $\\vec{E_{2}}$ რომლებიც ამ სიბრტყესთან ადგენენ $60^{\\circ}$ - იან და $30^{\\circ}$იან კუთხეებს. $E_{1}=\\sqrt{3}$ $ვ/მ$ და $E_{2}=1$ $ვ/მ.$ იპოვეთ ამ სიბრტყის ზედაპირული მუხტის სიმკვრივის რიცხვითი მნიშვნელობა $SI$ სისტემაში.",
    options: ["$(\\sqrt{3}-1)\\varepsilon_0$", "$-\\varepsilon_0$", "$(1-\\sqrt{3})\\varepsilon_0$", "$0{,}5\\varepsilon_0$", "$(\\sqrt{3}-2)\\varepsilon_0$"],
     correct: 1,
@@ -225,7 +225,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-10/images/image..7.png",
+  {image: "physics-quizzes/class-10/images/image..7.webp",
     question: "ორ უსასრულო სიბრტყეს შორის კუთხე არის $\\alpha <90^{\\circ}$. სიბტყეები თანაბრადაა დამუხტული ერთნაირი ზედაპირული სიმკვრივეებით. სივრცე სიბრტეებით გაყოფილია $4$ ნაწილად თითოეულ ნაწილში (ნახაზზე მოცემული ნუმერაციის მიხედვით) ელექტრული ველის დაძაბულობები შესაბამისად არის: $E_{1}$, $E_{2}$, $E_{3}$ და $E_{4}$. ქვემოთ ჩამოთვლილი ტოლობებიდან რამდენი იქნება აუცილებლად სწორი: <br><br> $I) E_{1} = E_{2} = E_{3} = E_{4}$  <br><br> $II) E_{2}=E_{4}$    <br><br> $ III) E_{2} < E_{3}$    <br><br> $IV) E_{2}>E_{3}$    <br><br> $V) E_{2}=2E_{1}$ ",
      options: ["$0$", "$1$", "$2$", "$3$", "$4$"],
     correct: 2,
@@ -300,7 +300,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-10/images/image..8.png",
+  {image: "physics-quizzes/class-10/images/image..8.webp",
     question: "$60$ $კვ/მ$ დაძაბულობის ერთგვაროვან ველში $A$ წერტილიდან $B$-ში გადააადგილეს $5$ $მკკ$ მუხტი. $AB=20$ $სმ,$ $\\alpha=60^{\\circ}$. იპოვეთ ველის მუშაობა.",
     options: ["$0{,}3$ მჯ", "$3$ მჯ", "$6$ მჯ", "$30$ მჯ", "$60$ მჯ"],
      correct: 3,
@@ -330,7 +330,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 23
-  {image: "physics-quizzes/class-10/images/image..9.png",
+  {image: "physics-quizzes/class-10/images/image..9.webp",
     question: "ერთ წრფეზე მოთავსებული ორი ცნობილი, ($-2q$) და $2q$, და ერთი უცნობი $Q$ წერტილოვანი მუხტი $A$ წერტილში ქმნის ნულოვან პოტენციალს. რისი ტოლია $Q$ მუხტი? მუხტებისაგან უსასრულოდ შორს პოტენციალი ნულია.",
     options: ["$\\frac{q}{3}$", "$\\frac{2q}{3}$", "$-\\frac{2q}{5}$", "$-\\frac{2q}{3}$", "$-\\frac{q}{3}$"],
     correct: 4,

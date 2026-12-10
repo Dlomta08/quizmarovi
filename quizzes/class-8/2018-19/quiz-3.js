@@ -125,7 +125,7 @@ quizData = [
     options: [],
     solution: "მარცხენა და მარჯვენა წრეების ცენტრები იყოს $O_1,O_2$. $K$ მათ შორისაა და ცენტრებისკენ მიმართულებები მხებების კუთხეებს შუაზე ყოფს. მსგავსი მართკუთხა სამკუთხედებიდან $KO_1:KO_2=KA:KD=3:2$, ამიტომ $KO_1=9$ და $KO_2=6$. $\\angle AKO_1=\\theta$-სთვის $\\cos\\theta=3/9=1/3$. $AC$ ქორდის ნახევარია $KA\\sin\\theta=3\\sqrt{1-1/9}=2\\sqrt2$.<br><br><strong>პასუხი:</strong> $4\\sqrt2$ სმ.",
     tags: [],
-    image: "quizzes/class-8/images/2018-19-q3-1.png",
+    image: "quizzes/class-8/images/2018-19-q3-1.webp",
     area: "geometry",
     topics: ["chords-tangents"],
     grade: 8,

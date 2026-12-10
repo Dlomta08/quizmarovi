@@ -76,7 +76,7 @@ const quizData = [
   },
   // 6
   {
-    image: "physics-quizzes/class-10/images/2019-20-q1-1.png",
+    image: "physics-quizzes/class-10/images/2019-20-q1-1.webp",
     question: "როდესაც ველი შექმნილია საპირისპირო ნიშნის $q_1$ და $q_2$ წერტილოვანი მუხტებით, მაშინ მუხტებზე გამავალი წრფის $A$ წერტილში (სურ. 1) რეზულტატური ველის",
     options: ["დაძაბულობა მიმართულია მარჯვნივ", "დაძაბულობა მიმართულია მარცხნივ", "დაძაბულობა ნულია", "დაძაბულობის მიმართულებაზე ცალსახა პასუხის გაცემა შეუძლებელია", "დაძაბულობა მიმართულია შვეულად ზევით"],
     correct: 3,
@@ -317,7 +317,7 @@ const quizData = [
   },
   // 22
   {
-    image: "physics-quizzes/class-10/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-10/images/2019-20-q1-2.webp",
     question: "გვაქვს ერთ წრფეზე მოთავსებული სამი წერტილოვანი მუხტი (იხ. სურ. 2). I და II მუხტებს შორის მოქმედებს $F$-ის ტოლი ელექტრული მიზიდვის ძალა. რისი ტოლია III მუხტი, თუ მასზე მოქმედი ჯამური ელექტრული ძალაა $1{,}5F$ და მიმართულია ისე, როგორც გამოსახულია სურათზე?",
     options: ["$-2q$", "$-1{,}5q$", "$q$", "$1{,}5q$", "$2q$"],
     correct: 4,
@@ -333,7 +333,7 @@ const quizData = [
   },
   // 23
   {
-    image: "physics-quizzes/class-10/images/2019-20-q1-3.png",
+    image: "physics-quizzes/class-10/images/2019-20-q1-3.webp",
     question: "იპოვეთ $\\vec{E}$ და $2\\vec{E}$ დაძაბულობის ელექტრული ველების გამყოფ სიბრტყეზე მუხტის ზედაპირული სიმკვრივე (იხ. სურ. 3).",
     options: ["$3\\varepsilon_0 E$", "$-\\varepsilon_0 E$", "$\\varepsilon_0 E$", "$-2\\varepsilon_0 E$", "$3\\varepsilon_0 E/2$"],
     correct: 0,
@@ -364,7 +364,7 @@ const quizData = [
   },
   // 25
   {
-    image: "physics-quizzes/class-10/images/2019-20-q1-4.png",
+    image: "physics-quizzes/class-10/images/2019-20-q1-4.webp",
     question: "ორ უსასრულო სიბრტყეს შორის ერთ-ერთი კუთხეა $\\alpha$ (იხ. სურ. 4). სიბრტყეები დამუხტულია თანაბრად მოდულით ტოლი სხვადასხვა ნიშნის ზედაპირული სიმკვრივეებით. $1$ არეში ველის დაძაბულობის მოდულია $E$. რისი ტოლია ველის დაძაბულობის მოდული $2$ არეში?",
     options: ["$E\\operatorname{tg}\\alpha$", "$E/\\operatorname{tg}\\alpha$", "$E\\operatorname{tg}\\dfrac{\\alpha}{2}$", "$E/\\operatorname{tg}\\dfrac{\\alpha}{2}$", "$E\\sin^2\\alpha$"],
     correct: 2,

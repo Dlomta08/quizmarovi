@@ -152,7 +152,7 @@ const quizData = [
 
   // #10
   {
-    image: "physics-quizzes/class-9/images/image3.png",
+    image: "physics-quizzes/class-9/images/image3.webp",
     taskCount: 2,
     task:"$M=500$გ მასის ყუთი ძაფით ჩამოკიდებულია ოთახის ჭერზე. ყუთის შიგნით მსუბუქ ზამბარაზე დაკიდებულია $m=200$გ მასის ტვირთი. ძაფი გადაწვეს. უპასუხეთ $10 – 11$ კითხვებს.",
     question: "განსაზღვრეთ ყუთის აჩქარება ძაფის გადაწვისთანავე.",
@@ -171,7 +171,7 @@ const quizData = [
 
   // #11
   {
-    image: "physics-quizzes/class-9/images/image3.png",
+    image: "physics-quizzes/class-9/images/image3.webp",
     question: "განსაზღვრეთ ტვირთის აჩქარება ძაფის გადაწვისთანავე.",
     options: ["$10$ მ/წმ$^2$", "$0$", "$3,5$ მ/წმ$^2$", "$7$ მ/წმ$^2$", "$14$ მ/წმ$^2$"],
     correct: 1,
@@ -187,7 +187,7 @@ const quizData = [
   },
 
   // #12
-  {image: "physics-quizzes/class-9/images/image4.png",
+  {image: "physics-quizzes/class-9/images/image4.webp",
     question: "ორი სხეული $m = 1$ კგ და $M = 2$ კგ გადაბმულია მსუბუქი უჭიმვადი ძაფით და ასევე მსუბუქი უჭიმვადი ძაფით ჩამოკიდებულია მოძრავი ლიფტის ჭერზე. ქვედა ძაფის დაჭიმულობა $40$ ნ არის, იპოვეთ ზედა ძაფის დაჭიმულობა.",
     options: ["$40$ ნ", "$50$ ნ", "$60$ ნ", "$70$ ნ", "$80$ ნ"],
     correct: 2,
@@ -203,7 +203,7 @@ const quizData = [
   },
 
   // #13
-  {image: "physics-quizzes/class-9/images/image5.png",
+  {image: "physics-quizzes/class-9/images/image5.webp",
     question: "$OX$ ღერძის გასწვრივ მოძრავი $1000$ კგ მასის ავტომობილის სიჩქარე-დროის დამოკიდებულების გრაფიკი ნაჩვენებია. რისი ტოლია ავტომობილზე მოქმედი ყველა ძალის ტოლქმედის მოდული?",
     options: ["$600$ ნ", "$500$ ნ", "$400$ ნ", "$300$ ნ", "$200$ ნ"],
     correct: 1,
@@ -219,7 +219,7 @@ const quizData = [
   },
 
   // #14
-  {image: "physics-quizzes/class-9/images/image6.png",
+  {image: "physics-quizzes/class-9/images/image6.webp",
     question: "ჰორიზონალურ სიბრტყეზე მდებარე სხეულზე მოქმედებს სამი ჰორიზონტალური ძალა. რისი ტოლია ამ ძალების ტოლქმედის მოდული თუ $F_1 = 1$ ნ-ს.",
     options: ["$6$ ნ", "$4$ ნ", "$\\sqrt{10}$ ნ", "$\\sqrt{5}$ ნ", "$\\sqrt{14}$ ნ"],
     correct: 2,
@@ -301,7 +301,7 @@ const quizData = [
   // #19
 
   
-  {image: "physics-quizzes/class-9/images/image7.png",
+  {image: "physics-quizzes/class-9/images/image7.webp",
     question: "სამი ტოლი მასის ვარსკვლავი ბრუნავს ერთ სიბრტყეში საერთო $O$ ცენტრის გარშემო ერთნაირი $T$ პერიოდში. წყვილწყვილად მათ შორი მანძილი ერთნაირია და $L$-ის ტოლია. იპოვეთ ერთი ვარსკვლავის მასა ($G$-გრავიტაციული მუდმივაა).",
     options: ["$\\frac{4\\pi^2L^3}{3GT^2}$", "$\\frac{\\pi L^3}{3GT^2}$", "$\\frac{2\\pi^3L^3}{3GT^2}$", "$\\frac{\\pi L^3}{GT^2}$", "$\\frac{2\\pi^2T^3}{3GL^2}$"],
     correct: 0,

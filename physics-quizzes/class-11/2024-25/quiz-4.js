@@ -291,7 +291,7 @@ const quizData = [
 
   // 19
   {
-    image: "physics-quizzes/class-11/images/image21.png",
+    image: "physics-quizzes/class-11/images/image21.webp",
     question: "ერთატომიან იდეალურ აირზე შესრულდა სურათზე გამოსახული $1-2-3-1$ ციკლური პროცესი. იპოვეთ ამ პროცესის მქკ.",
     options: ["$\\dfrac{1}{13}$", "$\\dfrac{3}{7}$", "$\\dfrac{3}{13}$", "$\\dfrac{5}{14}$", "$\\dfrac{3}{34}$"],
     correct: 4,

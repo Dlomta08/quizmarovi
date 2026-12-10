@@ -120,7 +120,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-11/images/image.16.png",
+  {image: "physics-quizzes/class-11/images/image.16.webp",
     question: "მუდმივი მასის იდეალური აირი გადაიყვანეს $1$-$2$-$3$ მდგომარეობაში $PT$ დიაგრამაზე ნაჩვენები პროცესის მიხედვით. რომელ მდგომარეობას შეესაბამება მაქსიმალური მოცულობა?",
     options: ["მოცულობები ტოლია", "$1$", "$2$", "$3$", "დადგენა შეუძლებელია"],
     correct: 1,
@@ -136,7 +136,7 @@ const quizData = [
   },
   // 10
   {taskCount: 5, task:"მოცემულია ორატომიანი იდეალური აირის $1-2-3-1$ პროცესის $PV$ დიაგრამა გამოსახულია სურათზე. მოცემული პირობის მიხედვით შეასრულეთ $10 – 14$ დავალებები",
-    image: "physics-quizzes/class-11/images/image.17.png",
+    image: "physics-quizzes/class-11/images/image.17.webp",
     question: "იპოვეთ აირის მიერ $1$-$2$ პროცესის დროს შესრულებული მუშაობა",
     options: ["$5$ $PV$", "$18$ $PV$", "$21$ $PV$", "$25$ $PV$", "$40$ $PV$"],
     correct: 1,
@@ -151,7 +151,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-11/images/image.17.png",
+  {image: "physics-quizzes/class-11/images/image.17.webp",
     question: "იპოვეთ აირის მიერ შესრულებული მუშაობა $2$-$3$ პროცესში",
     options: ["$15$ $PV$", "$11$ $PV$", "$0$","$5$ $PV$", "$4$ $PV$"],
     correct: 2,
@@ -166,7 +166,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-11/images/image.17.png",
+  {image: "physics-quizzes/class-11/images/image.17.webp",
     question: "იპოვეთ აირის შინაგანი ენერგიის ცვლილება $3$-$1$ პროცესის დროს",
     options: ["$-50$ $PV$", "$-17$ $PV$", "$-21$ $PV$", "$25$ $PV$", "$-30$ $PV$"],
     correct: 4,
@@ -181,7 +181,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-11/images/image.17.png",
+  {image: "physics-quizzes/class-11/images/image.17.webp",
     question: "რისი ტოლია აირის მიერ მიღებული სითბოს რაოდენობა $1$-$2$ პროცესის დროს",
     options: ["$50$ $PV$", "$71$ $PV$", "$88$ $PV$", "$128$ $PV$", "$40$ $PV$"],
     correct: 2,
@@ -196,7 +196,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 14
-  {image: "physics-quizzes/class-11/images/image.17.png",
+  {image: "physics-quizzes/class-11/images/image.17.webp",
     question: "რისი ტოლია აირის მიერ მიღებული სითბოს რაოდენობა $2$-$3$ პროცესის დროს",
     options: ["$-30$ $PV$", "$17$ $PV$", "$-21$ $PV$", "$25$ $PV$", "$-40$ $PV$"],
     correct: 4,
@@ -256,7 +256,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 18
-  {image: "physics-quizzes/class-11/images/image.18.png",
+  {image: "physics-quizzes/class-11/images/image.18.webp",
     question: "სურათზე მოყვანილ $PV$ დიაგრამაზე გამოსახულია მასის იდეალური აირის ოთხი მდგომარეობა. რომელ ორ მდგომარეობაში შეიძლება იყოს ტოლი აირის ტემპერატურა?",
     options: ["$1$ და $2$", "$1$ და $3$", "$1$ და $4$", "$2$ და $3$", "არცერთ ორ მდგომარეობაში არ შეიძლება იყოს ტოლი ტემპერატურა"],
     correct: 1,
@@ -271,7 +271,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 19
-  {image: "physics-quizzes/class-11/images/image.19.png",
+  {image: "physics-quizzes/class-11/images/image.19.webp",
     question: "$2V$ მოცულობის $I$ ჭურჭელი და $V$ მოცულობის $II$ ჭურჭელი შეერთებულია მილით. $I$ ჭურჭელში იმყოფება $p$ წნევის იდეალური აირი, ხოლო $II$ ჭურჭელი ცარიელია. განსაზღვრეთ $K$ ონკანის გახსნის შემდეგ დამყარებული წნევა, თუ პროცესი იზოთერმულია.",
     options: ["$p/3$", "$p/2$", "$2p/3$", "$2$", "$3p/2$"],
     correct: 2,
@@ -286,7 +286,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 20
-  {image: "physics-quizzes/class-11/images/image.20.png",
+  {image: "physics-quizzes/class-11/images/image.20.webp",
     question: "განსაზღვრეთ იდეალური აირის მიერ $a$-$b$ პროცესში შესრულებული მუშაობა",
     options: ["$-12$ კჯ", "$-6$ კჯ", "$-3$ კჯ", "$3$ კჯ", "$6$ კჯ"],
     correct: 0,
@@ -301,7 +301,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-11/images/image.21.png",
+  {image: "physics-quizzes/class-11/images/image.21.webp",
     question: "იდეალური აირი შეკუმშეს $PV$ დიაგრამაზე ნაჩვენები $a$ მდგომარეობიდან $b$ მდგომარეობამდე. იპოვეთ აბსოლუტური ტემპერატურების $T_{b}/T_{a}$ ფარდობა.",
     options: ["$1/4$", "$1/3$", "$3/4$", "$4/3$", "$3$"],
     correct: 3,

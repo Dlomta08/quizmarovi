@@ -45,7 +45,7 @@ tags: [],
     tagsReviewed: false
   },
 // 4
-{image: "physics-quizzes/class-10/images/image-25.png",
+{image: "physics-quizzes/class-10/images/image-25.webp",
 question: "$m$ მასის და $q$ მუხტის მქონე ნაწილაკი $V$ სიჩქარით $A$ წერტილიდან „შეფრინდა“ ერთგვაროვან მაგნიტურ ველში, ინდუქციის წირებისადმი $\\alpha$ კუთხით. ჩამოთვლილთაგან რა მინიმალური მნიშვნელობა შეიძლება ჰქონდეს მაგნიტური ველის ინდუქციას იმისათვის რომ ნაწილაკმა გაიაროს $C$ წერტილში. $AC=L$",
  options: [
       "$\\frac{2\\pi mV\\cos\\alpha}{qL}$",
@@ -65,7 +65,7 @@ tags: [],
     tagsReviewed: false
   },
 // 5
-{image: "physics-quizzes/class-10/images/image-26.png",
+{image: "physics-quizzes/class-10/images/image-26.webp",
 question: "მოცემულია კოჭაში დენის ძალის დროზე დამოკიდებულების გრაფიკი. ცნობილია, რომ კოჭას ინდუქციურობა $0{,}2$ $ჰნ$-ის ტოლია. განსაზღვრეთ დენის ძალის ამგვარი ცვლილებისას კოჭას ბოლოებზე აღძრული ინდუქციის ელექტრომამოძრავებელი ძალის მოდული.",
 options: ["$1{,}6$ ვ", "$2{,}4$ ვ", "$4$ ვ", "$5$ ვ", "$10$ ვ"],
    correct: 4,
@@ -110,7 +110,7 @@ tags: [],
     tagsReviewed: false
   },
 // 8
-{image: "physics-quizzes/class-10/images/image-27.png",
+{image: "physics-quizzes/class-10/images/image-27.webp",
 question: "წრფივ დენიან გამტარის მიმართ, რომელშიც გადის $I$ დენი, მუდმივი $V$ სიჩქარით მოძრაობს დადებითი $q$ მუხტის მქონე ნაწილაკი. $V$ სიჩქარის ვექტორი და $I$ დენის ძალის მიმართულება ნახაზის სიბრტყეშია და ერთმანეთის მართობულია. განსაზღვრეთ დენიანი გამტარის მიერ ნაწილაკზე მოქმედი ძალის მიმართულება",
  options: [
       "ნახაზის სიბრტყეში მარცხნივ",
@@ -176,7 +176,7 @@ tags: [],
     tagsReviewed: false
   },
 // 12
-{image: "physics-quizzes/class-10/images/image-28.png",
+{image: "physics-quizzes/class-10/images/image-28.webp",
 question: "$r$ რადიუსის ლითონის სფერო დამუხტულია $q$ მუხტით, ხოლო მისგან დიდი მანძილით დაშორებული $4r$ რადიუსის ლითონის სფერო $14q$ მუხტით. სფეროები შეაერთეს წვრილი მავთულით. რა მუხტმა გაიარა მავთულში? მავთულზე დარჩენილი მუხტი უგულებელყავით.",
  options: ["$2q$", "$3q$", "$4q$", "$5q$", "$6{,}5q$"],
   correct: 0,
@@ -191,7 +191,7 @@ tags: [],
     tagsReviewed: false
   },
 // 13
-{image: "physics-quizzes/class-10/images/image-29.png",
+{image: "physics-quizzes/class-10/images/image-29.webp",
 question: "სურათზე მოცემული ნახაზის მიხედვით დაადგინეთ რომელია შემკრებ ლინზაში $a$ საგნის გამოსახულება?",
 options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
   correct: 1,
@@ -206,7 +206,7 @@ tags: [],
     tagsReviewed: false
   },
 // 14
-{image: "physics-quizzes/class-10/images/image-30.png",
+{image: "physics-quizzes/class-10/images/image-30.webp",
 question: "სურათზე მოცემულ სქემაში ამპერმეტრის ჩვენებაა $2$ $ა$, რეზისტორების წინაღობები მითითებულია ნახატზე, კონდენსატორის ტევადობაა $C=2$ $მკფ$. იპოვეთ კონდენსატორის მუხტი. (წრედში დენის ძალა აღარ იცვლება)",
   options: ["$8$ მკკ", "$12$ მკკ", "$30$ მკკ", "$40$ მკკ", "$42$ მკკ"],
   correct: 2,
@@ -316,7 +316,7 @@ tags: [],
     tagsReviewed: false
   },
 // 21
-{image: "physics-quizzes/class-10/images/image-31.png",
+{image: "physics-quizzes/class-10/images/image-31.webp",
 question: "სურათზე მოცემულია კონდენსატორების წრედი (მონაცემები მითითებულია სურათზე). იპოვეთ $2C$ ტევადობის კონდენსატორის ელექტრული ველის ენერგია თუ $6C$ ტევადობის კონდენსატორის მუხტია $q$.",
  options: [
       "$\\frac{9q^2}{16C}$",
@@ -336,7 +336,7 @@ tags: [],
     tagsReviewed: false
   },
 // 22
-{image: "physics-quizzes/class-10/images/image-31.png",
+{image: "physics-quizzes/class-10/images/image-31.webp",
 question: "სურათზე მოცემულია კონდენსატორების წრედი (მონაცემები მითითებულია სურათზე). იპოვეთ $4C$ ტევადობის კონდენსატორის მუხტი, თუ $6C$ ტევადობის კონდენსატორის მუხტია $q$.",
  options: [
       "$\\frac{3q}{8}$",
@@ -356,7 +356,7 @@ tags: [],
     tagsReviewed: false
   },
 // 23
-{image: "physics-quizzes/class-10/images/image-32.png",
+{image: "physics-quizzes/class-10/images/image-32.webp",
 question: "ნახაზის სქემაზე მოცემული კომპონენტების რიცხვითი მნიშვნელობები შემდეგნაირია: $\\epsilon_{1}=21$ $ვ$, $\\epsilon_{2}=7$ $ვ$, $R_{1}=10$ $ომი$, $R_{2}=20$ $ომი$ და $R=5$ $ომი$. იპოვეთ $R$ წინაღობაში გამავალი დენის ძალა, თუ ორივე დენის წყაროს შიგა წინაღობა $0$-ის ტოლია.",
  options: ["$0{,}2$ ა", "$0{,}8$ ა", "$1{,}12$ ა", "$0{,}24$ ა", "$0{,}6$ ა"],
    correct: 0,

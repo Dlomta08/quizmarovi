@@ -97,7 +97,7 @@ quizData = [
   },
   //7
   {
-    image: "quizzes/class-8/images/2019-20-q2-1.png",
+    image: "quizzes/class-8/images/2019-20-q2-1.webp",
     question: "$ABCD$ ტრაპეციაში $EF$ წრფე ფუძეების პარალელურია (იხ. ნახაზი). იპოვეთ $CF : FD$, თუ $BC = 6$, $EF = 10$ და $AD = 15$.",
     options: ["$\\frac{7}{16}$", "$\\frac{3}{4}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$", "$\\frac{5}{8}$", "$\\frac{4}{5}$"],
     correct: 5,
@@ -130,7 +130,7 @@ quizData = [
   },
   //9
   {
-    image: "quizzes/class-8/images/2019-20-q2-2.png",
+    image: "quizzes/class-8/images/2019-20-q2-2.webp",
     question: "$M$ წერტილიდან გავლებულია $MK$ და $MQ$ მკვეთი. ცნობილია, რომ $5MN = 3MK$, $5MP = 2MK$ და $NK = 1$. იპოვეთ $PQ$.",
     options: ["$1$", "$\\frac{11}{4}$", "$2$", "$\\frac{13}{3}$", "$2{,}5$", "$2{,}4$"],
     correct: 1,
@@ -211,7 +211,7 @@ quizData = [
   },
   //14
   {
-    image: "quizzes/class-8/images/2019-20-q2-3.png",
+    image: "quizzes/class-8/images/2019-20-q2-3.webp",
     question: "ორი სხვადასხვა რადიუსის მქონე წრეწირი გარედან ეხება ერთმანეთს. წინადადებებიდან <strong>I)</strong> $ABDC$ ტრაპეციაა, <strong>II)</strong> $AB = CD$, <strong>III)</strong> $AC \\parallel BD$, <strong>IV)</strong> $ABDC$-ზე შემოიხაზება წრეწირი, <strong>V)</strong> $ABDC$-ში ჩაიხაზება წრეწირი, რამდენია აუცილებლად ჭეშმარიტი?",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$", "არცერთი"],
     correct: 4,
@@ -260,7 +260,7 @@ quizData = [
   },
   //17
   {
-    image: "quizzes/class-8/images/2019-20-q2-4.png",
+    image: "quizzes/class-8/images/2019-20-q2-4.webp",
     question: "ტოლფერდა სამკუთხედში, რომლის სიმაღლე $6$-ის ტოლია, ჩახაზულია ორი წრეწირი, რომლებიც ეხებიან ერთმანეთს და ეხებიან სამკუთხედის გვერდებს. იპოვეთ პატარა წრეწირის რადიუსი, თუ დიდი წრეწირის რადიუსი $2$-ის ტოლია.",
     options: ["$1$", "$\\frac{3}{4}$", "$\\frac{2}{3}$", "$\\frac{5}{6}$", "$\\frac{5}{8}$", "$\\frac{4}{5}$"],
     correct: 2,
@@ -389,7 +389,7 @@ quizData = [
   },
   //25
   {
-    image: "quizzes/class-8/images/2019-20-q2-5.png",
+    image: "quizzes/class-8/images/2019-20-q2-5.webp",
     question: "მცირე წრეწირი შიგნიდან ეხება დიდ წრეწირს და დიდი წრეწირის $AB$ დიამეტრს კვეთს $C$ და $D$ წერტილებში. იპოვეთ მცირე წრეწირის რადიუსი, თუ $AC = 6$, $CD = 14$ და $BD = 4$.",
     options: ["$6$", "$6{,}4$", "$7{,}2$", "$8$", "$8{,}5$", "$9$"],
     correct: 3,

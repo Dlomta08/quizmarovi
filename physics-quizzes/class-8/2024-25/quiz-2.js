@@ -51,7 +51,7 @@ const quizData = [
 
   // #4
   {
-    image: "physics-quizzes/class-8/images/image1.png",
+    image: "physics-quizzes/class-8/images/image1.webp",
     question: "მოცემულია სხეულზე მოქმედი $F$ ძალის მოდულის $S$ გავლილ მანძილზე დამოკიდებულების დიაგრამა. რისი ტოლია ამ ძალის მიერ შესრულებული მუშაობა პირველი $6$ მეტრის გავლისას?",
     options: ["$600$ჯ", "$240$ჯ", "$360$ჯ", "$720$ჯ", "$480$ჯ"],
     correct: 1,
@@ -132,7 +132,7 @@ const quizData = [
 
   // #9
   {
-    image: "physics-quizzes/class-8/images/image2.png",
+    image: "physics-quizzes/class-8/images/image2.webp",
     question: "მსუბუქი ჭოჭონაქებისა და $10$კგ მასის ტვირთის სისტემა წონასწორობაშია $F$ ძალის მოქმედებით. განსაზღვრეთ ამ ძალის მოდული. თოკები ჰორიზონტალურია (რომელზეც ტვირთია ჩამოკიდებული - ვერტიკალურია).",
     options: ["$100$ნ", "$200$ნ", "$300$ნ", "$400$ნ", "$500$ნ"],
     correct: 3,
@@ -229,7 +229,7 @@ const quizData = [
 
   // #15
   {
-        image: "physics-quizzes/class-8/images/image3.png",
+        image: "physics-quizzes/class-8/images/image3.webp",
     question: "ნახაზის მიხედვით გამოსახეთ $m$ მასა $F$ ძალის საშუალებით, თუ მსუბუქი ერთგვაროვანი ბერკეტი წონასწორობაშია. დედამიწის მიზიდულობის ძალის მუდმივაა $g$.",
     options: ["$\\frac{F}{2g}$", "$\\frac{F}{g}$", "$\\frac{3F}{2g}$", "$\\frac{10F}{3g}$", "$\\frac{5F}{2g}$"],
     correct: 0,
@@ -294,7 +294,7 @@ const quizData = [
 
   // #19
   {
-    image: "physics-quizzes/class-8/images/image4.png",
+    image: "physics-quizzes/class-8/images/image4.webp",
     question: "მოცემულია $2$კგ მასის მყარი სხეულის ტემპერატურის მიღებულ სითბოსთან დამოკიდებულების დიაგრამა. იპოვეთ ნივთიერების კუთრი სითბოტევადობა, რომლისგანაც ეს სხეულია დამზადებული?",
     options: ["$200$ჯ/(კგ$^\\circ$C)", "$250$ჯ/(კგ$^\\circ$C)", "$400$ჯ/(კგ$^\\circ$C)", "$500$ჯ/(კგ$^\\circ$C)", "$550$ჯ/(კგ$^\\circ$C)"],
     correct: 3,

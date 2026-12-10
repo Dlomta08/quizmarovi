@@ -106,7 +106,7 @@ quizData = [
   },
   // 8
   {
-    image: "quizzes/class-7/images/image17.png",
+    image: "quizzes/class-7/images/image17.webp",
     question: "ნახაზის მიხედვით იპოვეთ $\\alpha + \\beta + \\delta + \\theta$, თუ $\\angle AMN = \\theta$, $\\angle ANM = \\delta$, $\\angle PKQ = \\beta$ და $\\angle BAQ = \\angle ACB = \\angle KPQ = \\alpha$.",
     options: [],
     solution: "$AMN$ სამკუთხედში $\\theta+\\delta=180^\\circ-\\angle BAC$.<br><br>$AQC$ სამკუთხედში $\\angle AQC=180^\\circ-\\alpha-\\angle QAC$. $\\angle PQK=\\angle AQC$ (ვერტიკალური), ამიტომ $PKQ$ სამკუთხედში $\\beta=180^\\circ-\\alpha-\\angle PQK=\\angle QAC$.<br><br>მაშასადამე $\\alpha+\\beta=\\angle BAQ+\\angle QAC=\\angle BAC$ და $\\alpha+\\beta+\\delta+\\theta=\\angle BAC+180^\\circ-\\angle BAC=180^\\circ$.<br><br><strong>პასუხი:</strong> $180^\\circ$.",

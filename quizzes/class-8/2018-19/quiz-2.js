@@ -106,7 +106,7 @@ quizData = [
   },
   //8
   {
-    image: "quizzes/class-8/images/2018-19-q2-1.png",
+    image: "quizzes/class-8/images/2018-19-q2-1.webp",
     question: "$ABCD$ პარალელოგრამში $M$ წერტილი $BC$ გვერდზეა, $N$ კი $AD$ გვერდზე. $AM$ და $BN$ იკვეთება $K$ წერტილში. იპოვეთ $BK:KN$, თუ $BM:MC=3:1$ და $AN:ND=1:2$.",
     options: ["$4:3$", "$5:2$", "$8:7$", "$7:2$", "$8:5$", "$9:4$"],
     correct: 5,
@@ -137,7 +137,7 @@ quizData = [
   },
   //10
   {
-    image: "quizzes/class-8/images/2018-19-q2-2.png",
+    image: "quizzes/class-8/images/2018-19-q2-2.webp",
     question: "რომელი უტოლობის ამონახსნთა სიმრავლეა სურათზე დაშტრიხული არე?",
     options: ["$3y+2x\\ge6$", "$3x+2y\\le6$", "$3y-2x\\ge6$", "$3x-2y\\le6$", "$3y+2x\\ge5$", "$3y-2x\\le1$"],
     correct: 0,
@@ -363,7 +363,7 @@ quizData = [
   },
   //25
   {
-    image: "quizzes/class-8/images/2018-19-q2-3.png",
+    image: "quizzes/class-8/images/2018-19-q2-3.webp",
     question: "$ABC$ მართკუთხა სამკუთხედში $AK$ და $CM$ მედიანები $T$ წერტილში იკვეთება. $AK$ მედიანის შუაწერტილზე გავლებული $CM$-ის პარალელური წრფე $AB$ ჰიპოტენუზას $N$ წერტილში კვეთს. იპოვეთ $CT$, თუ $MN=1$.",
     options: ["$16/3$", "$14/3$", "$10/3$", "$8/3$", "$4/3$", "$2/3$"],
     correct: 3,

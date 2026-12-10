@@ -30,7 +30,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 3
-  {image: "physics-quizzes/class-10/images/image..1.png",
+  {image: "physics-quizzes/class-10/images/image..1.webp",
     question: "ნახაზზე მოცემულ $ABC$ მართხკუთხა სამკუთხედის $A,C,D$ და $F$ წერტილებში შესაბამისად დამაგრებულია $32$ნკ, $12$ნკ, $-8$ნკ და $-12$ნკ წერტილოვანი მუხტები. $AD=DC=4$სმ, $CF=FB=3$სმ. გასნაზღვრეთ $C$ წერტილში დამაგრებულ მუხტზე მოქმედი ელექტრული ძალების ტოლქმედი.",
     options: ["$12 \\cdot 10^{-5}ნ$", "$144 \\cdot 10^{-5}ნ$", "$1{,}44 \\cdot 10^{-5}ნ$", "$0$", "$1{,}2 \\cdot 10^{-5}ნ$"],
     correct: 1,
@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-10/images/image..2.png",
+  {image: "physics-quizzes/class-10/images/image..2.webp",
     question: "რა $q$ მუხტი უნდა დავამაგროთ $ABCD$ კვადრატის $B$ წვეროში, რომ $D$ წვეროში ელექტრული ველის დაძაბულობა ნული იყოს, თუ $A$ და $C$ წვეროებში დამაგრებულია $q_{1}=q_{2}=10^{-13}$კ წერტილოვანი მუხტები?",
     options: ["$-10^{-13}კ$", "$5 \\cdot 10^{-13}კ$", "$-\\sqrt{3} \\cdot 10^{-13}კ$", "$4\\sqrt{3} \\cdot 10^{-13}კ$", "$-2\\sqrt{2} \\cdot 10^{-13}კ$"],
     correct: 4,
@@ -150,7 +150,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-10/images/image..3.png",
+  {image: "physics-quizzes/class-10/images/image..3.webp",
     question: "იპოვეთ $\\vec{E}$ და $\\vec{E}$ დაძაბულობების მქონე ერთგვაროვანი ელექტრული ველების გამყოფ სიბრტყეზე $\\sigma$ მუხტის ზედაპირული სიმკვივე.",
    options: ["$4E\\varepsilon_0$", "$E\\varepsilon_0$", "$3E\\varepsilon_0$", "$0$", "$-2E\\varepsilon_0$"],
     correct: 3,
@@ -210,7 +210,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-10/images/image..4.png",
+  {image: "physics-quizzes/class-10/images/image..4.webp",
     question: "$ACBD$ კვადრატის სიბრტყე მართობულია მის გვერდებს შორის მოთავსებული უსასრულოდ გრძელი $R$ რადიუსის ცილინდრის სიმეტრიის ღერძის. $A$ და $B$ წვეროებში დაამაგრეს შესაბამისად $3q$ და $q$ მუხტები. ცილინდრი თანაბრად არის დამუხტული $\\tau$ წირითი სიმკვრივით. განსაზღვეთ ცილინდრზე, ამ მუხტების მხრიდან მოქმედი ელექტრული ძალების ტოლქმედი, თუ კვადრატის გვერდია $4\\sqrt{2}R.$",
    options: ["$\\frac{3q\\tau}{\\sqrt{2}\\pi \\varepsilon_0 R}$", "$\\frac{q\\tau}{\\pi \\varepsilon_0 R^2}$", "$\\frac{\\sqrt{2}q\\tau}{\\pi R\\varepsilon_0}$", "$\\frac{q\\tau}{2\\pi R \\varepsilon_0}$", "$\\frac{q\\tau}{4\\pi R\\varepsilon_0}$"],
     correct: 4,
@@ -345,7 +345,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-10/images/image..5.png",
+  {image: "physics-quizzes/class-10/images/image..5.webp",
     question: "მოცემულია $R_{1}=18$სმ და $R_{2}=9$სმ რადიუსების მქონე დამუხტული, კონცენტრული გამტარი სფეროები, რომელთა მუხტები შესაბამისად $q_{1}=40$ ნკ და $q_{2}=-8$ ნკ იყო (ვიდრე სფეროებს შეაერთებდნენ). სფეროები შეაერთეს გამტარი ძაფით, მუხტების გადანაწილების შემდეგ ძაფი გადაჭრეს და სფეორების ცენტრიდან $R_{3}=27$ სმ მანძილზე მოათავსეს $q_{3}=-48$ნკ წერტილოვანი მუხტი. რისი ტოლი გახდა სფეროების ცენტრში პოტენციალი? (ჩათვალეთ, რომ ძაფზე მუხტი არ გროვდება).",
      options: ["$0$", "$32\\cdot 10^{4}ვ$", "$16\\cdot 10^{4}ვ$", "$4\\cdot 10^{4}ვ$", "$48\\cdot 10^{4}ვ$"],
     correct: 0,

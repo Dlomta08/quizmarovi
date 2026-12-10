@@ -45,7 +45,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 4
-  {image: "physics-quizzes/class-11/images/image.10.png",
+  {image: "physics-quizzes/class-11/images/image.10.webp",
     question: "რა პროცესი არის მოცემული სურათზე? როგორ შეიცვლება აირის სიმკვრივე $1$-მდგომარეობიდან $2$-მდგომარეობაში გადასვლისას?",
     options: ["იზოქორული, გაიზრდება", "იზოთერმული, შემცირდება", "იზოქორული, შემცირდება", "იზოთერმული, არ შეიცვლება", "იზოქორული, არ შეიცვლება"],
     correct: 4,
@@ -60,7 +60,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 5
-  {image: "physics-quizzes/class-11/images/image.11.png",
+  {image: "physics-quizzes/class-11/images/image.11.webp",
     question: "იდეალური აირი ერთი მდგომარეობიდან გადავიდა მეორე მდგომარეობაში $P_{1}/T_{1}=P_{2}/T_{2}$ -კანონით. რომელ სურათებზე არის სწორად ნაჩვენები ეს პროცესი?",
     options: ["$3$ და $5$", "$3$ და $4$", "$2$ და $4$", "$2$ და $3$", "$4$ და $5$"],
     correct: 0,
@@ -135,7 +135,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-11/images/image.12.png",
+  {image: "physics-quizzes/class-11/images/image.12.webp",
     question: "სურათზე მოცემული არის ტოლი მასის ერთი და იმავე იდეალური აირის იზოთერმები. რომელი იზოთერმა შეესაბამება აირის უდიდეს ტემპერატურას?",
     options: ["$1$", "$2$", "$3$", "$1$ და $2$", "$2$ და $3$"],
     correct: 2,
@@ -165,7 +165,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-11/images/image.13.png",
+  {image: "physics-quizzes/class-11/images/image.13.webp",
     question: "სურათზე მოცემული არის ტოლი მასის ერთი და იმავე იდეალური აირის სამი იზოქორა. რომელი იზოქორა შეესაბამება აირის უდიდეს მოცულობას?",
     options: ["$1$", "$2$", "$3$", "$1$ და $2$", "$2$ და $3$"],
     correct: 2,
@@ -195,7 +195,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 14
-  {image: "physics-quizzes/class-11/images/image.14.png",
+  {image: "physics-quizzes/class-11/images/image.14.webp",
     question: "სურათზე მოცემული არის იდეალური აირის მდგომარეობის ცვლილების დიაგრამა. დიაგრამის რომელი წერტილი შეესაბამება აირის შინაგანი ენერგიის უდიდეს მნიშვნელობას?",
     options: ["$3$", "$2$", "$4$", "$1$", "$2$ და $3$"],
     correct: 0,
@@ -225,7 +225,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-11/images/image.15.png",
+  {image: "physics-quizzes/class-11/images/image.15.webp",
     question: "აირის გადასვლა $A$ მდგომარეობიდან $B$ მდგომარეობაში შესაძლებელია სამი გზით. რომელი გადასვლისას სრულდება აირზე მინიმალური მუშაობა.",
     options: ["$3$", "$2$", "$1$", "სამივე შემთხვევაში ერთნაირი", "აირზე მუშაობა არ სრულდება"],
     correct: 0,

@@ -61,7 +61,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 5
-  {image: "physics-quizzes/class-8/images/image--9.png",
+  {image: "physics-quizzes/class-8/images/image--9.webp",
     question: "რისი ტოლი უნდა იყოს სურათზე გამოსახული ტვირთების მასების შეფარდება $M/m$, რომ სისტემა წონასწორობაში იყოს? წინააღმდეგობის ძალები არ გაითვალისწინოთ. მასები მხოლოდ ტვირთებს აქვთ.",
    options: ["$8$", "$6$", "$1/8$", "$1/6$", "$4$"],
  correct: 4,
@@ -181,7 +181,7 @@ correct: 2,
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-8/images/image--10.png",
+  {image: "physics-quizzes/class-8/images/image--10.webp",
     question: "მუდმივი ძაბვის წყაროსთან ჩართულია სამი ერთნაირი ნათურა. როდესაც $K$ ჩამრთველი გამორთულ მდგომარეობაშია წრედში დენის ძალა $6$ ა-ია. რისი ტოლი გახდება წრედში დენის ძალა $K$ ჩამრთველის ჩართვის შემდეგ?",
    options: ["$6\\mathrm{ა}$", "$9\\mathrm{ა}$", "$3\\mathrm{ა}$", "$1{,}5\\ \\mathrm{ა}$", "$7{,}5\\ \\mathrm{ა}$"],
 correct: 1,
@@ -196,7 +196,7 @@ correct: 1,
     tagsReviewed: false
   },
   // 14
-  {image: "physics-quizzes/class-8/images/image--11.png",
+  {image: "physics-quizzes/class-8/images/image--11.webp",
     question: "სურათზე გამოსახული წრედის ყველა წინაღობა ერთნაირია და $R$-ის ტოლია. რისი ტოლია ჩამრთველის ჩართვამდე წრედის სრული წინაღობის შეფარდება ჩამრთველის ჩართვის შემდეგ სრულ წინაღობასთან?",
    options: ["$2/3$", "$3/5$", "$5/2$", "$4/3$", "$2/5$"],
   correct: 3,
@@ -211,7 +211,7 @@ correct: 1,
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-8/images/image--11.png",
+  {image: "physics-quizzes/class-8/images/image--11.webp",
     question: "განსაზღვრეთ სურათზე გამოსახული წრედის რეზისტორებზე გამოყოფილ სიმძლავრეებს შორის უდიდესი. წრედის ბოლოებზე ძაბვა $4$ ვ-ია. წრედის თითოეული წინაღობა $R=2$ ომი. ჩამრთველი გამორთულია.",
   options: ["$1\\ \\mathrm{ვტ}$", "$2\\ \\mathrm{ვტ}$", "$0{,}5\\ \\mathrm{ვტ}$", "$1{,}5\\ \\mathrm{ვტ}$", "$4\\ \\mathrm{ვტ}$"],
  correct: 1,
@@ -286,7 +286,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 20
-  {image: "physics-quizzes/class-8/images/image--12.png",
+  {image: "physics-quizzes/class-8/images/image--12.webp",
     question: "მუდმივი $U=270$ ვ ძაბვის ქსელში ჩართულია ოთხი რეზისტორი. $R_{1}=R_{2}=100$ ომი. $R_{3}=60$ ომი. $R_{4}=120$ ომი. რას გვიჩვენებს $R_{3}$ წინაღობასთან ჩართული იდეალური ამპერმეტრი? სადენების წინაღობა არ გაითვალისწინოთ.",
  options: ["$1\\mathrm{ა}$", "$3\\mathrm{ა}$", "$2\\mathrm{ა}$", "$4\\mathrm{ა}$", "$5\\mathrm{ა}$"],
   correct: 2,
@@ -301,7 +301,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-8/images/image--13.png",
+  {image: "physics-quizzes/class-8/images/image--13.webp",
     question: "მუდმივი $U=480$ ვ ძაბვის ქსელში ჩართულია ოთხი რეზისტორი. $R_{1}=50$ ომი. $R_{2}=150$ ომი. $R_{3}=120$ ომი. $R_{4}=60$ ომი. რას გვიჩვენებს წრედში ჩართული იდეალური ამპერმეტრი? სადენების წინაღობა არ გაითვალისწინოთ.",
    options: ["$4\\mathrm{ა}$", "$6\\mathrm{ა}$", "$8\\mathrm{ა}$", "$10\\mathrm{ა}$", "$12\\ \\mathrm{ა}$"],
 correct: 4,

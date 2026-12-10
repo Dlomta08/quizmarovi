@@ -1,6 +1,6 @@
 const quizData = [
   // 1
-  {image: "physics-quizzes/class-10/images/image-15.png",
+  {image: "physics-quizzes/class-10/images/image-15.webp",
     question: "სურათზე გამოსახული წრედი ჩართულია $100$ ვ ძაბვის ქსელში. რეზისტორთა წინაღობები ნაჩვენებია ნახაზზე. კონდენსატორის ტევადობაა $50$ ნფ. განსაზღვრეთ კონდენსატორზე დაგროვებული მუხტი.",
     options: ["$0{,}2$ მკკ", "$0{,}5$მკკ", "$1{,}2$ მკკ", "$2$ მკკ", "$3$ მკკ"],
     correct: 3,
@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-10/images/image-16.png",
+  {image: "physics-quizzes/class-10/images/image-16.webp",
     question: "ორი დენის წყარო, რომელთა ე.მ ძალებია $10$ ვ და $20$ ვ, ხოლო შიგა წინაღობები კი შესაბამისად $2$ ომი და $3$ ომი, ერთმანეთთან შეერთებულია ერთნიშნა პოლუსებით. განსაზღვრეთ ვოლტმეტრის ჩვენება (ვოლტმეტრი იდეალურია).",
      options: ["$5$ვ", "$12$ვ", "$14$ვ", "$15$ვ", "$16$ვ"],
   correct: 2,
@@ -151,7 +151,7 @@ const quizData = [
   },
   // 11
   {taskCount: 3, task:"სურათზე გამოსახულ სქემაში დენის წყაროს ემ ძალაა $\\epsilon = 36$ ვ, ხოლო შიგა წინაღობა კი $r = 1$ ომი. თითოეული რეზისტორის წინაღობა ნაჩვენებია ნახაზზე. მოცემული პირობის მიხედვით უპასუხეთ $11– 13$ კითხვებს.",
-    image: "physics-quizzes/class-10/images/image-17.png",
+    image: "physics-quizzes/class-10/images/image-17.webp",
     question: " განსაზღვრეთ გარე წრედის წინაღობა.",
      options: ["$9$ ომი", "$10$ ომი", "$11$ ომი", "$12$ ომი", "$36$ ომი"],
    correct: 2,
@@ -166,7 +166,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-10/images/image-17.png",
+  {image: "physics-quizzes/class-10/images/image-17.webp",
     question: "განსაზღვრეთ $R_{4}$ წინაღობაში გამავალი დენის ძალა.",
     options: ["$1$ ა", "$2$ ა", "$3$ ა", "$1{,}5$ ა", "$6$ა"],
     correct: 1,
@@ -181,7 +181,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-10/images/image-17.png",
+  {image: "physics-quizzes/class-10/images/image-17.webp",
     question: "განსაზღვრეთ $R_{2}$ წინაღობაზე გამოყოფილი სიმძლავრე.",
      options: ["$5$ ვტ", "$6{,}25$ვტ", "$2{,}25$ ვტ", "$16$ ვტ", "$18$ ვტ"],
     correct: 4,
@@ -211,7 +211,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-10/images/image-18.png",
+  {image: "physics-quizzes/class-10/images/image-18.webp",
     question: "სურათზე მოცემულ სქემაზე $\\epsilon_{1}=14$ ვ, $\\epsilon_{2}=10$ ვ, $R_{1}=4$ ომი, $R_{2}=6$ ომი და $R_{3}=2$ ომი. ორივე დენის წყაროს შიგა წინაღობა $0$-ის ტოლია. <br><br> ა) იპოვეთ დენის ძალა $R_{1}$ წინაღობაში. (3 ქულა) <br><br> ბ) განსაზღვრეთ $\\epsilon_{1}$ ე.მ ძალის მქონე დენის წყაროს მიერ $1$ წმ-ში შესრულებული მუშაობა. (1 ქულა)",
     options: [],
     correct: 0,
@@ -226,7 +226,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-10/images/image-19.png",
+  {image: "physics-quizzes/class-10/images/image-19.webp",
     question: "ორი იდეალური ამპერმეტრი ($A_{1}$ და $A_{2}$) ისეა ჩართული სქემაში, როგორც სურათზეა ნაჩვენები. ჩათვალეთ, რომ წრედი მუდმივი ძაბვის ქსელშია ჩართული. <br><br> ა) განსაზღვრეთ წრედის სრული წინაღობა, როცა $K$ ჩამრთველი გამორთულია.(1 ქულა) <br><br> ბ) განსაზღვრეთ მეორე ამპერმეტრის ($A_{2}$) ჩვენება, თუ პირველი ($A_{1}$) უჩვენებს $I_0$ დენს. (1 ქულა) <br><br> გ) $K$ ჩამრთველის ჩართვის, შემდეგ განსაზღვრეთ მასში გამავალი დენის ძალა ($I_{k}$), თუ პირველი ($A_{1}$) ამპერმეტრი ამ შემთხვევაში $I$ დენს უჩვენებს. (2 ქულა)",
     options: [],
     correct: 0,

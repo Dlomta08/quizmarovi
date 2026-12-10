@@ -35,7 +35,7 @@ const quizData = [
 
   // 3
   {
-    image: "physics-quizzes/class-11/images/image22.png",
+    image: "physics-quizzes/class-11/images/image22.webp",
     question: "$PT$ დიაგრამაზე $P_1 = 2 \\cdot 10^{4}$ პა, $P_2 = 5 \\cdot 10^{4}$ პა, $T_2 = 350$ K. განსაზღვრეთ $T_1$.",
     options: ["$280$ K", "$160$ K", "$120$ K", "$100$ K", "$140$ K"],
     correct: 4,
@@ -51,7 +51,7 @@ const quizData = [
   },
 
   // 4
-  {image: "physics-quizzes/class-11/images/image23.png",
+  {image: "physics-quizzes/class-11/images/image23.webp",
     question: "$PV$ დიაგრამაზე $P_0 = 2 \\cdot 10^{4}$ პა, $V_0 = 8$ ლ. განსაზღვრეთ აირის მიერ $1 \\to 2 \\to 3$ პროცესში შესრულებული მუშაობა.",
     options: ["$280$ ჯ", "$360$ ჯ", "$420$ ჯ", "$480$ ჯ", "$560$ ჯ"],
     correct: 4,
@@ -228,7 +228,7 @@ const quizData = [
 
   // 15
   {
-    image: "physics-quizzes/class-11/images/image24.png",
+    image: "physics-quizzes/class-11/images/image24.webp",
     question: "სითბურ ძრავაში $1$ მოლი ერთატომიანი იდეალური აირი ასრულებს დიაგრამაზე ნაჩვენებ $1 \\to 2 \\to 3$ ციკლურ პროცესს რომელიც შედგება $1 \\to 2$ იზოთერმისაგან, $2 \\to 3$ იზოქორისაგან და $3 \\to 1$ ადიაბატისაგან. ამ პროცესში მაქსიმალური და მინიმალური ტემპერატურების სხვაობაა $100K$ , მარგი ქმედების კოეფიციენტი $20\\%$. <br><br> ა) დიაგრამის რომელ უბანზე მცირდება და რომელზე იზრდება აირის ტემპერატურა? <br><br> ბ) განსაზღვრეთ $2 \\to 3$ პროცესში აირის მიერ გაცემული სითბოს რაოდენობა <br><br> გ) განსაზღვრეთ $3 \\to 1$ პროცესში აირის მიერ შესრულებული მუშაობა <br><br> დ) განსაზღვრეთ $1 \\to 2$ პროცესში აირის მიერ შესრულებული მუშაობა",
     options: [],
     correct: null,

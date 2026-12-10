@@ -289,7 +289,7 @@ quizData = [
   },
   //19
   {
-    image: "quizzes/class-7/images/2019-20-q4-1.png",
+    image: "quizzes/class-7/images/2019-20-q4-1.webp",
     question: "ნახაზზე მოცემულ $m$ და $n$ წრფეთა წყვილებიდან პარალელურია მხოლოდ შემდეგ ნახაზებზე:",
     options: ["(1)", "(2), (4)", "(1), (3)", "(2), (3)", "(1), (4)", "(1), (2)"],
     correct: 2,
@@ -354,7 +354,7 @@ quizData = [
   },
   //23
   {
-    image: "quizzes/class-7/images/2019-20-q4-2.png",
+    image: "quizzes/class-7/images/2019-20-q4-2.webp",
     question: "ნახაზზე $BC \\parallel AD$, $AB = 3$ სმ, $BC = 10$ სმ. $BAD$ კუთხის ბისექტრისა $BC$ მონაკვეთს $K$ წერტილში კვეთს. იპოვეთ $KC$ მონაკვეთის სიგრძე.",
     options: ["$4$ სმ", "$5$ სმ", "$6$ სმ", "$7$ სმ", "$8$ სმ", "$8{,}5$ სმ"],
     correct: 3,
@@ -387,7 +387,7 @@ quizData = [
   },
   //25
   {
-    image: "quizzes/class-7/images/2019-20-q4-3.png",
+    image: "quizzes/class-7/images/2019-20-q4-3.webp",
     question: "ნახაზზე $BD = DC$, $DN \\perp BC$, $\\angle BDM = \\angle MDA$. იპოვეთ $\\angle MBN + \\angle BMD$.",
     options: ["$120^\\circ$", "$135^\\circ$", "$150^\\circ$", "$160^\\circ$", "$180^\\circ$", "$200^\\circ$"],
     correct: 4,

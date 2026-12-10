@@ -49,7 +49,7 @@ const quizData = [
 
   // #3
   {
-    image: "physics-quizzes/class-11/images/image10.png",
+    image: "physics-quizzes/class-11/images/image10.webp",
     question: "ძაბვა წრედში დროის მიხედვით პერიოდულად იცვლება $T$ პერიოდით. $\\tau=\\dfrac{T}{6}$. რისი ტოლია ძაბვის ეფექტური მნიშვნელობა, თუ $U_0=6\\sqrt{15}\\ \\text{ვ}$?",
     options: [
       "$9\\ \\text{ვ}$",
@@ -164,7 +164,7 @@ const quizData = [
   {
     taskCount: 2,
     task:"$400\\ \\text{რად/წმ}$ ციკლური სიხშირის ჰარმონიულად ცვლადი დენის წრედში მიმდევრობით ჩართულია $0{,}4\\ \\text{ჰნ}$ ინდუქციურობის კოჭა და $25\\ \\text{მკფ}$ ტევადობის კონდენსატორი. $V_1$ ვოლტმეტრის ჩვენებაა $30\\ \\text{ვ}$. უპასუხეთ კითხვებს $8$, $9$",
-    image: "physics-quizzes/class-11/images/image11.png",
+    image: "physics-quizzes/class-11/images/image11.webp",
     question: "განსაზღვრეთ $V_3$ ვოლტმეტრის ჩვენება.",
     options: [
       "$80\\ \\text{ვ}$",
@@ -187,7 +187,7 @@ const quizData = [
 
   // #9
   {
-    image: "physics-quizzes/class-11/images/image11.png",
+    image: "physics-quizzes/class-11/images/image11.webp",
     question: "განსაზღვრეთ $V_2$ ვოლტმეტრის ჩვენება.",
     options: [
       "$5\\ \\text{ვ}$",

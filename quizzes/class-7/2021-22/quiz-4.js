@@ -33,7 +33,7 @@ quizData = [
   },
   //3
   {
-    image: "quizzes/class-7/images/image.1.png",
+    image: "quizzes/class-7/images/image.1.webp",
     question: "$𝐴𝐵𝐶$ მართკუთხა სამკუთხედში ჰიპოტენუზისადმი გავლებულია $𝐶𝑀$ მედიანა. $𝑀𝐵$ და $𝐶𝑀$ მონაკვეთებზე აღებულია $𝑁$ და $𝐾$ წერტილები. იპოვეთ $∠𝐵𝐴𝐶$, თუ ცნობილია, რომ $𝑀𝐾 = 𝐾𝐶$, $𝑀𝑁 = 𝐵𝐶$, $𝑁𝐾 ⊥ 𝑀𝐶$.",
     options: ["$10^\\circ$", "$12^\\circ$", "$15^\\circ$", "$16^\\circ$", "$18^\\circ$", "$30^\\circ$"],
     correct: 4,
@@ -54,7 +54,7 @@ quizData = [
     taskCount: 6,
     randomTask: "ნახაზის მიხედვით იპოვეთ უცნობი კუთხის სიდიდე (რომელიც კითხვის ნიშნითაა აღნიშნული).",
     task: "ნახაზის მიხედვით იპოვეთ უცნობი კუთხის სიდიდე (რომელიც კითხვის ნიშნითაა აღნიშნული) ($4-9$ ამოცანები).",
-    image: "quizzes/class-7/images/image.2.png",
+    image: "quizzes/class-7/images/image.2.webp",
     question: "",
     options: ["$62^\\circ$", "$34^\\circ$", "$44^\\circ$", "$36^\\circ$", "$48^\\circ$", "$52^\\circ$"],
     correct: 2,
@@ -71,7 +71,7 @@ quizData = [
   },
   //5
   {
-    image: "quizzes/class-7/images/image.3.png",
+    image: "quizzes/class-7/images/image.3.webp",
     question: "",
     options: ["$56^\\circ$", "$64^\\circ$", "$58^\\circ$", "$50^\\circ$", "$72^\\circ$", "$84^\\circ$"],
     correct: 4,
@@ -88,7 +88,7 @@ quizData = [
   },
   //6
   {
-    image: "quizzes/class-7/images/image.4.png",
+    image: "quizzes/class-7/images/image.4.webp",
     question: "",
     options: ["$18^\\circ$", "$22^\\circ$", "$26^\\circ$", "$32^\\circ$", "$34^\\circ$", "$36^\\circ$"],
     correct: 4,
@@ -105,7 +105,7 @@ quizData = [
   },
   //7
   {
-    image: "quizzes/class-7/images/image.5.png",
+    image: "quizzes/class-7/images/image.5.webp",
     question: "",
     options: ["$28^\\circ$", "$24^\\circ$", "$42^\\circ$", "$34^\\circ$", "$36^\\circ$", "$46^\\circ$"],
     correct: 4,
@@ -122,7 +122,7 @@ quizData = [
   },
   //8
   {
-    image: "quizzes/class-7/images/image.6.png",
+    image: "quizzes/class-7/images/image.6.webp",
     question: "",
     options: ["$36^\\circ$", "$26^\\circ$", "$32^\\circ$", "$34^\\circ$", "$38^\\circ$", "$42^\\circ$"],
     correct: 2,
@@ -139,7 +139,7 @@ quizData = [
   },
   //9
   {
-    image: "quizzes/class-7/images/image.7.png",
+    image: "quizzes/class-7/images/image.7.webp",
     question: "",
     options: ["$24^\\circ$", "$26^\\circ$", "$28^\\circ$", "$32^\\circ$", "$34^\\circ$", "$36^\\circ$"],
     correct: 4,
@@ -172,7 +172,7 @@ quizData = [
   },
   //11
   {
-    image: "quizzes/class-7/images/image.8.png",
+    image: "quizzes/class-7/images/image.8.webp",
     question: "ორი ურთიერთმართობული ქორდა $𝐾$ წერტილში იკვეთება (იხ.ნახაზი). ცნობილია, რომ $𝐴𝐾 = 2$, $𝐾𝐵 = 9$, $𝐶𝐾 = 3$, $𝐾𝐷 = 6$. იპოვეთ წრეწირის ცენტრიდან ქორდებამდე მანძილების ჯამი.",
     options: ["$2{,}5$", "$3$", "$3{,}5$", "$4$", "$4{,}5$", "$5$"],
     correct: 5,
@@ -285,7 +285,7 @@ quizData = [
   },
   //18
   {
-    image: "quizzes/class-7/images/image.9.png",
+    image: "quizzes/class-7/images/image.9.webp",
     question: "რომელი ფუნქციის გრაფიკია ნახაზზე მოცემული?",
     options: ["$𝑦 = 𝑥 − 2{,}7$", "$𝑦 = −𝑥 + 2{,}7$", "$𝑦 = −2𝑥 − 2{,}7$", "$𝑦 = −3𝑥 − 7$", "$𝑦 = −𝑥 − 7$", "$𝑦 = −𝑥 + 2$"],
     correct: 1,
@@ -366,7 +366,7 @@ quizData = [
   },
   //23
   {
-    image: "quizzes/class-7/images/image.10.png",
+    image: "quizzes/class-7/images/image.10.webp",
     question: "ნახაზზე მოცემულია $y=kx$ წრფე. $𝐴(-1;2)$, $𝐵(-5;3)$ და $𝐶(-3;-2)$ წერტილებიდან შეფერადებულ ნაწილში მდებარეობს მხოლოდ:",
     options: ["$𝐴$", "$𝐵$", "$𝐶$", "$𝐵$ და $𝐶$", "$𝐵$ და $𝐴$", "$𝐴$ და $𝐶$"],
     correct: 4,

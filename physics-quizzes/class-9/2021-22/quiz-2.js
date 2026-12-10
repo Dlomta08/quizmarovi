@@ -130,7 +130,7 @@ const quizData = [
 
   //9
   {
-    image: "physics-quizzes/class-9/images/image12.png",
+    image: "physics-quizzes/class-9/images/image12.webp",
     question: "მოცემულია სხეულის სიჩქარის მოდულის დროზე დამოკიდებულების გრაფიკი. გრაფიკის მიხედვით დაადგინეთ რა მანძილი გაიარა სხეულმა მოძრაობის დაწყებიდან $7$ წამის განმავლობაში.",
     options: ["$26$ მ", "$28$ მ", "$32$ მ", "$33$ მ", "$42$ მ"],
     correct: 2,

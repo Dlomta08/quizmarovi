@@ -26,7 +26,7 @@ const pages = all.filter(r => !only.length || only.some(o => o === r.id || o ===
 const theoryPage = (subject, q) => `${base}/theory.html?${new URLSearchParams({ ...(subject === 'physics' ? { subject } : {}), ...q })}`;
 const shots = new Set((process.env.THEORY_SHOTS || '').split(',').filter(Boolean));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 let server, base;
 test.beforeAll(async () => {

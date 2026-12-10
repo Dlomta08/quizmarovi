@@ -226,7 +226,7 @@ const quizData = [
   },
   // 16
   {
-    image: "physics-quizzes/class-10/images/2025-26-q3-1.png",
+    image: "physics-quizzes/class-10/images/2025-26-q3-1.webp",
     question: "სურ. 1-ზე გამოსახულ სქემაზე $\\varepsilon_1 = 12$ ვ, $r_1 = 0{,}5$ ომი, $r_2 = 1{,}5$ ომი, $\\varepsilon_2 = 9$ ვ, $R = 2$ ომი. გამოთვალეთ, რამდენი ვოლტია ძაბვა $A$ და $B$ წერტილებს შორის, როცა $K$ <strong>გამორთულია</strong>.",
     options: ["$12$", "$9$", "$11{,}25$", "$12{,}5$", "$10{,}5$"],
     correct: 2,
@@ -242,7 +242,7 @@ const quizData = [
   },
   // 17
   {
-    image: "physics-quizzes/class-10/images/2025-26-q3-1.png",
+    image: "physics-quizzes/class-10/images/2025-26-q3-1.webp",
     question: "სურ. 1-ზე გამოსახულ სქემაზე $\\varepsilon_1 = 8$ ვ; $r_1 = 0{,}5$ ომი; $r_2 = 1{,}5$ ომი; $\\varepsilon_2 = 4{,}5$ ვ; $R = 2$ ომი. რამდენი ვატი სიმძლავრე გამოიყოფა რეზისტორზე, როცა $K$ <strong>ჩართულია</strong>?",
     options: ["$60$", "$9$", "$15$", "$6$", "$18$"],
     correct: 4,

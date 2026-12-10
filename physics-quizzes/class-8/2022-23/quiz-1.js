@@ -50,7 +50,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 4
-  {image: "physics-quizzes/class-8/images/image-11.png",
+  {image: "physics-quizzes/class-8/images/image-11.webp",
     question: "ერთგვაროვანი ბერკეტის ბოლოებზე კიდია $m_{1}=1$ კგ და $m_{2}=5$ კგ მასის ტვირთები. ბერკეტი წონასწორობაშია. განსაზღვრეთ ბერკეტის მასა.",
      options: [
     "$4\\ \\text{კგ}$",
@@ -150,7 +150,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-8/images/image-12.png",
+  {image: "physics-quizzes/class-8/images/image-12.webp",
     question: "დინამომეტრზე დაკიდებული უმასო ბერკეტი წონასწორობაშია. როდესაც დინამომეტრის ჩვენება $12$ ნ-ია და მარცხენა სხეულის მასაა $0{,}4$ კგ, მაშინ მარჯვენა სხეულის მასაა ($g\\approx10$ მ/წმ$^{2}$)",
      options: [
     "$0{,}6\\ \\text{კგ}$",
@@ -170,7 +170,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-8/images/image-13.png",
+  {image: "physics-quizzes/class-8/images/image-13.webp",
     question: "$L$ სიგრძის უმასო ღერო ბოლოებით დადებულია ერთ დონეზე მოთავსებულ $A$ და $B$ საყრდენებზე. თუ $A$ საყრდენიდან $d$ მანძილზე ღეროზე მოქმედებს შვეულად ქვევით მიმართული $F$ ძალა მაშინ $A$ საყრდენს ღერო აწვება ძალით, რომლის მოდულია",
     options: [
     "$\\dfrac{F(L-d)}{L}$",
@@ -251,7 +251,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 14
-  {image: "physics-quizzes/class-8/images/image-14.png",
+  {image: "physics-quizzes/class-8/images/image-14.webp",
     question: "უმასო ბერკეტი გაწონასწორებულია ერთნაირი მოცულობის სხეულებით. შეადარეთ ერთმანეთს: <br><br> ა) სხეულების სიმკვრივეები; <br><br> ბ) სხეულების მასები; <br><br> გ) სხეულებზე მოქმედი ამომგდები ძალები, სხეულების წყლით დაფარვისას; <br><br> დ) დაირღვევა თუ არა ბერკეტის წონასწორობა სხეულების წყლით დაფარვისას? პასუხები დაასაბუთეთ",
     options: [],
     correct: 0,

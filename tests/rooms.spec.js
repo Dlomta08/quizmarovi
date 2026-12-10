@@ -14,7 +14,7 @@ import path from 'path';
 
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 // a problem from a quiz that has a next one
 const problem = (() => {
   const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/problems.json'), 'utf8'));

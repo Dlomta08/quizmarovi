@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-9/images/image.17.png",
+  {image: "physics-quizzes/class-9/images/image.17.webp",
     question: "$18$ სმ რადიუსის მქონე ერთგვაროვანი თხელი დისკოდან ამოჭრეს $6$ სმ რადიუსის დისკო ისე, როგორც ნაჩვენებია სურათზე. განსაზღვრეთ დარჩენილი ნაწილის მასათა ცენტრის დაშორება დიდი დისკოს ცენტრიდან.",
     options: ["$0{,}5$ სმ", "$1$ სმ", "$1{,}5$ სმ", "$2$ სმ", "$3$ სმ"],
     correct: 2,
@@ -120,7 +120,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-9/images/image.18.png",
+  {image: "physics-quizzes/class-9/images/image.18.webp",
     question: "$10$ კგ მასის ერთგვაროვანი ფიცარი გაწონასწორებულია მის ბოლოზე მართობულად მოქმედი $F$ ძალით ისე, რომ ფიცარი ჰორიზონტალურ ზედაპირთან $60$ გრადუსიან კუთხეს ქმნის. განსაზღვრეთ $F$ ძალის მოდული.",
     options: ["$50\\sqrt{3}$ნ", "$25\\sqrt{3}$ნ", "$50$ ნ", "$25$ნ", "$100\\sqrt{3}$ ნ"],
     correct: 3,
@@ -210,7 +210,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-9/images/image.19.png",
+  {image: "physics-quizzes/class-9/images/image.19.webp",
     question: "$CD$ ბრტყელ სარკეში ღეროს გამოსახულების რა ნაწილს ხედავს დამკვირვებელი, თუ მისი თვალი $A$ წერტილშია?",
     options: ["საერთოდ ვერ ხედავს", "$1/4$-ს", "$1/2$-ს", "$3/4$-ს", "მთლიანად ხედავს."],
     correct: 3,
@@ -306,7 +306,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-9/images/image.20.png",
+  {image: "physics-quizzes/class-9/images/image.20.webp",
     question: "სურათზე მოცემულია $S$ მნათი წერტილი და შემკრები ლინზა. რომელ წერტილშია $S$ წერტილის გამოსახულება?",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
     correct: 0,
@@ -337,7 +337,7 @@ const quizData = [
   },
   // 23
   {
-    image: "physics-quizzes/class-9/images/image.21.png",
+    image: "physics-quizzes/class-9/images/image.21.webp",
     question: "სურათზე გამოსახულ გამბნევ ლინზას ეცემა სხივი $1$. რომელი სხივი გამოსახავს ლინზაზე დაცემული სხივის სვლას?",
     options: ["$2$", "$3$", "$4$", "$5$", "$6$"],
     correct: [1, 2],

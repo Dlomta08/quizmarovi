@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
 // Task 8
-{image: "physics-quizzes/class-8/images/image-18.png",
+{image: "physics-quizzes/class-8/images/image-18.webp",
   question: "დინამომეტრზე დაკიდებული მსუბუქი ბერკეტი წონასწორობაშია. როდესაც დინამომეტრის ჩვენება $10\\text{ნ}$-ია და მარცხენა სხეულის მასაა $0{,}2\\text{კგ}$, მაშინ მარჯვენა სხეულის მასაა",
     options: ["$0{,}6\\text{კგ}$", "$1\\text{კგ}$", "$0{,}2\\text{კგ}$", "$0{,}8\\text{კგ}$", "$0{,}4\\text{კგ}$"],
   correct: 3,
@@ -120,7 +120,7 @@ const quizData = [
     tagsReviewed: false
   },
 // Task 9
-{image: "physics-quizzes/class-8/images/image-19.png",
+{image: "physics-quizzes/class-8/images/image-19.webp",
   question: "როდესაც ბერკეტი გაწონასწორებულია ერთი და იმავე ნივთიერებების განსხვავებული მოცულობის ორი სხეულით, მაშინ სხეულების წყლით დაფარვისას ბერკეტის წონასწორობა",
   options: ["არ დაირღვევა", "$A$ სხეული ქვევით დაიწევს", "$A$ სხეული ზევით აიწევს", "დაირღვევა თუ არა ვერ ვიტყვით", "$A$ სხეული ზოგჯერ ზევით აიწევს, ზოგჯერ ქვევით დაიწევს."],
     correct: 0,

@@ -150,7 +150,7 @@ quizData = [
     correct: 4,
     solution: "წრფე გადის $(0;3)$ და $(2;0)$ წერტილებზე. დახრილობაა $(0-3)/(2-0)=-1{,}5$, თავისუფალი წევრი კი $3$.<br><br><strong>პასუხი:</strong> ე) $y=-1{,}5x+3$.",
     tags: [],
-    image: "quizzes/class-7/images/2018-19-q5-1.png",
+    image: "quizzes/class-7/images/2018-19-q5-1.webp",
     area: "algebra",
     topics: ["linear-func"],
     grade: 7,

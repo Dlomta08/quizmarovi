@@ -61,7 +61,7 @@ const quizData = [
   },
 // 5
 {taskCount: 2, task:"მაგიდის ჰორიზონტალურ ზედაპირზე ჰარმონიულად ირხევა სისტემა, რომელიც შედგება ერთი ბოლოთი დამაგრებული ზამბარისა და მასზე მიმაგრებული $1$კგ მასის სხეულისგან. ამ რხევის გრაფიკის საფუძველზე შეასრულეთ დავალებები $5-6$. ჩათვალეთ, რომ $\\pi^{2}=10$.",
-  image: "physics-quizzes/class-11/images/image..21.png",
+  image: "physics-quizzes/class-11/images/image..21.webp",
     question: "განსაზღვრეთ სხეულის მიერ $5$ წმ-ში გავლილი მანძილი",
   options: ["$2\\text{მ}$", "$4\\text{მ}$", "$6\\text{მ}$", "$8\\text{მ}$", "$10\\text{მ}$"],
     correct: 4,
@@ -76,7 +76,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 6
-{image: "physics-quizzes/class-11/images/image..21.png",
+{image: "physics-quizzes/class-11/images/image..21.webp",
   question: "განსაზღვრეთ სხეულის მაქსიმალური კინეტიკური ენერგია",
    options: ["$1\\text{ჯ}$", "$3\\text{ჯ}$", "$5\\text{ჯ}$", "$7\\text{ჯ}$", "$9\\text{ჯ}$"],
     correct: 2,
@@ -256,7 +256,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 18
-{image: "physics-quizzes/class-11/images/image..22.png",
+{image: "physics-quizzes/class-11/images/image..22.webp",
   question: "ძაბვა წრედის უბანზე იცვლება სურათზე გამოსახული კანონით. განსაზღვრეთ ძაბვის ეფექტური მნიშვნელობა.",
   options: ["$U$", "$3U/8$", "$2U/3$", "$U/3$", "$U/2\\sqrt{2}$"],
     correct: 4,
@@ -286,7 +286,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 20
-{image: "physics-quizzes/class-11/images/image..23.png",
+{image: "physics-quizzes/class-11/images/image..23.webp",
   question: "წრედის $ABC$ უბანზე გადის ჰარმონიულად ცვლადი დენი. $AB$ უბანზე ძაბვის მოქმედი მნიშვნელობა $9$ ვ-ია, $AC$-ზე $15$ვ. იპოვეთ ძაბვის მოქმედი მნიშვნელობა $BC$ უბანზე",
    options: ["$9\\text{ვ}$", "$12\\text{ვ}$", "$15\\text{ვ}$", "$24\\text{ვ}$", "$28\\text{ვ}$"],
      correct: 1,
@@ -316,7 +316,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 22
-{image: "physics-quizzes/class-11/images/image..24.png",
+{image: "physics-quizzes/class-11/images/image..24.webp",
   question: "$AB$ უბანზე მოდებულია ჰარმონიულად ცვლადი ძაბვა. დენის ძალის ეფექტური მნიშვნელობა კონდენსატორის შემცველ უბანზე $5$ ა-ია, ხოლო კოჭას შემცველ უბანზე $2$ ა. იპოვეთ დენის ეფექტური მნიშვნელობა $AB$ უბანზე.",
   options: ["$3\\text{ა}$", "$5\\text{ა}$", "$8\\text{ა}$", "$12\\text{ა}$", "$15\\text{ა}$"],
    correct: 0,
@@ -331,7 +331,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 23
-{image: "physics-quizzes/class-11/images/image..25.png",
+{image: "physics-quizzes/class-11/images/image..25.webp",
   question: "$AB$ უბანზე ინდუქციური წინაღობა $X_{L}=50$ ომია, ტევადური წინაღობა $X_{C}=20$ ომი, რა იქნება უბნის სრული წინაღობა თუ რეზისტორის აქტიური წინაღობა $R=40$ ომია.",
   options: ["$20\\text{ომი}$", "$10\\text{ომი}$", "$50\\text{ომი}$", "$70\\text{ომი}$", "$30\\text{ომი}$"],
    correct: 2,

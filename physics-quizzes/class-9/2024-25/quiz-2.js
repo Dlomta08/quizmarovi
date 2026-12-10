@@ -31,7 +31,7 @@ const quizData = [
   },
   // #3
   {
-    image: "physics-quizzes/class-9/images/image1.png",
+    image: "physics-quizzes/class-9/images/image1.webp",
     taskCount: 2,
     task:"სურათზე გამოსახულია $x$ ღერძზე ორი თანაბრად მოძრავი ნივთიერი წერტილის კოორდინატის დროზე დამოკიდებულების დიაგრამა. ამ დიაგრამის მიხედვით უპასუხეთ $N3$ და $N4$ შეკითხვებს. ",
     question: "რისი ტოლია პირველი წერტილის სიჩქარის გეგმილი მეორეს მიმართ?",
@@ -49,7 +49,7 @@ const quizData = [
   },
   // #4
   {
-    image: "physics-quizzes/class-9/images/image1.png",
+    image: "physics-quizzes/class-9/images/image1.webp",
     question: "განსაზღვრეთ წერტილებს შორის მანძილი დროის ათვლის დაწყებიდან $35$ წმ-ში.",
     options: ["$84$ მ", "$90$ მ", "$108$ მ", "$140$ მ", "$120$ მ"],
     correct: 4,
@@ -232,7 +232,7 @@ const quizData = [
   },
   // #16
   {
-    image: "physics-quizzes/class-9/images/image2.png",
+    image: "physics-quizzes/class-9/images/image2.webp",
     question: "$a$ გვერდის მქონე კვადრატის ორ მოპირდაპირე წვეროში მოთავსებულია $\\sqrt{2}m$ მასის მცირე ზომის ორი ერთგვაროვანი ბირთვი, მესამე წვეროში კი $m$ მასის ნივთიერი წერტილი. ამ ნივთიერი წერტილიდან რა $x$ მანძილზე უნდა მოვათავსოთ $m$ მასის ბირთვი, რომ ნივთიერი წერტილი წონასწორობაში იყოს?",
     options: ["$\\frac{\\sqrt{2}}{2}a$", "$a$", "$\\sqrt{2}a$", "$\\frac{a}{2}$", "$\\frac{\\sqrt{2}}{4}a$"],
     correct: 0,

@@ -138,7 +138,7 @@ const quizData = [
   },
   // #10
   {
-    image: "physics-quizzes/class-10/images/image11.png",
+    image: "physics-quizzes/class-10/images/image11.webp",
     question: "წრედიდან გამორთული, ჰაერიანი ბრტყელი კონდენსატორის შემონაფენებს შორის შეიტანეს შემონაფენების ფართობის მქონე, $d$ სისქის და $\\varepsilon = 4$ შეღწევადობის მქონე დიელექტრიკის ფირფიტა. შემონაფენებს შორის მანძილია $L = 4d$. შემონაფენებს შორის ძაბვა დიელექტრიკის შეტანამდე იყო $64$ ვ. რისი ტოლი გახდა შემონაფენებს შორის ძაბვა დიელექტრიკის შეტანის შემდეგ?",
     options: ["$120$ ვ", "$90$ ვ", "$80$ ვ", "$45$ ვ", "$52$ ვ"],
     correct: 4,
@@ -169,7 +169,7 @@ const quizData = [
   },
   // #12
   {
-    image: "physics-quizzes/class-10/images/image12.png",
+    image: "physics-quizzes/class-10/images/image12.webp",
     taskCount: 3,
     task:"კონდენსატორები $AB$ ძაბვის ქსელში ისეა ჩართული როგორც სურათზეა გამოსახული. ჩათვალეთ, რომ ვოლტმეტრი იდეალურია და უჩვენებს $10$ ვ ძაბვას. კონდენსატორების ტევადობები ნახაზზეა ნაჩვენები, ჩათვალეთ რომ $C=10$ ნფ. მოცემული პირობის მიხედვით უპასუხეთ $12-14$ კითხვებს:",
     question: "იპოვეთ ამ წრედის სრული ტევადობა.",
@@ -187,7 +187,7 @@ const quizData = [
   },
   // #13
   {
-    image: "physics-quizzes/class-10/images/image12.png",
+    image: "physics-quizzes/class-10/images/image12.webp",
     question: "იპოვეთ $4C$ ტევადობის მქონე კონდენსატორის მუხტი.",
     options: ["$220$ ნკ", "$440$ ნკ", "$120$ ნკ", "$880$ ნკ", "$480$ ნკ"],
     correct: 4,
@@ -203,7 +203,7 @@ const quizData = [
   },
   // #14
   {
-    image: "physics-quizzes/class-10/images/image12.png",
+    image: "physics-quizzes/class-10/images/image12.webp",
     question: "იპოვეთ ერთ-ერთი $C$ ტევადობის მქონე კონდენსატორის ელექტრული ველის ენერგია.",
     options: ["$60$ ნჯ", "$121$ ნჯ", "$180$ ნჯ", "$240$ ნჯ", "$605$ ნჯ"],
     correct: 2,
@@ -219,7 +219,7 @@ const quizData = [
   },
   // #15
   {
-    image: "physics-quizzes/class-10/images/image13.png",
+    image: "physics-quizzes/class-10/images/image13.webp",
     question: "სურათზე გამოსახულ წრედის უბანზე $R$ წინაღობის გამტარში დენის ძალაა $6$ა. განსაზღვრეთ სრული დენის ძალა $AB$ უბანზე.",
     options: ["$36$ ა", "$27$ ა", "$20$ ა", "$11$ ა", "$9$ ა"],
     correct: 3,
@@ -235,7 +235,7 @@ const quizData = [
   },
   // #16
   {
-    image: "physics-quizzes/class-10/images/image14.png",
+    image: "physics-quizzes/class-10/images/image14.webp",
     taskCount: 4,
     task:"სურათზე გამოსახულია $5$ ცალი ერთნაირი $7$ ომის მქონე რეზისტორისგან შექმნილი წრედი. წრედში ჩართული იდეალური ამპერმეტრის ჩვენება არის $2$ა. ამ პირობის მიხედვით უპასუხეთ $16-19$ კითხვებს:",
     question: "იპოვეთ $№5$ რეზისტორში $5$ წამში გასული მუხტი.",
@@ -253,7 +253,7 @@ const quizData = [
   },
   // #17
   {
-    image: "physics-quizzes/class-10/images/image14.png",
+    image: "physics-quizzes/class-10/images/image14.webp",
     question: "იპოვეთ წრედის სრული წინაღობა.",
     options: ["$6$ ომი", "$8$ ომი", "$21$ ომი", "$24$ ომი", "$35$ ომი"],
     correct: 0,
@@ -269,7 +269,7 @@ const quizData = [
   },
   // #18
   {
-    image: "physics-quizzes/class-10/images/image14.png",
+    image: "physics-quizzes/class-10/images/image14.webp",
     question: "იპოვეთ წრედზე მოდებული $U_{AB}$ ძაბვა.",
     options: ["$30$ ვ", "$42$ ვ", "$56$ ვ", "$70$ ვ", "$147$ ვ"],
     correct: 1,
@@ -285,7 +285,7 @@ const quizData = [
   },
   // #19
   {
-    image: "physics-quizzes/class-10/images/image14.png",
+    image: "physics-quizzes/class-10/images/image14.webp",
     question: "იპოვეთ $№1$ რეზისტორში გამოყოფილი სიმძლავრე.",
     options: ["$90$ ვტ", "$21$ ვტ", "$63$ ვტ", "$45$ ვტ", "$60$ ვტ"],
     correct: 2,
@@ -316,7 +316,7 @@ const quizData = [
   },
   // #21
   {
-    image: "physics-quizzes/class-10/images/image15.png",
+    image: "physics-quizzes/class-10/images/image15.webp",
     question: "სურათზე მოყვანილ წრედში $R_1 = 3$ ომი, $R_2 = 9$ ომი, $R_3 = R_4 = R_6 = 6$ ომი, $R_5 = 4$ ომი, ხოლო $R_x$ წინაღობა $0$-ის ტოლია. წრედი ჩართულია $U_{AB} = 12$ ვ ძაბვის ქსელში. იპოვეთ წრედზე გამოყოფილი სიმძლავრე.",
     options: ["$24$ ვტ", "$48$ ვტ", "$60$ ვტ", "$96$ ვტ", "$120$ ვტ"],
     correct: 1,
@@ -362,7 +362,7 @@ const quizData = [
   },
   // #24
   {
-    image: "physics-quizzes/class-10/images/image16.png",
+    image: "physics-quizzes/class-10/images/image16.webp",
     question: "$\\rho$ და $3\\rho$ კუთრიწინაღობის ნივთიერებების გამყოფი საზღვარი დამუხტულია დადებითი $\\sigma$ მუხტის ზედაპირული სიმკვრივით. დენის ძალის სიმკვრივე ნივთიერებების გამყოფი საზღვრის მართობულია. იპოვეთ დენის ძალის სიმკვრივე.",
     options: ["$\\frac{\\sigma}{2\\varepsilon_0\\rho}$ მიმართული მარჯვნივ", "$\\frac{\\sigma}{2\\varepsilon_0\\rho}$ მიმართული მარცხნივ", "$\\frac{\\sigma}{\\varepsilon_0\\rho}$ მიმართული მარჯვნივ", "$\\frac{\\sigma}{\\varepsilon_0\\rho}$ მიმართული მარცხნივ", "$0$"],
     correct: 0,
@@ -378,7 +378,7 @@ const quizData = [
   },
   // #25
   {
-    image: "physics-quizzes/class-10/images/image15.png",
+    image: "physics-quizzes/class-10/images/image15.webp",
     question: "სურათზე მოცემულია $6$ ცალი ერთნაირი $20$ ომის მქონე რეზისტორისაგან და ერთი $R_x$ რეოსტატისგან შედგენილი წრედი. რისი ტოლი უნდა იყოს რეოსტატის $R_x$ წინაღობა იმისათვის, რომ $R_5$ რეზისტორში დენმა არ გაიაროს.",
     options: ["$10$ ომი", "$15$ ომი", "$20$ ომი", "$30$ ომი", "არცერთი წინა პასუხი არაა სწორი"],
     correct: 3,

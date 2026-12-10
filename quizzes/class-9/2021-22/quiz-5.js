@@ -1,7 +1,7 @@
 quizData = [
   //1
   {
-  image: "quizzes/class-9/images/image5.png",
+  image: "quizzes/class-9/images/image5.webp",
     question: "ნახაზზე მოცემულია პარაბოლის ფრაგმენტი. იპოვეთ მისი წვეროს ორდინატა.",
     options: ["$2$", "$3$", "$3{,}5$", "$4$", "$4{,}5$", "$5$"],
     correct: 3,

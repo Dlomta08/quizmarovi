@@ -128,7 +128,7 @@ const quizData = [
   },
 
 // Task 9
-{image: "physics-quizzes/class-11/images/image.1.png",
+{image: "physics-quizzes/class-11/images/image.1.webp",
   question: "სითბურ ძრავაში მუშა სხეულია იდეალური ერთატომიანი აირი. ის ასრულებს სურათზე გამოსახულ $1-2-3-1$ ციკლურ პროცესს. იპოვეთ $3$ და $1$ მდგომარეობებში აბსოლუტური ტემპერატურების შეფარდება $T_{3}/T_{1}$.",
   options: ["$6$", "$2$", "$3$", "$3/2$", "$8$"],
   correct: 1,
@@ -144,7 +144,7 @@ const quizData = [
   },
 
 // Task 10
-{image: "physics-quizzes/class-11/images/image.1.png",
+{image: "physics-quizzes/class-11/images/image.1.webp",
   question: "სითბურ ძრავაში მუშა სხეულია იდეალური ერთატომიანი აირი. ის ასრულებს სურათზე გამოსახულ $1-2-3-1$ ციკლურ პროცესს. იპოვეთ ამ ციკლით მომუშავე ძრავის მარგი ქმედების კოეფიციენტი.",
   options: ["$\\frac{3}{16}$", "$\\frac{3}{13}$", "$\\frac{5}{13}$", "$\\frac{3}{8}$", "$\\frac{3}{26}$"],
   correct: 4,

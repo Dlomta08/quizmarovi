@@ -121,7 +121,7 @@ const quizData = [
     tagsReviewed: false
   },
   // Question 7
-  {image: "physics-quizzes/class-8/images/image-16.png",
+  {image: "physics-quizzes/class-8/images/image-16.webp",
     question: "როცა უმასო ბერკეტი წონასწორობაშია, მაშინ $F$ ძალის მოდულია",
      options: [
       "$1\\text{ნ}$",
@@ -142,7 +142,7 @@ const quizData = [
     tagsReviewed: false
   },
   // Question 8
-  {image: "physics-quizzes/class-8/images/image-17.png",
+  {image: "physics-quizzes/class-8/images/image-17.webp",
     question: "დინამომეტრზე დაკიდებული უმასო ბერკეტი წონასწორობაშია. როდესაც დინამომეტრის ჩვენება $10\\text{ნ}$-ია და მარჯვენა სხეულის მასაა $0{,}8\\text{კგ}$, მაშინ მარცხენა სხეულის მასაა",
      options: [
       "$0{,}8\\text{კგ}$",
@@ -298,7 +298,7 @@ const quizData = [
     tagsReviewed: false
   },
   // Question 16
-  {image: "physics-quizzes/class-8/images/image-15.png",
+  {image: "physics-quizzes/class-8/images/image-15.webp",
     question: "უმასო ბერკეტი გაწონასწორებულია ტოლი სიმკვრივის და $m_{1}$ და $m_{2}$ მასების $m_{1} < m_{2}$ ორი სხეულით (სხეულების სიმკვრივე წყლის სიმკვრივეს აღემატება). განსაზღვრეთ: <br><br> ა) ერთნაირი ამომგდები ძალა იმოქმედებს თუ არა სხეულებზე მათი წყლით დაფარვისას? ახსენით, რატომ? <br><br> ბ) დაირღვევა თუ არა ბერკეტის წონასწორობა სხეულების წყლით დაფარვისას? პასუხი დაასაბუთეთ.",
     options: [],
     correct: null,

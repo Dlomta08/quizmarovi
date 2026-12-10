@@ -1,6 +1,6 @@
 const quizData = [
   // 1
-  {image: "physics-quizzes/class-8/images/image--23.png",
+  {image: "physics-quizzes/class-8/images/image--23.webp",
     question: "როდესაც $A$ და $B$ წერტილოვანი მუხტები ურთიერთმიიზიდება $F$ ძალით, მაშინ $C$ მუხტზე მოქმედი ძალების ტოლქმედის მოდულია:",
   options: ["$2{,}5F$", "$2F$", "$1{,}5F$", "$4F$", "$3F$"],
  correct: 4,
@@ -75,7 +75,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-8/images/image--24.png",
+  {image: "physics-quizzes/class-8/images/image--24.webp",
     question: "როცა სურათის მიხედვით აწყობილ წრედის $2\\text{ ომი}$ წინაღობის რეზისტორზე ძაბვა $8\\text{ვ}$-ია, მაშინ $6\\text{ ომი}$ წინაღობის გამტარში გამავალი დენია",
   options: ["$0{,}7\\ ა$", "$1{,}4\\ ა$", "$2{,}7\\ ა$", "$4\\ ა$", "$2\\ ა$"],
 correct: 3,
@@ -121,7 +121,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 9
-  {image: "physics-quizzes/class-8/images/image--25.png",
+  {image: "physics-quizzes/class-8/images/image--25.webp",
     question: "როდესაც სურათზე გამოსახული ნათურები ერთნაირია და $A$ და $B$ წერტილებს შორის ძაბვა მუდმივია, მაშინ ჩამრთველის ჩართვისას მეორე ნათურაზე გამოყოფილი სიმძლავრე:",
   options: ["შემცირდება ორჯერ", "შემცირდება $4$-ჯერ", "არ შეიცვლება", "გაიზრდება ორჯერ", "გაიზრდება ოთხჯერ"],
  correct: 4,
@@ -136,7 +136,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 10
-  {image: "physics-quizzes/class-8/images/image--26.png",
+  {image: "physics-quizzes/class-8/images/image--26.webp",
     question: "როდესაც სურათზე გამოსახული წრედის $R_{1}$ წინაღობაზე გამოიყოფა $Q$ სითბოს რაოდენობა, მაშინ იმავე დროის შუალედში $R_{2}$ და $R_{3}$ წინაღობებზე გამოყოფილი სითბოს რაოდენობებია შესაბამისად:",
   options: ["$\\frac{4}{3}Q$ და $\\frac{2}{3}Q$", "$\\frac{4}{3}Q$ და $\\frac{4}{3}Q$", "$3Q$ და $6Q$", "$6Q$ და $3Q$", "$\\frac{3}{4}Q$ და $\\frac{3}{2}Q$"],
  correct: 0,
@@ -151,7 +151,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-8/images/image--27.png",
+  {image: "physics-quizzes/class-8/images/image--27.webp",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{1}$ წინაღობაში გამავალი დენია (ჩამრთველი გამორთულია):",
    options: ["$0{,}5\\ ა$", "$1\\ ა$", "$1{,}5\\ ა$", "$2\\ ა$", "$2{,}5\\ ა$"],
  correct: 0,
@@ -166,7 +166,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 12
-  {image: "physics-quizzes/class-8/images/image--27.png",
+  {image: "physics-quizzes/class-8/images/image--27.webp",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{2}$ წინაღობაში გამოყოფილი სიმძლავრეა (ჩამრთველი გამორთულია):",
   options: ["$3\\ ვტ$", "$6\\ ვტ$", "$9\\ ვტ$", "$12\\ ვტ$", "$36\\ ვტ$"],
  correct: 2,
@@ -181,7 +181,7 @@ correct: 3,
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-8/images/image--27.png",
+  {image: "physics-quizzes/class-8/images/image--27.webp",
     question: "სურათზე გამოსახული სქემის მიხედვით $R_{2}$ წინაღობაში გამავალი დენი ჩამრთველის ჩართვის შემდეგ იქნება:",
  options: ["$0{,}5\\ ა$", "$3\\ ა$", "$4\\ ა$", "$2\\ ა$", "$2{,}5\\ ა$"],
   correct: 1,
@@ -352,7 +352,7 @@ correct: 2,
     tagsReviewed: false
   },
   // 24
-  {image: "physics-quizzes/class-8/images/image--28.png",
+  {image: "physics-quizzes/class-8/images/image--28.webp",
     question: "როგორ შეიცვლება $5$ ერთნაერი გამტარისგან შედგენილი წრედის წინაღობა (სურ. $6$ ა)), თუ დავამატებთ ორ ასეთივე გამტარს (სურ.$6$ ბ))",
  options: ["გაიზრდება $3/2$ ჯერ", "შემცირდება $5/3$ ჯერ", "გაიზრდება $5/3$ ჯერ", "გაიზრდება $7/5$ ჯერ", "შემცირდება $7/5$ ჯერ"],
  correct: 1,

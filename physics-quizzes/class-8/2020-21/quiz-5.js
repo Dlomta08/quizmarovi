@@ -1,7 +1,7 @@
 const quizData = [
   // 1
   {intro:"ყველა ამოცანაში ამპერმეტრები და ვოლტმეტრები იდეალურია.",
-    image: "physics-quizzes/class-8/images/image--29.png",
+    image: "physics-quizzes/class-8/images/image--29.webp",
     taskCount: 2,
     task:"მოცემულ სქემაში ვოლტმეტრის ჩვენებაა $3$ვ, ამპერმეტრის ჩვენება კი $1$ა. წინაღობები ტოლია $R_{1}=R_{2}=R_{3}$. უპასუხეთ კითხვებს $1, 2$",
     question: "განსაზღვრეთ $AB$ უბნის წინაღობა",
@@ -18,7 +18,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 2
-  {image: "physics-quizzes/class-8/images/image--29.png",
+  {image: "physics-quizzes/class-8/images/image--29.webp",
     question: "განსაზღვრეთ $AB$ უბნის ძაბვა",
    options: ["$1{,}5\\text{ვ}$", "$3\\text{ვ}$", "$6\\text{ვ}$", "$9\\text{ვ}$", "$12\\text{ვ}$"],
  correct: 3,
@@ -48,7 +48,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 4
-  {image: "physics-quizzes/class-8/images/image--29.png",
+  {image: "physics-quizzes/class-8/images/image--29.webp",
     question: "სურათზე გამოსახულ წრედში $R_{1} = 5$ომი, $R_{2} = 8$ომი. ვოლტმეტრის ჩვენებაა $12$ვ. განსაზღვრეთ ამპერმეტრის ჩვენება.",
    options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2{,}4\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
 correct: 2,
@@ -108,7 +108,7 @@ correct: 2,
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-8/images/image--30.png",
+  {image: "physics-quizzes/class-8/images/image--30.webp",
     question: "მოცემულია გამტარში გამავალი დენის ძალის ამ გამტარის ბოლოებზე მოდებულ ძაბვაზე დამოკიდებულების გრაფიკი. რა სითბო გამოიყოფა ამ გამტარში $15$ წამში, თუ მის მომჭერებს მიეწოდება $8$ვ ძაბვა?",
     options: ["$48\\text{ჯ}$", "$100\\text{ჯ}$", "$128\\text{ჯ}$", "$150\\text{ ჯ}$", "$180\\text{ჯ}$"],
 correct: 0,
@@ -213,7 +213,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-8/images/image--31.png",
+  {image: "physics-quizzes/class-8/images/image--31.webp",
     question: "$AB$ უბნის ძაბვაა $36$ვ. $R=4$ომი. განსაზღვრეთ დენის ძალა $R_{2}$ რეზისტორში.",
   options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
  correct: 2,
@@ -228,7 +228,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-8/images/image--31.png",
+  {image: "physics-quizzes/class-8/images/image--31.webp",
     question: "$AB$ უბნის ძაბვაა $36$ვ. $R=4$ომი. განსაზღვრეთ დენის ძალა $R_{1}$ რეზისტორში.",
    options: ["$1\\text{ა}$", "$1{,}5\\text{ა}$", "$2\\text{ა}$", "$2{,}8\\text{ა}$", "$3\\text{ა}$"],
  correct: 4,
@@ -243,7 +243,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 17
-  {image: "physics-quizzes/class-8/images/image--31.png",
+  {image: "physics-quizzes/class-8/images/image--31.webp",
     question: "წრედში გადის $3$ა დენი. განსაზღვრეთ $A$ და $B$ წერტილებს შორის ძაბვა, თუ $R=1$ომი",
  options: ["$24\\text{ვ}$", "$18\\text{ვ}$", "$12\\text{ვ}$", "$9\\text{ვ}$", "$6\\text{ვ}$"],
  correct: 3,
@@ -258,7 +258,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 18
-  {image: "physics-quizzes/class-8/images/image--31.png",
+  {image: "physics-quizzes/class-8/images/image--31.webp",
     question: "წრედის წინაღობაა $12$ომი. განსაზღვრეთ $R$",
   options: ["$2\\text{ომი}$", "$3\\text{ომი}$", "$4\\text{ომი}$", "$5\\text{ომი}$", "$6\\text{ომი}$"],
   correct: 2,
@@ -273,7 +273,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 19
-  {image: "physics-quizzes/class-8/images/image--32.png",
+  {image: "physics-quizzes/class-8/images/image--32.webp",
     question: "$AB$ უბნის წინაღობაა $8$ ომი. სქემაში ნაჩვენები წინაღობები ტოლია $R_{1}=R_{2}=R_{3}=R_{4}=R.$ განსაზღვრეთ $R$",
  options: ["$2\\text{ომი}$", "$3\\text{ომი}$", "$4\\text{ომი}$", "$5\\text{ომი}$", "$6\\text{ომი}$"],
  correct: 4,
@@ -288,7 +288,7 @@ correct: 0,
     tagsReviewed: false
   },
   // 20
-  {image: "physics-quizzes/class-8/images/image--33.png",
+  {image: "physics-quizzes/class-8/images/image--33.webp",
     question: "დიაგრამაზე გამოსახულია ოთხი გამტარის წინაღობა და მათზე მოდებული ძაბვები. რამდენჯერ აღემატება მესამე გამტარში გამოყოფილი სიმძლავრე მეორე გამტარში გამოყოფილ სიმძლავრეს?",
 options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$ჯერ"],
  correct: 3,
@@ -303,7 +303,7 @@ options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$�
     tagsReviewed: false
   },
   // 21
-  {image: "physics-quizzes/class-8/images/image--33.png",
+  {image: "physics-quizzes/class-8/images/image--33.webp",
     question: "დიაგრამაზე გამოსახულია ოთხი გამტარის წინაღობა და მათზე მოდებული ძაბვები. რამდენჯერ აღემატება მესამე გამტარში გამავალი დენის ძალა მეორე გამტარში გამავალ დენის ძალას?",
   options: ["$2$ჯერ", "$4$ჯერ", "$6$ჯერ", "$8$ჯერ", "$16$ჯერ"],
 

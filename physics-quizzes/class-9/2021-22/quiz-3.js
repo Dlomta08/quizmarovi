@@ -231,7 +231,7 @@ correct: 3,
     tagsReviewed: false
   },
 // Task 16
-{image: "physics-quizzes/class-9/images/image-22.png",
+{image: "physics-quizzes/class-9/images/image-22.webp",
   question: "ნახაზზე ნაჩვენებია სამი ერთმანეთთან უმასო ძაფებით გადაბმული სხეული. ჭოჭონაქები იდეალურია, $m=1$ კგ, ხახუნის კოეფიციენტი $\\mu=0{,}2.$ განსაზღვრეთ: <br><br> ა) $T_{1}$ მარცხენა ძაფის დაჭიმულობის ძალა <br><br> ბ) $T_{2}$ მარჯვენა ძაფის დაჭიმულობის ძალა <br><br> გ) სისტემის აჩქარება <br><br> დ) რისი ტოლი იქნებოდა აჩქარება ზედაპირი რომ გლუვი ყოფილიყო?",
   options: [],
   correct: null,

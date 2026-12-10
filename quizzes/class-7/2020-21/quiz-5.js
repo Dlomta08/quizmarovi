@@ -221,7 +221,7 @@ quizData = [
 
   //14
   {
-    image: "quizzes/class-7/images/image7.png",
+    image: "quizzes/class-7/images/image7.webp",
     question: "$𝐴𝐵𝐶$ სამკუთხედში ჩახაზული წრეწირის მხები სამკუთხედს ჩამოჭრის სამ ცალ სამკუთხედს, რომელთა პერიმეტრებია $6$სმ, $8$სმ და $10$სმ. იპოვეთ ამ სამკუთხედის უდიდესი და უმცირესი გვერდების კვადრატების სხვაობა.",
     options: ["$30$", "$31$", "$32$", "$33$", "$34$", "$35$"],
     correct: 2,
@@ -290,7 +290,7 @@ quizData = [
 
   //18
   {
-    image: "quizzes/class-7/images/image8.png",
+    image: "quizzes/class-7/images/image8.webp",
     question: "ორი ტოლი წრეწირი რომელთა ცენტრებს შორის მანძილი $4{,}8$სმ-ია ეხება $3$სმ რადიუსის მქონე წრეწირს, ერთი გარედან, მეორე შიგნიდან. იპოვეთ სამივე ცენტრის შეერთებით მიღებული სამკუთხედის პერიმეტრი.",
     options: ["$12{,}4$", "$12{,}5$", "$10{,}6$", "$13$", "$10{,}8$", "$15$"],
     correct: 4,
@@ -342,7 +342,7 @@ quizData = [
 
   //21
   {
-    image: "quizzes/class-7/images/image9.png",
+    image: "quizzes/class-7/images/image9.webp",
     question: "$A, B, C$ და $D$ წერტილები წრეწირზე მდებარეობენ (იხ. ნახაზი). $A$ წერტილზე გავლებული წრეწირის მხები $BC$ წრფეს $M$ წერტილში კვეთს. იპოვეთ $BC$ რკალის გრადუსული ზომა, თუ $\\angle MAB = 42°$ და $\\angle MBA = 82°$.",
     options: ["$120^\\circ$", "$110^\\circ$", "$100^\\circ$", "$90^\\circ$", "$80^\\circ$", "$70^\\circ$"],
     correct: 4,
@@ -411,7 +411,7 @@ quizData = [
 
   //25
   {
-    image: "quizzes/class-7/images/image10.png",
+    image: "quizzes/class-7/images/image10.webp",
     question: "ცნობილია, რომ $\\angle A = 46°$, $\\angle B = 68°$, $\\angle DEC = 120°$ (იხ. ნახაზი). იპოვეთ $\\angle AFD$.",
     options: ["$5^\\circ$", "$6^\\circ$", "$30^\\circ$", "$18^\\circ$", "$9^\\circ$", "$15^\\circ$"],
     correct: 1,

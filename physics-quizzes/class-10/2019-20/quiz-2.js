@@ -106,7 +106,7 @@ const quizData = [
   },
   // 8
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-1.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-1.webp",
     question: "სურ. 1-ზე გამოსახული გამტარებიდან დროის ერთსა და იმავე შუალედში ყველაზე მეტი სითბო გამოიყოფა",
     options: ["$R_1$-ზე", "$R_2$-ზე", "$R_3$-ზე", "$R_4$-ზე", "ყველა რეზისტორზე გამოიყოფა ერთი და იგივე სითბოს რაოდენობა"],
     correct: 0,
@@ -152,7 +152,7 @@ const quizData = [
   },
   // 11
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-2.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-2.webp",
     question: "თუ სურ. 2-ზე გამოსახულ წრედში გადის $3$ ა დენი და თითოეული გამტარის წინაღობაა $2$ ომი, მაშინ $A$ და $B$ წერტილებს შორის ძაბვაა",
     options: ["$24$ ვ", "$18$ ვ", "$12$ ვ", "$3$ ვ", "$3{,}6$ ვ"],
     correct: 4,
@@ -198,7 +198,7 @@ const quizData = [
   },
   // 14
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-3.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-3.webp",
     question: "დიაგრამის ხუთი წერტილი (სურ. 3) გამოხატავს $5$ სხვადასხვა რეზისტორზე მოდებულ ძაბვებსა და მათში გამავალ დენის ძალებს. რომელ რეზისტორზე გამოიყოფა ყველაზე დიდი სიმძლავრე?",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
     correct: 2,
@@ -214,7 +214,7 @@ const quizData = [
   },
   // 15
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-4.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-4.webp",
     question: "სურ. 4-ზე გამოსახული I და II წერტილები მცირე ზომის დამუხტული ბურთულებიდან ტოლი მანძილებითაა დაშორებული. დიაგრამის რომელი წერტილები შეიძლება ასახავდნენ ელექტრული ველის დაძაბულობის $E$ მოდულს და ველის $\\varphi$ პოტენციალს I და II წერტილებში? ღერძების გადაკვეთის წერტილი ნულია ორივე ღერძისათვის.",
     options: ["I – $a$, II – $c$", "I – $c$, II – $a$", "I – $b$, II – $a$", "I – $b$, II – $d$", "I – $d$, II – $b$"],
     correct: 3,
@@ -230,7 +230,7 @@ const quizData = [
   },
   // 16
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-5.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-5.webp",
     question: "დიაგრამაზე (სურ. 5) გამოსახულია ერთმანეთისაგან დიდი მანძილით დაშორებული ლითონის ექვსი ბურთულას რადიუსები და მუხტები. რომელი ბურთულა უნდა შევუერთოთ მავთულით $A$ ბურთულას, რომ შემაერთებელ მავთულში დენმა არ გაიაროს?",
     options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
     correct: 4,
@@ -261,7 +261,7 @@ const quizData = [
   },
   // 18
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-6.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-6.webp",
     question: "თუ წრედის $AB$ უბანი შედგება ერთმანეთთან პარალელურად შეერთებული ცხრა რეზისტორისაგან (სურ. 6), მაშინ $AB$ უბნის წინაღობაა",
     options: ["$\\dfrac{r}{45}$", "$\\dfrac{r}{36}$", "$\\dfrac{r}{25}$", "$\\dfrac{r}{18}$", "$\\dfrac{r}{10}$"],
     correct: 0,
@@ -292,7 +292,7 @@ const quizData = [
   },
   // 20
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-7.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-7.webp",
     question: "სურ. 7-ზე გამოსახული $2C$ ტევადობის კონდენსატორი დამუხტულია $U$ ძაბვამდე. $C$ ტევადობის კონდენსატორი კი დაუმუხტავია. ჩამრთველის ჩართვის შემდეგ $C$ კონდენსატორზე ძაბვა გახდება:",
     options: ["$\\dfrac{U}{3}$", "$\\dfrac{U}{2}$", "$\\dfrac{2U}{3}$", "$\\dfrac{3U}{2}$", "$2U$"],
     correct: 2,
@@ -353,7 +353,7 @@ const quizData = [
   },
   // 24
   {
-    image: "physics-quizzes/class-10/images/2019-20-q2-8.png",
+    image: "physics-quizzes/class-10/images/2019-20-q2-8.webp",
     question: "ორ უსასრულო სიბრტყეს შორის კუთხეა $\\alpha$ (სურ. 8). სიბრტყეები დამუხტულია $\\sigma$ ზედაპირული სიმკვრივით. ელექტრული მუდმივაა $\\varepsilon_0$. რისი ტოლია ველის დაძაბულობა $1$ არეში?",
     options: ["$(\\sigma/2\\varepsilon_0)\\sin\\dfrac{\\alpha}{2}$", "$(\\sigma/\\varepsilon_0)\\cos\\dfrac{\\alpha}{2}$", "$(\\sigma/2\\varepsilon_0)\\cos\\dfrac{\\alpha}{2}$", "$(\\sigma/\\varepsilon_0)\\sin\\dfrac{\\alpha}{2}$", "$(\\sigma/\\varepsilon_0)\\operatorname{tg}\\alpha$"],
     correct: 3,

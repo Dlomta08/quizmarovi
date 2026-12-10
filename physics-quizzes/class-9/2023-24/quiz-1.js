@@ -15,7 +15,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 2
-  {image: "physics-quizzes/class-9/images/image..7.png",
+  {image: "physics-quizzes/class-9/images/image..7.webp",
     question: "მოცემულია ტოლობა $\\vec{a}+\\vec{b}=\\vec{c}$. $|\\vec{a}|=5,$ $|\\vec{b}|=5$. $a$ და $b$ ვექტორებს აქვთ საერთო სათავე და მათ შორის კუთხე $120^{\\circ}$-ია. იპოვეთ $c$",
        options: ["$0$", "$5$", "$10$", "$25$", "$5\\sqrt{2}$"],
    correct: 1,
@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 6
-  {image: "physics-quizzes/class-9/images/image..8.png",
+  {image: "physics-quizzes/class-9/images/image..8.webp",
     question: "ოთახის საპირისპირო ბოლოებიდან ერთმანეთისკენ მუდმივი სიჩქარეებით მოძრაობენ ხოჭო და ტარაკანა. სურათზე ნაჩვენებია მათ შორის მანძილის დროზე დამოკიდებულების გრაფიკი. ხოჭოს სიჩქარეა $1{,}5\\text{მ/წმ}$, მაშინ ტარაკანას სიჩქარეა:",
      options: ["$3{,}5მ/წმ$", "$2მ/წმ$", "$5მ/წმ$", "$1{,}5მ/წმ$", "$3მ/წმ$"],
    correct: 1,
@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 8
-  {image: "physics-quizzes/class-9/images/image..9.png",
+  {image: "physics-quizzes/class-9/images/image..9.webp",
     question: "სურათზე მოცემულია $x$ ღერძზე მოძრავი ველოსიპედისტის კოორდინატის დროზე დამოკიდებულების გრაფიკი. რა მანძილი გაიარა ველოსიპედისტმა $1\\text{წმ}$-დან $4\\text{წმ}$-ის ინტერვალში?",
      options: ["$100მ$", "$200მ$", "$300მ$", "$400მ$", "$500მ$"],
    correct: 2,
@@ -150,7 +150,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 11
-  {image: "physics-quizzes/class-9/images/image..10.png",
+  {image: "physics-quizzes/class-9/images/image..10.webp",
     question: "ორი ხოჭო ერთდროულად იწყებს მოძრაობას მუდმივი $1{,}5\\text{მ/წმ}$ სიჩქარით კვადრატის გვერდებზე რომლის სიგრძე $2\\text{მ}$-ია. თავდაპირველად ერთი ხოჭო კვადრატის წვეროშია, მეორე - კვადრატის გვერდის შუაში. პირველად რა დროის შემდეგ იქნება ხოჭოებს შორის მანძილი უმცირესი?",
       options: ["$0$", "$0{,}5წმ$", "$0{,}75წმ$", "$1წმ$", "$1{,}25წმ$"],
   correct: 3,
@@ -180,7 +180,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 13
-  {image: "physics-quizzes/class-9/images/image..11.png",
+  {image: "physics-quizzes/class-9/images/image..11.webp",
     question: "ორ გზატკეცილზე რომლებიც $30^{\\circ}$-იანი კუთხით იკვეთება მოძრაობს ორი ავტომობილი, პირველი მუდმივი $10\\text{მ/წმ}$ სიჩქარით და მეორე $10\\sqrt{3} \\text{მ/წმ}$ სიჩქარით. როდესაც ავტომობილებს შორის მანძილი მინიმალური იყო, პირველი ავტომობილი გზაჯვარედინიდან ($O$ წერტილიდან) იმყოფებოდა $200\\text{მ}$-ის დაშორებით. რა მანძილით შეიძლებოდა ყოფილიყო მეორე ავტომობილი დაშორებული გზაჯვარედინს ამ დროს?",
       options: ["$\\frac{200}{\\sqrt{3}}მ$", "$100მ$", "$\\frac{100}{\\sqrt{46}}მ$", "$200მ$", "$75მ$"],
    correct: 0,
@@ -196,7 +196,7 @@ const quizData = [
   },
   // 14
   {taskCount: 3, task:"სურათზე მოცემული $x$ ღერძზე მოძრავი წერტილის სიჩქარის გეგმილის დროზე დამოკიდებულების გრაფიკის მიხედვით უპასუხეთ $14-16$ კითხვებს: ",
-    image: "physics-quizzes/class-9/images/image..12.png",
+    image: "physics-quizzes/class-9/images/image..12.webp",
     question: "იპოვეთ სხეულის გადაადგილების გეგმილი $6 \\text{წმ}$-დან $12\\text{წმ}$-ის ინტერვალში.",
      options: ["$0$", "$16მ$", "$-16მ$", "$32მ$", "$-32მ$"],
     correct: 2,
@@ -211,7 +211,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 15
-  {image: "physics-quizzes/class-9/images/image..12.png",
+  {image: "physics-quizzes/class-9/images/image..12.webp",
     question: "იპოვეთ სხეულის მიერ მოძრაობის დაწყებიდან $8\\text{წმ}$-ში გავლილი მანძილი.",
       options: ["$24მ$", "$4მ$", "$8მ$", "$12მ$", "$20მ$"],
   correct: 4,
@@ -226,7 +226,7 @@ const quizData = [
     tagsReviewed: false
   },
   // 16
-  {image: "physics-quizzes/class-9/images/image..12.png",
+  {image: "physics-quizzes/class-9/images/image..12.webp",
     question: "იპოვეთ სხეულის აჩქარების მოდული $BC$ უბანზე.",
      options: ["$0$", "$1მ/წმ^2$", "$1{,}5მ/წმ^2$", "$2მ/წმ^2$", "$2{,}5მ/წმ^2$"],
    correct: 3,

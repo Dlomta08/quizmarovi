@@ -61,7 +61,7 @@ const quizData = [
   },
   // 5
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-2.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-2.webp",
     question: "გამოთვალეთ <strong>რამდენი ნფ-ია</strong> სურ. 2-ზე გამოსახული კონდენსატორთა ბატარეის ტევადობა, თუ ცნობილია, რომ $C_1 = C_2 = 12$ ნფ; $C_3 = C_4 = 6$ ნფ; $C_5 = 9$ ნფ.",
     options: ["$2$", "$2{,}5$", "$3{,}2$", "$1{,}8$", "$4{,}5$"],
     correct: 4,
@@ -107,7 +107,7 @@ const quizData = [
   },
   // 8
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-1.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-1.webp",
     question: "გამოთვალეთ $6C$ ტევადობის კონდენსატორის მუხტი (სურ. 1), თუ ცნობილია, რომ $C$ ტევადობის კონდენსატორის მუხტი $2q$-ს ტოლია.",
     options: ["$q$", "$2q$", "$3q$", "$4q$", "$5q$"],
     correct: 1,
@@ -168,7 +168,7 @@ const quizData = [
   },
   // 12
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-3.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-3.webp",
     question: "$u$ ძაბვაზე გაანგარიშებული ერთნაირი ნათურები მიერთებულია ერთმანეთთან სურ. 3-ზე გამოსახული სქემის მიხედვით და ჩართულია $u$ მუდმივი ძაბვის ქსელში. დაადგინეთ <strong>რამდენი ვატია</strong> ერთი ნათურის ნომინალური (რაზეც არის გათვლილი) სიმძლავრე, თუ ცნობილია, რომ მოცემულ სქემაზე გამომუშავებული სიმძლავრე $90$ ვტ-ია.",
     options: ["$150$", "$50$", "$20$", "$70$", "$54$"],
     correct: 0,
@@ -214,7 +214,7 @@ const quizData = [
   },
   // 15
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-4.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-4.webp",
     question: "სურ. 4-ზე გამოსახულ წრედის უბანზე მოდებული ძაბვა მუდმივია. როცა $K$ ჩამრთველი გამორთულია, ამპერმეტრი $0{,}32$ ა-ს აჩვენებს. <strong>რამდენი ამპერი</strong> იქნება ამპერმეტრის ჩვენება, როცა $K$ ჩამრთველი ჩართულ მდგომარეობაშია?",
     options: ["$0{,}08$", "$4{,}5$", "$0$", "$0{,}2$", "$0{,}4$"],
     correct: 4,
@@ -230,7 +230,7 @@ const quizData = [
   },
   // 16
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-5.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-5.webp",
     question: "გამოთვალეთ <strong>რამდენი ომია</strong> სურ. 5-ზე მოცემული წრედის წინაღობა, თუ ცნობილია, რომ $R_1 = 80$ ომი; $R_2 = 30$ ომი; $R_3 = 100$ ომი; $R_4 = 60$ ომი.",
     options: ["$50$", "$60$", "$30$", "$40$", "$100$"],
     correct: 0,
@@ -366,7 +366,7 @@ const quizData = [
   },
   // 25
   {
-    image: "physics-quizzes/class-10/images/2025-26-q2-6.png",
+    image: "physics-quizzes/class-10/images/2025-26-q2-6.webp",
     question: "გამოთვალეთ <strong>რამდენი ომია</strong> სურ. 6-ზე მოცემული წრედის სრული წინაღობა $A$ და $B$ წერტილებს შორის, თუ $R = 20$ ომი.",
     options: ["$0$", "$10$", "$6$", "$40$", "$5$"],
     correct: 3,

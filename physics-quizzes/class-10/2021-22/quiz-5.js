@@ -15,7 +15,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 2
-{image: "physics-quizzes/class-10/images/image--8.png",
+{image: "physics-quizzes/class-10/images/image--8.webp",
   question: "სურათზე გამოსახულია $2$ ძალიან გრძელი გამტარი, რომლებიც ფურცლის სიბრტყის მართობულნი არიან. მათში გადის ურთიერთსაპირისპიროდ მიმართული და მოდულით ერთნაირი დენი. განსაზღვრეთ გამტარებიდან თანაბრად დაშორებულ $A$ წერტილში მაგნიტური ველის მიმართულება.",
  options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
     correct: 0,
@@ -60,7 +60,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 5
-{image: "physics-quizzes/class-10/images/image--9.png",
+{image: "physics-quizzes/class-10/images/image--9.webp",
   question: "$L$ სიგრძის მართი კუთხით მოღუნული გამტარი ღერო $B$ მაგნიტური ინდუქციის ველშია მოთავსებული. განსაზღვრეთ ღეროზე მოქმედი ძალა, თუ ღეროში დენის ძალა $I$-ს ტოლია.",
    options: ["$\\frac{BIL}{2}$", "$\\frac{\\sqrt{2}BIL}{2}$", "$\\sqrt{2}BIL$", "$2BIL$", "$0$"],
     correct: 1,
@@ -75,7 +75,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 6
-{image: "physics-quizzes/class-10/images/image--10.png",
+{image: "physics-quizzes/class-10/images/image--10.webp",
   question: "გრძელ წრფივ დენიან გამტარს, რომელიც მოთავსებულია ფურცლის სიბრტყის მართობულად (დენი ამომავალია), უახლოვდება პროტონი. იპოვეთ პროტონზე მოქმედი ლორენცის ძალის მიმართულება.",
   options: ["ფურცელში ჩამავალი", "ფურცლიდან ამომავალი", "მარჯვნივ", "მარცხნივ", "$0$"],
     correct: 0,
@@ -105,7 +105,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 8
-{image: "physics-quizzes/class-10/images/image--11.png",
+{image: "physics-quizzes/class-10/images/image--11.webp",
   question: "გამტარ რგოლს მისი სიბრტყის მართობულად აშორებენ მუდმივ მაგნიტს ჩრდილოეთის პოლუსით. მიიზიდებიან თუ განიზიდებიან რგოლი და მაგნიტი? აღიძვრება თუ არა დენი რგოლში? როგორი მიმართულებით? დაკვირვება ხდება მაგნიტის მხრიდან.",
   options: ["მიიზიდებიან; აღიძვრება საათის ისრის ბრუნვის მიმართულებით.", "მიიზიდებიან; აღიძვრება საათის ისრის ბრუნვის საპირისპიროდ.", "განიზიდებიან; აღიძვრება საათის ისრის ბრუნვის მიმართულებით.", "განიზიდებიან; აღიძვრება საათის ისრის ბრუნვის საპირისპიროდ.", "არ ურთიერთქმედებენ; არ აღიძვრება."],
   correct: 0,
@@ -240,7 +240,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 17
-{image: "physics-quizzes/class-10/images/image--12.png",
+{image: "physics-quizzes/class-10/images/image--12.webp",
     taskCount: 4,
     task:"სურათზე მოცემულია ელექტრული წრედი, რომელიც ჩართულია $\\epsilon=36$ $ვ$ ემ ძალისა და $r=1$ $ომი$ შიდა წინაღობის მქონე დენის წყაროში. იპოვეთ: (უპასუხეთ $17, 18, 19, 20$ კითხვებს)",
   question: "გარე წრედის წინაღობა",
@@ -257,7 +257,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 18
-{image: "physics-quizzes/class-10/images/image--12.png",
+{image: "physics-quizzes/class-10/images/image--12.webp",
   question: "დენის წყაროში გამავალი დენის ძალა",
   options: ["$2$ $ა$", "$36/11$ $ა$", "$3{,}6$ $ა$", "$3$ $ა$", "$4$ $ა$"],
   correct: 3,
@@ -272,7 +272,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 19
-{image: "physics-quizzes/class-10/images/image--12.png",
+{image: "physics-quizzes/class-10/images/image--12.webp",
   question: "$R_{1}$ წინაღობაში გამოყოფილი სიმძლავრე",
   options: ["$32$ $ვტ$", "$18$ $ვტ$", "$8$ $ვტ$", "$2$ $ვტ$", "$50$ $ვტ$"],
   correct: 1,
@@ -287,7 +287,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 20
-{image: "physics-quizzes/class-10/images/image--12.png",
+{image: "physics-quizzes/class-10/images/image--12.webp",
   question: "დენის წყაროს მუშაობა $2$ $წმ$-ში",
   options: ["$216$ $ჯ$", "$36$ $ჯ$", "$144$ $ჯ$", "$19$ $ჯ$", "$0$"],
   correct: 0,
@@ -302,7 +302,7 @@ const quizData = [
     tagsReviewed: false
   },
 // 21
-{image: "physics-quizzes/class-10/images/image--13.png",
+{image: "physics-quizzes/class-10/images/image--13.webp",
 taskCount: 2,
 task:"სურათზე მოცემულ წრედზე ყველა დენის წყაროს შიდა წინაღობა $0$-ის ტოლია. (უპასუხეთ $21, 22$ კითხვებს)",
   question: "განსაზღვრეთ დენის ძალა $R$ წინაღობაში",
@@ -319,7 +319,7 @@ task:"სურათზე მოცემულ წრედზე ყვე�
     tagsReviewed: false
   },
 // 22
-{image: "physics-quizzes/class-10/images/image--13.png",
+{image: "physics-quizzes/class-10/images/image--13.webp",
   question: "განსაზღვრეთ ძაბვა $2R$ წინაღობის ბოლოებზე",
     options: ["$\\varepsilon$", "$3\\varepsilon$", "$4\\varepsilon$", "$5\\varepsilon$", "$9\\varepsilon$"],
    correct: 3,

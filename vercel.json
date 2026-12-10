@@ -57,5 +57,20 @@
             "destination": "/quiz/:c",
             "permanent": true
         }
+    ],
+    "headers": [
+        {
+            "source": "/(.*)\\.(js|css)",
+            "has": [{ "type": "query", "key": "v" }],
+            "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+        },
+        {
+            "source": "/(quizzes|physics-quizzes)/:grade/images/:file",
+            "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+        },
+        {
+            "source": "/icons/:file",
+            "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+        }
     ]
 }

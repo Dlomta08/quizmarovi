@@ -226,7 +226,7 @@ correct: [3,4],
     tagsReviewed: false
   },
 // Task 16
-{image: "physics-quizzes/class-11/images/image..11.png",
+{image: "physics-quizzes/class-11/images/image..11.webp",
 question: "მათემატიკური ქანქარა ასრულებს თავისუფალ რხევას. სურათზე გამოსახულ მომენტში ბურთულას სიჩქარის მიმართულებას გამოსახავს ისარი $4$. რომელი ისარი შეიძლება გამოსახავდეს ამ მომენტში ბურთულას აჩქარების მიმართულებას?",
 options: ["$1$", "$2$", "$3$", "$4$", "$5$"],
 correct: 4,
@@ -271,7 +271,7 @@ correct: 4,
     tagsReviewed: false
   },
 // Task 19
-{image: "physics-quizzes/class-11/images/image..12.png",
+{image: "physics-quizzes/class-11/images/image..12.webp",
 question: "სურათზე გამოსახულია ჰარმონიულად მერხევი სხეულის კინეტიკური ენერგიის დროზე დამოკიდებულების გრაფიკი. რისი ტოლია რხევის პერიოდი?",
 options: ["$4$ წმ", "$2$ წმ", "$1$ წმ", "$0{,}5$ წმ", "$0{,}25$ წმ"],
 correct: 1,

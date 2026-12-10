@@ -53,7 +53,7 @@ quizData = [
 
   //4
   {
-    image: "quizzes/class-7/images/image11.png",
+    image: "quizzes/class-7/images/image11.webp",
     question: "$𝐴𝐵$ წრფეზე მდებარე $𝑂$ წერტილიდან გავლებულ $𝑂𝐶$ და $𝑂𝐷$ სხივებს შორის კუთხე $90^\\circ$-ის ტოლია. იპოვეთ  კუთხე $𝐴𝑂𝐶$ და $𝐵𝑂𝐷$ კუთხის ბისექტრისებს შორის.",
     options: ["$110^\\circ$", "$115^\\circ$", "$120^\\circ$", "$125^\\circ$", "$130^\\circ$", "$135^\\circ$"],
     correct: 5,
@@ -139,7 +139,7 @@ quizData = [
 
   //9
   {
-    image: "quizzes/class-7/images/image12.png",
+    image: "quizzes/class-7/images/image12.webp",
     question: "ცნობილია, რომ $𝐵𝐸$ წრფე $𝐴𝐷$ წრფის პარალელურია. $BAD$ კუთხის ბისექტრისა $BE$ წრფეს კვეთს $C$ წერტილში, ხოლო $ACE$ კუთხის ბისექტრისა $AD$ წრფეს კვეთს $D$ წერტილში. იპოვეთ ∠$𝐴𝐵𝐶$ თუ ∠$𝐴𝐷𝐶$ = $74^\\circ$.",
     options: ["$104^\\circ$", "$112^\\circ$", "$108^\\circ$", "$116^\\circ$", "$102^\\circ$", "$124^\\circ$"],
     correct: 3,
@@ -209,7 +209,7 @@ quizData = [
 
   //13
   {
-    image: "quizzes/class-7/images/image13.png",
+    image: "quizzes/class-7/images/image13.webp",
     question: "$𝐴𝑂𝐵$ და $𝐶𝑂𝐷$ კუთხეების ჯამი $110^\\circ$-ის ტოლია. $𝑂𝐸$ სხივი $𝐶𝑂𝐷$ კუთხეს ყოფს ორ ნაწილად ისე, რომ $∠𝐶𝑂𝐸:∠𝐸𝑂𝐷=1:4.$ იპოვეთ $𝐵𝑂𝐸$ კუთხის სიდიდე.",
     options: ["$172^\\circ$", "$169^\\circ$", "$187^\\circ$", "$157^\\circ$", "$188^\\circ$", "$173^\\circ$"],
     correct: 1,
@@ -278,7 +278,7 @@ quizData = [
 
   //17
   {
-    image: "quizzes/class-7/images/image14.png",
+    image: "quizzes/class-7/images/image14.webp",
     question: "ნახაზის მიხედვით იპოვეთ უცნობი კუთხე, თუ წრფეები პარალელურია, ხოლო ოთხკუთხედი კვადრატია.",
     options: ["$102^\\circ$", "$106^\\circ$", "$112^\\circ$", "$122^\\circ$", "$130^\\circ$", "$132^\\circ$"],
     correct: 0,

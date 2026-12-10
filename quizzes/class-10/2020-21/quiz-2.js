@@ -349,7 +349,7 @@ quizData = [
   },
   // Question 21
   {
-    image: "quizzes/class-10/images/image1.png",
+    image: "quizzes/class-10/images/image1.webp",
     question: "ნახაზზე კუთხის წვეროზე და გვერდებზე მონიშნულია $6$ წერტილი. რამდენი განსხვავებული სამკუთხედი არსებობს, რომელთა წვეროები მონიშნული წერტილებია?",
     options: ["$9$", "$18$", "$15$", "$6$", "$20$", "$10$"],
     correct: 2,

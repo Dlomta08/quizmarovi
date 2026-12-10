@@ -46,7 +46,7 @@ quizData = [
   },
   // 4
   {
-    image: "quizzes/class-7/images/image15.png",
+    image: "quizzes/class-7/images/image15.webp",
     question: "$ABC$ სამკუთხედის $CM$ მედიანის გაგრძელებაზე აღებულია $K$ წერტილი ისე, რომ $CM = MK$ (იხ.ნახაზი). იპოვეთ $\\angle CBK$, თუ $\\angle ACM = 28^\\circ$ და $\\angle BCM = 37^\\circ$.",
     options: [],
     solution: "$AMC$ და $BMK$ სამკუთხედები ტოლია: $AM=MB$ ($CM$ მედიანაა), $CM=MK$ და $\\angle AMC=\\angle BMK$ (ვერტიკალური). ამიტომ $\\angle BKM=\\angle ACM=28^\\circ$.<br><br>$CBK$ სამკუთხედში $\\angle BCK=37^\\circ$, $\\angle BKC=28^\\circ$, ამიტომ $\\angle CBK=180^\\circ-37^\\circ-28^\\circ=115^\\circ$.<br><br><strong>პასუხი:</strong> $115^\\circ$.",
@@ -92,7 +92,7 @@ quizData = [
   },
   // 7
   {
-    image: "quizzes/class-7/images/image16.png",
+    image: "quizzes/class-7/images/image16.webp",
     question: "$ABCD$ მართკუთხედის $AB$ და $BC$ გვერდებზე გარედან აგებულია $ABM$ და $BCN$ ტოლგვერდა სამკუთხედები (იხ.ნახაზი).  იპოვეთ $MND$ სამკუთხედის გვერდები, თუ მისი პერიმეტრი $p$-ს ტოლია (პასუხი დაასაბუთეთ).",
     options: [],
     solution: "ვთქვათ $AB=CD=a$, $BC=AD=b$. მაშინ $MA=MB=a$, $NB=NC=b$.<br><br>$\\angle MAD=90^\\circ+60^\\circ=150^\\circ$, $\\angle NCD=90^\\circ+60^\\circ=150^\\circ$, $\\angle MBN=360^\\circ-90^\\circ-60^\\circ-60^\\circ=150^\\circ$.<br><br>$MAD$, $MBN$ და $DCN$ სამკუთხედებს აქვთ $a$ და $b$ გვერდები და მათ შორის $150^\\circ$-იანი კუთხე, ამიტომ ტოლია (ორი გვერდით და მათ შორის კუთხით). აქედან $MD=MN=ND$, ანუ $MND$ ტოლგვერდაა.<br><br>თითოეული გვერდი $\\dfrac{p}{3}$-ია.<br><br><strong>პასუხი:</strong> $MN=ND=MD=\\dfrac{p}{3}$.",

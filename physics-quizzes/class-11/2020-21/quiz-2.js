@@ -122,7 +122,7 @@ const quizData = [
   },
   // #9
   {
-    image: "physics-quizzes/class-11/images/image15.png",
+    image: "physics-quizzes/class-11/images/image15.webp",
     question: "იპოვეთ დენის ეფექტური მნიშვნელობა სურათზე გამოსახულ ჰარმონიულად ცვლადი ძაბვის წრედში თუ ცნობილია, რომ დენის ეფექტური მნიშვნელობები შესაბამისად: $I_R=6$ ა, $I_L=15$ ა, $I_C=7$ ა.",
     options: ["$6$ ა", "$21$ ა", "$13$ ა", "$22$ ა", "$10$ ა"],
     correct: 4,
@@ -303,7 +303,7 @@ const quizData = [
   },
   // #21
   {
-    image: "physics-quizzes/class-11/images/image16.png",
+    image: "physics-quizzes/class-11/images/image16.webp",
     question: "მუდმივი მასის აირი გადაყვანილია ერთი მდგომარეობიდან მეორეში $PT$ დიაგრამაზე ნაჩვენები პროცესის მიხედვით. რომელ მდგომარეობას შეესაბამება მეტი მოცულობა?",
     options: ["მოცულობები ტოლია", "დადგენა შეუძლებელია", "მეორეში მეტია", "პირველშია მეტი", "ჩამოთვლილთაგან არცერთი პასუხი არაა სწორი"],
     correct: 2,
@@ -319,7 +319,7 @@ const quizData = [
   },
   // #22
   {
-    image: "physics-quizzes/class-11/images/image17.png",
+    image: "physics-quizzes/class-11/images/image17.webp",
     question: "სურათზე მოცემულია იდეალური აირის $1-2$ პროცესის $PV$ დიაგრამა. იპოვეთ მისი $t_2$ ტემპერატურა, თუ $t_1=147^{\\circ}C$.",
     options: ["$247^{\\circ}C$", "$377^{\\circ}C$", "$287^{\\circ}C$", "$620^{\\circ}C$", "$147^{\\circ}C$"],
     correct: 2,
@@ -335,7 +335,7 @@ const quizData = [
   },
   // #23
   {
-    image: "physics-quizzes/class-11/images/image17.png",
+    image: "physics-quizzes/class-11/images/image17.webp",
     question: "სურათზე მოცემულია იდეალური აირის $1-2$ პროცესის $PV$ დიაგრამა. იპოვეთ აირის მიერ შესრულებული მუშაობა ამ პროცესში.",
     options: ["$7PV$", "$12PV$", "$24PV$", "$6PV$", "$14PV$"],
     correct: 3,

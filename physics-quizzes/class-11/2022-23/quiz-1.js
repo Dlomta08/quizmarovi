@@ -113,7 +113,7 @@ const quizData = [
   },
 
 // Task 8
-{image: "physics-quizzes/class-11/images/image..13.png",
+{image: "physics-quizzes/class-11/images/image..13.webp",
   question: "$L$ სიგრძის არაგამტარი ძაფით დამაგრებული $m$ მასის და $q>0$ მუხტის მქონე მცირე ზომის ბურთულა მოათავსეს $\\vec{E}$ დაძაბულობის ერთგვაროვან ელექტრულ ველში. სიმძიმის ძალა უგულებელყავით და განსაზღვრეთ ბურთულას მცირე რხევების პერიოდი",
   options: ["$2\\pi\\sqrt{\\frac{mL}{Eq}}$", "$2\\pi\\sqrt{\\frac{L}{Eq}}$", "$2\\pi m\\sqrt{\\frac{L}{Eq}}$", "$2\\pi\\sqrt{\\frac{EqL}{m}}$", "$2\\pi\\frac{mL}{Eq}$"],
   correct: 0,
@@ -193,7 +193,7 @@ const quizData = [
   },
 
 // Task 13
-{image: "physics-quizzes/class-11/images/image..14.png",
+{image: "physics-quizzes/class-11/images/image..14.webp",
   question: "გლუვ ჰორიზონტალურ ზედაპირზე მდებარე $m$ მასის ძელაკი $K_{1}$ და $K_{2}$ სიხისტის ზამბარებით მიმაგრებულია კედლებთან. წონასწორობის მდებარეობაში ზამბარები დეფორმირებული არ არის. მაშინ ძელაკის რხევის პერიოდია:",
   options: ["$2\\pi\\sqrt{\\frac{m(K_{1}+K_{2})}{K_{1}K_{2}}}$", "$2\\pi\\sqrt{\\frac{m}{K_{1}-K_{2}}}$", "$\\frac{2\\pi\\sqrt{K_{1}K_{2}}}{(K_{1}+k_{2})^{2}}$", "$2\\pi\\sqrt{\\frac{mK_{1}K_{2}}{K_{1}+K_{2}}}$", "$2\\pi\\sqrt{\\frac{m}{K_{1}+K_{2}}}$"],
   correct: 4,
@@ -208,7 +208,7 @@ const quizData = [
     tagsReviewed: false
   },
 // Task 14
-{image: "physics-quizzes/class-11/images/image..15.png",
+{image: "physics-quizzes/class-11/images/image..15.webp",
   question: "სურათზე მოცემულია მაგიდის გლუვ ჰორიზონტალურ ზედაპირზე ჰარმონიულად მერხევი, $640$ გ მასის სხეულის კოორდინატის დროზე დამოკიდებულების გრაფიკი. სხეული მიბმულია ერთი ბოლოთი დამაგრებულ ჰორიზონტალურ ზამბარაზე <br><br> ა) განსაზღვრეთ ზამბარის სიხისტე <br><br> ბ) განსაზღვრეთ სხეულის მაქსიმალური სიჩქარე <br><br> გ) განსაზღვრეთ სისტემის სრული ენერგია <br><br> დ) განსაზღვრეთ სხეულის მიერ $4$ წამში გავლილი მანძილი",
   options: [],
   correct: [],
@@ -240,7 +240,7 @@ const quizData = [
   },
 
 // Task 16
-{image: "physics-quizzes/class-11/images/image..16.png",
+{image: "physics-quizzes/class-11/images/image..16.webp",
   question: "$m$ მასის ერთგვაროვანი ფიცარი დევს ურთიერთსაწინააღმდეგო მიმართულებით დიდი სისწრაფით მბრუნავ ორ ლილვზე. ლილვების ცენტრებს შორის მანძილია $L$, ხოლო ლილვებსა და ფიცარს შორის სრიალის ხახუნის კოეფიციენტია $\\mu$. განსაზღვრეთ ფიცრის გრძივი რხევების პერიოდი. ჩათვალეთ, რომ $g \\approx 10$ მ/წმ$^{2}$, $\\pi^{2} \\approx 10$.",
   options: [],
   correct: [],

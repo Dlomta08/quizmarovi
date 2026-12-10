@@ -32,7 +32,7 @@ const quizData = [
   },
 
 // 3
-{image: "physics-quizzes/class-11/images/image..2.png",
+{image: "physics-quizzes/class-11/images/image..2.webp",
     warning:"ყველა პასუხი ჩათვლილია",
     question: "სურათზე გამოსახულია იდეალური ერთატომიანი აირის მდგომარეობის ცვლილების პროცესი. განსაზღვრეთ აირის მიერ მიღებული სითბოს რაოდენობა ამ პროცესის დროს.",
     options: ["$10 P_{0}V_{0}$", "$11 P_{0}V_{0}$", "$8 P_{0}V_{0}$", "$4 P_{0}V_{0}$", "$12 P_{0}V_{0}$"],
@@ -226,7 +226,7 @@ const quizData = [
 
 // 15
 {taskCount: 3, task:"სურათზე მოცემულია იდეალური ორატომიანი აირის $1-2-3-1$ პროცესის $PV$ დიაგრამა. უპასუხეთ $15, 16, 17$ შეკითხვებს ",
-    image: "physics-quizzes/class-11/images/image..3.png",
+    image: "physics-quizzes/class-11/images/image..3.webp",
     question: "რისი ტოლია აირის მიერ $1-2$ პროცესის დროს შესრულებული მუშაობა?",
     options: ["$2 PV$", "$12 PV$", "$10 PV$", "$5{,}5 PV$", "$12{,}5 PV$"],
     correct: 4,
@@ -242,7 +242,7 @@ const quizData = [
   },
 
 // 16
-{image: "physics-quizzes/class-11/images/image..3.png",
+{image: "physics-quizzes/class-11/images/image..3.webp",
     question: "რისი ტოლია აირის შინაგანი ენერგიის ცვლილება $2-3$ პროცესის დროს?",
     options: ["$-25 PV$","$-45 PV$","$18 PV$",   "$-18 PV$", "$-24 PV$"],
     correct: 1,
@@ -258,7 +258,7 @@ const quizData = [
   },
 
 // 17
-{image: "physics-quizzes/class-11/images/image..3.png",
+{image: "physics-quizzes/class-11/images/image..3.webp",
     question: "რისი ტოლია აირის მიერ მიღებული სითბოს რაოდენობა $3-1$ პროცესის დროს?",
     options: ["$-11{,}5 PV$", "$25 PV$", "$-5 PV$", "$-17{,}5 PV$", "$22{,}5 PV$"],
     correct: 3,
@@ -274,7 +274,7 @@ const quizData = [
   },
 
 // 18
-{image: "physics-quizzes/class-11/images/image..1.png",
+{image: "physics-quizzes/class-11/images/image..1.webp",
     warning:"ყველა პასუხი ჩათვლილია",
     question: "სურათზე გამოსახული, გლუვ ზედაპირზე მოთავსებული $m$ მასის ძელაკი $k_{1} = 2k$ სიხისტის ზამბარასთან მიმაგრებულია, ხოლო $k_{2} = 4k$ სიხისტის ზამბარასთან - არა (მხოლოდ ეხება მის ბოლოს). ორივე ზამბარა მიმაგრებულია კედელზე და მათი მასები უგულებელყოფილია. თავდაპირველად ორივე ზამბარა არადეფორმირებულია. ძელაკი გადაწიეს $k_{1}$ სიხისტის ზამბარის მხარეს და გაათავისუფლეს. რისი ტოლია ძელაკის რხევის პერიოდი?",
     options: ["$\\pi\\sqrt{\\frac{m}{2k}} \\cdot \\sqrt{1 + \\frac{1}{\\sqrt{3}}}$", "$\\pi\\sqrt{\\frac{m}{8k}} \\cdot \\sqrt{1 + \\frac{1}{2\\sqrt{3}}}$", "$4\\pi\\sqrt{\\frac{m}{2k}} \\cdot \\sqrt{1 + \\frac{1}{4\\sqrt{3}}}$", "$\\pi\\sqrt{\\frac{m}{2k}} (2 + \\frac{1}{\\sqrt{3}})$", "$2\\pi\\sqrt{\\frac{m}{4k}} (1 + \\frac{2}{\\sqrt{3}})$"],
@@ -307,7 +307,7 @@ const quizData = [
   },
 
 // 20
-{image: "physics-quizzes/class-11/images/image..4.png",
+{image: "physics-quizzes/class-11/images/image..4.webp",
     question: "იდეალური აირისთვის ჯერ შესრულდა $1-2-3$ პროცესი, შემდეგ კი $1-3$ პროცესი. პირველ შემთხვევაში აირმა მიიღო $13 \\cdot 10^{3}$ ჯ სითბოს რაოდენობა. რა სითბოს რაოდენობა მიიღო აირმა მეორე შემთხვევაში? $P = 100$ კპა, $V = 10$ ლ.",
     options: ["$6$ კჯ", "$7$ კჯ", "$8$ კჯ", "$9$ კჯ","$10$ კჯ" ],
     correct: 1,

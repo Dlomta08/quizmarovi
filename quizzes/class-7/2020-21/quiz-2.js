@@ -69,7 +69,7 @@ quizData = [
 
   // 5
   {
-    image: "quizzes/class-7/images/image2.png",
+    image: "quizzes/class-7/images/image2.webp",
     question: "$AB$ წრეწირის მხებია, ხოლო $𝐴𝐶$ წრფე წრეწირის ცენტრზე გადის. იპოვეთ $∠𝐵𝐴𝐶$ თუ $BC$ რკალის გრადუსული ზომა $110^\\circ$-ია.",
     options: ["$15^\\circ$", "$18^\\circ$", "$20^\\circ$", "$24^\\circ$", "$25^\\circ$", "$26^\\circ$"],
     correct: 2,
@@ -184,7 +184,7 @@ quizData = [
   },
   // 11
   {
-    image: "quizzes/class-7/images/image3.png",
+    image: "quizzes/class-7/images/image3.webp",
     question: "$𝐴𝐵$ და $𝐶𝐷$ ურთიერთპარალელური ქორდებია. იპოვეთ $𝐶𝐾𝐷$ რკალის გრადუსული ზომა, თუ ∠𝐴𝐶𝐷 = $27^\\circ$ და ∠𝐴𝐶𝐵 = $39^\\circ$.",
     options: ["$174^\\circ$", "$192^\\circ$", "$204^\\circ$", "$128^\\circ$", "$144^\\circ$", "$166^\\circ$"],
     correct: 0,
@@ -392,7 +392,7 @@ quizData = [
 
   // 22
   {
-    image: "quizzes/class-7/images/image4.png",
+    image: "quizzes/class-7/images/image4.webp",
     question: "ნახაზის მიხედვით იპოვეთ $∠𝐴𝐶𝐵$, თუ $∠𝐴𝐸𝐵$ = $80^\\circ$, $∠𝐶𝐴𝐵$ = $30^\\circ$, ხოლო $𝐶𝐵$ წრეწირის მხებს წარმოადგენს.",
     options: ["$60^\\circ$", "$65^\\circ$", "$70^\\circ$", "$75^\\circ$", "$80^\\circ$", "$85^\\circ$"],
     correct: 2,
@@ -427,7 +427,7 @@ quizData = [
 
   // 24
   {
-    image: "quizzes/class-7/images/image5.png",
+    image: "quizzes/class-7/images/image5.webp",
     question: "ნახაზის მიხედვით იპოვეთ $∠𝐵𝐴𝐷$, თუ $∠𝐶𝐸𝐵$ = $18^\\circ$, $∠𝐴𝐷𝐶$ = $46^\\circ$, ხოლო $𝑂$ წერტილი წრეწირის ცენტრია.",
     options: ["$62^\\circ$", "$64^\\circ$", "$66^\\circ$", "$68^\\circ$", "$70^\\circ$", "$72^\\circ$"],
     correct: 0,

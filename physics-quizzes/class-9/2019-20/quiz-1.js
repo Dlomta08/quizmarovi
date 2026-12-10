@@ -63,7 +63,7 @@ const quizData = [
   {
     taskCount: 3,
     task: "სურ. 1-ზე გამოსახული უსაწყისო სიჩქარით თანაბარაჩქარებულად მოძრავი სხეულის გავლილი მანძილის დროზე დამოკიდებულების გრაფიკის მეშვეობით უპასუხეთ $5$–$7$ კითხვებს.",
-    image: "physics-quizzes/class-9/images/2019-20-q1-1.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-1.webp",
     question: "სხეულის აჩქარებაა:",
     options: ["$4$ მ/წმ$^2$", "$2$ მ/წმ$^2$", "$0{,}5$ მ/წმ$^2$", "$0{,}25$ მ/წმ$^2$", "$1$ მ/წმ$^2$"],
     correct: 4,
@@ -79,7 +79,7 @@ const quizData = [
   },
   // 6
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-1.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-1.webp",
     question: "სხეულის სიჩქარე $t = 2$ წმ მომენტში არის:",
     options: ["$0{,}5$ მ/წმ", "$2$ მ/წმ", "$1$ მ/წმ", "$8$ მ/წმ", "$4$ მ/წმ"],
     correct: 1,
@@ -95,7 +95,7 @@ const quizData = [
   },
   // 7
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-1.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-1.webp",
     question: "საშუალო სიჩქარე დროის ($0$ წმ, $2$ წმ) შუალედში",
     options: ["$1$ მ/წმ", "$0{,}25$ მ/წმ", "$2$ მ/წმ", "$8$ მ/წმ", "$4$ მ/წმ"],
     correct: 0,
@@ -113,7 +113,7 @@ const quizData = [
   {
     taskCount: 5,
     task: "სურ. 2-ზე გამოსახული $X$ ღერძზე მოძრავი სხეულის სიჩქარის გეგმილის დროზე დამოკიდებულების გრაფიკის მეშვეობით უპასუხეთ $8$–$12$ კითხვებს.",
-    image: "physics-quizzes/class-9/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-2.webp",
     question: "სხეულის აჩქარების გეგმილი დროის ($6$ წმ, $8$ წმ) შუალედში არის:",
     options: ["$-0{,}5$ მ/წმ$^2$", "$0{,}5$ მ/წმ$^2$", "$-1$ მ/წმ$^2$", "$1$ მ/წმ$^2$", "$2$ მ/წმ$^2$"],
     correct: 3,
@@ -129,7 +129,7 @@ const quizData = [
   },
   // 9
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-2.webp",
     question: "პირველ $6$ წმ-ში სხეულის გადაადგილების მოდულია:",
     options: ["$2$ მ", "$4$ მ", "$6$ მ", "$8$ მ", "$10$ მ"],
     correct: 1,
@@ -145,7 +145,7 @@ const quizData = [
   },
   // 10
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-2.webp",
     question: "სხეულის მიერ დროის ($0$ წმ, $8$ წმ) შუალედში გავლილი მანძილია:",
     options: ["$12$ მ", "$6$ მ", "$10$ მ", "$16$ მ", "$14$ მ"],
     correct: 2,
@@ -161,7 +161,7 @@ const quizData = [
   },
   // 11
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-2.webp",
     question: "სხეული დროის ($0$ წმ, $10$ წმ) შუალედში საწყის მდებარეობას მაქსიმალურად დაშორებულია",
     options: ["$2$ წმ მომენტში", "$4$ წმ მომენტში", "$6$ წმ მომენტში", "$8$ წმ მომენტში", "$10$ წმ მომენტში"],
     correct: 3,
@@ -177,7 +177,7 @@ const quizData = [
   },
   // 12
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-2.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-2.webp",
     question: "სხეულის მიერ $X$ ღერძის საპირისპიროდ გავლილი მანძილია",
     options: ["$2$ მ", "$8$ მ", "$10$ მ", "$12$ მ", "$0$"],
     correct: 1,
@@ -208,7 +208,7 @@ const quizData = [
   },
   // 14
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-3.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-3.webp",
     question: "როდესაც კოორდინატთა ღერძი შვეულად ზევითაა მიმართული, მაშინ სურ. 3-ზე გამოსახული გრაფიკებიდან ასროლილი და უკან დაბრუნებული სხეულის სიჩქარის მოდულის დროზე დამოკიდებულებას შეესაბამება (ჰაერის წინააღმდეგობას არ ვითვალისწინებთ)",
     options: ["სურათი ა", "სურათი ბ", "სურათი გ", "სურათი დ", "არც ერთი პასუხი სწორი არ არის"],
     correct: 0,
@@ -374,7 +374,7 @@ const quizData = [
   },
   // 25
   {
-    image: "physics-quizzes/class-9/images/2019-20-q1-4.png",
+    image: "physics-quizzes/class-9/images/2019-20-q1-4.webp",
     question: "ტვირთს მაღლა სწევენ ორი უძრავი ჭოჭონაქის მეშვეობით ისე, რომ თოკის ბოლოებს აქვს მუდმივი $v$ სიჩქარე (სურ. 5). რისი ტოლია ტვირთის მოძრაობის სიჩქარე?",
     options: ["ნებისმიერ მომენტში არის $v/2$", "ნებისმიერ მომენტში არის $v$", "ნებისმიერ მომენტში არის $2v$", "დამოკიდებულია $\\alpha$ კუთხეზე კანონით $2v\\cos\\alpha$", "დამოკიდებულია $\\alpha$ კუთხეზე კანონით $v/\\cos\\alpha$"],
     correct: 4,
