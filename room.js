@@ -355,7 +355,9 @@
         const ppl = (r.members || []).slice(0, 4).map(p => avatar(p, false)).join("");
         const when = r.last_active ? new Date(r.last_active) : null;
         const ago = when ? Math.max(0, Math.round((Date.now() - when) / 864e5)) : null;
-        const what = r.problem ? `ამოცანა №${esc(r.problem.split("-").pop())} · მე-${esc(r.problem.split("-")[0])} კლ.` : "თავისუფალი დაფა";
+        // problem ids: "10-2025-26-1-7", physics "physics-10-2025-26-1-7"
+        const pid = r.problem ? String(r.problem).replace(/^physics-/, "") : "";
+        const what = r.problem ? `${r.problem.startsWith("physics-") ? "ფიზიკა · " : ""}ამოცანა №${esc(pid.split("-").pop())} · მე-${esc(pid.split("-")[0])} კლ.` : "თავისუფალი დაფა";
         return `<button type="button" class="rm-item" data-code="${esc(r.code)}"><span class="rm-avs">${ppl}</span>` +
           `<span class="rm-item-t"><b class="rm-code">${esc(r.code)}</b><span>${what} · ${ago === 0 ? "დღეს" : ago === 1 ? "გუშინ" : `${ago} დღის წინ`}</span></span>` +
           `<span class="rm-go">${room && room.code === r.code ? "აქ ხარ" : "შესვლა"}</span></button>`;

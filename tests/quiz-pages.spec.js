@@ -138,6 +138,8 @@ test('physics pages load physics', async ({ page }) => {
   await page.locator('#quizForm fieldset').first().locator('label').first().click();
   await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('problem-progress') || '{}'))))
     .toContain(`physics-${g}-${y}-${n}-1`);
+  // "დაფაზე" opens the physics problem on the board
+  await expect(page.locator('.board-btn').first()).toHaveAttribute('href', `board.html?p=physics-${g}-${y}-${n}-1`);
   const keys = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('problem-progress') || '{}')));
   expect(keys).not.toContain(`${g}-${y}-${n}-1`);
   await page.goto(`${base}/quiz/physics/${g}.html`);
@@ -157,8 +159,9 @@ test('physics problem browser: physics rows, physics links, quiz from filters', 
   await expect(page.locator('#subjectSwitch a[data-subject="physics"]')).toHaveAttribute('aria-current', 'page');
   const card = page.locator('.pb-card').first();
   await expect(card).toBeVisible();
-  await expect(card.locator('a.pb-open')).toHaveCount(1);   // no board link for physics
-  await expect(card.locator('a.pb-open')).toHaveAttribute('href', /^\/quiz\/physics\/\d+\/\d{4}-\d{2}\/\d+\.html$/);
+  await expect(card.locator('a.pb-open')).toHaveCount(2);   // დაფაზე + ქვიზში გახსნა
+  await expect(card.locator('a.pb-open').first()).toHaveAttribute('href', /^board\.html\?p=physics-\d+-\d{4}-\d{2}-\d+-\d+$/);
+  await expect(card.locator('a.pb-open').last()).toHaveAttribute('href', /^\/quiz\/physics\/\d+\/\d{4}-\d{2}\/\d+\.html$/);
   // a topic chip filters, and the subject stays in the URL
   const chip = card.locator('a.tag-chip--topic').first();
   await expect(chip).toHaveAttribute('href', /^problems\.html\?subject=physics&topic=/);

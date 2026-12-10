@@ -2,7 +2,8 @@
  * The board (board.html): a chosen problem on a sheet at the left, tools below.
  *   ?p=<grade>-<year>-<quiz>-<n>   problem (same id as QuizProgress; text from data/problems.json, answer and solution
  *                                  from the quiz file, shown only when asked). ◀ ▶ walk through the quiz and "სხვა"
- *                                  opens a picker (search, grade, area, topic, unsolved); both replace ?p= in place
+ *                                  opens a picker (subject, search, grade, area, topic, unsolved); both replace ?p= in place
+ *   ?p=physics-<grade>-<year>-…    a physics problem (data/physics-problems.json, data/physics-tags.json, physics-quizzes/)
  *   ?tool=draw|graph|geometry               which tool is open (default draw)
  *   - draw: freehand canvas (pen, eraser, 3 colours, undo); strokes saved in localStorage "board:<problem id | free>"
  *   - geometry: construction board on JSXGraph (points, lines, circles, intersections, bisectors, measurements) and
@@ -42,14 +43,22 @@
   // ================================================================ problem
   // The problem sheet (left) shows the chosen problem; ◀ ▶ go through the same quiz and "სხვა" opens the picker.
   // Changing the problem doesn't reload the page: ?p= is replaced and the drawing switches to that problem's sheet.
-  const ID_RE = /^(\d+)-(\d{4}-\d{2})-(\d+)-(\d+)$/;
+  // physics ids start with "physics-" (progress.js): exec() gives [, "physics-" | undefined, grade, year, quiz, n]
+  const ID_RE = /^(physics-)?(\d+)-(\d{4}-\d{2})-(\d+)-(\d+)$/;
   let problemId = ID_RE.test(params.get("p") || "") ? params.get("p") : null;
-  const rowId = r => `${r.g}-${r.y}-${r.q}-${r.n}`;
-  const once = fn => { let p = null; return () => p || (p = fn().catch(e => { p = null; throw e; })); };
-  const loadRows = once(() => fetch("data/problems.json", { cache: "no-cache" })
+  const subjectOf = id => (id && id.startsWith("physics-") ? "physics" : "math");
+  const rowId = (r, subject) => `${subject === "physics" ? "physics-" : ""}${r.g}-${r.y}-${r.q}-${r.n}`;
+  const DATA = {
+    math: { rows: "data/problems.json", tags: "data/tags.json", dir: "quizzes", page: "/quiz/" },
+    physics: { rows: "data/physics-problems.json", tags: "data/physics-tags.json", dir: "physics-quizzes", page: "/quiz/physics/" },
+  };
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // the local server needs the .html name
+  /** fn(subject) once per subject (a failed load is tried again next time). */
+  const onceBy = fn => { const c = {}; return s => c[s] || (c[s] = fn(s).catch(e => { delete c[s]; throw e; })); };
+  const loadRows = onceBy(s => fetch(DATA[s].rows, { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))));
   // topic names and the area -> group -> topic tree, for the sheet's subtitle and the picker's filters
-  const loadTags = once(() => fetch("data/tags.json").then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+  const loadTags = onceBy(s => fetch(DATA[s].tags).then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then(t => {
       const names = {}, groups = [];
       (t.topics || []).forEach(gr => {
@@ -104,23 +113,25 @@
         return;
       }
       fold(false);
-      const [, g, y, q, n] = ID_RE.exec(problemId);
+      const [, , g, y, q, n] = ID_RE.exec(problemId);
+      const subject = subjectOf(problemId);
+      const first = (subject === "physics" ? ["ფიზიკა"] : []).concat(y.replace("-", "/"));
       $("bdProblemTitle").textContent = `მე-${g} კლასი · ქვიზი ${q} · №${n}`;
-      $("bdProblemSub").textContent = y.replace("-", "/");
+      $("bdProblemSub").textContent = first.join(" · ");
       body.innerHTML = `<p class="bd-muted">იტვირთება...</p>`;
-      Promise.all([loadRows(), loadTags().catch(() => ({ names: {} }))])
+      Promise.all([loadRows(subject), loadTags(subject).catch(() => ({ names: {} }))])
         .then(([rows, tags]) => {
-          if (rowId({ g, y, q, n }) !== problemId) return;          // another problem was chosen meanwhile
+          if (rowId({ g, y, q, n }, subject) !== problemId) return;          // another problem was chosen meanwhile
           const p = rows.find(r => r.g === +g && r.y === y && r.q === +q && r.n === +n);
           if (!p) throw new Error("problem not found");
           const quiz = rows.filter(r => r.g === p.g && r.y === p.y && r.q === p.q).sort((a, b) => a.n - b.n);
           const at = quiz.indexOf(p);
           $("bdPrev").disabled = at <= 0;
           $("bdNext").disabled = at >= quiz.length - 1;
-          $("bdPrev").dataset.id = at > 0 ? rowId(quiz[at - 1]) : "";
-          $("bdNext").dataset.id = at < quiz.length - 1 ? rowId(quiz[at + 1]) : "";
-          $("bdProblemSub").textContent = [y.replace("-", "/")].concat((p.t || []).map(t => tags.names[t] || t)).join(" · ");
-          render(p);
+          $("bdPrev").dataset.id = at > 0 ? rowId(quiz[at - 1], subject) : "";
+          $("bdNext").dataset.id = at < quiz.length - 1 ? rowId(quiz[at + 1], subject) : "";
+          $("bdProblemSub").textContent = first.concat((p.t || []).map(t => tags.names[t] || t)).join(" · ");
+          render(p, subject);
         })
         .catch(e => {
           console.error(e);
@@ -128,7 +139,7 @@
         });
     }
 
-    function render(p) {
+    function render(p, subject) {
       const body = $("bdProblemBody");
       solLoaded = false;
       body.innerHTML =
@@ -140,15 +151,15 @@
           : "") +
         `<div class="bd-actions">` +
         `<button type="button" class="bd-pill" id="bdSolBtn" aria-expanded="false" aria-controls="bdSolution"><i class="fas fa-check" aria-hidden="true"></i> პასუხი და ამოხსნა</button>` +
-        `<a class="bd-pill" href="/quiz/${p.g}/${p.y}/${p.q}${/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ".html" : ""}">ქვიზში <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` +
+        `<a class="bd-pill" href="${DATA[subject].page}${p.g}/${p.y}/${p.q}${LOCAL ? ".html" : ""}">ქვიზში <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` +
         `</div><div class="bd-solution-body" id="bdSolution" hidden></div>`;
       body.querySelectorAll("img").forEach(img => img.addEventListener("load", edge));
       typeset([body]);
       edge();
-      $("bdSolBtn").addEventListener("click", () => toggleSolution(p));
+      $("bdSolBtn").addEventListener("click", () => toggleSolution(p, subject));
     }
 
-    function toggleSolution(p) {
+    function toggleSolution(p, subject) {
       const out = $("bdSolution"), btn = $("bdSolBtn"), open = out.hidden;
       out.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
@@ -156,7 +167,7 @@
       if (!open || solLoaded) return;
       solLoaded = true;
       out.innerHTML = `<p class="bd-muted">იტვირთება...</p>`;
-      QuizPractice.loadQuizScript(`quizzes/class-${p.g}/${p.y}/quiz-${p.q}.js`).then(list => {
+      QuizPractice.loadQuizScript(`${DATA[subject].dir}/class-${p.g}/${p.y}/quiz-${p.q}.js`).then(list => {
         const src = list && list[p.n - 1];
         if (!src) { out.innerHTML = `<p>ამოხსნა ვერ ჩაიტვირთა.</p>`; return; }
         const right = [].concat(src.correct).filter(i => Number.isInteger(i) && p.o && p.o[i] !== undefined);
@@ -199,6 +210,8 @@
   const picker = (function () {
     const PAGE = 40;
     let rows = [], tags = null, opener = null, shown = PAGE, bound = false;
+    let subject = "math";        // the picker's subject (math / physics switch); rows and tags are that subject's
+    const sorted = {};           // subject -> its rows, sorted and with search text
     const f = { q: "", grade: 0, area: "", topic: "", unsolved: false };
     const plain = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const norm = s => plain(s).toLowerCase().replace(/[\\${}]/g, "");
@@ -215,7 +228,7 @@
       const q = norm(f.q), num = /^\d+$/.test(q) ? +q : 0, done = f.unsolved ? solvedState() : null;
       return rows.filter(r =>
         (!f.grade || r.g === f.grade) && (!f.area || r.a === f.area) && (!f.topic || (r.t || []).includes(f.topic)) &&
-        (!done || !(done[rowId(r)] && done[rowId(r)].s)) &&
+        (!done || !(done[rowId(r, subject)] && done[rowId(r, subject)].s)) &&
         (!q || (num && r.n === num) || r._s.includes(q)));
     }
 
@@ -224,7 +237,7 @@
       $("bdPickCount").textContent = list.length ? `ნაპოვნია ${list.length} ამოცანა` : "";
       if (!list.length) { box.innerHTML = `<p class="bd-pick-empty">ასეთი ამოცანა ვერ ვიპოვე. სცადე სხვა ფილტრი.</p>`; return; }
       box.innerHTML = list.slice(0, shown).map(r => {
-        const id = rowId(r), s = state[id];
+        const id = rowId(r, subject), s = state[id];
         const dot = s ? `<span class="bd-st ${s.s ? "is-right" : "is-wrong"}" title="${s.s ? "ამოხსნილი" : "შეცდომით"}"></span>` : "";
         return `<button type="button" class="bd-prow${id === problemId ? " is-current" : ""}" data-id="${id}">` +
           `<span class="m">${dot}მე-${r.g} კლ. · ${r.y.replace("-", "/")} · ქვიზი ${r.q} · №${r.n}</span>` +
@@ -254,6 +267,11 @@
       $("bdPickGrades").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setGrade(+b.dataset.g); });
       $("bdPickArea").addEventListener("change", e => { f.area = e.target.value; fillTopics(); update(); });
       $("bdPickTopic").addEventListener("change", e => { f.topic = e.target.value; update(); });
+      $("bdPickSubject").addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (b && b.dataset.s !== subject) useSubject(b.dataset.s).then(ok => { if (ok) update(); })
+          .catch(err => { console.error(err); $("bdPickList").innerHTML = `<p class="bd-pick-empty">ამოცანები ვერ ჩაიტვირთა.</p>`; });
+      });
       $("bdPickNew").addEventListener("click", e => { f.unsolved = !f.unsolved; e.currentTarget.setAttribute("aria-pressed", String(f.unsolved)); update(); });
       $("bdPickList").addEventListener("click", e => {
         if (e.target.closest("[data-more]")) { shown += PAGE; renderList(); return; }
@@ -283,24 +301,42 @@
       });
     }
 
+    /** Switches the picker to a subject: loads its rows and tags, resets the filters. Resolves false if
+     *  another subject was chosen meanwhile. */
+    function useSubject(s) {
+      subject = s;
+      $("bdPickSubject").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
+      $("bdPickList").innerHTML = `<p class="bd-pick-empty">იტვირთება...</p>`;
+      return Promise.all([loadRows(s), loadTags(s)]).then(([r, t]) => {
+        if (subject !== s) return false;
+        if (!sorted[s]) {
+          sorted[s] = r.slice().sort((a, b) => a.g - b.g || b.y.localeCompare(a.y) || a.q - b.q || a.n - b.n);
+          sorted[s].forEach(x => { x._s = norm((x.in || "") + " " + x.x); });
+        }
+        rows = sorted[s];
+        tags = t;
+        f.grade = 0; f.area = ""; f.topic = "";
+        $("bdPickGrades").innerHTML = [...new Set(rows.map(x => x.g))].sort((a, b) => a - b)
+          .map(g => `<button type="button" class="bd-chip" data-g="${g}" aria-pressed="false">${g}</button>`).join("");
+        $("bdPickArea").innerHTML = `<option value="">ყველა განხრა</option>` + t.areas.map(a => `<option value="${esc(a.id)}">${esc(a.ka)}</option>`).join("");
+        fillTopics();
+        return true;
+      });
+    }
+
     function open(from) {
       opener = from || null;
       $("bdPick").hidden = $("bdPickScrim").hidden = false;
       $("bdPickList").innerHTML = `<p class="bd-pick-empty">იტვირთება...</p>`;
       if (!bound) bind();
-      Promise.all([loadRows(), loadTags()]).then(([r, t]) => {
-        if (!rows.length) {
-          rows = r.slice().sort((a, b) => a.g - b.g || b.y.localeCompare(a.y) || a.q - b.q || a.n - b.n);
-          rows.forEach(x => { x._s = norm((x.in || "") + " " + x.x); });
-          tags = t;
-          $("bdPickGrades").innerHTML = [...new Set(rows.map(x => x.g))].sort((a, b) => a - b)
-            .map(g => `<button type="button" class="bd-chip" data-g="${g}" aria-pressed="false">${g}</button>`).join("");
-          $("bdPickArea").innerHTML = `<option value="">ყველა განხრა</option>` + t.areas.map(a => `<option value="${esc(a.id)}">${esc(a.ka)}</option>`).join("");
-          fillTopics();
-        }
+      // the current problem's subject (or the one chosen last time)
+      const want = problemId ? subjectOf(problemId) : subject;
+      const ready = want !== subject || !rows.length ? useSubject(want) : Promise.resolve(true);
+      ready.then(ok => {
+        if (!ok) return;
         // start from the current problem's grade
-        const cur = problemId && ID_RE.exec(problemId);
-        if (cur && !f.grade) setGrade(+cur[1]); else update();
+        const cur = problemId && subjectOf(problemId) === subject && ID_RE.exec(problemId);
+        if (cur && !f.grade) setGrade(+cur[2]); else update();
         const at = $("bdPickList").querySelector(".is-current");
         if (at) at.scrollIntoView({ block: "center" });
       }).catch(e => { console.error(e); $("bdPickList").innerHTML = `<p class="bd-pick-empty">ამოცანები ვერ ჩაიტვირთა.</p>`; });

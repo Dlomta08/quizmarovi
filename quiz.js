@@ -907,9 +907,9 @@ function renderQuiz(){
       TagUI.ready.then(() => TagUI.renderChips(chips, q, { newTab: true })).catch(() => hint.remove());
     }
 
-    // "დაფაზე": the problem on the board (board.html), in a new tab so the quiz stays as it is (math problems with an id only;
-    // the board reads data/problems.json)
-    const boardId = window.QUIZ_SUBJECT ? null : problemIdFor(q, i);
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the quiz stays as it is (problems with an id only;
+    // physics ids start with "physics-", which the board understands)
+    const boardId = problemIdFor(q, i);
     if (boardId) {
       const boardLink = document.createElement("a");
       boardLink.className = "tag-hint-btn board-btn";

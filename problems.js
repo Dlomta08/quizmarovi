@@ -361,18 +361,16 @@
     // the quiz's own page (tools/build-quiz-pages.js); the local server needs the .html name
     open.href = QuizSite.quizUrl(p.g, p.y, p.q, SUBJECT);
     open.innerHTML = `ქვიზში გახსნა <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
-    // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are (math only:
-    // the board reads data/problems.json)
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are
     const board = document.createElement("a");
     board.className = "pb-open";
-    board.href = `board.html?p=${p.g}-${p.y}-${p.q}-${p.n}`;
+    board.href = `board.html?p=${QuizProgress.id(p.g, p.y, p.q, p.n, SUBJECT)}`;
     board.target = "_blank";
     board.rel = "noopener";
     board.innerHTML = `დაფაზე <i class="fas fa-pencil" aria-hidden="true"></i>`;
     const links = document.createElement("span");
     links.className = "pb-links";
-    if (!physics) links.append(board);
-    links.append(open);
+    links.append(board, open);
     meta.append(where, links);
 
     const body = document.createElement("div");

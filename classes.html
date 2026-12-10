@@ -131,7 +131,7 @@
             return a;
         }
 
-        // Under the notes: the problem bank (math only) and the theory (math or physics, once at
+        // Under the notes: the problem bank (problems.html, ?subject=physics for physics) and the theory (math or physics, once at
         // least one page is visible: reviewed, or drafts allowed, same rule as TagUI.theoryDrafts) as cards,
         // then a hand-written link to the random quiz.
         function sideCard(href, icon, title, text) {
@@ -146,9 +146,7 @@
         }
 
         function renderExtras() {
-            if (subject.id === "math") {
-                extras.appendChild(sideCard("problems.html", "fa-magnifying-glass", "ამოცანების ბაზა", "ძიება თემის, კლასისა და სირთულის მიხედვით"));
-            }
+            extras.appendChild(sideCard(pageUrl("problems.html"), "fa-magnifying-glass", "ამოცანების ბაზა", "ძიება თემის, კლასისა და სირთულის მიხედვით"));
             // the theory card's place, filled once data/(physics-)theory.json says there is a visible page
             const anchor = extras.appendChild(document.createElement("span"));
 

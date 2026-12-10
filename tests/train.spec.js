@@ -284,6 +284,28 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       expect(errors).toEqual([]);
     });
 
+    test('board: a physics problem, and the picker switches subject', async ({ page }) => {
+      const errors = watchErrors(page);
+      const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'physics-problems.json'), 'utf8'));
+      const r = rows.find(x => x.n === 2) || rows[0];
+      const id = `physics-${r.g}-${r.y}-${r.q}-${r.n}`;
+      await page.goto(`${base}/board.html?p=${id}`);
+      await page.waitForSelector('body[data-board-ready]');
+      await expect(page.locator('#bdProblemTitle')).toContainText(`№${r.n}`);
+      await expect(page.locator('#bdProblemSub')).toContainText('ფიზიკა');
+      await expect(page.locator('.bd-options li').first()).toBeVisible();
+      await expect(page.locator('.bd-actions a.bd-pill')).toHaveAttribute('href', `/quiz/physics/${r.g}/${r.y}/${r.q}.html`);
+      await page.locator('#bdSolBtn').click();
+      await expect(page.locator('#bdSolution')).toContainText('სწორი პასუხი');
+      // the picker opens on physics; switching to math lists math problems
+      await page.locator('#bdPickOpen').click();
+      await expect(page.locator('#bdPickSubject [data-s="physics"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.bd-prow').first()).toHaveAttribute('data-id', /^physics-/);
+      await page.locator('#bdPickSubject [data-s="math"]').click();
+      await expect(page.locator('.bd-prow').first()).toHaveAttribute('data-id', /^\d+-/);
+      expect(errors).toEqual([]);
+    });
+
     test('board: function lab', async ({ page }) => {
       const errors = watchErrors(page);
       await page.goto(`${base}/board.html?tool=graph`);
