@@ -1,8 +1,9 @@
 /*
- * Per-problem results saved in this browser (math problems with tags only).
+ * Per-problem results saved in this browser (tagged math and physics problems).
  * Written by quiz.js when a problem is answered, read by problems.js for the "ჩემი შედეგი" filter.
  *
  *   localStorage "problem-progress" = { "<grade>-<year>-<quiz>-<problem n>": { s: 1 | 0, t: <ms timestamp> } }
+ *   Physics ids start with "physics-" ("physics-9-2024-25-3-7"): the same numbers are math problems too.
  *   s is the result of the last attempt (1 = correct).
  */
 (function () {
@@ -14,9 +15,12 @@
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
   }
 
-  /** Id of one problem, e.g. "10-2025-26-1-7". Same numbering as data/problems.json (n is 1-based). */
-  function id(grade, year, quiz, n) {
-    return `${grade}-${year}-${quiz}-${n}`;
+  /**
+   * Id of one problem, e.g. "10-2025-26-1-7" (math) or "physics-10-2025-26-1-7".
+   * Same numbering as data/problems.json / data/physics-problems.json (n is 1-based); the database uses it too.
+   */
+  function id(grade, year, quiz, n, subject) {
+    return `${subject === "physics" ? "physics-" : ""}${grade}-${year}-${quiz}-${n}`;
   }
 
   function record(pid, correct) {

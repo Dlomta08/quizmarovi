@@ -599,16 +599,17 @@ function isAnswerCorrect(q, idx) {
   return Array.isArray(q.correct) ? q.correct.includes(idx) : idx === q.correct;
 }
 
-// Id for QuizProgress, or null when the problem can't be identified (physics, untagged, old random quiz).
+// Id for QuizProgress, or null when the problem can't be identified (untagged, old random quiz).
+// Physics ids start with "physics-" (progress.js), so they never mix with math ids.
 function problemIdFor(q, i) {
   if (!window.QuizProgress || !Array.isArray(q.topics)) return null;
-  if (window.QUIZ_SUBJECT) return null;   // physics problems have no ids (progress and the database are math only)
+  const subject = window.QUIZ_SUBJECT;   // "physics" or undefined (math)
   // random quizzes: rand.js / problems.js add `origin` (problems' own `source` is the book reference)
   const o = q.origin;
-  if (o && o.n) return QuizProgress.id(o.class, o.year, o.quiz, o.n);
+  if (o && o.n) return QuizProgress.id(o.class, o.year, o.quiz, o.n, subject);
   const p = window.QuizSite ? QuizSite.params : new URLSearchParams(location.search);
   const g = p.get("class"), y = p.get("year"), n = p.get("number");
-  return g && y && n ? QuizProgress.id(g, y, n, i + 1) : null;
+  return g && y && n ? QuizProgress.id(g, y, n, i + 1, subject) : null;
 }
 
 // Time spent per answer (saved for logged-in students): seconds since the quiz started or
@@ -846,7 +847,7 @@ function renderQuiz(){
     const opts = document.createElement("div");
     opts.className = "opts";
 
-    // Tag chips (math only), hidden behind a hint button that opens in steps:
+    // Tag chips, hidden behind a hint button that opens in steps:
     // 1st click: topic + difficulty, 2nd click: type + method (these give away more), then "hide".
     if (Array.isArray(q.topics) && window.TagUI) {
       const maxLevel = (q.type || []).length || (q.method || []).length ? 2 : 1;
@@ -906,8 +907,9 @@ function renderQuiz(){
       TagUI.ready.then(() => TagUI.renderChips(chips, q, { newTab: true })).catch(() => hint.remove());
     }
 
-    // "დაფაზე": the problem on the board (board.html), in a new tab so the quiz stays as it is (math problems with an id only)
-    const boardId = problemIdFor(q, i);
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the quiz stays as it is (math problems with an id only;
+    // the board reads data/problems.json)
+    const boardId = window.QUIZ_SUBJECT ? null : problemIdFor(q, i);
     if (boardId) {
       const boardLink = document.createElement("a");
       boardLink.className = "tag-hint-btn board-btn";

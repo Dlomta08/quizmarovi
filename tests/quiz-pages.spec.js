@@ -125,13 +125,55 @@ test('a running simulation shows on its ticket on the grade page', async ({ page
 test('physics pages load physics', async ({ page }) => {
   const errors = watchErrors(page);
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'quizzes.json'), 'utf8')).physics;
-  const g = Object.keys(index)[0], y = Object.keys(index[g])[0], n = index[g][y][0];
+  // a live quiz whose first question has options (some physics quizzes start with open questions)
+  const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'physics-problems.json'), 'utf8'));
+  const first = rows.find(r => r.n === 1 && ((index[r.g] || {})[r.y] || []).includes(r.q));
+  const g = String(first.g), y = first.y, n = first.q;
   await page.goto(`${base}/quiz/physics/${g}/${y}/${n}.html`);
   await expect(page.locator('html')).toHaveAttribute('data-subject', 'physics');
   await expect(page.locator('#mode-selection .mode-btn').first()).toBeEnabled();
   await expect(page.locator('#back-link')).toHaveAttribute('href', `/quiz/physics/${g}.html`);
+  // answers are saved under "physics-…" ids (progress.js), never under the math id with the same numbers
+  await page.locator('#mode-selection .mode-btn').first().click();
+  await page.locator('#quizForm fieldset').first().locator('label').first().click();
+  await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('problem-progress') || '{}'))))
+    .toContain(`physics-${g}-${y}-${n}-1`);
+  const keys = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('problem-progress') || '{}')));
+  expect(keys).not.toContain(`${g}-${y}-${n}-1`);
   await page.goto(`${base}/quiz/physics/${g}.html`);
   await expect(page.locator(`a.quiz-card[href="/quiz/physics/${g}/${y}/${n}.html"]`)).toHaveCount(1);
+  await expect(page.locator(`a.quiz-card[href="/quiz/physics/${g}/${y}/${n}.html"]`)).toHaveAttribute('data-state', 'started');
+  // ...and the math grade page doesn't count it
+  await page.goto(`${base}/quiz/${g}.html`);
+  await expect(page.locator(`a.quiz-card[data-year="${y}"][data-q="${n}"]`).first()).not.toHaveAttribute('data-state', 'started');
+  expect(errors).toEqual([]);
+});
+
+test('physics problem browser: physics rows, physics links, quiz from filters', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => localStorage.setItem('login-gate', 'off'));
+  await page.goto(`${base}/problems.html?subject=physics`);
+  await expect(page.locator('html')).toHaveAttribute('data-subject', 'physics');
+  await expect(page.locator('#subjectSwitch a[data-subject="physics"]')).toHaveAttribute('aria-current', 'page');
+  const card = page.locator('.pb-card').first();
+  await expect(card).toBeVisible();
+  await expect(card.locator('a.pb-open')).toHaveCount(1);   // no board link for physics
+  await expect(card.locator('a.pb-open')).toHaveAttribute('href', /^\/quiz\/physics\/\d+\/\d{4}-\d{2}\/\d+\.html$/);
+  // a topic chip filters, and the subject stays in the URL
+  const chip = card.locator('a.tag-chip--topic').first();
+  await expect(chip).toHaveAttribute('href', /^problems\.html\?subject=physics&topic=/);
+  await chip.click();
+  await expect.poll(() => new URL(page.url()).searchParams.get('topic')).toBeTruthy();
+  expect(new URL(page.url()).searchParams.get('subject')).toBe('physics');
+  // the math page is still math
+  await page.goto(`${base}/problems.html?topic=linear-eq`);
+  await expect(page.locator('#subjectSwitch a[data-subject="math"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.pb-card').first().locator('a.pb-open')).toHaveCount(2);
+  // physics quiz from the current results
+  await page.goto(`${base}/problems.html?subject=physics&grade=9`);
+  await expect(page.locator('#makeQuiz')).toBeEnabled();
+  await page.locator('#makeQuiz').click();
+  await page.waitForURL(/random-quiz\.html\?subject=physics/);
   expect(errors).toEqual([]);
 });
 

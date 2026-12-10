@@ -16,9 +16,10 @@
     { href: "/", label: "ქვიზები", page: "index",
       pages: ["index", "classes", "class-quizzes", "random-quiz-generator", "quiz", "random-quiz"],
       icon: icon('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>') },
-    { href: "/problems.html", label: "ამოცანები", page: "problems", pages: ["problems"],
+    // on physics pages the problems and theory tabs open the physics ones
+    { href: window.QUIZ_SUBJECT === "physics" ? "/problems.html?subject=physics" : "/problems.html", label: "ამოცანები", page: "problems", pages: ["problems"],
       icon: icon('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') },
-    // on physics pages (subjects.js sets QUIZ_SUBJECT) the theory tab opens the physics theory
+    // (subjects.js sets QUIZ_SUBJECT)
     { href: window.QUIZ_SUBJECT === "physics" ? "/theory.html?subject=physics" : "/theory.html", label: "თეორია", page: "theory", pages: ["theory"],
       icon: icon('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>') },
     { href: "/train.html", label: "ვარჯიში", page: "train", pages: ["train", "board", "formulas", "drills"],

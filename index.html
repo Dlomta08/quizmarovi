@@ -36,22 +36,22 @@
   <noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </noscript>
-  <link rel="stylesheet" href="theme.css?v=41">
+  <link rel="stylesheet" href="theme.css?v=42">
 
   <script src="darkmode.js?v=9"></script>
-  <script src="nav.js?v=6" defer></script>
+  <script src="nav.js?v=7" defer></script>
   <script src="festive.js?v=1" defer></script>
   <!-- student accounts (optional login): library, project config, header widget -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
   <script src="supabase-config.js?v=6" defer></script>
   <script src="auth.js?v=9" defer></script>
-  <script src="cloud.js?v=9" defer></script>
+  <script src="cloud.js?v=10" defer></script>
   <script src="feedback.js?v=7" defer></script>
   <script src="notice.js?v=8" defer></script>
   <!-- daily problem card: formulas (MathJax), quiz builder, card logic -->
   <script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, svg: { fontCache: "global" }, options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
-  <script src="practice.js?v=9" defer></script>
+  <script src="practice.js?v=10" defer></script>
   <script src="daily.js?v=9" defer></script>
 
   <style>
@@ -174,10 +174,10 @@
         if (window.QuizAuth && window.QuizCloud) {
             await QuizAuth.ready;
             const a = QuizAuth.isLoggedIn() ? await QuizCloud.lastAttempt() : null;
-            // problem id "10-2025-26-1-7" -> grade 10, year 2025-26, quiz 1
-            const m = a && /^(\d+)-(\d{4}-\d{2})-(\d+)-\d+$/.exec(a.problem_id);
+            // problem id "10-2025-26-1-7" -> grade 10, year 2025-26, quiz 1 ("physics-10-…" for physics)
+            const m = a && /^(physics-)?(\d+)-(\d{4}-\d{2})-(\d+)-\d+$/.exec(a.problem_id);
             const t = a ? Date.parse(a.created_at) : 0;
-            if (m && (!last || t > last.t)) last = { subject: "math", class: m[1], year: m[2], number: m[3], t };
+            if (m && (!last || t > last.t)) last = { subject: m[1] ? "physics" : "math", class: m[2], year: m[3], number: m[4], t };
         }
         if (!last || !last.class || !last.year || !last.number) return;
 

@@ -98,7 +98,7 @@ console.log(`data/physics-problems.json: ${physicsProblems.count} problems, ${(p
 
 // The duel answer key (supabase/answer-key.sql), which must be re-run in Supabase after quiz changes.
 const keys = require("./build-answer-key").build();
-console.log(`supabase/answer-key.sql: ${keys.count} problems (re-run it in the Supabase SQL Editor if it changed)`);
+console.log(`supabase/answer-key.sql: ${keys.count} math + ${keys.physics} physics problems (re-run it in the Supabase SQL Editor if it changed)`);
 
 // Per subject (math: theory/, physics: theory/physics/):
 // the theory list (data/theory.json, data/physics-theory.json), whose problem counts come from the problem index;

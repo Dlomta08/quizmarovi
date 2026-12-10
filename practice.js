@@ -4,7 +4,7 @@
  *
  *   QuizPractice.start(list, { back, totalAvailable, title, topic, subject })
  *   list = rows from data/problems.json ({ g, y, q, n, ... }), or data/physics-problems.json with subject: "physics"
- *   (physics opens random-quiz.html?subject=physics; physics answers are not saved anywhere)
+ *   (physics opens random-quiz.html?subject=physics; quiz.js saves those answers under "physics-…" ids)
  *
  * data/problems.json has no answers or solutions, so the original quiz files are loaded to
  * get them. Each problem keeps `origin` (its original grade/year/quiz/number), so answers in

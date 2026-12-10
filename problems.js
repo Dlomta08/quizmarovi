@@ -1,10 +1,13 @@
 /*
- * Problem browser (problems.html): filters math problems by area, topic, grade, difficulty, type and method.
+ * Problem browser (problems.html): filters problems by area, topic, grade, difficulty, type and method.
  *
- * - Data: data/problems.json (built by tools/build-problem-index.js) and data/tags.json (via tags-ui.js).
+ * - Math by default, physics with ?subject=physics (subjects.js sets QUIZ_SUBJECT; tags-ui.js then loads
+ *   data/physics-tags.json). The switch at the top links the two pages.
+ * - Data: data/problems.json / data/physics-problems.json (built by tools/build-problem-index.js) and the tags.
  * - Within one filter the choices are combined with OR, across filters with AND.
  * - Choosing a topic group (e.g. "ტრიგონომეტრია") includes all its subtopics.
  * - The filter state lives in the URL, e.g. problems.html?topic=trig-eq,log-eq&grade=10,11&difficulty=3
+ *   (physics: problems.html?subject=physics&topic=…)
  * - "ჩემი შედეგი" (status) filters by the results saved in this browser (progress.js).
  * - "ქვიზის შედგენა" turns the current results into a random quiz (random-quiz.html).
  */
@@ -12,6 +15,8 @@
   "use strict";
 
   const PAGE_SIZE = 20;
+  const SUBJECT = window.QUIZ_SUBJECT === "physics" ? "physics" : "math";
+  const physics = SUBJECT === "physics";
   const KINDS = ["status", "area", "topic", "grade", "difficulty", "type", "method"];
   const KIND_TITLES = {
     status: "ჩემი შედეგი",
@@ -71,6 +76,7 @@
 
   function writeUrl() {
     const p = new URLSearchParams();
+    if (physics) p.set("subject", "physics");
     KINDS.forEach(k => { if (selected[k].size) p.set(k, [...selected[k]].join(",")); });
     const qs = p.toString().replace(/%2C/g, ",");
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
@@ -353,9 +359,10 @@
     const open = document.createElement("a");
     open.className = "pb-open";
     // the quiz's own page (tools/build-quiz-pages.js); the local server needs the .html name
-    open.href = `/quiz/${p.g}/${p.y}/${p.q}` + (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ".html" : "");
+    open.href = QuizSite.quizUrl(p.g, p.y, p.q, SUBJECT);
     open.innerHTML = `ქვიზში გახსნა <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
-    // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are
+    // "დაფაზე": the problem on the board (board.html), in a new tab so the filters stay as they are (math only:
+    // the board reads data/problems.json)
     const board = document.createElement("a");
     board.className = "pb-open";
     board.href = `board.html?p=${p.g}-${p.y}-${p.q}-${p.n}`;
@@ -364,7 +371,8 @@
     board.innerHTML = `დაფაზე <i class="fas fa-pencil" aria-hidden="true"></i>`;
     const links = document.createElement("span");
     links.className = "pb-links";
-    links.append(board, open);
+    if (!physics) links.append(board);
+    links.append(open);
     meta.append(where, links);
 
     const body = document.createElement("div");
@@ -451,7 +459,7 @@
     el.practice.textContent = "იტვირთება...";
     try {
       // practice.js loads the original quiz files and opens random-quiz.html
-      await QuizPractice.start(pick, { back: "problems.html" + location.search, totalAvailable: pool.length });
+      await QuizPractice.start(pick, { subject: SUBJECT, back: "problems.html" + location.search, totalAvailable: pool.length });
     } catch (err) {
       console.error(err);
       alert("ქვიზის შედგენა ვერ მოხერხდა. სცადეთ თავიდან.");
@@ -471,16 +479,26 @@
   });
   window.addEventListener("popstate", () => { readUrl(); update(); });
 
+  // math / physics switch (problems.html)
+  document.querySelectorAll("#subjectSwitch a").forEach(a => {
+    if (a.dataset.subject === SUBJECT) a.setAttribute("aria-current", "page");
+  });
+  if (physics) {
+    document.getElementById("pbSubtitle").textContent = "ფიზიკის ამოცანები თემის, კლასის, სირთულისა და მეთოდის მიხედვით";
+    document.title = "ფიზიკის ამოცანები · ამოცანების ბაზა";
+  }
+
   Promise.all([
     TagUI.ready.then(t => { tags = t; }),
-    fetch("data/problems.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))),
+    fetch(physics ? "data/physics-problems.json" : "data/problems.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))),
   ])
     .then(([, data]) => {
       problems = data;
       const progress = window.QuizProgress ? QuizProgress.all() : {};
-      hasProgress = Object.keys(progress).length > 0;
+      // physics ids start with "physics-" (progress.js); only this subject's results open "ჩემი შედეგი"
+      hasProgress = Object.keys(progress).some(k => k.startsWith("physics-") === physics);
       problems.forEach(p => {
-        p.st = window.QuizProgress ? QuizProgress.status(QuizProgress.id(p.g, p.y, p.q, p.n), progress) : "new";
+        p.st = window.QuizProgress ? QuizProgress.status(QuizProgress.id(p.g, p.y, p.q, p.n, SUBJECT), progress) : "new";
       });
       readUrl();
       update();

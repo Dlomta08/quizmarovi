@@ -121,8 +121,7 @@
 
   /** Link to the problem browser filtered by one tag. */
   function filterUrl(kind, id) {
-    if (physics) return null; // the problem browser is math only
-    return `problems.html?${kind}=${encodeURIComponent(id)}`;
+    return `problems.html?${physics ? "subject=physics&" : ""}${kind}=${encodeURIComponent(id)}`;
   }
 
   /** Link to the theory page of a topic of this page's subject, or null if it has none (yet).

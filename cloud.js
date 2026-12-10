@@ -40,7 +40,8 @@
       p_answer: a.answer == null ? null : String(a.answer),
       p_is_correct: !!a.isCorrect,
       p_time: a.seconds == null ? null : Math.round(a.seconds),
-      p_subject: 'math'
+      // physics ids start with "physics-" (progress.js); the database keeps their answer key apart
+      p_subject: /^physics-/.test(a.problemId) ? 'physics' : 'math'
     };
     // topic practice (mastery.html): the answer counts only for this topic (supabase/04-topic-practice.sql)
     if (a.topic) args.p_topic = a.topic;

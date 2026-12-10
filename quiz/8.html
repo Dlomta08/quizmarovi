@@ -27,19 +27,19 @@
     <link rel="stylesheet" href="style.css?v=8">
     <link rel="stylesheet" href="quiz-pages.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="theme.css?v=41">
+    <link rel="stylesheet" href="theme.css?v=42">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#fbfaf3">
     <script src="darkmode.js?v=9"></script>
-    <script src="nav.js?v=6" defer></script>
+    <script src="nav.js?v=7" defer></script>
     <script src="festive.js?v=1" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
     <script src="auth.js?v=9" defer></script>
-    <script src="cloud.js?v=9" defer></script>
+    <script src="cloud.js?v=10" defer></script>
     <script src="subjects.js?v=8"></script>
     <script src="feedback.js?v=7" defer></script>
     <script src="notice.js?v=8" defer></script>
@@ -219,8 +219,8 @@
             const done = safeGet(keyprefix) === "true" || !!best;
             let answered = 0;
             if (!done) {
-                const pidPrefix = `${classNum}-${year}-${q}-`;   // progress.js ids (math only)
-                if (subject.id === "math") answered = Object.keys(progress).filter(k => k.startsWith(pidPrefix)).length;
+                const pidPrefix = `${subject.keyPrefix}${classNum}-${year}-${q}-`;   // progress.js ids ("physics-" for physics)
+                answered = Object.keys(progress).filter(k => k.startsWith(pidPrefix)).length;
                 answered = Math.max(answered, simAnswers(year, q));
             }
             const size = sizes[keyprefix.replace(/^done-/, "")];
@@ -242,7 +242,7 @@
             card.style.setProperty("--p", !done && answered && size ? Math.min(1, answered / size) : 0);
         }
         function refreshAll() {
-            const progress = subject.id === "math" ? safeJson("problem-progress") : {};
+            const progress = safeJson("problem-progress");
             const sizes = safeJson("quiz-sizes");
             document.querySelectorAll(".quiz-card[data-keyprefix]").forEach(c => renderTicket(c, progress, sizes));
             // year heading: "5 ქვიზი · 1 გავლილი"

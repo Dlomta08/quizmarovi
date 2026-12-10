@@ -601,6 +601,10 @@ html body .option-chip.is-wrong::after { content: '✗'; color: var(--red); }
 .pb-container { padding-left: 0 !important; padding-right: 0 !important; max-width: none !important; }
 .pb-header { text-align: left !important; }
 .pb-subtitle { margin-top: 0 !important; }
+/* math / physics switch: the layout of theory.css's .th-subjects (not loaded here); its look is in the theory block below */
+.pb-header .th-subjects { display: inline-flex; margin: .5rem 0 .6rem; }
+.pb-header .th-subjects a { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem 1rem; text-decoration: none; font-size: .92rem; font-weight: 500; }
+.pb-header .th-subjects a[aria-current="page"] { font-weight: 600; }
 .pb-card {
   background: var(--card-bg) !important; border: 1.5px solid var(--border-color) !important; border-radius: var(--r-sheet) !important;
   box-shadow: none !important; transition: border-color .15s, box-shadow .15s;

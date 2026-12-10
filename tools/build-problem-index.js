@@ -12,10 +12,9 @@
  *     a: area, t: [topics], d: difficulty, ty: [types], m: [methods], r: reviewed (0/1),
  *     x: question HTML, o: [options] (multiple choice only), i: image path, in: intro/task HTML }
  *
- * It also writes data/physics-problems.json — the physics multiple-choice problems with their topics, which the
- * physics theory pages use for their problem counts and the "ივარჯიშე" practice quiz (QuizPractice.start loads
- * texts, answers and solutions from the quiz files):
- *   { g, y, q, n, a: area, t: [topics] }
+ * It also writes data/physics-problems.json — the tagged physics multiple-choice problems, same entries,
+ * for the physics problem browser (problems.html?subject=physics) and the physics theory pages (problem counts,
+ * "ივარჯიშე" practice quiz).
  */
 "use strict";
 const fs = require("fs");
@@ -31,27 +30,31 @@ function groupHead(problems, k) {
   return null;
 }
 
+/** One index entry for problem k of quiz file q (see the format above). */
+function entry(q, p, k) {
+  const e = {
+    g: q.grade, y: q.year, q: q.quiz, n: k + 1,
+    a: p.area, t: p.topics || [], d: p.difficulty, ty: p.type || [], m: p.method || [],
+    r: p.tagsReviewed ? 1 : 0,
+    x: p.question || "",
+  };
+  if (p.options && p.options.length) e.o = p.options;
+  // a statement shared by several questions sits on the first one, `taskCount` = how many
+  // it covers; each of them gets it here (and the group's picture). Same rule as practice.js.
+  const head = groupHead(q.problems, k);
+  const image = p.image || (head && head.image);
+  if (image) e.i = image;
+  const task = head && (head.randomTask || head.task);
+  const intro = [p.intro, task].filter(s => typeof s === "string" && s.trim()).join("<br>");
+  if (intro) e.in = intro;
+  return e;
+}
+
 function build() {
   const out = [];
   for (const q of listMathQuizzes()) {
     q.problems.forEach((p, k) => {
-      if (!p.area) return; // untagged problems are not listed
-      const e = {
-        g: q.grade, y: q.year, q: q.quiz, n: k + 1,
-        a: p.area, t: p.topics || [], d: p.difficulty, ty: p.type || [], m: p.method || [],
-        r: p.tagsReviewed ? 1 : 0,
-        x: p.question || "",
-      };
-      if (p.options && p.options.length) e.o = p.options;
-      // a statement shared by several questions sits on the first one, `taskCount` = how many
-      // it covers; each of them gets it here (and the group's picture). Same rule as practice.js.
-      const head = groupHead(q.problems, k);
-      const image = p.image || (head && head.image);
-      if (image) e.i = image;
-      const task = head && (head.randomTask || head.task);
-      const intro = [p.intro, task].filter(s => typeof s === "string" && s.trim()).join("<br>");
-      if (intro) e.in = intro;
-      out.push(e);
+      if (p.area) out.push(entry(q, p, k)); // untagged problems are not listed
     });
   }
   // newest school year first, then grade, quiz and problem number
@@ -67,7 +70,7 @@ function buildPhysics() {
   for (const q of listPhysicsQuizzes()) {
     q.problems.forEach((p, k) => {
       if (!p.area || !p.options || !p.options.length) return;
-      out.push({ g: q.grade, y: q.year, q: q.quiz, n: k + 1, a: p.area, t: p.topics || [] });
+      out.push(entry(q, p, k));
     });
   }
   out.sort((a, b) => b.y.localeCompare(a.y) || a.g - b.g || a.q - b.q || a.n - b.n);

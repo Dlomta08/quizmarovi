@@ -10,9 +10,8 @@
  * - The list of pages comes from data/theory.json (tools/build-theory-index.js), labels from data/tags.json (TagUI).
  * - Pages with "reviewed: false" are drafts: shown only locally or after opening any page with ?drafts=1
  *   (TagUI.theoryDrafts; ?drafts=0 turns it off again), always with a banner and noindex.
- * - "ივარჯიშე" opens the problem browser filtered by the topic (problems.html?topic=<id>); physics has no problem
- *   browser, so there it opens all the topic's multiple-choice problems as a practice quiz (data/physics-problems.json,
- *   QuizPractice.start).
+ * - "ივარჯიშე" opens the problem browser filtered by the topic (problems.html?topic=<id>); for physics it opens all
+ *   the topic's multiple-choice problems as one practice quiz (data/physics-problems.json, QuizPractice.start).
  */
 (function () {
   "use strict";
@@ -177,7 +176,7 @@
     const row = visible(id);
     const area = TagUI.areaOf("topic", id) || "";
     if (row) return `<a class="th-chip" data-area="${area}" href="${topicHref(id)}">${esc(row.title)}</a>`;
-    const problems = TagUI.filterUrl("topic", id);   // null for physics (no problem browser)
+    const problems = TagUI.filterUrl("topic", id);   // the problem browser (problems.html[?subject=physics])
     if (!problems) return `<span class="th-chip" data-area="${area}" title="თეორია ჯერ არ არის">${esc(TagUI.label("topic", id))}</span>`;
     return `<a class="th-chip" data-area="${area}" href="${problems}" title="თეორია ჯერ არ არის — ამ თემის ამოცანები">` +
       `${esc(TagUI.label("topic", id))}<i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>`;
@@ -261,7 +260,7 @@
   }
 
   /** Physics "ივარჯიშე": every multiple-choice problem of the topic, newest first, as one practice quiz
-   *  (random-quiz.html?subject=physics; answers are not saved, physics has no progress). */
+   *  (random-quiz.html?subject=physics; answers are saved with the topic as practice_topic, like the topic map). */
   function practise(row, title, button) {
     const buttons = app.querySelectorAll("[data-practice]");
     buttons.forEach(b => { b.disabled = true; });
