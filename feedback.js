@@ -237,8 +237,17 @@
         screen: ctx.screen,
         botcheck: false
       };
-      // If the visitor left an email, let us reply to it directly.
+      // Logged-in sender: attach their account, so we know who wrote (not shown in the form).
+      const user = window.QuizAuth && QuizAuth.user;
+      if (user) {
+        const prof = QuizAuth.profile;
+        payload.account_email = user.email || "—";
+        payload.account_name = (prof && prof.username) || (user.user_metadata && user.user_metadata.full_name) || "—";
+        if (prof && prof.grade) payload.account_grade = prof.grade;
+      }
+      // If the visitor left an email, let us reply to it directly; else the account's email.
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact)) payload.replyto = payload.contact;
+      else if (user && user.email) payload.replyto = user.email;
 
       sendBtn.disabled = true;
       setStatus("იგზავნება...");
