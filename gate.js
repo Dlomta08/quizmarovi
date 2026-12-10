@@ -5,8 +5,10 @@
  *
  * Load it in <head> WITHOUT defer (so the page never flashes before the check), and load
  * supabase-js + supabase-config.js + auth.js (defer) on the same page.
- *   - until QuizAuth.ready says who is there, the page is hidden (html.gate-wait)
- *   - logged in -> the page shows; logged out -> a card with "შესვლა Google-ით" covers it
+ *   - a saved login in localStorage -> the page shows at once, without waiting for supabase-js
+ *     (QuizAuth.ready later covers it with the card if that login no longer works)
+ *   - no saved login -> a card with "შესვლა Google-ით" covers the page as soon as the HTML is parsed
+ *   - back from Google's redirect (?code=) -> the page is hidden (html.gate-wait) until QuizAuth.ready
  *   - logging in on the card opens the page at once; logging out on the page closes it again
  * The site's top bar and tab bar stay visible, so the visitor can go elsewhere.
  * This is only a door for the browser: the tools are static files and keep nothing private.
@@ -26,7 +28,25 @@
   }
   if (off) return;
 
-  root.classList.add("gate-wait", "gate-on");
+  // Decide at once, without waiting for supabase-js and the database (that took seconds on phones):
+  //   - a saved login (supabase-js keeps it in localStorage as sb-<project>-auth-token) -> show the page now;
+  //     if QuizAuth.ready later finds no user (expired / revoked), the card covers it then
+  //   - back from Google's redirect (?code=…, finished by supabase-js) -> hide the page until QuizAuth.ready
+  //   - neither -> a guest: the card right away
+  function savedLogin() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-[a-z0-9]+-auth-token$/.test(k) && localStorage.getItem(k)) return true;
+      }
+    } catch (e) { /* storage blocked */ }
+    return false;
+  }
+  const loggedIn = savedLogin();
+  const mode = loggedIn ? "open" : /[?&]code=/.test(location.search) ? "wait" : "card";
+
+  if (mode === "wait") root.classList.add("gate-wait", "gate-on");
+  else if (mode === "card") root.classList.add("gate-on");
 
   const css = `
 html.gate-on body > *:not(.main-nav):not(.tabbar):not(.gate):not(.auth-backdrop):not(script):not(style){visibility:hidden !important}
@@ -50,6 +70,8 @@ html.gate-wait .gate{display:none}
   (document.head || root).appendChild(style);
 
   let card = null;
+  let started = false;      // start() has run (deferred scripts, incl. auth.js, are done)
+  let signInSoon = false;
 
   function showCard(err) {
     if (!card) {
@@ -67,6 +89,7 @@ html.gate-wait .gate{display:none}
 </div>`;
       card.querySelector(".gate-go").addEventListener("click", () => {
         if (window.QuizAuth) window.QuizAuth.signIn();
+        else if (!started) signInSoon = true;   // the card came before auth.js: log in once it has run
         else location.reload();
       });
       document.body.appendChild(card);
@@ -79,6 +102,7 @@ html.gate-wait .gate{display:none}
   }
 
   function open() {
+    if (!root.classList.contains("gate-on")) return;   // already showing (saved login)
     root.classList.remove("gate-on");
     if (card) card.hidden = true;
     // canvases measured while hidden (board, lab) size themselves again
@@ -91,14 +115,25 @@ html.gate-wait .gate{display:none}
   }
 
   function start() {
+    started = true;
     const auth = window.QuizAuth;
-    if (!auth) {   // supabase-js didn't load (offline / blocked)
+    if (!auth) {   // supabase-js didn't load (offline / blocked); a saved login keeps the page
       root.classList.remove("gate-wait");
-      showCard("შესვლის სერვისი ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და განაახლე გვერდი.");
+      if (!loggedIn) showCard("შესვლის სერვისი ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და განაახლე გვერდი.");
       return;
     }
+    if (mode === "card") showCard();
+    if (signInSoon) auth.signIn();
     auth.ready.then(update);
     auth.onChange(update);
+  }
+
+  // A guest gets the card as soon as the HTML is parsed ("interactive" comes before the deferred
+  // scripts run; DOMContentLoaded waits for supabase-js from the CDN).
+  if (mode === "card") {
+    if (document.readyState === "loading") {
+      document.addEventListener("readystatechange", () => { if (!card && document.body) showCard(); }, { once: true });
+    } else showCard();
   }
 
   // deferred scripts (auth.js) have run by DOMContentLoaded
