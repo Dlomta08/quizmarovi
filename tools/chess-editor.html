@@ -37,6 +37,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .btn { min-height: 36px; padding: .3rem .8rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; }
 .btn:hover:not(:disabled) { background: #f3f1e8; }
 .btn.primary { background: var(--blue); color: #fff; font-weight: 700; box-shadow: 2px 3px 0 var(--line); }
+.btn.primary:hover:not(:disabled) { background: #2a4aa8; }
 .btn:disabled { opacity: .45; cursor: default; }
 .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
 label.f { display: grid; gap: 2px; font-size: .85rem; color: var(--soft); }
@@ -66,7 +67,9 @@ label.f input, label.f select, label.f textarea { padding: .35rem .5rem; border:
 .mode { display: flex; gap: 0; margin-bottom: 12px; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
 .mode button { flex: 1; min-height: 40px; border: 0; background: var(--card); cursor: pointer; font-weight: 600; }
 .mode button.on { background: var(--blue); color: #fff; }
-.status { min-height: 1.4em; margin: .6rem 0 0; font-size: .9rem; }
+.status { min-height: 1.4em; margin: -.2rem 0 .6rem; font-size: .95rem; font-weight: 600; }
+.why { margin: .3rem 0 0; color: var(--red); font-size: .9rem; font-weight: 600; }
+.why:empty { display: none; }
 .status.bad { color: var(--red); } .status.good { color: var(--green); }
 
 .eval { display: flex; align-items: center; gap: .8rem; padding: .5rem .7rem; background: #f3f1e8; border-radius: 8px; font-size: .9rem; margin-top: 12px; }
@@ -98,6 +101,7 @@ pre.out { margin: .4rem 0; padding: .7rem; background: var(--note); border-radiu
         <button type="button" id="modeSetup" class="on">1. პოზიცია</button>
         <button type="button" id="modeLine">2. ამოხსნის ჩაწერა</button>
       </div>
+      <p class="status" id="status"></p>
       <div class="board" id="board"></div>
       <div id="setupTools">
         <div class="palette" id="palette"></div>
@@ -116,7 +120,6 @@ pre.out { margin: .4rem 0; padding: .7rem; background: var(--note); border-radiu
           <button type="button" class="btn" id="flip2">⇅ შემობრუნება</button>
         </div>
       </div>
-      <p class="status" id="status"></p>
       <div class="eval" id="eval"><b id="evalScore">…</b><span><span id="evalBest"></span><br><small id="evalInfo">Stockfish იტვირთება…</small></span>
         <label style="margin-left:auto;font-size:.85rem"><input type="checkbox" id="engineOn" checked> ძრავა</label></div>
     </div>
@@ -156,6 +159,7 @@ pre.out { margin: .4rem 0; padding: .7rem; background: var(--note); border-radiu
         <button type="button" class="btn" id="copy">კოპირება</button>
         <button type="button" class="btn" id="new">ახალი ამოცანა</button>
       </div>
+      <p class="why" id="why"></p>
     </div>
 
     <div class="card">
@@ -416,15 +420,14 @@ function problems() {
   const c = checkSetup();
   if (!c.ok) return c.msg;
   const g = $("goal").value;
-  if (g !== "mate2" && !line.length) return "ჩაწერე ამოხსნა.";
+  if (g !== "mate2" && !line.length) return "ჩაწერე ამოხსნა: გადადი „2. ამოხსნის ჩაწერაზე“ და ითამაშე სვლები.";
   if (line.length % 2 === 0 && line.length) return "ამოხსნა ამომხსნელის სვლით უნდა მთავრდებოდეს (ახლა მოწინააღმდეგის პასუხით მთავრდება).";
   return "";
 }
 function refreshOut() {
   $("out").textContent = block();
   const p = problems();
-  $("add").disabled = !!p;
-  $("add").title = p;
+  $("why").textContent = p ? "სიაში დასამატებლად: " + p : "";
 }
 ["title", "note", "day", "goal"].forEach(id => $(id).addEventListener("input", () => { refreshOut(); saveDraft(); }));
 
