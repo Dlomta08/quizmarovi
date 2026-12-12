@@ -109,7 +109,8 @@
     if (id === "make_number" && Array.isArray(p.numbers) && p.target != null) return `${p.numbers.join(" · ")} → ${p.target}`;
     if (id === "chess" && (p.to_move === "w" || p.to_move === "b")) {
       const who = p.to_move === "w" ? "თეთრი იწყებს" : "შავი იწყებს";
-      return `${p.title || (p.goal === "tactic" ? "ტაქტიკა" : "მატი 2 სვლაში")} · ${who}`;
+      const goal = { mate2: "მატი 2 სვლაში", win: "ეტიუდი: მოგება", draw: "ეტიუდი: ფრე" }[p.goal] || "ტაქტიკა";
+      return `${p.title || goal} · ${who}`;
     }
     return GAMES[id].blurb;
   }

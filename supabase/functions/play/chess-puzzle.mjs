@@ -6,12 +6,13 @@
 //   "mate2"  mate in 2, checked by the computer: any first move that forces mate next move counts (or mates
 //            at once), and any mating second move counts. The defender's reply is chosen by the computer:
 //            the stored main line if the student played its key, otherwise the reply that leaves the fewest mates.
-//   "tactic" a stored line (puzzle_answers.answer.line, UCI moves: student, reply, student, …, student).
+//   "tactic", "win", "draw" (studies: "… to play and win / draw"): a stored line (puzzle_answers.answer.line, UCI moves: student, reply, student, …, student).
 //            The student must play the stored moves, except that when the line ends in mate, any mating
 //            final move counts too. Any length, so longer mates work the same way.
 // Moves are UCI strings: "e2e4", "e7e8q" (promotion letter q r b n).
 
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
+const LINE_GOALS = ["tactic", "win", "draw"];     // the student plays the stored line
 
 export function makeChess(Chess) {
   const toMove = uci => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
@@ -81,7 +82,7 @@ export function makeChess(Chess) {
 
   /**
    * Check the student's moves so far (only their own moves; the replies are worked out again here).
-   * puzzle: { fen, goal: "mate2" | "tactic", line?: [uci…] }   moves: [uci…], the last one is the new move
+   * puzzle: { fen, goal: "mate2" | "tactic" | "win" | "draw", line?: [uci…] }   moves: [uci…], the last one is the new move
    * @returns {{ kind: "invalid" } | { kind: "wrong" } | { kind: "good", reply: string } | { kind: "solved" }}
    *   invalid = an illegal move or a broken puzzle (no try used; legality is no secret).
    *   Anything else that is not a correct line so far counts as wrong (a try), even when the wrong move is an
@@ -105,7 +106,7 @@ export function makeChess(Chess) {
         if (i === 0) { correct = mate || everyReplyMated(game); done = mate; }
         else if (i === 1) { correct = mate; done = mate; }
         else return { kind: "wrong" };
-      } else if (puzzle.goal === "tactic" && line && line.length % 2 === 1) {
+      } else if (LINE_GOALS.includes(puzzle.goal) && line && line.length % 2 === 1) {
         const finalIdx = (line.length - 1) / 2;
         if (i > finalIdx) return { kind: "wrong" };
         correct = i === finalIdx && mateEnd ? mate : sameMove(moves[i], line[2 * i]);
@@ -168,11 +169,11 @@ export function makeChess(Chess) {
       if (matingMoves(new Chess(fen)).length) warnings.push("აქ მატი 1 სვლაშიც არის (ძალიან მარტივია)");
       if (keys.length > 1) warnings.push(`რამდენიმე სწორი პირველი სვლაა: ${keys.join(", ")} (ყველა ჩაითვლება)`);
       if (uciLine && !keys.includes(uciLine[0])) errors.push(`შენახული ხაზის პირველი სვლა (${uciLine[0]}) მატს არ აიძულებს`);
-    } else if (goal === "tactic") {
-      if (!uciLine) errors.push("ტაქტიკას სჭირდება ამოხსნის ხაზი");
+    } else if (LINE_GOALS.includes(goal)) {
+      if (!uciLine) errors.push("ამ ამოცანას სჭირდება ამოხსნის ხაზი (line:)");
       else if (uciLine.length % 2 === 0) errors.push("ხაზი მოსწავლის სვლით უნდა მთავრდებოდეს (კენტი რაოდენობის სვლა)");
     } else {
-      errors.push(`goal უნდა იყოს "mate2" ან "tactic"`);
+      errors.push(`goal უნდა იყოს "mate2", "win", "draw" ან "tactic"`);
     }
     return { ok: !errors.length, errors, warnings, toMove: toMoveSide, line: uciLine, san, keys };
   }
