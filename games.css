@@ -1,0 +1,67 @@
+/* games.css — the daily games sticky notes (games.js): games.html and, behind ?games=1 until launch, the home page.
+   Uses the tokens of theme.css, so dark mode works by itself. */
+
+.games-page { max-width: 1180px; margin: 0 auto; padding: 110px var(--page-r, 16px) 48px var(--page-l, 16px); }
+.games-page .acc-lead { margin-bottom: 1.6rem; }
+
+.dg { width: 100%; }
+.dg[hidden] { display: none; }
+body.home .dg { margin-top: .4rem; }
+
+.dg-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem 1.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.dg-title { margin: 0; font: 700 1.45rem/1.2 var(--heading-font); color: var(--primary-color); }
+.dg-new {
+  display: inline-block; margin-left: .6rem; padding: 1px 8px; vertical-align: 4px; transform: rotate(-2deg);
+  font: 600 .78rem 'Noto Sans Georgian', sans-serif; color: var(--on-hl); background: var(--hl);
+}
+.dg-meta { display: flex; gap: .5rem 1.2rem; flex-wrap: wrap; font-size: .92rem; color: var(--text-secondary); }
+.dg-meta b { color: var(--text-primary); }
+.dg-streak b { color: var(--red); font-size: 1.05rem; }
+.dg-clock b { font-variant-numeric: tabular-nums; }
+
+.dg-notes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+.dg-note {
+  position: relative; display: flex; flex-direction: column; min-height: 168px; padding: 16px 14px 12px;
+  color: var(--note-ink); text-decoration: none; border-radius: var(--r-note);
+  box-shadow: 2px 3px 0 rgba(37, 39, 46, .2); transition: transform .15s;
+}
+:root[data-theme="dark"] .dg-note { box-shadow: 2px 3px 0 rgba(0, 0, 0, .45); }
+a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
+.dg-note::before {   /* the tape */
+  content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 17px; margin-left: -27px;
+  background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 1px rgba(0, 0, 0, .05); transform: rotate(-4deg);
+}
+:root[data-theme="dark"] .dg-note::before { background: rgba(255, 255, 255, .14); }
+.dg-n1 { background: var(--note-1); transform: rotate(-1.4deg); }
+.dg-n2 { background: var(--note-2); transform: rotate(1deg); }
+.dg-n3 { background: var(--note-3); transform: rotate(-.6deg); }
+.dg-n4 { background: var(--note-4); transform: rotate(1.3deg); }
+.dg-n5 { background: var(--note-5); transform: rotate(-1deg); }
+
+.dg-ic { font: 700 1.5rem/1 var(--heading-font); opacity: .55; margin-bottom: 6px; }
+.dg-note b { font: 700 1.02rem/1.25 var(--heading-font); }
+.dg-note small { margin-top: 4px; font-size: .8rem; line-height: 1.35; opacity: .78; }
+.dg-state { margin-top: auto; padding-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.dg-go { font-weight: 700; font-size: .9rem; border-bottom: 2px solid currentColor; }
+.dg-max { font-size: .76rem; opacity: .7; }
+.dg-soon { font-size: .8rem; font-weight: 600; padding: 1px 7px; border: 1.5px dashed currentColor; border-radius: 6px; opacity: .7; }
+.dg-stamp {
+  display: inline-block; padding: 1px 8px; font-weight: 700; font-size: .95rem; color: var(--green);
+  border: 2px solid var(--green); border-radius: 6px; transform: rotate(-4deg);
+}
+.dg-stamp.is-zero { color: var(--text-secondary); border-color: var(--text-secondary); }
+.dg-note.is-done b, .dg-note.is-done small { opacity: .55; }
+.dg-note.is-off { filter: grayscale(.6); opacity: .65; }
+
+.dg-msg { padding: 1rem 0; color: var(--text-secondary); }
+
+@media (max-width: 860px) {
+  .dg-notes { grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .dg-note { min-height: 0; padding: 14px 12px 10px; }
+  .dg-note:last-child { grid-column: 1 / -1; }
+  .dg-ic { font-size: 1.2rem; margin-bottom: 4px; }
+  .dg-title { font-size: 1.25rem; }
+  .dg-meta { font-size: .85rem; gap: .3rem 1rem; }
+  .games-page { padding-top: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .dg-note { transition: none; } }

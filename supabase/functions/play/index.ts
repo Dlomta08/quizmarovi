@@ -1,0 +1,130 @@
+// play — the one Edge Function that checks every try of the daily games (docs/daily-games-plan.md).
+//
+// The browser calls it with the student's login token (QuizAuth.client.functions.invoke("play", …)).
+// It reads the secret answers with the service key, which lives only in this function's settings
+// (SUPABASE_SERVICE_ROLE_KEY is set by Supabase itself) and never reaches the browser.
+//
+// Requests (POST, JSON):
+//   { action: "start",    puzzle_id }          open a play (records started_at)
+//   { action: "try",      puzzle_id, answer }  check one try
+//   { action: "solution", puzzle_id }          answer + explanation, only after the puzzle has closed
+// Answers to a try:
+//   { result: "correct", points }              solved
+//   { result: "scored", points }               a one-try game scored by closeness (estimate)
+//   { result: "not_yet", tries_left }          wrong, may try again (nothing more is said)
+//   { result: "out_of_tries", points: 0 }      wrong and no tries left
+//   { error: "not_open" | "closed" | "finished" | "not_ready" | "bad_answer" | … }
+// Open/close times (08:00–24:00 Asia/Tbilisi) and try limits are checked in the database
+// (supabase/09-daily-games.sql), so two tries sent at once can't both count.
+//
+// Deploy: supabase functions deploy play --no-verify-jwt   (the login is checked below instead)
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { RULES } from "./games.ts";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",   // no cookies are used; the login token travels in the header
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+function reply(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+}
+
+// database error codes raised by 09-daily-games.sql
+const DB_ERRORS = new Set(["missing", "not_open", "closed", "finished", "conflict"]);
+function dbError(e: { message?: string } | null): Response {
+  const code = e?.message ?? "";
+  if (DB_ERRORS.has(code)) return reply({ error: code }, code === "missing" ? 404 : 409);
+  console.error(e);
+  return reply({ error: "server" }, 500);
+}
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return reply({ error: "method" }, 405);
+
+  // who is asking (a real, logged-in student)
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const { data: auth } = token ? await db.auth.getUser(token) : { data: { user: null } };
+  const user = auth?.user;
+  if (!user) return reply({ error: "not_logged_in" }, 401);
+
+  let body: { action?: string; puzzle_id?: unknown; answer?: unknown };
+  try { body = await req.json(); } catch { return reply({ error: "bad_request" }, 400); }
+  const puzzleId = Number(body.puzzle_id);
+  if (!Number.isSafeInteger(puzzleId) || puzzleId <= 0) return reply({ error: "bad_request" }, 400);
+
+  const { data: puzzle, error: pErr } = await db.rpc("daily_games_puzzle", { p_puzzle: puzzleId }).maybeSingle();
+  if (pErr) return dbError(pErr);
+  if (!puzzle || puzzle.state === "not_scheduled") return reply({ error: "missing" }, 404);
+
+  const rule = RULES[puzzle.game_id];
+
+  switch (body.action) {
+    case "start": {
+      const { data, error } = await db.rpc("daily_games_start", { p_user: user.id, p_puzzle: puzzleId });
+      if (error) return dbError(error);
+      return reply({ play: publicPlay(data) });
+    }
+
+    case "try": {
+      if (!rule) return reply({ error: "not_ready" }, 501);
+      if (puzzle.state !== "open") return reply({ error: puzzle.state === "closed" ? "closed" : "not_open" }, 409);
+      if (body.answer === undefined || JSON.stringify(body.answer).length > 2000) return reply({ error: "bad_answer" }, 400);
+
+      const { data: play } = await db.from("plays").select("tries, finished_at")
+        .eq("user_id", user.id).eq("puzzle_id", puzzleId).maybeSingle();
+      const tries = play?.tries ?? 0;
+      if (play?.finished_at || tries >= rule.maxTries) return reply({ error: "finished" }, 409);
+
+      let secret = null;
+      if (rule.needsAnswer) {
+        const { data: row, error } = await db.from("puzzle_answers").select("answer").eq("puzzle_id", puzzleId).maybeSingle();
+        if (error) return dbError(error);
+        if (!row) { console.error("no answer for puzzle", puzzleId); return reply({ error: "server" }, 500); }
+        secret = row.answer;
+      }
+
+      const tryNo = tries + 1;
+      const r = rule.check({ payload: puzzle.payload, secret, answer: body.answer as never, tryNo });
+      if (r.kind === "not_ready") return reply({ error: "not_ready" }, 501);   // no try used
+      if (r.kind === "invalid") return reply({ error: "bad_answer" }, 400);    // no try used
+
+      const finished = r.correct || !!r.finish || tryNo >= rule.maxTries;
+      const { data: saved, error } = await db.rpc("daily_games_save_try", {
+        p_user: user.id, p_puzzle: puzzleId, p_expected_tries: tries, p_max_tries: rule.maxTries,
+        p_answer: body.answer, p_correct: r.correct, p_points: r.points, p_finished: finished,
+      });
+      if (error) return dbError(error);
+
+      if (r.correct) return reply({ result: "correct", points: saved.points });
+      if (finished && r.finish) return reply({ result: "scored", points: saved.points });
+      if (finished) return reply({ result: "out_of_tries", points: 0 });
+      return reply({ result: "not_yet", tries_left: rule.maxTries - saved.tries });
+    }
+
+    case "solution": {
+      if (puzzle.state !== "closed") return reply({ error: "not_closed" }, 409);
+      const { data: row, error } = await db.from("puzzle_answers").select("answer, explanation")
+        .eq("puzzle_id", puzzleId).maybeSingle();
+      if (error) return dbError(error);
+      return reply({ answer: row?.answer ?? null, explanation: row?.explanation ?? null });
+    }
+
+    default:
+      return reply({ error: "bad_request" }, 400);
+  }
+});
+
+// what the browser may see of a play (it can read its own plays anyway)
+function publicPlay(p: Record<string, unknown> | null) {
+  if (!p) return null;
+  const { puzzle_id, started_at, finished_at, tries, is_correct, points } = p;
+  return { puzzle_id, started_at, finished_at, tries, is_correct, points };
+}
