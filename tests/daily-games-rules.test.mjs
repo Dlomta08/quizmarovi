@@ -7,9 +7,12 @@ import fs from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 
 const dir = new URL("../supabase/functions/play/", import.meta.url);
-// games.ts imports ./make-number.mjs and ./sprint.mjs: point those at the real files
+// games.ts imports ./make-number.mjs, ./sprint.mjs, ./chess-puzzle.mjs and npm:chess.js (Deno):
+// point those at the real files and at the chess.js devDependency
+const chessJs = import.meta.resolve("chess.js");
 const src = stripTypeScriptTypes(fs.readFileSync(new URL("games.ts", dir), "utf8"))
-  .replace(/from "\.\/([a-z-]+\.mjs)"/g, (_, f) => `from "${new URL(f, dir).href}"`);
+  .replace(/from "\.\/([a-z-]+\.mjs)"/g, (_, f) => `from "${new URL(f, dir).href}"`)
+  .replace(/from "npm:chess\.js@[\d.]+"/, `from "${chessJs}"`);
 const { RULES, estimatePoints } = await import("data:text/javascript," + encodeURIComponent(src));
 const MN = await import(new URL("make-number.mjs", dir).href);
 const SP = await import(new URL("sprint.mjs", dir).href);
@@ -49,9 +52,66 @@ test("olympiad: 30 / 20 / 10, number or option", () => {
   assert.equal(RULES.olympiad.maxTries, 3);
 });
 
-test("chess answers not_ready until step 3 (no try used)", () => {
-  assert.equal(RULES.chess.check({ payload: {}, secret: null, answer: {}, tryNo: 1 }).kind, "not_ready");
+// back-rank mate in 2: 1. Re8+ Rxe8 2. Rxe8#
+const BACK_RANK = "r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1";
+// two rooks, no stored line: 1. Ra7 (or Rb7) and mate on the 8th rank next move
+const LADDER = "7k/8/8/8/8/8/R7/1R4K1 w - - 0 1";
+const chessTry = (payload, secret, moves, tryNo = 1) => RULES.chess.check({ payload, secret, answer: { moves }, tryNo });
+
+test("chess mate in 2: a right first move gets a reply and uses no try, any mate finishes", () => {
+  const p = { fen: BACK_RANK, goal: "mate2" }, s = { line: ["e2e8", "a8e8", "e1e8"] };
+  assert.deepEqual(chessTry(p, s, ["e2e8"]), { kind: "progress", reply: "a8e8" });
+  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"]), { kind: "checked", correct: true, points: 20 });
+  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"], 2), { kind: "checked", correct: true, points: 10 });
+  assert.deepEqual(chessTry(p, s, ["h2h3"]), { kind: "checked", correct: false, points: 0 });
+  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e2"]), { kind: "checked", correct: false, points: 0 });
   assert.equal(RULES.chess.maxTries, 2);
+});
+
+test("chess mate in 2 without a stored line: every key counts, the computer defends", () => {
+  const p = { fen: LADDER, goal: "mate2" };
+  for (const key of ["a2a7", "b1b7"]) {
+    const r = chessTry(p, {}, [key]);
+    assert.equal(r.kind, "progress");
+    const fin = key === "a2a7" ? "b1b8" : "a2a8";
+    assert.equal(chessTry(p, {}, [key, r.reply, fin].filter((_, i) => i !== 1)).kind, "checked");
+    assert.equal(chessTry(p, {}, [key, fin]).correct, true);
+  }
+});
+
+test("chess: illegal moves use no try; a wrong earlier move is still a wrong try", () => {
+  const p = { fen: BACK_RANK, goal: "mate2" };
+  assert.equal(chessTry(p, {}, ["e1e8"]).kind, "invalid");          // blocked by the e2 rook
+  assert.equal(chessTry(p, {}, ["e2e9"]).kind, "invalid");
+  assert.equal(chessTry(p, {}, []).kind, "invalid");
+  assert.equal(RULES.chess.check({ payload: p, secret: {}, answer: {}, tryNo: 1 }).kind, "invalid");
+  assert.deepEqual(chessTry(p, {}, ["h2h3", "e1e8"]), { kind: "checked", correct: false, points: 0 });
+  assert.deepEqual(chessTry(p, {}, ["e2e8", "e1e8", "g1f1"]), { kind: "checked", correct: false, points: 0 });
+});
+
+test("chess tactic: the stored line, any mate on the last move", () => {
+  const p = { fen: BACK_RANK, goal: "tactic" }, s = { line: ["e2e8", "a8e8", "e1e8"] };
+  assert.deepEqual(chessTry(p, s, ["e2e8"]), { kind: "progress", reply: "a8e8" });
+  assert.equal(chessTry(p, s, ["e2e8", "e1e8"]).correct, true);
+  assert.equal(chessTry(p, s, ["e2e7"]).correct, false);
+  // a line that doesn't end in mate: only the stored move counts (1. Rxa8+ wins the queen; Kf1 is legal but wrong)
+  const win = { fen: "q3k3/8/8/8/8/8/8/R5K1 w - - 0 1", goal: "tactic" }, line = { line: ["a1a8"] };
+  assert.equal(chessTry(win, line, ["a1a8"]).correct, true);
+  assert.equal(chessTry(win, line, ["g1f1"]).correct, false);
+});
+
+test("chess validation (tools/check-chess-puzzles.mjs)", async () => {
+  const { Chess } = await import(chessJs);
+  const { makeChess } = await import(new URL("chess-puzzle.mjs", dir).href);
+  const C = makeChess(Chess);
+  const v = C.validate({ fen: BACK_RANK, goal: "mate2", line: ["Re8+", "Rxe8", "Rxe8#"] });
+  assert.equal(v.ok, true);
+  assert.deepEqual(v.line, ["e2e8", "a8e8", "e1e8"]);
+  assert.deepEqual(v.keys, ["e2e8"]);
+  assert.equal(C.validate({ fen: BACK_RANK.replace(" w ", " b "), goal: "mate2" }).ok, false);
+  assert.equal(C.validate({ fen: "not a fen", goal: "mate2" }).ok, false);
+  assert.equal(C.validate({ fen: BACK_RANK, goal: "tactic", line: ["Re8+", "Rxe8"] }).ok, false);   // must end with the student's move
+  assert.equal(C.validate({ fen: LADDER, goal: "mate2" }).warnings.length, 1);   // two keys
 });
 
 // ------------------------------------------------------------------ make the number

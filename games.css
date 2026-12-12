@@ -66,7 +66,7 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .dg-note { transition: none; } }
 
-/* ---- game pages (game-page.js + make-number.js, sprint.js): one sheet per game ---- */
+/* ---- game pages (game-page.js + make-number.js, sprint.js, chess-game.js): one sheet per game ---- */
 .gp-page { max-width: 640px; }
 .gp-card {
   position: relative; padding: 26px 26px 22px; border: 1.5px solid var(--line); border-radius: var(--r-label);
@@ -144,9 +144,54 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 .sp-review .is-right td:last-child { color: var(--green); font-weight: 700; }
 .sp-review .is-wrong td:last-child { color: var(--red); }
 
+/* chess (chess-game.js): our own board, soft wooden squares, the cburnett pieces from icons/chess/ */
+.gp-chess { --ch-light: #f1e4c8; --ch-dark: #c49a6c; --ch-hl: rgba(255, 214, 64, .55); }
+:root[data-theme="dark"] .gp-chess { --ch-light: #d9c9a8; --ch-dark: #9c7550; }
+.ch-wrap { position: relative; max-width: 480px; margin: 0 auto; }
+.ch-board {
+  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 6px; box-shadow: 3px 4px 0 var(--line); user-select: none;
+}
+.ch-sq { position: relative; display: block; padding: 0; margin: 0; border: 0; border-radius: 0; cursor: pointer; aspect-ratio: 1; }
+.ch-sq.is-light { background: var(--ch-light); }
+.ch-sq.is-dark { background: var(--ch-dark); }
+.ch-sq img { position: absolute; inset: 4%; width: 92%; height: 92%; pointer-events: none; }
+.ch-sq.is-last { box-shadow: inset 0 0 0 100vmax var(--ch-hl); }
+.ch-sq.is-sel { box-shadow: inset 0 0 0 100vmax rgba(80, 160, 90, .55); }
+.ch-sq.is-check { background: radial-gradient(circle, #ff4d4d 0%, rgba(231, 76, 60, .6) 45%, transparent 75%), var(--ch-light); }
+.ch-sq.is-dark.is-check { background: radial-gradient(circle, #ff4d4d 0%, rgba(231, 76, 60, .6) 45%, transparent 75%), var(--ch-dark); }
+.ch-sq.is-target::after {
+  content: ""; position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: rgba(40, 60, 40, .32);
+}
+.ch-sq.is-capture::after { content: ""; position: absolute; inset: 3%; border-radius: 50%; border: 5px solid rgba(40, 60, 40, .32); }
+.ch-sq:focus-visible { outline: 3px solid var(--primary-color); outline-offset: -3px; z-index: 1; }
+.ch-rank, .ch-file { position: absolute; font-size: .68rem; font-weight: 700; line-height: 1; pointer-events: none; }
+.ch-rank { left: 3px; top: 3px; }
+.ch-file { right: 3px; bottom: 2px; }
+.ch-sq.is-light .ch-rank, .ch-sq.is-light .ch-file { color: var(--ch-dark); }
+.ch-sq.is-dark .ch-rank, .ch-sq.is-dark .ch-file { color: var(--ch-light); }
+.ch-promo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; padding: .8rem 1rem; text-align: center;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: 3px 4px 0 var(--line);
+}
+.ch-promo p { margin: 0 0 .5rem; font-weight: 600; }
+.ch-promo div { display: flex; gap: .4rem; }
+.ch-promo div button { width: 56px; height: 56px; padding: 4px; background: var(--ch-light); border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; }
+.ch-promo div button img { width: 100%; height: 100%; }
+.ch-promo-x { margin-top: .5rem; background: none; border: 0; color: var(--text-secondary); text-decoration: underline; cursor: pointer; }
+.ch-status { min-height: 1.5em; margin: .9rem 0 0; text-align: center; font-weight: 600; color: var(--text-secondary); }
+.ch-status.is-good { color: var(--green); }
+.ch-status.is-bad { color: var(--red); }
+.gp-chess .gp-actions { justify-content: center; margin-top: .2rem; }
+.ch-replay { margin-top: .4rem; min-height: 38px; padding: .3rem 1rem; font-size: .9rem; }
+.ch-credit { margin: 1rem 0 0; font-size: .75rem; color: var(--text-secondary); }
+.ch-credit a { color: inherit; }
+
 @media (max-width: 600px) {
   .gp-card { padding: 20px 16px 18px; }
   .mn-keys { grid-template-columns: repeat(4, 1fr); }
   .mn-target b { font-size: 2.7rem; }
   .sp-q { font-size: 2rem; }
+  .ch-board { box-shadow: 2px 3px 0 var(--line); }
+  .ch-rank, .ch-file { font-size: .6rem; }
 }

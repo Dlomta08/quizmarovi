@@ -1,16 +1,20 @@
 // games.ts — the rules of each daily game: how many tries, how a try is checked and scored.
 // Pure functions (no database), so they can be tested on their own (tests/daily-games-rules.test.mjs).
-// Steps 2–4 of docs/daily-games-plan.md fill in the games that still answer "not ready".
 // The maths of make_number and sprint lives in plain .mjs files, which the browser and the tools use too.
 
 import * as makeNumber from "./make-number.mjs";
 import * as sprint from "./sprint.mjs";
+import { Chess } from "npm:chess.js@1.4.0";
+import { makeChess } from "./chess-puzzle.mjs";
+
+const chess = makeChess(Chess);
 
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 
 export type CheckResult =
   | { kind: "checked"; correct: boolean; points: number; finish?: boolean; detail?: Json }  // a real try
   | { kind: "invalid"; reason?: string }                                    // bad input: no try used
+  | { kind: "progress"; reply: string }                                     // a good move, the puzzle goes on: no try used
   | { kind: "not_ready" };                                                  // game not built yet: no try used
 
 export interface Rule {
@@ -19,8 +23,6 @@ export interface Rule {
   // secret: the puzzle_answers.answer, or for sprint { questions, ms } (the student's session and the time taken)
   check(input: { payload: Json; secret: Json; answer: Json; tryNo: number }): CheckResult;
 }
-
-const notReady: Rule["check"] = () => ({ kind: "not_ready" });
 
 function num(x: unknown): number | null {
   return typeof x === "number" && Number.isFinite(x) ? x : null;
@@ -58,6 +60,8 @@ export function olympiadCorrect(secret: unknown, answer: unknown): boolean | nul
   return Math.abs(a - v) <= 1e-9 * Math.max(1, Math.abs(v));
 }
 
+export const CHESS_POINTS = [20, 10];
+
 export const RULES: Record<string, Rule> = {
   estimate: {
     maxTries: 1,
@@ -81,8 +85,26 @@ export const RULES: Record<string, Rule> = {
     },
   },
 
-  // Step 3: chess.js, any mating final move; 20 with no wrong move, 10 after 1, 0 after 2.
-  chess: { maxTries: 2, needsAnswer: true, check: notReady },
+  // Chess (chess-puzzle.mjs): payload { fen, goal: "mate2" | "tactic" }, secret { line?: [uci…] }.
+  // answer: { moves: [uci…] } = all the student's own moves so far, the last one new; the server replays them
+  // with its own replies, so nothing is kept between requests. A good move that isn't the end → "progress"
+  // (the reply move, no try used); a wrong move uses a try. 20 with no wrong move, 10 after 1, 0 after 2.
+  chess: {
+    maxTries: 2,
+    needsAnswer: true,
+    check({ payload, secret, answer, tryNo }) {
+      const fen = field(payload, "fen");
+      const goal = field(payload, "goal");
+      const moves = field(answer, "moves");
+      if (typeof fen !== "string" || !Array.isArray(moves)) return { kind: "invalid" };
+      const line = field(secret, "line");
+      const r = chess.checkMoves({ fen, goal, line: Array.isArray(line) ? line : null }, moves);
+      if (r.kind === "invalid") return { kind: "invalid" };
+      if (r.kind === "good") return { kind: "progress", reply: r.reply };
+      const ok = r.kind === "solved";
+      return { kind: "checked", correct: ok, points: ok ? CHESS_POINTS[tryNo - 1] ?? 0 : 0 };
+    },
+  },
 
   // 10 questions per student from user id + date (sprint.mjs); 1 point each + up to 10 speed points if 8+ right.
   // answer: { answers: [10 values] }; the time is measured by the server (index.ts passes it in secret.ms).

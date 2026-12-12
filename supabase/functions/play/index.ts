@@ -13,6 +13,7 @@
 // Answers to a try:
 //   { result: "correct", points }              solved
 //   { result: "scored", points, detail? }      a one-try game with partial points (estimate, sprint)
+//   { result: "good", reply }                  chess: a right move, the game goes on (reply = the other side's move)
 //   { result: "not_yet", tries_left }          wrong, may try again (nothing more is said)
 //   { result: "out_of_tries", points: 0 }      wrong and no tries left
 //   { error: "not_open" | "closed" | "finished" | "not_ready" | "bad_answer" (+ reason) | … }
@@ -130,6 +131,7 @@ Deno.serve(async (req) => {
       const r = rule.check({ payload: puzzle.payload, secret, answer: body.answer as never, tryNo });
       if (r.kind === "not_ready") return reply({ error: "not_ready" }, 501);   // no try used
       if (r.kind === "invalid") return reply({ error: "bad_answer", reason: r.reason ?? null }, 400);   // no try used
+      if (r.kind === "progress") return reply({ result: "good", reply: r.reply });                     // no try used
 
       const finished = r.correct || !!r.finish || tryNo >= rule.maxTries;
       const { data: saved, error } = await db.rpc("daily_games_save_try", {

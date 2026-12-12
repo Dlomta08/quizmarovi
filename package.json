@@ -6,6 +6,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "chess.js": "^1.4.0",
     "katex": "^0.16.11"
   },
   "scripts": {},
