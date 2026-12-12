@@ -7,7 +7,8 @@
 // Requests (POST, JSON):
 //   { action: "start",    puzzle_id }          open a play (records started_at); for the sprint also makes the
 //                                              student's 10 questions and returns them without answers
-//                                              (+ elapsed_ms, and the review once finished)
+//                                              (+ elapsed_ms, and the review once finished);
+//                                              for an answered estimate also its clues
 //   { action: "try",      puzzle_id, answer }  check one try
 //   { action: "solution", puzzle_id }          answer + explanation, only after the puzzle has closed
 // Answers to a try:
@@ -23,7 +24,7 @@
 // Deploy: supabase functions deploy play --no-verify-jwt   (the login is checked below instead)
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { RULES } from "./games.ts";
+import { RULES, estimateClues } from "./games.ts";
 import * as sprint from "./sprint.mjs";
 
 const CORS = {
@@ -74,6 +75,11 @@ Deno.serve(async (req) => {
     case "start": {
       const { data, error } = await db.rpc("daily_games_start", { p_user: user.id, p_puzzle: puzzleId });
       if (error) return dbError(error);
+      if (puzzle.game_id === "estimate" && data?.finished_at) {
+        // already answered: the clues again (as with the score), so a reload or another device shows them
+        const { data: key } = await db.from("puzzle_answers").select("answer").eq("puzzle_id", puzzleId).maybeSingle();
+        return reply({ play: publicPlay(data), clues: estimateClues(key?.answer) });
+      }
       if (puzzle.game_id !== "sprint") return reply({ play: publicPlay(data) });
 
       // sprint: the student's own 10 questions, made once; the clock starts now and runs on the server.
