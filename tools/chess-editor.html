@@ -251,7 +251,7 @@ function draw() {
     let p = null;
     if (line) { const x = game.get(sq); if (x) p = x.color + x.type.toUpperCase(); }
     else p = pos[sq];
-    const cls = ["sq", (FILES.indexOf(file) + rank) % 2 ? "l" : "d"];
+    const cls = ["sq", (FILES.indexOf(file) + rank) % 2 ? "d" : "l"];   // a1 (0 + 1) is dark
     if (sq === sel) cls.push("sel");
     if (last && (sq === last.from || sq === last.to)) cls.push("last");
     if (targets.some(m => m.to === sq)) cls.push(p ? "cap" : "tgt");
