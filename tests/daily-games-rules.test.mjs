@@ -6,8 +6,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 
-const src = fs.readFileSync(new URL("../supabase/functions/play/games.ts", import.meta.url), "utf8");
-const { RULES, estimatePoints } = await import("data:text/javascript," + encodeURIComponent(stripTypeScriptTypes(src)));
+const dir = new URL("../supabase/functions/play/", import.meta.url);
+// games.ts imports ./make-number.mjs and ./sprint.mjs: point those at the real files
+const src = stripTypeScriptTypes(fs.readFileSync(new URL("games.ts", dir), "utf8"))
+  .replace(/from "\.\/([a-z-]+\.mjs)"/g, (_, f) => `from "${new URL(f, dir).href}"`);
+const { RULES, estimatePoints } = await import("data:text/javascript," + encodeURIComponent(src));
+const MN = await import(new URL("make-number.mjs", dir).href);
+const SP = await import(new URL("sprint.mjs", dir).href);
 
 test("estimate: points by closeness", () => {
   const v = 1000;
@@ -44,10 +49,103 @@ test("olympiad: 30 / 20 / 10, number or option", () => {
   assert.equal(RULES.olympiad.maxTries, 3);
 });
 
-test("games of later steps answer not_ready (no try used)", () => {
-  for (const g of ["chess", "sprint", "make_number"]) {
-    assert.equal(RULES[g].check({ payload: {}, secret: null, answer: {}, tryNo: 1 }).kind, "not_ready", g);
-  }
-  assert.equal(RULES.make_number.maxTries, 10);
+test("chess answers not_ready until step 3 (no try used)", () => {
+  assert.equal(RULES.chess.check({ payload: {}, secret: null, answer: {}, tryNo: 1 }).kind, "not_ready");
   assert.equal(RULES.chess.maxTries, 2);
+});
+
+// ------------------------------------------------------------------ make the number
+test("make_number: exact fractions, all operator spellings", () => {
+  const v = t => { const r = MN.evaluate(t); return r.ok ? MN.show(r.value) : r.error; };
+  assert.equal(v("8 / 3 * 3"), "8");                 // exact, not 7.999…
+  assert.equal(v("8 ÷ 3 × 3"), "8");
+  assert.equal(v("8 : 3 · 3"), "8");                 // Georgian ":" for division
+  assert.equal(v("1/3 + 1/6"), "1/2");
+  assert.equal(v("(8 − 3) × (11 − 7)"), "20");
+  assert.equal(v("2 + 3 * 4"), "14");                // × before +
+  assert.equal(v("(2 + 3) * 4"), "20");
+  assert.equal(v("10 - 4 - 3"), "3");                // left to right
+  assert.equal(v("12 / 3 / 2"), "2");
+  assert.equal(v("5 / (3 - 3)"), "div0");
+  assert.equal(v(""), "empty");
+  for (const bad of ["2 +", "(2 + 3", "2 3", "-2 + 3", "2 ** 3", "2 + x", "()", "alert(1)", "2+3)"]) assert.equal(v(bad), "parse", bad);
+});
+
+test("make_number: each of the four numbers exactly once", () => {
+  const nums = [3, 7, 8, 11];
+  assert.deepEqual(MN.check("(11 - 7) * (8 - 3) + 4", nums, 24), { ok: false, error: "numbers" });   // extra 4
+  assert.deepEqual(MN.check("(11 - 7) * 8 - 3", nums, 29).ok, true);
+  assert.equal(MN.check("(11 - 7) * 8 - 3", nums, 29).correct, true);
+  assert.equal(MN.check("3 * 8 + 11 - 7", nums, 24).correct, false);   // 28
+  assert.deepEqual(MN.check("3 * 8", nums, 24), { ok: false, error: "numbers" });                    // not all four
+  assert.deepEqual(MN.check("33 * 8 - 7 - 11", nums, 246), { ok: false, error: "numbers" });          // 3 and 3 glued
+  assert.equal(MN.check("3 * 8 * (11 - 7) / 4", [3, 8, 11, 7], 24).ok, false);
+});
+
+test("make_number: the solver finds working expressions", () => {
+  const nums = [3, 7, 8, 11];
+  const all = MN.solveAll(nums);
+  assert.ok(all.size > 20);
+  for (const [value, expr] of all) {
+    const r = MN.check(expr, nums, value);
+    assert.ok(r.ok && r.correct, `${expr} should make ${value}`);
+  }
+  assert.ok(MN.solve([8, 3, 8, 3], 24));               // 8 : (3 − 8 : 3) = 24, needs fractions
+  assert.equal(MN.check(MN.solve([8, 3, 8, 3], 24), [8, 3, 8, 3], 24).correct, true);
+  assert.equal(MN.solve([1, 1, 1, 1], 24), null);
+});
+
+test("make_number rule: 15 points, typos use no try", () => {
+  const payload = { numbers: [3, 7, 8, 11], target: 29 };
+  const c = a => RULES.make_number.check({ payload, secret: null, answer: { expr: a }, tryNo: 1 });
+  assert.deepEqual(c("(11 - 7) * 8 - 3"), { kind: "checked", correct: true, points: 15 });
+  assert.deepEqual(c("3 * 7 + 8 + 11"), { kind: "checked", correct: false, points: 0 });   // 40
+  assert.deepEqual(c("3 + 7 +"), { kind: "invalid", reason: "parse" });
+  assert.deepEqual(c("3 + 7"), { kind: "invalid", reason: "numbers" });
+  assert.equal(RULES.make_number.maxTries, 10);
+});
+
+// ------------------------------------------------------------------ sprint
+test("sprint: 10 whole-number questions, same for the same student and day", () => {
+  const a = SP.questions("user-a", "2026-12-20");
+  assert.equal(a.length, 10);
+  assert.deepEqual(a, SP.questions("user-a", "2026-12-20"));
+  assert.notDeepEqual(a, SP.questions("user-b", "2026-12-20"));
+  assert.notDeepEqual(a, SP.questions("user-a", "2026-12-21"));
+  // the day's secret salt changes everything, so the public code alone can't predict a day's questions
+  assert.deepEqual(SP.questions("user-a", "2026-12-20", "s1"), SP.questions("user-a", "2026-12-20", "s1"));
+  assert.notDeepEqual(SP.questions("user-a", "2026-12-20", "s1"), SP.questions("user-a", "2026-12-20", "s2"));
+  for (let i = 0; i < 300; i++) {
+    for (const q of SP.questions("u" + i, "2026-12-20")) {
+      assert.ok(Number.isInteger(q.a) && q.a > 0 && q.a < 2000, JSON.stringify(q));
+      assert.ok(typeof q.q === "string" && q.q.length < 30, JSON.stringify(q));
+    }
+  }
+});
+
+test("sprint: points and speed points", () => {
+  const qs = SP.questions("x", "2026-12-20");
+  const all = qs.map(q => String(q.a));
+  const s = (answers, sec) => SP.score(qs, answers, sec * 1000);
+  assert.equal(s(all, 45).points, 20);                 // 10 right + 10 speed
+  assert.equal(s(all, 60).points, 20);
+  assert.equal(s(all, 90).points, 15);                 // speed 5
+  assert.equal(s(all, 120).points, 10);                // speed 0
+  assert.equal(s(all, 300).points, 10);
+  const seven = all.map((a, i) => (i < 3 ? "0" : a));
+  assert.equal(s(seven, 30).points, 7);                // fewer than 8 right: no speed points
+  const eight = all.map((a, i) => (i < 2 ? "" : a));
+  assert.equal(s(eight, 30).points, 18);
+  assert.equal(SP.readAnswer(" 336 "), 336);
+  assert.equal(SP.readAnswer("-4"), -4);
+  assert.equal(SP.readAnswer("12a"), null);
+});
+
+test("sprint rule: one try, scored with details", () => {
+  const qs = SP.questions("x", "2026-12-20");
+  const r = RULES.sprint.check({ payload: {}, secret: { questions: qs, ms: 75000 }, answer: { answers: qs.map(q => q.a) }, tryNo: 1 });
+  assert.equal(r.kind, "checked");
+  assert.equal(r.points, 18);                          // 10 + round(10 · 45/60) = 10 + 8
+  assert.equal(r.detail.correct, 10);
+  assert.equal(RULES.sprint.check({ payload: {}, secret: { questions: qs, ms: 1 }, answer: { answers: [1] }, tryNo: 1 }).kind, "invalid");
 });

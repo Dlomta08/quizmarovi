@@ -24,8 +24,8 @@
     make_number: { ic: "24", note: 4, tries: 10, blurb: "ოთხი რიცხვი, ერთი მიზანი" },
     olympiad:    { ic: "★",  note: 5, tries: 3,  blurb: "დღის რთული ამოცანა · 3 ცდა" },
   };
-  // game pages, added by steps 2–4 (e.g. make_number: "make-number.html"); without one the note says "მალე"
-  const PAGES = {};
+  // game pages (steps 2–4 add the rest); without one the note says "მალე"
+  const PAGES = { make_number: "make-number.html", sprint: "sprint.html" };
 
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const params = new URLSearchParams(location.search);

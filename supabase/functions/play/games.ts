@@ -1,17 +1,22 @@
 // games.ts — the rules of each daily game: how many tries, how a try is checked and scored.
 // Pure functions (no database), so they can be tested on their own (tests/daily-games-rules.test.mjs).
 // Steps 2–4 of docs/daily-games-plan.md fill in the games that still answer "not ready".
+// The maths of make_number and sprint lives in plain .mjs files, which the browser and the tools use too.
+
+import * as makeNumber from "./make-number.mjs";
+import * as sprint from "./sprint.mjs";
 
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 
 export type CheckResult =
-  | { kind: "checked"; correct: boolean; points: number; finish?: boolean }  // a real try
-  | { kind: "invalid" }                                                     // bad input: no try used
+  | { kind: "checked"; correct: boolean; points: number; finish?: boolean; detail?: Json }  // a real try
+  | { kind: "invalid"; reason?: string }                                    // bad input: no try used
   | { kind: "not_ready" };                                                  // game not built yet: no try used
 
 export interface Rule {
   maxTries: number;
   needsAnswer: boolean;   // false = nothing in puzzle_answers is needed (e.g. make_number checks the maths itself)
+  // secret: the puzzle_answers.answer, or for sprint { questions, ms } (the student's session and the time taken)
   check(input: { payload: Json; secret: Json; answer: Json; tryNo: number }): CheckResult;
 }
 
@@ -79,9 +84,39 @@ export const RULES: Record<string, Rule> = {
   // Step 3: chess.js, any mating final move; 20 with no wrong move, 10 after 1, 0 after 2.
   chess: { maxTries: 2, needsAnswer: true, check: notReady },
 
-  // Step 2: 10 questions per student from user id + date; 1 point each + up to 10 speed points.
-  sprint: { maxTries: 1, needsAnswer: false, check: notReady },
+  // 10 questions per student from user id + date (sprint.mjs); 1 point each + up to 10 speed points if 8+ right.
+  // answer: { answers: [10 values] }; the time is measured by the server (index.ts passes it in secret.ms).
+  sprint: {
+    maxTries: 1,
+    needsAnswer: false,
+    check({ secret, answer }) {
+      const qs = field(secret, "questions");
+      const ms = num(field(secret, "ms"));
+      const given = field(answer, "answers");
+      if (!Array.isArray(qs) || ms === null || !Array.isArray(given) || given.length !== qs.length) return { kind: "invalid" };
+      const s = sprint.score(qs, given, ms);
+      return {
+        kind: "checked", correct: s.correct === qs.length, points: s.points, finish: true,
+        // each student has their own questions, so showing the right answers gives nothing away
+        detail: { correct: s.correct, seconds: s.seconds, speed: s.speed, right: s.right, answers: qs.map((q: { a: number }) => q.a) },
+      };
+    },
+  },
 
-  // Step 2: parse the expression (never eval), each number once, exact fractions; 15 points, up to 10 tries.
-  make_number: { maxTries: 10, needsAnswer: false, check: notReady },
+  // Parse the expression (never eval), each of the four numbers once, exact fractions (make-number.mjs);
+  // 15 points when it makes the target, up to 10 tries. A typo or wrong numbers use no try.
+  // answer: { expr: "(8 − 3) × (11 − 7)" }
+  make_number: {
+    maxTries: 10,
+    needsAnswer: false,
+    check({ payload, answer }) {
+      const numbers = field(payload, "numbers");
+      const target = num(field(payload, "target"));
+      const expr = field(answer, "expr");
+      if (!Array.isArray(numbers) || target === null || typeof expr !== "string") return { kind: "invalid" };
+      const r = makeNumber.check(expr, numbers, target);
+      if (!r.ok) return { kind: "invalid", reason: r.error };
+      return { kind: "checked", correct: r.correct, points: r.correct ? 15 : 0 };
+    },
+  },
 };

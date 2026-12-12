@@ -9,3 +9,9 @@ Thumbs.db
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# daily games puzzles waiting to be scheduled (tools/build-daily-puzzles.mjs): never publish
+/private/
+
+# Supabase CLI cache (linked project, CLI version)
+/supabase/.temp/
