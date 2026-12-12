@@ -34,8 +34,11 @@ test("estimate: points by closeness", () => {
 });
 
 test("estimate: one try, always finishes", () => {
-  const r = RULES.estimate.check({ payload: {}, secret: { value: 8848 }, answer: { value: 8000 }, tryNo: 1 });   // 9.6% off
-  assert.deepEqual(r, { kind: "checked", correct: false, points: 16, finish: true });
+  const r = RULES.estimate.check({ payload: {}, secret: { value: 8848, clues: ["a", 5, "b"] }, answer: { value: 8000 }, tryNo: 1 });   // 9.6% off
+  assert.deepEqual(r, { kind: "checked", correct: false, points: 16, finish: true, detail: { clues: ["a", "b"] } });
+  assert.deepEqual(RULES.estimate.check({ payload: {}, secret: { value: 5 }, answer: { value: 5 }, tryNo: 1 }).detail, { clues: [] });
+  assert.equal(RULES.estimate.check({ payload: {}, secret: { value: 1 }, answer: { value: 0 }, tryNo: 1 }).kind, "invalid");
+  assert.equal(RULES.estimate.check({ payload: {}, secret: { value: 1 }, answer: { value: -3 }, tryNo: 1 }).kind, "invalid");
   assert.equal(RULES.estimate.maxTries, 1);
   assert.equal(RULES.estimate.check({ payload: {}, secret: { value: 1 }, answer: { value: "9" }, tryNo: 1 }).kind, "invalid");
 });

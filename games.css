@@ -66,7 +66,7 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .dg-note { transition: none; } }
 
-/* ---- game pages (game-page.js + make-number.js, sprint.js, chess-game.js): one sheet per game ---- */
+/* ---- game pages (game-page.js + make-number.js, sprint.js, chess-game.js, estimate-game.js): one sheet per game ---- */
 .gp-page { max-width: 640px; }
 .gp-card {
   position: relative; padding: 26px 26px 22px; border: 1.5px solid var(--line); border-radius: var(--r-label);
@@ -187,6 +187,39 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 .ch-credit { margin: 1rem 0 0; font-size: .75rem; color: var(--text-secondary); }
 .ch-credit a { color: inherit; }
 
+/* daily estimate (estimate-game.js): a slider by number of zeros, the clues after answering */
+.es-q { margin: .5rem 0 1.1rem; font: 700 1.45rem/1.35 var(--heading-font); color: var(--text-primary); }
+.es-big { text-align: center; font: 700 2.6rem/1.1 var(--heading-font); color: var(--red); margin: .2rem 0 .1rem; font-variant-numeric: tabular-nums; }
+.es-big small { display: block; min-height: 1.3em; margin-top: .3rem; font: 500 .95rem 'Noto Sans Georgian', sans-serif; color: var(--text-secondary); }
+.es-slider { margin: 1rem 0 0; }
+.es-range { display: block; width: 100%; height: 34px; margin: 0; accent-color: var(--primary-color); cursor: pointer; }
+.es-ticks { position: relative; height: 1.2em; margin: 0 9px; font-size: .75rem; color: var(--text-secondary); }
+.es-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.es-fine { display: flex; gap: .5rem; justify-content: center; margin: .9rem 0 0; }
+.es-fine button {
+  min-width: 68px; min-height: 42px; padding: 0 .8rem; font: 700 .95rem 'Noto Sans Georgian', sans-serif; color: var(--text-primary);
+  background: var(--card-bg); border: 1.5px solid var(--line); border-radius: var(--r-btn); cursor: pointer;
+}
+.es-fine button:hover { background: var(--card-bg-secondary); }
+.es-exact { display: flex; gap: .7rem; align-items: center; margin: .8rem 0 0; }
+.es-exact[hidden] { display: none; }
+.es-input {
+  flex: 1; min-width: 0; min-height: 50px; padding: .4rem .9rem; text-align: center; font: 700 1.4rem 'Noto Sans Georgian', sans-serif;
+  color: var(--text-primary); background: var(--card-bg-secondary); border: 2px solid var(--line); border-radius: var(--r-btn);
+}
+.es-unit { font-weight: 600; color: var(--text-secondary); }
+.es-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 1.1rem 0 .2rem; font-size: .75rem; text-align: center; }
+.es-scale span { padding: .3rem 0; border-radius: 4px; background: var(--card-bg-secondary); color: var(--text-secondary); }
+.es-scale span:first-child { background: #cdeccd; color: #205a20; font-weight: 700; }
+.es-mine, .es-answer { font-size: 1.05rem; }
+.es-answer span { color: var(--text-secondary); font-size: .95rem; }
+.es-clues-h { font-weight: 600; margin-top: 1rem !important; }
+.es-clues { display: grid; gap: .55rem; margin: .4rem 0 .8rem; padding: 0; list-style: none; }
+.es-clues li { padding: .55rem .8rem .55rem 2.1rem; position: relative; background: var(--note-2); color: var(--note-ink); border-radius: var(--r-note); box-shadow: 2px 3px 0 rgba(37, 39, 46, .15); font-size: .95rem; }
+.es-clues li::before { content: "💡"; position: absolute; left: .65rem; top: .5rem; }
+.es-clues li:nth-child(2) { background: var(--note-4); }
+.es-clues li:nth-child(3) { background: var(--note-5); }
+
 @media (max-width: 600px) {
   .gp-card { padding: 20px 16px 18px; }
   .mn-keys { grid-template-columns: repeat(4, 1fr); }
@@ -194,4 +227,7 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
   .sp-q { font-size: 2rem; }
   .ch-board { box-shadow: 2px 3px 0 var(--line); }
   .ch-rank, .ch-file { font-size: .6rem; }
+  .es-q { font-size: 1.25rem; }
+  .es-big { font-size: 2.2rem; }
+  .es-scale { font-size: .68rem; }
 }

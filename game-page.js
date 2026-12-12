@@ -42,7 +42,7 @@
     const client = QuizAuth.client;
     const [pz, pl] = await Promise.all([
       client.from("puzzles").select("id, game_id, day, payload").eq("id", id).maybeSingle(),
-      client.from("plays").select("tries, finished_at, points, is_correct").eq("puzzle_id", id).maybeSingle(),
+      client.from("plays").select("tries, finished_at, points, is_correct, last_answer").eq("puzzle_id", id).maybeSingle(),
     ]);
     if (pz.error) throw pz.error;
     const puzzle = pz.data && pz.data.game_id === gameId ? pz.data : null;

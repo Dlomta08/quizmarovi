@@ -45,6 +45,11 @@ export function estimatePoints(guess: number, value: number): number {
   return 0;
 }
 
+export function estimateClues(secret: unknown): string[] {
+  const c = field(secret, "clues");
+  return Array.isArray(c) ? c.filter((x): x is string => typeof x === "string") : [];
+}
+
 // Olympiad problem: a number ({ value }) or a multiple-choice option ({ option }); 30 / 20 / 10 on try 1 / 2 / 3.
 export const OLYMPIAD_POINTS = [30, 20, 10];
 
@@ -66,12 +71,14 @@ export const RULES: Record<string, Rule> = {
   estimate: {
     maxTries: 1,
     needsAnswer: true,
+    // payload { question, unit }; secret { value, clues: [how one could have estimated it] }.
+    // The clues come back only with the score (detail), the exact value and explanation after midnight.
     check({ secret, answer }) {
       const guess = num(field(answer, "value"));
       const value = num(field(secret, "value"));
-      if (guess === null || value === null) return { kind: "invalid" };
+      if (guess === null || value === null || guess <= 0 || guess > 1e15) return { kind: "invalid" };
       const points = estimatePoints(guess, value);
-      return { kind: "checked", correct: points === 20, points, finish: true };
+      return { kind: "checked", correct: points === 20, points, finish: true, detail: { clues: estimateClues(secret) } };
     },
   },
 

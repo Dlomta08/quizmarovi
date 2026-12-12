@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>დღის შეფასება · დღის თამაშები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://kfdsufwykgzctdznzdfq.supabase.co" crossorigin>
+    <!-- both fonts in one early request -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="account.css?v=13">
+    <link rel="stylesheet" href="games.css?v=4">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="theme.css?v=42">
+    <link rel="icon" type="image/png" href="paper.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#fbfaf3">
+    <script src="darkmode.js?v=9"></script>
+    <script src="gate.js?v=3"></script>
+    <script src="nav.js?v=7" defer></script>
+    <script src="festive.js?v=1" defer></script>
+    <!-- student accounts: library, project config, header widget -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
+    <script src="supabase-config.js?v=6" defer></script>
+    <script src="auth.js?v=9" defer></script>
+    <script src="feedback.js?v=8" defer></script>
+    <script src="game-page.js?v=2" defer></script>
+    <script src="estimate-game.js?v=1" defer></script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-content">
+            <a href="games.html" class="logo" data-direct>
+                <i class="fas fa-arrow-left"></i>
+                <span>დღის თამაშები</span>
+            </a>
+            <button id="toggle-dark" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="acc-page games-page gp-page">
+        <!-- the game (estimate-game.js, shared parts in game-page.js) -->
+        <div id="game"><p class="gp-msg">იტვირთება...</p></div>
+    </main>
+</body>
+</html>
