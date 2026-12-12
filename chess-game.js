@@ -1,5 +1,5 @@
 /*
- * chess-game.js — the daily chess puzzle (chess.html?p=<puzzle id>): mate in 2 or a tactic, from the puzzle's FEN.
+ * chess-game.js — the daily chess puzzle (chess.html?p=<puzzle id>): mate in 2, a study (win / draw) or a tactic, from its FEN.
  * The board is our own (CSS grid + the cburnett pieces in icons/chess/); chess.js (jsDelivr, exact version) only
  * knows the rules here: legal moves, check, promotion. Whether a move is right is decided by the "play" Edge
  * Function (supabase/functions/play/chess-puzzle.mjs): the page sends all the student's own moves so far and
@@ -18,6 +18,7 @@ const box = document.getElementById("game");
 const FILES = "abcdefgh";
 const NAMES = { w: "თეთრები", b: "შავები" };
 const PROMO = ["q", "r", "b", "n"];
+const TITLES = { mate2: "მატი 2 სვლაში", win: "ეტიუდი: მოგება", draw: "ეტიუდი: ფრე", tactic: "იპოვე საუკეთესო სვლა" };
 
 let Chess;                      // the chess.js class
 let puzzle, closed, tries = 0, finished = false, points = 0;
@@ -104,10 +105,12 @@ function move(uci) {
 // ------------------------------------------------------------------ the page
 function render() {
   const p = puzzle.payload;
-  const title = p.title || (p.goal === "mate2" ? "მატი 2 სვლაში" : "იპოვე საუკეთესო სვლა");
-  const task = p.goal === "mate2"
-    ? `${NAMES[side]} იწყებენ და მატს აცხადებენ 2 სვლაში. ნებისმიერი მატი ჩაითვლება.`
-    : `${NAMES[side]} იწყებენ. იპოვე საუკეთესო გაგრძელება.`;
+  const title = p.title || TITLES[p.goal] || TITLES.tactic;
+  const task = {
+    mate2: `${NAMES[side]} იწყებენ და მატს აცხადებენ 2 სვლაში. ნებისმიერი მატი ჩაითვლება.`,
+    win: `${NAMES[side]} იწყებენ და იგებენ. იპოვე ერთადერთი გზა.`,
+    draw: `${NAMES[side]} იწყებენ და ფრეს აღწევენ. იპოვე ერთადერთი გზა.`,
+  }[p.goal] || `${NAMES[side]} იწყებენ. იპოვე საუკეთესო გაგრძელება.`;
   box.innerHTML = `
     <div class="gp-card gp-chess">
       <div class="gp-head">

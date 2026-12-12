@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ჭადრაკის ამოცანების რედაქტორი</title>
+<link rel="icon" type="image/png" href="../paper.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap">
+<!--
+  Chess puzzle editor (author tool, not linked from the site; docs/daily-games-plan.md step 3).
+  1. Set up the position from the paper diagram: pick a piece, click squares (click again or right-click removes).
+  2. Who moves, the goal (win / draw / mate in 2 / tactic), title, note, day.
+  3. "ამოხსნის ჩაწერა": play the solution on the board, both sides.
+  4. "სიაში დამატება", then "ჩამოტვირთვა" → save the file as private/chess-puzzles.txt
+     and check it: node tools/check-chess-puzzles.mjs private/chess-puzzles.txt
+  The list is kept only in this browser (localStorage chess-editor:list); nothing is sent anywhere.
+  Stockfish 10 (stockfish.js, GPL, jsDelivr) runs in a worker in this tab and shows the evaluation as a hint;
+  the checker does the real verification.
+-->
+<style>
+:root {
+  --bg: #fbfaf3; --card: #fff; --ink: #25272e; --soft: #6b6e78; --line: #25272e; --blue: #1e3a8a; --red: #c0392b; --green: #1e7a3c;
+  --light: #f1e4c8; --dark: #c49a6c; --note: #fff3b0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 'Noto Sans Georgian', sans-serif; }
+h1 { margin: 0; font: 700 1.5rem 'Noto Serif Georgian', serif; color: var(--blue); }
+header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 16px 24px 4px; }
+header p { margin: 0; color: var(--soft); font-size: .9rem; }
+main { display: grid; grid-template-columns: minmax(300px, 520px) minmax(300px, 1fr); gap: 24px; padding: 12px 24px 40px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: 3px 4px 0 rgba(37,39,46,.18); padding: 16px; }
+.card + .card { margin-top: 16px; }
+h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.btn { min-height: 36px; padding: .3rem .8rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; }
+.btn:hover:not(:disabled) { background: #f3f1e8; }
+.btn.primary { background: var(--blue); color: #fff; font-weight: 700; box-shadow: 2px 3px 0 var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+label.f { display: grid; gap: 2px; font-size: .85rem; color: var(--soft); }
+label.f input, label.f select, label.f textarea { padding: .35rem .5rem; border: 1.5px solid #c9c6b8; border-radius: 6px; background: #fffef9; color: var(--ink); font-size: .95rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.fields .wide { grid-column: 1 / -1; }
+
+/* board */
+.board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; box-shadow: 3px 4px 0 var(--line); user-select: none; }
+.sq { position: relative; aspect-ratio: 1; cursor: pointer; }
+.sq.l { background: var(--light); } .sq.d { background: var(--dark); }
+.sq img { position: absolute; inset: 4%; width: 92%; height: 92%; pointer-events: none; }
+.sq.sel { box-shadow: inset 0 0 0 100vmax rgba(80,160,90,.55); }
+.sq.last { box-shadow: inset 0 0 0 100vmax rgba(255,214,64,.55); }
+.sq.tgt::after { content: ""; position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: rgba(40,60,40,.32); }
+.sq.cap::after { content: ""; position: absolute; inset: 3%; border-radius: 50%; border: 5px solid rgba(40,60,40,.32); }
+.sq .c { position: absolute; font-size: .65rem; font-weight: 700; line-height: 1; pointer-events: none; }
+.sq .r { left: 3px; top: 3px; } .sq .fl { right: 3px; bottom: 2px; }
+.sq.l .c { color: var(--dark); } .sq.d .c { color: var(--light); }
+
+.palette { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0 4px; }
+.palette button { aspect-ratio: 1; padding: 3px; background: var(--light); border: 1.5px solid #c9c6b8; border-radius: 6px; cursor: pointer; }
+.palette button img { width: 100%; height: 100%; display: block; }
+.palette button.on { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); background: #fff7df; }
+.palette .x { font-size: 1.2rem; font-weight: 700; color: var(--red); }
+
+.mode { display: flex; gap: 0; margin-bottom: 12px; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mode button { flex: 1; min-height: 40px; border: 0; background: var(--card); cursor: pointer; font-weight: 600; }
+.mode button.on { background: var(--blue); color: #fff; }
+.status { min-height: 1.4em; margin: .6rem 0 0; font-size: .9rem; }
+.status.bad { color: var(--red); } .status.good { color: var(--green); }
+
+.eval { display: flex; align-items: center; gap: .8rem; padding: .5rem .7rem; background: #f3f1e8; border-radius: 8px; font-size: .9rem; margin-top: 12px; }
+.eval b { font-size: 1.15rem; min-width: 4.2rem; font-variant-numeric: tabular-nums; }
+.eval small { color: var(--soft); }
+.moves { min-height: 3rem; padding: .5rem .7rem; background: #fffef9; border: 1.5px dashed #c9c6b8; border-radius: 8px; font-family: ui-monospace, Consolas, monospace; font-size: .95rem; word-spacing: .15rem; }
+.moves .who { color: var(--soft); }
+pre.out { margin: .4rem 0; padding: .7rem; background: var(--note); border-radius: 8px; white-space: pre-wrap; word-break: break-word; font: .9rem/1.5 ui-monospace, Consolas, monospace; }
+.list { display: grid; gap: .4rem; margin: .4rem 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: .5rem; align-items: center; padding: .4rem .6rem; background: #f8f6ee; border-radius: 6px; font-size: .9rem; }
+.list li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list li .btn { min-height: 28px; padding: .1rem .5rem; font-size: .8rem; }
+.promo { display: flex; gap: .4rem; margin-top: .5rem; }
+.promo[hidden] { display: none; }
+.promo button { width: 52px; height: 52px; padding: 3px; background: var(--light); border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; }
+.promo button img { width: 100%; height: 100%; }
+.hint { color: var(--soft); font-size: .85rem; margin: .3rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ჭადრაკის ამოცანების რედაქტორი</h1>
+  <p>დაალაგე პოზიცია დიაგრამიდან, ჩაწერე ამოხსნა, ჩამოტვირთე ფაილი. ყველაფერი მხოლოდ ამ ბრაუზერში ინახება.</p>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div class="mode">
+        <button type="button" id="modeSetup" class="on">1. პოზიცია</button>
+        <button type="button" id="modeLine">2. ამოხსნის ჩაწერა</button>
+      </div>
+      <div class="board" id="board"></div>
+      <div id="setupTools">
+        <div class="palette" id="palette"></div>
+        <p class="hint">აირჩიე ფიგურა და დააჭირე უჯრებს. იმავე ფიგურაზე ხელახლა დაჭერა ან მარჯვენა ღილაკი შლის.</p>
+        <div class="row">
+          <button type="button" class="btn" id="clear">დაფის გასუფთავება</button>
+          <button type="button" class="btn" id="start">საწყისი პოზიცია</button>
+          <button type="button" class="btn" id="flip">⇅ შემობრუნება</button>
+        </div>
+      </div>
+      <div id="lineTools" hidden>
+        <div class="promo" id="promo" hidden></div>
+        <div class="row">
+          <button type="button" class="btn" id="undo">↶ ბოლო სვლის წაშლა</button>
+          <button type="button" class="btn" id="reset">ამოხსნის წაშლა</button>
+          <button type="button" class="btn" id="flip2">⇅ შემობრუნება</button>
+        </div>
+      </div>
+      <p class="status" id="status"></p>
+      <div class="eval" id="eval"><b id="evalScore">…</b><span><span id="evalBest"></span><br><small id="evalInfo">Stockfish იტვირთება…</small></span>
+        <label style="margin-left:auto;font-size:.85rem"><input type="checkbox" id="engineOn" checked> ძრავა</label></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>ამოცანა</h2>
+      <div class="fields">
+        <label class="f">ვინ იწყებს
+          <select id="turn"><option value="w">თეთრები</option><option value="b">შავები</option></select></label>
+        <label class="f">მიზანი
+          <select id="goal">
+            <option value="win">ეტიუდი: იგებენ</option>
+            <option value="draw">ეტიუდი: ფრე</option>
+            <option value="mate2">მატი 2 სვლაში</option>
+            <option value="tactic">სხვა (ზუსტი ხაზი)</option>
+          </select></label>
+        <label class="f">როქი (თუ შეიძლება)
+          <span><label><input type="checkbox" class="cs" value="K"> თ ⟶</label> <label><input type="checkbox" class="cs" value="Q"> თ ⟵</label>
+          <label><input type="checkbox" class="cs" value="k"> შ ⟶</label> <label><input type="checkbox" class="cs" value="q"> შ ⟵</label></span></label>
+        <label class="f">დღე (არააუცილებელი)
+          <input type="date" id="day"></label>
+        <label class="f wide">სათაური (არააუცილებელი; ჩანს დაფის ზემოთ)
+          <input type="text" id="title" placeholder="მაგ.: ეტიუდი: მოგება"></label>
+        <label class="f wide">ახსნა (ჩანს შუაღამის შემდეგ)
+          <textarea id="note" rows="2" placeholder="რაშია ეტიუდის იდეა"></textarea></label>
+        <label class="f wide">FEN (ჩასვი, თუ გაქვს)
+          <input type="text" id="fen" spellcheck="false"></label>
+      </div>
+      <h2 style="margin-top:1rem">ამოხსნა</h2>
+      <div class="moves" id="moves"><span class="who">ჯერ ცარიელია: გადადი „ამოხსნის ჩაწერაზე“ და ითამაშე სვლები.</span></div>
+      <h2 style="margin-top:1rem">ფაილისთვის</h2>
+      <pre class="out" id="out"></pre>
+      <div class="row">
+        <button type="button" class="btn primary" id="add">სიაში დამატება</button>
+        <button type="button" class="btn" id="copy">კოპირება</button>
+        <button type="button" class="btn" id="new">ახალი ამოცანა</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ჩემი სია (<span id="count">0</span>)</h2>
+      <ul class="list" id="list"></ul>
+      <div class="row">
+        <button type="button" class="btn primary" id="download">ჩამოტვირთვა (chess-puzzles.txt)</button>
+      </div>
+      <p class="hint">შეინახე ფაილი <b>private/</b> საქაღალდეში და შეამოწმე: <code>node tools/check-chess-puzzles.mjs private/chess-puzzles.txt</code></p>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
+
+const PIECES = "../icons/chess/";
+const FILES = "abcdefgh";
+const LIST_KEY = "chess-editor:list", DRAFT_KEY = "chess-editor:draft";
+const $ = id => document.getElementById(id);
+
+let pos = {};                // setup: square → "wK"
+let mode = "setup";          // setup | line
+let tool = "wK";
+let flipped = false;
+let game = null;             // line mode: chess.js game from the setup position
+let sel = null;
+let editing = null;          // index in the list being edited
+
+// ------------------------------------------------------------------ setup position ↔ FEN
+function setupFen() {
+  const rows = [];
+  for (let r = 8; r >= 1; r--) {
+    let row = "", empty = 0;
+    for (const f of FILES) {
+      const p = pos[f + r];
+      if (!p) { empty++; continue; }
+      if (empty) { row += empty; empty = 0; }
+      row += p[0] === "w" ? p[1] : p[1].toLowerCase();
+    }
+    rows.push(row + (empty || ""));
+  }
+  const cs = [...document.querySelectorAll(".cs")].filter(c => c.checked).map(c => c.value).join("") || "-";
+  return `${rows.join("/")} ${$("turn").value} ${cs} - 0 1`;
+}
+function loadFen(fen) {
+  const parts = fen.trim().split(/\s+/);
+  const rows = (parts[0] || "").split("/");
+  if (rows.length !== 8) return false;
+  const next = {};
+  for (let i = 0; i < 8; i++) {
+    let f = 0;
+    for (const ch of rows[i]) {
+      if (/\d/.test(ch)) { f += +ch; continue; }
+      if (!/[kqrbnp]/i.test(ch) || f > 7) return false;
+      next[FILES[f] + (8 - i)] = (ch === ch.toUpperCase() ? "w" : "b") + ch.toUpperCase();
+      f++;
+    }
+  }
+  pos = next;
+  $("turn").value = parts[1] === "b" ? "b" : "w";
+  document.querySelectorAll(".cs").forEach(c => { c.checked = (parts[2] || "").includes(c.value); });
+  return true;
+}
+
+// is the setup a legal starting position? → { ok, msg }
+function checkSetup() {
+  const fen = setupFen();
+  const kings = Object.values(pos);
+  if (kings.filter(p => p === "wK").length !== 1 || kings.filter(p => p === "bK").length !== 1)
+    return { ok: false, msg: "საჭიროა ზუსტად ერთი თეთრი და ერთი შავი მეფე." };
+  if (Object.entries(pos).some(([sq, p]) => p[1] === "P" && /[18]$/.test(sq)))
+    return { ok: false, msg: "პაიკი პირველ ან მერვე ჰორიზონტალზე ვერ იქნება." };
+  let g;
+  try { g = new Chess(fen); } catch (e) { return { ok: false, msg: "პოზიცია არასწორია: " + e.message }; }
+  const other = g.turn() === "w" ? "b" : "w";
+  const ksq = Object.keys(pos).find(sq => pos[sq] === other + "K");
+  if (g.isAttacked(ksq, g.turn())) return { ok: false, msg: "იმ მხარის მეფე, ვინც არ იწყებს, ქიშშია: ეს შეუძლებელია." };
+  if (g.isGameOver()) return { ok: false, msg: g.isCheckmate() ? "პოზიციაში უკვე მატია." : "პოზიციაში თამაში უკვე დასრულებულია (პატი ან ფრე)." };
+  return { ok: true, msg: "პოზიცია სწორია.", game: g };
+}
+
+// ------------------------------------------------------------------ drawing
+function draw() {
+  const board = $("board");
+  let html = "";
+  const line = mode === "line" && game;
+  const last = line ? game.history({ verbose: true }).pop() : null;
+  const targets = line && sel ? game.moves({ square: sel, verbose: true }) : [];
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    const rank = flipped ? r + 1 : 8 - r, file = FILES[flipped ? 7 - f : f];
+    const sq = file + rank;
+    let p = null;
+    if (line) { const x = game.get(sq); if (x) p = x.color + x.type.toUpperCase(); }
+    else p = pos[sq];
+    const cls = ["sq", (FILES.indexOf(file) + rank) % 2 ? "l" : "d"];
+    if (sq === sel) cls.push("sel");
+    if (last && (sq === last.from || sq === last.to)) cls.push("last");
+    if (targets.some(m => m.to === sq)) cls.push(p ? "cap" : "tgt");
+    html += `<div class="${cls.join(" ")}" data-sq="${sq}">`
+      + (f === 0 ? `<span class="c r">${rank}</span>` : "") + (r === 7 ? `<span class="c fl">${file}</span>` : "")
+      + (p ? `<img src="${PIECES}${p}.svg" alt="">` : "") + `</div>`;
+  }
+  board.innerHTML = html;
+}
+
+function status(msg, kind) { const s = $("status"); s.textContent = msg; s.className = "status" + (kind ? " " + kind : ""); }
+
+// ------------------------------------------------------------------ setup mode
+function buildPalette() {
+  const order = ["wK", "wQ", "wR", "wB", "wN", "wP", "x", "bK", "bQ", "bR", "bB", "bN", "bP"];
+  $("palette").innerHTML = order.map(p => p === "x"
+    ? `<button type="button" data-p="x" class="x" title="წაშლა">✕</button>`
+    : `<button type="button" data-p="${p}" title="${p}"><img src="${PIECES}${p}.svg" alt="${p}"></button>`).join("");
+  $("palette").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    tool = b.dataset.p;
+    markTool();
+  });
+  markTool();
+}
+function markTool() { document.querySelectorAll("#palette button").forEach(b => b.classList.toggle("on", b.dataset.p === tool)); }
+
+$("board").addEventListener("click", e => {
+  const sq = e.target.closest(".sq")?.dataset.sq;
+  if (!sq) return;
+  if (mode === "setup") {
+    if (tool === "x" || pos[sq] === tool) delete pos[sq];
+    else pos[sq] = tool;
+    setupChanged();
+  } else lineClick(sq);
+});
+$("board").addEventListener("contextmenu", e => {
+  const sq = e.target.closest(".sq")?.dataset.sq;
+  if (!sq || mode !== "setup") return;
+  e.preventDefault();
+  delete pos[sq];
+  setupChanged();
+});
+
+function setupChanged() {
+  $("fen").value = setupFen();
+  const c = checkSetup();
+  status(c.msg, c.ok ? "good" : "bad");
+  if (line.length && setupFen() !== lineFen) { line = []; showMoves(); }   // a changed position invalidates the solution
+  draw();
+  saveDraft();
+  refreshOut();
+  if (c.ok) analyse(c.game.fen());
+  else engineIdle("პოზიცია ჯერ არასწორია");
+}
+
+$("clear").onclick = () => { pos = {}; setupChanged(); };
+$("start").onclick = () => { loadFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"); setupChanged(); };
+$("flip").onclick = $("flip2").onclick = () => { flipped = !flipped; draw(); };
+$("turn").onchange = () => { flipped = $("turn").value === "b"; setupChanged(); };
+document.querySelectorAll(".cs").forEach(c => c.onchange = setupChanged);
+$("fen").onchange = () => {
+  if (loadFen($("fen").value)) { flipped = $("turn").value === "b"; setupChanged(); }
+  else status("FEN ვერ წავიკითხე.", "bad");
+};
+
+// ------------------------------------------------------------------ line mode (playing the solution)
+let line = [];               // verbose moves of the solution, both sides
+let lineFen = null;          // the setup position the solution starts from
+
+function setMode(m) {
+  if (m === "line") {
+    const c = checkSetup();
+    if (!c.ok) { status(c.msg, "bad"); return; }
+    game = new Chess(c.game.fen());
+    for (const mv of line) game.move(mv.san);
+  }
+  mode = m;
+  sel = null;
+  $("modeSetup").classList.toggle("on", m === "setup");
+  $("modeLine").classList.toggle("on", m === "line");
+  $("setupTools").hidden = m !== "setup";
+  $("lineTools").hidden = m !== "line";
+  if (m === "line") status(line.length ? "გააგრძელე ამოხსნა." : "ითამაშე ამოხსნა: ორივე მხრის სვლები, ბოლომდე.", "");
+  else setupChanged();
+  draw();
+  if (m === "line") analyse(game.fen());
+}
+$("modeSetup").onclick = () => setMode("setup");
+$("modeLine").onclick = () => setMode("line");
+
+function lineClick(sq) {
+  if (sel) {
+    const ms = game.moves({ square: sel, verbose: true }).filter(m => m.to === sq);
+    if (ms.length) {
+      if (ms.some(m => m.promotion)) return askPromo(sel, sq);
+      return play({ from: sel, to: sq });
+    }
+  }
+  const p = game.get(sq);
+  sel = p && p.color === game.turn() && sq !== sel ? sq : null;
+  draw();
+}
+function askPromo(from, to) {
+  const box = $("promo"), c = game.turn();
+  box.innerHTML = ["q", "r", "b", "n"].map(t => `<button type="button" data-t="${t}"><img src="${PIECES}${c}${t.toUpperCase()}.svg" alt="${t}"></button>`).join("");
+  box.hidden = false;
+  box.onclick = e => { const b = e.target.closest("button"); if (!b) return; box.hidden = true; play({ from, to, promotion: b.dataset.t }); };
+}
+function play(m) {
+  if (!line.length) lineFen = setupFen();
+  const mv = game.move(m);
+  sel = null;
+  line.push(mv);
+  afterLineChange();
+}
+$("undo").onclick = () => { if (!line.length) return; line.pop(); game.undo(); afterLineChange(); };
+$("reset").onclick = () => { line = []; game = new Chess(setupFen()); afterLineChange(); };
+
+function afterLineChange() {
+  draw();
+  showMoves();
+  saveDraft();
+  refreshOut();
+  const solver = new Chess(setupFen()).turn();
+  if (game.isCheckmate()) status("მატი. ამოხსნა დასრულებულია.", "good");
+  else if (game.isDraw() || game.isStalemate()) status(game.isStalemate() ? "პატი (ფრე)." : "ფრე.", "good");
+  else if (line.length && game.turn() === solver) status("ახლა შენი (ამომხსნელის) სვლაა. ამოხსნა ამომხსნელის სვლით უნდა მთავრდებოდეს.", "");
+  else if (line.length) status("ახლა მოწინააღმდეგის პასუხი. ან, თუ ამოხსნა აქ მთავრდება, დაასრულე.", "good");
+  analyse(game.fen());
+}
+
+function numbered(fen, sans) {
+  const parts = fen.split(/\s+/);
+  let n = Number(parts[5]) || 1, white = parts[1] !== "b";
+  const out = [];
+  sans.forEach((m, i) => {
+    if (white) out.push(`${n}. ${m}`);
+    else { out.push(i === 0 ? `${n}... ${m}` : m); n++; }
+    white = !white;
+  });
+  return out.join(" ");
+}
+function showMoves() {
+  $("moves").innerHTML = line.length ? numbered(setupFen(), line.map(m => m.san))
+    : `<span class="who">ჯერ ცარიელია: გადადი „ამოხსნის ჩაწერაზე“ და ითამაშე სვლები.</span>`;
+}
+
+// ------------------------------------------------------------------ the block for private/chess-puzzles.txt
+function block() {
+  const lines = [];
+  if ($("day").value) lines.push(`day: ${$("day").value}`);
+  lines.push(`fen: ${setupFen()}`, `goal: ${$("goal").value}`);
+  if (line.length) lines.push(`line: ${numbered(setupFen(), line.map(m => m.san))}`);
+  const t = $("title").value.trim(), n = $("note").value.trim().replace(/\s*\n\s*/g, " ");
+  if (t) lines.push(`title: ${t}`);
+  if (n) lines.push(`note: ${n}`);
+  return lines.join("\n");
+}
+function problems() {
+  const c = checkSetup();
+  if (!c.ok) return c.msg;
+  const g = $("goal").value;
+  if (g !== "mate2" && !line.length) return "ჩაწერე ამოხსნა.";
+  if (line.length % 2 === 0 && line.length) return "ამოხსნა ამომხსნელის სვლით უნდა მთავრდებოდეს (ახლა მოწინააღმდეგის პასუხით მთავრდება).";
+  return "";
+}
+function refreshOut() {
+  $("out").textContent = block();
+  const p = problems();
+  $("add").disabled = !!p;
+  $("add").title = p;
+}
+["title", "note", "day", "goal"].forEach(id => $(id).addEventListener("input", () => { refreshOut(); saveDraft(); }));
+
+$("copy").onclick = async () => { await navigator.clipboard.writeText(block()); status("კოპირებულია.", "good"); };
+
+// ------------------------------------------------------------------ the list (localStorage only)
+const getList = () => { try { return JSON.parse(localStorage.getItem(LIST_KEY)) || []; } catch (e) { return []; } };
+const setList = l => localStorage.setItem(LIST_KEY, JSON.stringify(l));
+
+function current() {
+  return { fen: setupFen(), line: line.map(m => m.san), goal: $("goal").value, title: $("title").value.trim(),
+           note: $("note").value.trim(), day: $("day").value, text: block() };
+}
+$("add").onclick = () => {
+  const p = problems();
+  if (p) return status(p, "bad");
+  const l = getList();
+  if (editing != null && l[editing]) l[editing] = current(); else l.push(current());
+  setList(l);
+  status(editing != null ? "შეცვლილია სიაში." : "დაემატა სიას.", "good");
+  editing = null;
+  showList();
+};
+function showList() {
+  const l = getList();
+  $("count").textContent = l.length;
+  $("list").innerHTML = l.map((p, i) => `<li><b>${i + 1}.</b><span>${esc(p.title || p.goal)} · ${esc(p.line.slice(0, 3).join(" ") || p.fen)}${p.day ? " · " + p.day : ""}</span>
+    <button type="button" class="btn" data-e="${i}">ჩასწორება</button><button type="button" class="btn" data-d="${i}">✕</button></li>`).join("");
+}
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const l = getList();
+  if (b.dataset.d != null) {
+    if (!confirm("წავშალო ეს ამოცანა სიიდან?")) return;
+    l.splice(+b.dataset.d, 1); setList(l); showList(); return;
+  }
+  const p = l[+b.dataset.e];
+  if (!p) return;
+  editing = +b.dataset.e;
+  restore(p);
+  status(`ასწორებ ამოცანას №${editing + 1}. „სიაში დამატება“ შეინახავს ცვლილებას.`, "");
+});
+$("download").onclick = () => {
+  const l = getList();
+  if (!l.length) return status("სია ცარიელია.", "bad");
+  const text = `# ჭადრაკის ამოცანები (tools/chess-editor.html). ფაილი შეინახე private/ საქაღალდეში.\n# შემოწმება: node tools/check-chess-puzzles.mjs private/chess-puzzles.txt\n\n`
+    + l.map(p => p.text).join("\n\n") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  a.download = "chess-puzzles.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("new").onclick = () => {
+  if (line.length && !confirm("დაიწყო ახალი ამოცანა? მიმდინარე, თუ სიაში არ დაგიმატებია, დაიკარგება.")) return;
+  editing = null;
+  restore({ fen: "8/8/8/8/8/8/8/8 w - - 0 1", line: [], goal: "win", title: "", note: "", day: "" });
+};
+
+function restore(p) {
+  loadFen(p.fen);
+  $("goal").value = p.goal || "win";
+  $("title").value = p.title || "";
+  $("note").value = p.note || "";
+  $("day").value = p.day || "";
+  flipped = $("turn").value === "b";
+  line = [];
+  const c = checkSetup();
+  if (c.ok && p.line && p.line.length) {
+    const g = new Chess(setupFen());
+    try { for (const s of p.line) line.push(g.move(s)); } catch (e) { /* keep what replays */ }
+  }
+  lineFen = setupFen();
+  mode = "line"; setMode("setup");
+  showMoves();
+  refreshOut();
+}
+
+function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(current())); } catch (e) { /* full */ } }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ------------------------------------------------------------------ Stockfish (a hint for the author only)
+let engine = null, engineFen = null, engineReady = false;
+function startEngine() {
+  const src = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
+  const url = URL.createObjectURL(new Blob([`importScripts("${src}");`], { type: "text/javascript" }));
+  engine = new Worker(url);
+  engine.onmessage = e => onEngine(String(e.data));
+  engine.onerror = () => engineIdle("Stockfish ვერ ჩაიტვირთა (ინტერნეტი?)");
+  engine.postMessage("uci");
+  engine.postMessage("setoption name Hash value 64");
+  engine.postMessage("isready");
+}
+function engineIdle(text) { $("evalScore").textContent = "—"; $("evalBest").textContent = ""; $("evalInfo").textContent = text; }
+function analyse(fen) {
+  engineFen = fen;
+  if (!$("engineOn").checked) return engineIdle("ძრავა გამორთულია");
+  if (!engine) startEngine();
+  const g = new Chess(fen);
+  if (g.isGameOver()) return engineIdle(g.isCheckmate() ? "მატი" : "თამაში დასრულებულია");
+  $("evalInfo").textContent = "ფიქრობს…";
+  engine.postMessage("stop");
+  engine.postMessage("position fen " + fen);
+  engine.postMessage("go depth 22");
+}
+function onEngine(msg) {
+  if (msg === "readyok") { engineReady = true; return; }
+  if (!msg.startsWith("info") || !/ pv /.test(msg) || !engineFen) return;
+  const depth = +(msg.match(/ depth (\d+)/) || [])[1];
+  const cp = msg.match(/ score cp (-?\d+)/), mate = msg.match(/ score mate (-?\d+)/);
+  const pv = msg.split(" pv ")[1].trim().split(" ");
+  const g = new Chess(engineFen);
+  const sign = g.turn() === "w" ? 1 : -1;                     // scores are for the side to move → show for White
+  let score;
+  if (mate) { const m = +mate[1] * sign; score = (m > 0 ? "#" : "#-") + Math.abs(m); }
+  else { const v = (+cp[1] * sign) / 100; score = (v > 0 ? "+" : "") + v.toFixed(1); }
+  const sans = [];
+  try { for (const u of pv.slice(0, 5)) sans.push(g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch (e) { /* stale */ }
+  $("evalScore").textContent = score;
+  $("evalBest").textContent = sans.length ? "საუკეთესო: " + sans.join(" ") : "";
+  $("evalInfo").textContent = `სიღრმე ${depth} · ${verdict(cp, mate, sign)} · მხოლოდ მინიშნება; ნამდვილ შემოწმებას შემმოწმებელი აკეთებს`;
+}
+function verdict(cp, mate, sign) {
+  if (mate) return +mate[1] * sign > 0 ? "თეთრები აცხადებენ მატს" : "შავები აცხადებენ მატს";
+  const v = (+cp[1] * sign) / 100;
+  return Math.abs(v) < 0.5 ? "დაახლოებით თანაბარია" : v > 0 ? (v > 2 ? "თეთრები იგებენ" : "თეთრებს უპირატესობა აქვთ") : (v < -2 ? "შავები იგებენ" : "შავებს უპირატესობა აქვთ");
+}
+$("engineOn").onchange = () => analyse(mode === "line" && game ? game.fen() : setupFen());
+
+// ------------------------------------------------------------------ start
+buildPalette();
+showList();
+let draft = null;
+try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) { /* none */ }
+restore(draft && draft.fen ? draft : { fen: "8/8/8/8/8/8/8/8 w - - 0 1", line: [], goal: "win" });
+</script>
+</body>
+</html>
