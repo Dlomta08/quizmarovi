@@ -25,7 +25,7 @@
     olympiad:    { ic: "★",  note: 5, tries: 3,  blurb: "დღის რთული ამოცანა · 3 ცდა" },
   };
   // game pages (steps 2–4 add the rest); without one the note says "მალე"
-  const PAGES = { make_number: "make-number.html", sprint: "sprint.html" };
+  const PAGES = { make_number: "make-number.html", sprint: "sprint.html", chess: "chess.html" };
 
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const params = new URLSearchParams(location.search);
@@ -109,7 +109,7 @@
     if (id === "make_number" && Array.isArray(p.numbers) && p.target != null) return `${p.numbers.join(" · ")} → ${p.target}`;
     if (id === "chess" && (p.to_move === "w" || p.to_move === "b")) {
       const who = p.to_move === "w" ? "თეთრი იწყებს" : "შავი იწყებს";
-      return `${p.goal === "tactic" ? "ტაქტიკა" : "მატი 2 სვლაში"} · ${who}`;
+      return `${p.title || (p.goal === "tactic" ? "ტაქტიკა" : "მატი 2 სვლაში")} · ${who}`;
     }
     return GAMES[id].blurb;
   }
