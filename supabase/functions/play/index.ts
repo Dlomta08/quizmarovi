@@ -5,15 +5,17 @@
 // (SUPABASE_SERVICE_ROLE_KEY is set by Supabase itself) and never reaches the browser.
 //
 // Requests (POST, JSON):
-//   { action: "start",    puzzle_id }          open a play (records started_at)
+//   { action: "start",    puzzle_id }          open a play (records started_at); for the sprint also makes the
+//                                              student's 10 questions and returns them without answers
+//                                              (+ elapsed_ms, and the review once finished)
 //   { action: "try",      puzzle_id, answer }  check one try
 //   { action: "solution", puzzle_id }          answer + explanation, only after the puzzle has closed
 // Answers to a try:
 //   { result: "correct", points }              solved
-//   { result: "scored", points }               a one-try game scored by closeness (estimate)
+//   { result: "scored", points, detail? }      a one-try game with partial points (estimate, sprint)
 //   { result: "not_yet", tries_left }          wrong, may try again (nothing more is said)
 //   { result: "out_of_tries", points: 0 }      wrong and no tries left
-//   { error: "not_open" | "closed" | "finished" | "not_ready" | "bad_answer" | … }
+//   { error: "not_open" | "closed" | "finished" | "not_ready" | "bad_answer" (+ reason) | … }
 // Open/close times (08:00–24:00 Asia/Tbilisi) and try limits are checked in the database
 // (supabase/09-daily-games.sql), so two tries sent at once can't both count.
 //
@@ -21,6 +23,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { RULES } from "./games.ts";
+import * as sprint from "./sprint.mjs";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",   // no cookies are used; the login token travels in the header
@@ -70,7 +73,30 @@ Deno.serve(async (req) => {
     case "start": {
       const { data, error } = await db.rpc("daily_games_start", { p_user: user.id, p_puzzle: puzzleId });
       if (error) return dbError(error);
-      return reply({ play: publicPlay(data) });
+      if (puzzle.game_id !== "sprint") return reply({ play: publicPlay(data) });
+
+      // sprint: the student's own 10 questions, made once; the clock starts now and runs on the server.
+      // The day's secret salt (puzzle_answers) keeps future questions unpredictable; without one, a random one.
+      const { data: key } = await db.from("puzzle_answers").select("answer").eq("puzzle_id", puzzleId).maybeSingle();
+      const salt = typeof key?.answer?.salt === "string" ? key.answer.salt : crypto.randomUUID();
+      const { error: insErr } = await db.from("sprint_sessions").upsert(
+        { user_id: user.id, day: puzzle.day, questions: sprint.questions(user.id, puzzle.day, salt) },
+        { onConflict: "user_id,day", ignoreDuplicates: true },
+      );
+      if (insErr) return dbError(insErr);
+      const { data: s, error: sErr } = await db.from("sprint_sessions")
+        .select("questions, answers, started_at, finished_at").eq("user_id", user.id).eq("day", puzzle.day).single();
+      if (sErr) return dbError(sErr);
+      const qs = s.questions as { q: string; a: number }[];
+      const review = s.finished_at
+        ? { given: s.answers, answers: qs.map(q => q.a), right: sprint.score(qs, (s.answers ?? []) as unknown[], 0).right }
+        : null;
+      return reply({
+        play: publicPlay(data),
+        questions: qs.map(q => q.q),
+        elapsed_ms: Date.now() - Date.parse(s.started_at),
+        review,
+      });
     }
 
     case "try": {
@@ -84,7 +110,16 @@ Deno.serve(async (req) => {
       if (play?.finished_at || tries >= rule.maxTries) return reply({ error: "finished" }, 409);
 
       let secret = null;
-      if (rule.needsAnswer) {
+      let sprintDay: string | null = null;
+      if (puzzle.game_id === "sprint") {
+        const { data: s, error } = await db.from("sprint_sessions")
+          .select("questions, started_at, finished_at").eq("user_id", user.id).eq("day", puzzle.day).maybeSingle();
+        if (error) return dbError(error);
+        if (!s) return reply({ error: "not_started" }, 409);
+        if (s.finished_at) return reply({ error: "finished" }, 409);
+        secret = { questions: s.questions, ms: Date.now() - Date.parse(s.started_at) };
+        sprintDay = puzzle.day;
+      } else if (rule.needsAnswer) {
         const { data: row, error } = await db.from("puzzle_answers").select("answer").eq("puzzle_id", puzzleId).maybeSingle();
         if (error) return dbError(error);
         if (!row) { console.error("no answer for puzzle", puzzleId); return reply({ error: "server" }, 500); }
@@ -94,7 +129,7 @@ Deno.serve(async (req) => {
       const tryNo = tries + 1;
       const r = rule.check({ payload: puzzle.payload, secret, answer: body.answer as never, tryNo });
       if (r.kind === "not_ready") return reply({ error: "not_ready" }, 501);   // no try used
-      if (r.kind === "invalid") return reply({ error: "bad_answer" }, 400);    // no try used
+      if (r.kind === "invalid") return reply({ error: "bad_answer", reason: r.reason ?? null }, 400);   // no try used
 
       const finished = r.correct || !!r.finish || tryNo >= rule.maxTries;
       const { data: saved, error } = await db.rpc("daily_games_save_try", {
@@ -103,8 +138,16 @@ Deno.serve(async (req) => {
       });
       if (error) return dbError(error);
 
-      if (r.correct) return reply({ result: "correct", points: saved.points });
-      if (finished && r.finish) return reply({ result: "scored", points: saved.points });
+      if (sprintDay) {
+        const { error: upErr } = await db.from("sprint_sessions")
+          .update({ answers: (body.answer as { answers: unknown }).answers, finished_at: new Date().toISOString() })
+          .eq("user_id", user.id).eq("day", sprintDay);
+        if (upErr) console.error(upErr);
+      }
+
+      const detail = r.detail ?? null;
+      if (r.correct) return reply({ result: "correct", points: saved.points, detail });
+      if (finished && r.finish) return reply({ result: "scored", points: saved.points, detail });
       if (finished) return reply({ result: "out_of_tries", points: 0 });
       return reply({ result: "not_yet", tries_left: rule.maxTries - saved.tries });
     }

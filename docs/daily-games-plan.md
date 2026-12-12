@@ -37,7 +37,7 @@ A streak day counts when the student plays at least one game before midnight Tbi
 ## Steps
 
 1. **(this step)** The tables above with Row Level Security, the games list seeded, the `play` Edge Function skeleton (open/closed check, try limits, saving the play, points and streak update; per-game checking can be stubbed where later steps fill it in), and the daily hub page: five cards, one per game, showing played or not and points earned, plus the streak counter and a countdown to midnight. Test RLS by signing in as a normal student and confirming `puzzle_answers` cannot be read. Open a pull request with test instructions.
-2. Make the number + sprint.
+2. **(done)** Make the number + sprint. Decisions: puzzles come from a monthly script (`tools/build-daily-puzzles.mjs`, output kept private); make-the-number target differs each day (10–100); sprint questions are the same kind for every grade (two-digit +/−, ×, ÷, percentages, fractions of a number, squares). Each day's sprint has a secret salt so the public code can't predict the questions.
 3. Chess.
 4. Estimate + olympiad pages and admin forms.
 5. Leaderboard, streaks, profile.
