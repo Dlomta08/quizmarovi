@@ -196,3 +196,42 @@ test('phones: no tab bar on a quiz page, tab bar on a grade page', async ({ page
   await page.goto(`${base}/quiz/9.html`);
   await expect(page.locator('.tabbar')).toHaveCount(1);
 });
+
+test('simulation asks before an answer is changed, unless told not to', async ({ page }) => {
+  await page.goto(`${base}/quiz/9/2024-25/3.html`);
+  await page.locator('#mode-selection .mode-btn').nth(1).click();
+  const q1 = page.locator('#quizForm > fieldset').first();
+  const opt = j => q1.locator(`label.option-chip[data-index="${j}"]`);
+  const checked = () => q1.evaluate(fs => fs.querySelector('input:checked')?.value ?? null);
+  const dialog = page.locator('.ans-change');
+  await opt(0).click();
+  await expect(dialog).toHaveCount(0);            // the first answer: no question
+  await opt(1).click();
+  await expect(dialog).toContainText('1-ე ამოცანაში მონიშნული გაქვს ა');
+  await page.locator('.ans-change-no').click();
+  expect(await checked()).toBe('0');
+  await opt(1).click();
+  await page.keyboard.press('Escape');
+  expect(await checked()).toBe('0');
+  await opt(1).focus();
+  await page.keyboard.press(' ');                 // the Space's keyup must not press a dialog button
+  await expect(dialog).toBeVisible();
+  await page.locator('.ans-change-yes').click();
+  expect(await checked()).toBe('1');
+  await expect(opt(1)).toHaveClass(/selected/);
+  await opt(2).click();
+  await page.locator('.ans-change-skip input').check();
+  await page.locator('.ans-change-yes').click();
+  await opt(3).click();                           // "აღარ მკითხო": changes go straight through
+  await expect(dialog).toHaveCount(0);
+  expect(await checked()).toBe('3');
+});
+
+test('standard mode never asks about changing an answer', async ({ page }) => {
+  await page.goto(`${base}/quiz/9/2024-25/3.html`);
+  await page.locator('#mode-selection .mode-btn').first().click();
+  const q1 = page.locator('#quizForm > fieldset').first();
+  await q1.locator('label.option-chip').nth(0).click();
+  await q1.locator('label.option-chip').nth(1).click();
+  await expect(page.locator('.ans-change')).toHaveCount(0);
+});

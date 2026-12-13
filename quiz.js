@@ -387,9 +387,87 @@ function updateQuizProgress() {
       70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
       100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
     }
+
+    /* ===== "Change your answer?" (simulation mode, see askAnswerChange) ===== */
+    .ans-change-backdrop{ position:fixed; inset:0; z-index:2147483647;   /* above the floating timer */ display:grid; place-items:center; padding:16px;
+      background:rgba(46,38,32,.35); animation: ansFade .15s ease; }
+    .ans-change{ width:min(380px,100%); box-sizing:border-box; padding:1.4rem 1.4rem 1.2rem; border-radius:16px;
+      background:var(--card-bg, #fff); color:var(--text-primary, #222); border:1px solid var(--border-color, #ddd);
+      box-shadow:0 20px 50px rgba(0,0,0,.22); font-family:'Noto Sans Georgian',sans-serif; text-align:center; }
+    .ans-change h2{ margin:0 0 .5rem; font-size:1.25rem; font-family:var(--heading-font, inherit); }
+    .ans-change p{ margin:0; line-height:1.6; color:var(--text-secondary, #555); }
+    .ans-change p b{ color:var(--text-primary, #222); }
+    .ans-change-btns{ display:flex; gap:.6rem; margin-top:1.2rem; }
+    .ans-change-btns button{ flex:1; padding:.65rem 1rem; border-radius:10px; cursor:pointer;
+      font:600 1rem 'Noto Sans Georgian',sans-serif; border:1px solid var(--border-color, #ddd);
+      background:var(--card-bg-secondary, #f4f4f4); color:var(--text-primary, #222); }
+    .ans-change-btns .ans-change-yes{ background:var(--primary-color); border-color:var(--primary-color); color:var(--on-primary, #fffaf3); }
+    .ans-change-btns button:focus-visible{ outline:2px solid rgba(var(--primary-rgb, 67,97,238),.5); outline-offset:2px; }
+    .ans-change-skip{ display:inline-flex; align-items:center; gap:.45rem; margin-top:1rem; font-size:.88rem;
+      color:var(--text-secondary, #555); cursor:pointer; user-select:none; }
+    .ans-change-skip input{ width:1rem; height:1rem; margin:0; accent-color:var(--primary-color); cursor:pointer; }
+    @keyframes ansFade { from{ opacity:0 } to{ opacity:1 } }
   `;
   document.head.appendChild(s);
 })();
+
+/* ===== "Change your answer?" (simulation mode) =====
+   In a simulation answers can be changed until the end, so a stray click (e.g. a touchpad tap while scrolling)
+   could silently replace an answer. Changing an already chosen answer asks first; "აღარ მკითხო" turns the
+   question off on this device (localStorage "answer-change-confirm" = "off"). Resolves true = change it. */
+const ANSWER_CHANGE_KEY = "answer-change-confirm";
+let answerChangeOpen = null;
+function askAnswerChange(qNumber, fromIdx, toIdx) {
+  try { if (localStorage.getItem(ANSWER_CHANGE_KEY) === "off") return Promise.resolve(true); } catch {}
+  if (answerChangeOpen) return Promise.resolve(false);   // one at a time
+  const letter = j => variantebi[j].replace(") ", "");
+  return new Promise(resolve => {
+    const back = document.createElement("div");
+    back.className = "ans-change-backdrop";
+    back.innerHTML = `
+      <div class="ans-change" role="dialog" aria-modal="true" aria-labelledby="ans-change-title">
+        <h2 id="ans-change-title">პასუხის შეცვლა</h2>
+        <p>${qNumber}-ე ამოცანაში მონიშნული გაქვს <b>${letter(fromIdx)}</b>.<br>ნამდვილად გსურს შეცვლა <b>${letter(toIdx)}</b>-ზე?</p>
+        <div class="ans-change-btns">
+          <button type="button" class="ans-change-no">გაუქმება</button>
+          <button type="button" class="ans-change-yes">შეცვლა</button>
+        </div>
+        <label class="ans-change-skip"><input type="checkbox"> აღარ მკითხო</label>
+      </div>`;
+    const before = document.activeElement;
+    const close = ok => {
+      if (back.querySelector(".ans-change-skip input").checked) {
+        try { localStorage.setItem(ANSWER_CHANGE_KEY, "off"); } catch {}
+      }
+      document.removeEventListener("keydown", onKey, true);
+      back.remove();
+      answerChangeOpen = null;
+      if (before && before.focus) before.focus({ preventScroll: true });
+      resolve(ok);
+    };
+    // a key pressed before the dialog opened (Space on an answer) must not press its button on keyup
+    let keyArmed = false;
+    const onKey = e => {
+      keyArmed = true;
+      if (e.key === "Escape") { e.preventDefault(); close(false); }
+      else if (e.key === "Tab") {   // keep focus inside the dialog
+        const f = [...back.querySelectorAll("button, input")];
+        const k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    };
+    const press = ok => e => { if (e.detail > 0 || keyArmed) close(ok); };
+    back.querySelector(".ans-change-no").addEventListener("click", press(false));
+    back.querySelector(".ans-change-yes").addEventListener("click", press(true));
+    back.addEventListener("click", e => { if (e.target === back) close(false); });
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(back);
+    answerChangeOpen = back;
+    // "გაუქმება" has the focus: a stray Enter keeps the old answer
+    back.querySelector(".ans-change-no").focus({ preventScroll: true });
+  });
+}
 
 function timer() {
   const timeBox = document.getElementById("time-selection");
@@ -1037,36 +1115,38 @@ function renderQuiz(){
       radio.tabIndex = -1;   // the label is the Tab stop (it handles Enter/Space); the radio is hidden
 
       // "click" (not "pointerdown") so a touch-scroll that starts on an option doesn't select it.
+      // A click or Enter/Space on this option (clickEvent = null from the keyboard).
+      const choose = clickEvent => {
+        const formEl = document.getElementById("quizForm");
+        const isFinished = () => formEl && formEl.classList.contains("finished");
+
+        if (isFinished() || fieldset.classList.contains("answered")) {
+          radio.checked = true;
+          selectOnly(j, clickEvent);
+        } else if (simulationMode) {
+          // changing an answer already chosen asks first (askAnswerChange)
+          const cur = fieldset.querySelector('input[type="radio"]:checked');
+          const curIdx = cur ? parseInt(cur.value, 10) : null;
+          if (curIdx == null || curIdx === j) { selectPersistent(j, clickEvent); return; }
+          askAnswerChange(i + 1, curIdx, j).then(ok => {
+            if (ok && !isFinished()) selectPersistent(j, clickEvent);   // the time may have run out meanwhile
+          });
+        } else {
+          radio.checked = true;
+          gradeAndLock(j, clickEvent);
+        }
+      };
+
       label.addEventListener("click", (e) => {
         e.preventDefault(); // stop the label from re-dispatching a click to the radio
         if (e.target === radio) return;
-        radio.checked = true;
-        const formEl = document.getElementById("quizForm");
-        const isFinished = formEl && formEl.classList.contains("finished");
-
-        if (isFinished || fieldset.classList.contains("answered")) {
-          selectOnly(j, e);
-        } else if (simulationMode) {
-          selectPersistent(j, e);
-        } else {
-          gradeAndLock(j, e);
-        }
+        choose(e);
       });
 
       label.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          const formEl = document.getElementById("quizForm");
-          const isFinished = formEl && formEl.classList.contains("finished");
-          radio.checked = true;
-
-          if (isFinished || fieldset.classList.contains("answered")) {
-            selectOnly(j, null);
-          } else if (simulationMode) {
-            selectPersistent(j, null);
-          } else {
-            gradeAndLock(j, null);
-          }
+          choose(null);
         }
       });
 
