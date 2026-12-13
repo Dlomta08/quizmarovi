@@ -243,6 +243,24 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       expect(await inked()).toBe(false);
       await page.locator('#drawUndo').click();
       expect(await inked()).toBe(true);
+      // the board is endless: zoom buttons, the hand moves the stroke off screen, the % button brings the drawing back
+      await page.locator('#drawZoomIn').click();
+      await expect(page.locator('#drawZoom')).toHaveText('125%');
+      await page.locator('#drawZoomOut').click();
+      await expect(page.locator('#drawZoom')).toHaveText('100%');
+      const grid = () => page.locator('#drawCanvas').evaluate(c => c.style.backgroundPosition);
+      const before = await grid();
+      await page.locator('[data-draw=hand]').click();
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      await page.mouse.move(cx + 17, cy + 9, { steps: 4 });
+      await page.mouse.up();
+      expect(await grid()).not.toBe(before);
+      await page.mouse.wheel(0, 3000);
+      expect(await inked()).toBe(false);
+      expect(await page.evaluate(k => (JSON.parse(localStorage.getItem(k)) || []).length, `board:${withOptions}`)).toBe(1);
+      await page.locator('#drawZoom').click();
+      expect(await inked()).toBe(true);
       expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth))).toBeLessThanOrEqual(width);
       expect(errors).toEqual([]);
     });

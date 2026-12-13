@@ -201,11 +201,11 @@
       cursors.set(uid, c);
     }
     c.querySelector("b").textContent = person ? person.username : "";
-    const box = H.draw.canvasBox();
-    const show = d && Number.isFinite(d.x) && Number.isFinite(d.y) && d.sheet === H.draw.sheet() && box && !$("panelDraw").hidden;
+    const at = d && Number.isFinite(d.x) && Number.isFinite(d.y) && H.draw.toScreen(d.x, d.y);
+    const show = at && d.sheet === H.draw.sheet() && !$("panelDraw").hidden;
     c.hidden = !show;
     if (!show) return;
-    c.style.transform = `translate(${box.rect.left + d.x * box.W}px, ${box.rect.top + d.y * box.W}px)`;
+    c.style.transform = `translate(${at.x}px, ${at.y}px)`;
     clearTimeout(c._t);
     c._t = setTimeout(() => { c.hidden = true; }, 4000);
   }

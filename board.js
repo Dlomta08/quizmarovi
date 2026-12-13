@@ -5,7 +5,8 @@
  *                                  opens a picker (subject, search, grade, area, topic, unsolved); both replace ?p= in place
  *   ?p=physics-<grade>-<year>-…    a physics problem (data/physics-problems.json, data/physics-tags.json, physics-quizzes/)
  *   ?tool=draw|graph|geometry               which tool is open (default draw)
- *   - draw: freehand canvas (pen, eraser, 3 colours, undo); strokes saved in localStorage "board:<problem id | free>"
+ *   - draw: endless freehand canvas (pen, eraser, 3 colours, undo; hand / two fingers / wheel to move, zoom 10–800%);
+ *     strokes saved in localStorage "board:<problem id | free>"
  *   - geometry: construction board on JSXGraph (points, lines, circles, intersections, bisectors, measurements) and
  *     compass-and-straightedge tasks that check the result; nothing saved
  *   - graph: Desmos-like function list on JSXGraph (loaded the first time this tab opens): any number of lines
@@ -416,12 +417,19 @@
     const sheet = () => KEY.slice(6);                // "free" or the problem id
     const COLORS = { k: () => cssVar("--text-primary"), r: () => (isDark() ? "#ff7a6b" : "#d23a2c"), b: () => cssVar("--primary-color") };
     let canvas, ctx, W = 0, H = 0;
-    // stroke = { id, c: colour key, w: 1|2, p: [x, y, x, y...] }, x and y in units of the canvas width.
+    // stroke = { id, c: colour key, w: 1|2, p: [x, y, x, y...] }, x and y in units of the canvas width (at zoom 1).
     // Every change is a step { add: [strokes], remove: [strokes] }; "undo" applies the opposite of my last step,
     // so in a room it never takes back somebody else's strokes.
     let strokes = [], history = [];
     let tool = "pen", color = "k", thick = false, current = null, saveTimer = 0;
     const others = new Map();                         // strokes other people are drawing right now: id -> { s, t }
+
+    // The board is endless: the view is the point at the canvas's top-left corner (same units as the strokes)
+    // and a zoom. Each person in a room has their own view; each sheet keeps its view while the page is open.
+    const ZMIN = 0.1, ZMAX = 8, GRID = 28;
+    let view = { x: 0, y: 0, z: 1 };
+    const views = new Map();
+    const sx = x => (x - view.x) * W * view.z, sy = y => (y - view.y) * W * view.z;
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -433,16 +441,16 @@
 
     function paintStroke(s) {
       ctx.strokeStyle = ctx.fillStyle = (COLORS[s.c] || COLORS.k)();
-      ctx.lineWidth = s.w === 2 ? 5 : 2.5;
+      ctx.lineWidth = (s.w === 2 ? 5 : 2.5) * view.z;
       ctx.lineCap = ctx.lineJoin = "round";
       const p = s.p;
-      if (p.length < 4) { ctx.beginPath(); ctx.arc(p[0] * W, p[1] * W, ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }
+      if (p.length < 4) { ctx.beginPath(); ctx.arc(sx(p[0]), sy(p[1]), ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }
       ctx.beginPath();
-      ctx.moveTo(p[0] * W, p[1] * W);
+      ctx.moveTo(sx(p[0]), sy(p[1]));
       for (let i = 2; i < p.length - 2; i += 2) {    // smooth: curve through the midpoints
-        ctx.quadraticCurveTo(p[i] * W, p[i + 1] * W, (p[i] + p[i + 2]) / 2 * W, (p[i + 1] + p[i + 3]) / 2 * W);
+        ctx.quadraticCurveTo(sx(p[i]), sy(p[i + 1]), sx((p[i] + p[i + 2]) / 2), sy((p[i + 1] + p[i + 3]) / 2));
       }
-      ctx.lineTo(p[p.length - 2] * W, p[p.length - 1] * W);
+      ctx.lineTo(sx(p[p.length - 2]), sy(p[p.length - 1]));
       ctx.stroke();
     }
     function paint() {
@@ -451,6 +459,40 @@
       strokes.forEach(paintStroke);
       others.forEach(o => paintStroke(o.s));
       if (current && !current.erasing) paintStroke(current);
+      // the squared paper moves and zooms with the drawing (its period doubles or halves to stay readable)
+      let g = GRID * view.z;
+      while (g < 14) g *= 2;
+      while (g > 56) g /= 2;
+      const mod = v => ((v % g) + g) % g;
+      canvas.style.backgroundSize = `${g}px ${g}px`;
+      canvas.style.backgroundPosition = `${mod(-view.x * W * view.z)}px ${mod(-view.y * W * view.z)}px`;
+      const lab = $("drawZoom");
+      if (lab) lab.textContent = Math.round(view.z * 100) + "%";
+    }
+
+    /** Zooms by factor f keeping the canvas point (px, py) in place. */
+    function zoomAt(f, px, py) {
+      const z = Math.min(ZMAX, Math.max(ZMIN, view.z * f));
+      const wx = view.x + px / (W * view.z), wy = view.y + py / (W * view.z);
+      view = { x: wx - px / (W * z), y: wy - py / (W * z), z };
+      paint();
+    }
+    function panBy(dx, dy) {                          // in screen pixels
+      view.x -= dx / (W * view.z); view.y -= dy / (W * view.z);
+      paint();
+    }
+    /** Shows the whole drawing (never bigger than 100%), or the starting place when the sheet is empty. */
+    function fit() {
+      const all = strokes.concat([...others.values()].map(o => o.s));
+      if (!all.length) { view = { x: 0, y: 0, z: 1 }; paint(); return; }
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      all.forEach(s => { for (let i = 0; i < s.p.length; i += 2) {
+        x0 = Math.min(x0, s.p[i]); x1 = Math.max(x1, s.p[i]); y0 = Math.min(y0, s.p[i + 1]); y1 = Math.max(y1, s.p[i + 1]);
+      } });
+      const pad = 80;
+      const z = Math.min(1, Math.max(ZMIN, Math.min((W - 2 * pad) / ((x1 - x0) * W || 1), (H - 2 * pad) / ((y1 - y0) * W || 1))));
+      view = { x: (x0 + x1) / 2 - W / 2 / (W * z), y: (y0 + y1) / 2 - H / 2 / (W * z), z };
+      paint();
     }
 
     function save() {
@@ -488,9 +530,11 @@
       sync.emit("draw", { sheet: sheet(), add: back.add, remove: back.remove.map(s => s.id) });
     }
 
-    const at = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / W, (e.clientY - r.top) / W]; };
+    const local = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const at = e => { const [px, py] = local(e); return [view.x + px / (W * view.z), view.y + py / (W * view.z)]; };
+    const round = v => Math.round(v * 1e5) / 1e5;
     function eraseAt(x, y) {
-      const r = 12 / W;
+      const r = 12 / (W * view.z);
       const hit = strokes.filter(s => {
         for (let i = 0; i < s.p.length; i += 2) if (Math.hypot(s.p[i] - x, s.p[i + 1] - y) < r) return true;
         return false;
@@ -508,26 +552,57 @@
     }
 
     function bind() {
+      // pointers on the canvas; two of them (fingers) move and zoom the board, and so does the hand tool,
+      // the middle mouse button or Space + drag
+      const pts = new Map();
+      let pan = null;                                 // { x, y } last point of a one-pointer pan
+      let pinch = null;                               // { d, mx, my } last distance and midpoint of two fingers
+      let space = false;
+      const setGrab = on => { canvas.dataset.grab = on ? "1" : ""; };
+
       canvas.addEventListener("pointerdown", e => {
-        if (e.button > 0) return;
+        if (e.button > 1) return;
         canvas.setPointerCapture(e.pointerId);
+        pts.set(e.pointerId, local(e));
+        if (pts.size === 2) {                         // a second finger: drop the stroke just begun and pinch instead
+          if (current && !current.erasing) { current = null; paint(); }
+          current = null; pan = null;
+          const [a, b] = [...pts.values()];
+          pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 };
+          return;
+        }
+        if (pts.size > 2 || pinch) return;
+        if (tool === "hand" || e.button === 1 || space) { pan = { x: e.clientX, y: e.clientY }; setGrab(true); e.preventDefault(); return; }
         const [x, y] = at(e);
         if (tool === "eraser") { current = { erasing: true }; eraseAt(x, y); return; }
-        current = { id: newId(), c: color, w: thick ? 2 : 1, p: [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4] };
+        current = { id: newId(), c: color, w: thick ? 2 : 1, p: [round(x), round(y)] };
         paint();
       });
       canvas.addEventListener("pointermove", e => {
+        if (pts.has(e.pointerId)) pts.set(e.pointerId, local(e));
+        if (pinch && pts.size >= 2) {
+          const [a, b] = [...pts.values()];
+          const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          panBy(mx - pinch.mx, my - pinch.my);
+          if (pinch.d > 0) zoomAt(d / pinch.d, mx, my);
+          pinch = { d, mx, my };
+          return;
+        }
+        if (pan) { panBy(e.clientX - pan.x, e.clientY - pan.y); pan = { x: e.clientX, y: e.clientY }; return; }
         const [x, y] = at(e);
         sync.emit("cursor", { sheet: sheet(), x, y });
         if (!current) return;
         if (current.erasing) { eraseAt(x, y); return; }
         const p = current.p;
-        if (Math.hypot(x - p[p.length - 2], y - p[p.length - 1]) * W < 1.5) return;
-        p.push(Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4);
+        if (Math.hypot(x - p[p.length - 2], y - p[p.length - 1]) * W * view.z < 1.5) return;
+        p.push(round(x), round(y));
         paint();
         shareInk();
       });
-      const end = () => {
+      const end = e => {
+        pts.delete(e.pointerId);
+        if (pinch) { if (!pts.size) pinch = null; return; }   // no drawing until every finger is up
+        if (pan) { pan = null; setGrab(false); return; }
         if (!current) return;
         const s = current;
         current = null;
@@ -536,6 +611,26 @@
       canvas.addEventListener("pointerup", end);
       canvas.addEventListener("pointercancel", end);
       canvas.addEventListener("pointerleave", () => sync.emit("cursor", { sheet: sheet(), x: null }));
+
+      // wheel / touchpad: scroll moves the board, Ctrl + wheel and a touchpad pinch zoom
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+        const [px, py] = local(e);
+        if (e.ctrlKey || e.metaKey) { zoomAt(Math.exp(-e.deltaY * k * 0.0025), px, py); return; }
+        if (e.shiftKey && !e.deltaX) panBy(-e.deltaY * k, 0);
+        else panBy(-e.deltaX * k, -e.deltaY * k);
+      }, { passive: false });
+      canvas.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });   // no autoscroll
+      // Space on a focused button still presses it
+      const typing = e => e.target.closest && e.target.closest("input, textarea, select, button, a, summary, [contenteditable]");
+      document.addEventListener("keydown", e => {
+        if (e.code !== "Space" || typing(e) || $("panelDraw").hidden) return;
+        e.preventDefault();
+        if (!space) { space = true; canvas.dataset.space = "1"; }
+      });
+      document.addEventListener("keyup", e => { if (e.code === "Space") { space = false; canvas.dataset.space = ""; } });
+      window.addEventListener("blur", () => { space = false; canvas.dataset.space = ""; });
 
       const bar = document.querySelector("#panelDraw .bd-bar");
       const press = (btn, on) => btn.setAttribute("aria-pressed", String(on));
@@ -557,6 +652,12 @@
         } else if (b.id === "drawClear") {
           if (strokes.length) change([], strokes.slice());
         }
+      });
+      document.querySelector("#panelDraw .bd-zoombar").addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.id === "drawZoom") fit();
+        else zoomAt(b.id === "drawZoomIn" ? 1.25 : 0.8, W / 2, H / 2);
       });
       window.addEventListener("resize", () => { if (!$("panelDraw").hidden) resize(); });
       new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -600,7 +701,9 @@
         const next = "board:" + (id || "free");
         if (next === KEY) return;
         if (tools.draw && !sync.room) { clearTimeout(saveTimer); if (JSON.stringify(strokes).length < 400000) store.set(KEY, strokes); }
+        views.set(KEY, view);
         KEY = next;
+        view = views.get(KEY) || { x: 0, y: 0, z: 1 };
         if (tools.draw) { load(); paint(); }
       },
       /** Joining or leaving a room: the drawing comes from the room now (or from this device again). */
@@ -619,7 +722,12 @@
         setTimeout(() => { const o = others.get(s.id); if (o && Date.now() - o.t >= 2900) { others.delete(s.id); paint(); } }, 3000);
       },
       sheet,
-      canvasBox: () => (canvas ? { rect: canvas.getBoundingClientRect(), W } : null),
+      /** A drawing point (stroke units) → { x, y } on the screen, for other people's pointers. */
+      toScreen(x, y) {
+        if (!canvas) return null;
+        const r = canvas.getBoundingClientRect();
+        return { x: r.left + sx(x), y: r.top + sy(y) };
+      },
       undo,
     };
   })();

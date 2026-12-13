@@ -15,7 +15,7 @@
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="theme.css?v=42">
-    <link rel="stylesheet" href="board.css?v=11">
+    <link rel="stylesheet" href="board.css?v=12">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -31,12 +31,12 @@
     <script src="darkmode.js?v=9"></script>
     <script src="gate.js?v=3"></script>
     <script src="practice.js?v=10" defer></script>
-    <script src="board.js?v=14" defer></script>
+    <script src="board.js?v=15" defer></script>
     <!-- board rooms ("ერთად"): login (Supabase) + room.js, after board.js -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
     <script src="auth.js?v=9" defer></script>
-    <script src="room.js?v=4" defer></script>
+    <script src="room.js?v=5" defer></script>
 </head>
 <!-- The board is the whole page ("a sheet of paper"): each tool's board fills the screen and everything else floats
      on it. No site top bar or tab bar here; a floating back link and the theme switch take their place. -->
@@ -160,6 +160,7 @@
         <div class="bd-float bd-toolbar bd-bar" role="toolbar" aria-label="ხატვის ხელსაწყოები">
             <button type="button" data-draw="pen" aria-pressed="true" title="კალამი"><i class="fas fa-pen" aria-hidden="true"></i></button>
             <button type="button" data-draw="eraser" aria-pressed="false" title="საშლელი: შეეხე ხაზს"><i class="fas fa-eraser" aria-hidden="true"></i></button>
+            <button type="button" data-draw="hand" aria-pressed="false" title="დაფის გადაწევა (ან ორი თითი, ან Space + გადათრევა)"><i class="fas fa-hand" aria-hidden="true"></i></button>
             <span class="bd-sep"></span>
             <button type="button" class="bd-color" data-color="k" aria-pressed="true" aria-label="შავი" title="შავი"></button>
             <button type="button" class="bd-color" data-color="r" aria-pressed="false" aria-label="წითელი" title="წითელი"></button>
@@ -169,7 +170,12 @@
             <button type="button" id="drawUndo" title="ბოლო ნაბიჯის გაუქმება"><i class="fas fa-rotate-left" aria-hidden="true"></i></button>
             <button type="button" id="drawClear" title="ყველაფრის წაშლა"><i class="fas fa-trash" aria-hidden="true"></i></button>
         </div>
-        <p class="bd-float bd-hint">ნახატი ინახება ამ მოწყობილობაზე, ამ ამოცანისთვის.</p>
+        <div class="bd-float bd-zoombar" role="toolbar" aria-label="მასშტაბი">
+            <button type="button" id="drawZoomOut" title="დაპატარავება"><i class="fas fa-minus" aria-hidden="true"></i></button>
+            <button type="button" id="drawZoom" title="მთელი ნახატის ჩვენება">100%</button>
+            <button type="button" id="drawZoomIn" title="გადიდება"><i class="fas fa-plus" aria-hidden="true"></i></button>
+        </div>
+        <p class="bd-float bd-hint">დაფა უსასრულოა: გადაწიე ✋-ით ან ორი თითით. ნახატი ინახება ამ მოწყობილობაზე, ამ ამოცანისთვის.</p>
     </section>
 
     <!-- function lab -->

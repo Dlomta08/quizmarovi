@@ -12,6 +12,8 @@ body.bd-page { margin: 0; padding: 0 !important; color: var(--text-primary); }
 .bd-canvas { display: block; touch-action: none; cursor: crosshair; background-color: var(--card-bg);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
 .bd-canvas[data-tool=eraser] { cursor: cell; }
+.bd-canvas[data-tool=hand], .bd-canvas[data-space="1"] { cursor: grab; }
+.bd-canvas[data-grab="1"] { cursor: grabbing; }
 .bd-stage { background: var(--card-bg) !important; border: 0 !important; border-radius: 0 !important; touch-action: none; }
 .bd-float { position: fixed; z-index: 10; }
 .bd-float[hidden] { display: none !important; }
@@ -45,6 +47,12 @@ body.bd-page { margin: 0; padding: 0 !important; color: var(--text-primary); }
 .bd-toolbar > button .more { position: absolute; right: 4px; bottom: 4px; border-left: 5px solid transparent; border-bottom: 5px solid currentColor; opacity: .5; }
 .bd-sep { flex: none; width: 2px; height: 26px; align-self: center; margin: 0 4px; background: var(--line); opacity: .25; }
 .bd-toolbar > .bd-color { width: 44px; }
+/* zoom pill of the endless drawing board, bottom right */
+.bd-zoombar { right: 20px; bottom: 20px; display: flex; align-items: center; gap: 2px; padding: 4px;
+  background: var(--card-bg); border: 2px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--ink-3); }
+.bd-zoombar > button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; background: none; border: 0; border-radius: 8px; font-size: .9rem; }
+.bd-zoombar > button:hover { background: var(--hl-band); }
+.bd-zoombar > #drawZoom { width: 54px; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .bd-color::before { content: ""; width: 18px; height: 18px; border-radius: 50%; display: block; border: 2px solid var(--card-bg); box-shadow: 0 0 0 2px var(--line); box-sizing: content-box; }
 .bd-color[data-color=k]::before { background: var(--text-primary); }
 .bd-color[data-color=r]::before { background: #d23a2c; }
@@ -255,6 +263,9 @@ details:not([open]).bd-note, details:not([open]).bd-card { width: auto; padding-
   .bd-objects { top: auto; bottom: 132px; right: 8px; width: auto; max-width: 112px; }
   .bd-objects[open] { left: 8px; max-width: none; }
   .bd-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* the zoom pill sits right above the dock; the drawing's hint makes room for it */
+  .bd-zoombar { right: 8px; bottom: 72px; }
+  #panelDraw .bd-hint { left: 10px; right: 160px; transform: none; max-width: none; }
   .bd-exprs { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; height: 50vh; height: 50dvh; border-width: 2px 0 0; border-radius: 18px 18px 0 0; }
   .bd-exprs.is-folded { left: auto; right: 8px; bottom: 8px; height: auto; border-width: 2px; border-radius: var(--r-sheet); }
   .bd-exprs-top .bd-tb span { display: none; }
