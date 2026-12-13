@@ -52,6 +52,24 @@
     else window.addEventListener("resize", set);
   }
 
+  // "❤ დონაცია" (donations, kisa.ge) in the top bar before the login button, for guests and logged-in users;
+  // at ≤1280px a heart with the word under it (theme.css). auth.js may run before or after this and wraps
+  // the login + theme switch in .nav-actions; it keeps its avatar chip small so this fits.
+  const DONATE_URL = "https://www.kisa.ge/donate/qbem5lh7jz";
+  function addDonate(content) {
+    if (content.querySelector(".nav-donate")) return;
+    const a = document.createElement("a");
+    a.className = "nav-donate";
+    a.href = DONATE_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = "დონაცია: დაეხმარე საიტს";
+    a.setAttribute("aria-label", "დონაცია (იხსნება ახალ ჩანართში)");
+    a.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i><span>დონაცია</span>';
+    const anchor = content.querySelector(".nav-actions") || document.getElementById("toggle-dark");
+    if (anchor && anchor.parentNode === content) anchor.before(a); else content.appendChild(a);
+  }
+
   function build() {
     const bar = document.querySelector(".main-nav");
     const content = bar && bar.querySelector(".nav-content");
@@ -71,6 +89,8 @@
       a.textContent = s.label;
       return a;
     }));
+
+    addDonate(content);
 
     if (NO_TAB_BAR.includes(page)) return;
     const tabs = document.createElement("nav");

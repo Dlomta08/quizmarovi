@@ -260,6 +260,17 @@
 .auth-streak,.auth-xp{color:var(--primary-color);font-size:.85rem;font-weight:600;white-space:nowrap}
 .auth-xp:empty,.auth-streak:empty{display:none}
 .auth-caret{color:var(--text-secondary);font-size:.7rem}
+/* the chip: avatar + streak only (name and XP are at the top of the menu), so the donate button fits */
+.nav-content .auth-name,.nav-content .auth-xp{display:none}
+.auth-menu-head{display:flex;gap:.6rem;align-items:center;padding:.45rem .7rem .6rem;margin-bottom:.3rem;
+  border-bottom:1px solid var(--border-color);font-family:'Noto Sans Georgian',sans-serif}
+.auth-menu-head b{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary)}
+.auth-menu-head small{color:var(--text-secondary);font-size:.82rem}
+.auth-menu .auth-feedback{display:none}
+@media (max-width:1100px){
+  .auth-menu .auth-feedback{display:flex}
+  .nav-content:has(.auth-user) #fb-nav-button{display:none !important}
+}
 .auth-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;white-space:nowrap;background:var(--card-bg);
   border:1px solid var(--border-color);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:.4rem;z-index:1500}
 .auth-menu[hidden]{display:none}
@@ -407,12 +418,26 @@
     const menu = document.createElement('div');
     menu.className = 'auth-menu';
     menu.hidden = true;
+    // the chip shows only the avatar and streak (room for the donate button), so the name and XP head the menu
     menu.innerHTML =
+      '<div class="auth-menu-head"><span class="auth-avatar"></span><span><b></b><small></small></span></div>' +
       '<a href="my-progress.html"><i class="fas fa-chart-line"></i>ჩემი პროგრესი</a>' +
       '<a href="mastery.html"><i class="fas fa-map"></i>თემების რუკა</a>' +
       '<a href="mistakes.html"><i class="fas fa-book"></i>შეცდომების რვეული</a>' +
       '<a href="duel.html"><i class="fas fa-bolt"></i>დუელები</a>' +
+      // phones: the top bar's "write to us" icon (feedback.js) is hidden for logged-in users, it is here instead
+      '<button type="button" class="auth-feedback"><i class="fas fa-comment-dots"></i>მოგვწერეთ</button>' +
       '<hr><button type="button" class="auth-out"><i class="fas fa-right-from-bracket"></i>გასვლა</button>';
+    menu.querySelector('.auth-menu-head .auth-avatar').textContent = chip.querySelector('.auth-avatar').textContent;
+    menu.querySelector('.auth-menu-head b').textContent = p ? p.username : '…';
+    menu.querySelector('.auth-menu-head small').textContent =
+      p ? '⭐ ' + (p.xp || 0) + ' XP' + (streak > 0 ? ' · 🔥 ' + streak + ' დღე' : '') : '';
+    menu.querySelector('.auth-feedback').addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.hidden = true;
+      const fb = document.getElementById('fb-nav-button');
+      if (fb) fb.click();
+    });
     menu.querySelector('.auth-out').addEventListener('click', signOut);
 
     chip.addEventListener('click', (e) => {
