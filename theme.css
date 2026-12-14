@@ -590,6 +590,7 @@ html body .option-chip.is-wrong::after { content: '✗'; color: var(--red); }
 .introduction { background: rgba(var(--primary-rgb), .06); border: 1.5px solid var(--border-color); border-top: 4px solid var(--primary-color); box-shadow: none; }
 .task { background: rgba(210, 58, 44, .06); border: 1.5px solid var(--border-color); border-left: 5px solid var(--red); box-shadow: none; }
 #result { background: var(--card-bg) !important; border: 2px solid var(--line) !important; border-radius: var(--r-sheet) !important; box-shadow: var(--card-shadow); font-family: var(--heading-font); }
+#result:empty { display: none; }   /* the score box is made with the quiz but filled only on submit */
 
 @media (max-width: 640px) {
   #quizForm fieldset { padding: 1rem 1rem !important; }
