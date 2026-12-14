@@ -8,6 +8,8 @@
  * Reads only what the student may read (supabase/09-daily-games.sql): games, today's open puzzles,
  * own plays and own streak. Tries go through the "play" Edge Function (the game pages, steps 2–4).
  *
+ * games.html also gets the "how I appear" strip and the leaderboard (podium + list) under the notes.
+ *
  * Demo (localhost only): ?gamesdemo=1 shows made-up data without the database.
  */
 (function () {
@@ -24,8 +26,9 @@
     make_number: { ic: "24", note: 4, tries: 10, blurb: "ოთხი რიცხვი, ერთი მიზანი" },
     olympiad:    { ic: "★",  note: 5, tries: 3,  blurb: "დღის რთული ამოცანა · 3 ცდა" },
   };
-  // game pages (steps 2–4 add the rest); without one the note says "მალე"
-  const PAGES = { estimate: "estimate.html", make_number: "make-number.html", sprint: "sprint.html", chess: "chess.html" };
+  // games open to students; any other game shows "მალე", goes last and doesn't count toward the day's total
+  // (chess.html is built but waits for its puzzles; add chess: "chess.html" back to launch it)
+  const PAGES = { estimate: "estimate.html", make_number: "make-number.html", sprint: "sprint.html" };
 
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const params = new URLSearchParams(location.search);
@@ -77,8 +80,13 @@
       if (r.error) throw r.error;
       plays = r.data;
     }
-    return { games: g.data, puzzles: pz.data, plays, streak: st.data || null };
+    const me = onHub() ? await QuizAuth.profileExtra() : null;   // class + leaderboard switch (null if unknown)
+    return { games: g.data, puzzles: pz.data, plays, streak: st.data || null, me };
   }
+
+  // the "how you appear on the leaderboard" strip is on the hub only, not on the home page
+  const onHub = () => !document.body.classList.contains("home");
+  const DEMO_ME = { username: "nika_math", grade: 9, avatar: "owl", class: "9ბ", hide_from_leaderboard: false };
 
   function demoData(today) {
     const games = [
@@ -100,7 +108,7 @@
       { puzzle_id: 2, tries: 1, finished_at: "x", points: 20 },
       { puzzle_id: 4, tries: 3, finished_at: null, points: 0 },
     ];
-    return { games, puzzles, plays, streak: { current: 6, longest: 9, last_day: today } };
+    return { games, puzzles, plays, streak: { current: 6, longest: 9, last_day: today }, me: onHub() ? DEMO_ME : null };
   }
 
   // ---------------------------------------------------------------- render
@@ -121,14 +129,15 @@
     let cls = `dg-note dg-n${look.note}`;
     let state;
 
-    if (!puzzle) {
+    if (!page) {
+      cls += " is-soon";
+      state = `<span class="dg-soon">მალე</span>`;
+    } else if (!puzzle) {
       cls += " is-off";
       state = `<span class="dg-max">${beforeOpen ? "იხსნება 08:00-ზე" : "დღეს არ არის"}</span>`;
     } else if (play && play.finished_at) {
       cls += " is-done";
       state = `<span class="dg-stamp${play.points ? "" : " is-zero"}">${play.points ? "✓ " : ""}${play.points} / ${game.max_points}</span>`;
-    } else if (!page) {
-      state = `<span class="dg-soon">მალე</span><span class="dg-max">${game.max_points} ქულა</span>`;
     } else if (play) {
       const left = Math.max(0, look.tries - play.tries);
       state = `<span class="dg-go">გააგრძელე →</span><span class="dg-max">${left} ცდა დარჩა</span>`;
@@ -137,7 +146,7 @@
     }
 
     const inner = `<span class="dg-ic" aria-hidden="true">${look.ic}</span><b>${esc(game.name)}</b>` +
-      `<small>${esc(subtitle(game.id, puzzle && puzzle.payload))}</small><span class="dg-state">${state}</span>`;
+      `<small>${esc(subtitle(game.id, page && puzzle && puzzle.payload))}</small><span class="dg-state">${state}</span>`;
     return puzzle && page
       ? `<a class="${cls}" href="${page}?p=${puzzle.id}">${inner}</a>`
       : `<div class="${cls}">${inner}</div>`;
@@ -149,8 +158,10 @@
     const byGame = Object.fromEntries(data.puzzles.map(p => [p.game_id, p]));
     const byPuzzle = Object.fromEntries(data.plays.map(p => [p.puzzle_id, p]));
     const games = data.games.filter(g => GAMES[g.id]);
-    const max = games.reduce((n, g) => n + g.max_points, 0);
-    const total = data.plays.reduce((n, p) => n + (p.finished_at ? p.points : 0), 0);
+    games.sort((a, b) => !PAGES[a.id] - !PAGES[b.id]);   // stable: playable games first, in their own order
+    const max = games.filter(g => PAGES[g.id]).reduce((n, g) => n + g.max_points, 0);
+    const open = new Set(data.puzzles.filter(p => PAGES[p.game_id]).map(p => p.id));
+    const total = data.plays.reduce((n, p) => n + (p.finished_at && open.has(p.puzzle_id) ? p.points : 0), 0);
     // the streak is still alive if the last game day was today or yesterday
     const s = data.streak;
     const streak = s && (s.last_day === today || s.last_day === dayBefore(today)) ? s.current : 0;
@@ -164,11 +175,44 @@
           <span class="dg-clock"></span>
         </div>
       </div>
+      ${meHtml(data.me)}
       <div class="dg-notes">${games.map(g => {
         const pz = byGame[g.id];
         return noteHtml(g, pz, pz && byPuzzle[pz.id], beforeOpen);
       }).join("")}</div>`;
     box.hidden = false;
+    wireMe(box, data.me);
+  }
+
+  // ---------------------------------------------------------------- how I appear on the leaderboard
+  function meHtml(me) {
+    if (!me) return "";
+    const p = demo ? DEMO_ME : QuizAuth.profile;
+    if (!p) return "";
+    const who = `<b>${esc(QuizAuth.avatarEmoji(p.avatar))}&nbsp;${esc(p.username)}</b> · მე-${esc(p.grade)} კლასი` +
+      (me.class ? ` · <b>${esc(me.class)}</b>` : "");
+    const shown = !me.hide_from_leaderboard;
+    return `
+      <div class="dg-me${shown ? "" : " is-hidden"}">
+        <span class="dg-me-who">${shown ? "ლიდერბორდზე ჩანხარ ასე:" : "ლიდერბორდზე არ ჩანხარ. სახელი:"} ${who}</span>
+        <button type="button" class="dg-me-edit">✎ შეცვლა</button>
+        <label class="auth-switch dg-me-switch"><input type="checkbox"${shown ? " checked" : ""}><span class="auth-switch-ui" aria-hidden="true"></span>
+          <span>ვჩანვარ ლიდერბორდზე</span></label>
+      </div>`;
+  }
+
+  function wireMe(box, me) {
+    const strip = box.querySelector(".dg-me");
+    if (!strip) return;
+    strip.querySelector(".dg-me-edit").addEventListener("click", () =>
+      QuizAuth.openProfile(demo ? { demo: { ...DEMO_ME, ...me } } : undefined));
+    const sw = strip.querySelector(".dg-me-switch input");
+    sw.addEventListener("change", async () => {
+      if (demo) { me.hide_from_leaderboard = !sw.checked; strip.outerHTML = meHtml(me); wireMe(box, me); return; }
+      sw.disabled = true;
+      const msg = await QuizAuth.updateProfile({ hide_from_leaderboard: !sw.checked });   // notify() redraws the hub
+      if (msg) { sw.checked = !sw.checked; sw.disabled = false; alert(msg); }
+    });
   }
 
   // one clock for the page: "იხურება HH:MM:SS-ში" (or "იხსნება" before 08:00); reloads at 08:00 and midnight
@@ -209,13 +253,148 @@
     }
   }
 
+  // ---------------------------------------------------------------- leaderboard (hub only)
+  // daily_games_leaderboard (09-daily-games.sql; avatar added by 10-games-leaderboard-avatar.sql):
+  // the top three on a podium of sticky notes, then a list; period and grade chips; my row pinned at
+  // the end when I'm not among the rows shown. Hidden players are left out by the view itself.
+  const LB_PERIODS = [["week", "ამ კვირის"], ["month", "ამ თვის"], ["all", "ყველა დროის"]];
+  const LB_SHORT = 10;                    // places shown (podium included) before "ყველას ნახვა"
+  const MEDALS = ["🥇", "🥈", "🥉"];
+  const lb = { period: "week", grade: 0, expanded: false, cache: new Map(), box: null };
+  const avatarOf = k => (window.QuizAuth ? QuizAuth.avatarEmoji(k) : "🙂");
+
+  async function lbFetch(period) {
+    if (demo) return demoBoard(period);
+    const col = `${period}_points`;
+    const q = cols => QuizAuth.client.from("daily_games_leaderboard").select(cols)
+      .gt(col, 0).order(col, { ascending: false }).limit(1000);
+    let r = await q(`nickname, grade, avatar, ${col}, is_me`);
+    if (r.error) r = await q(`nickname, grade, ${col}, is_me`);   // file 10 not run yet: no avatars
+    if (r.error) throw r.error;
+    return r.data.map(x => ({ name: x.nickname, grade: x.grade, avatar: x.avatar, points: x[col], me: x.is_me }));
+  }
+  function lbLoad(period) {
+    if (!lb.cache.has(period)) {
+      const p = lbFetch(period);
+      p.catch(() => lb.cache.delete(period));
+      lb.cache.set(period, p);
+    }
+    return lb.cache.get(period);
+  }
+
+  // same points = same place (1, 2, 2, 4)
+  function ranked(rows) {
+    let rank = 0, prev = null;
+    return rows.map((x, i) => {
+      if (x.points !== prev) { rank = i + 1; prev = x.points; }
+      return { ...x, rank };
+    });
+  }
+
+  const youTag = x => (x.me ? " <span class=\"lb-you\">(შენ)</span>" : "");
+  function podiumHtml(x, i) {
+    return `<div class="lb-pod lb-pod-${i + 1}${x.me ? " is-me" : ""}">
+      <span class="lb-pod-av" aria-hidden="true">${esc(avatarOf(x.avatar))}</span>
+      <b class="lb-pod-name">${esc(x.name)}${youTag(x)}</b><small>მე-${esc(x.grade)} კლასი</small>
+      <div class="lb-step"><span class="lb-medal" aria-label="${x.rank} ადგილი">${MEDALS[x.rank - 1] || x.rank}</span><b>${x.points} ქ.</b></div>
+    </div>`;
+  }
+  function rowHtml(x) {
+    return `<li class="lb-row${x.me ? " is-me" : ""}"><span class="lb-rank">${x.rank}</span>
+      <span class="lb-av" aria-hidden="true">${esc(avatarOf(x.avatar))}</span>
+      <span class="lb-name"><b>${esc(x.name)}${youTag(x)}</b> <small>· მე-${esc(x.grade)} კლასი</small></span>
+      <b class="lb-pts">${x.points} ქ.</b></li>`;
+  }
+
+  function lbBody(all) {
+    const rows = ranked(lb.grade ? all.filter(x => x.grade === lb.grade) : all);
+    if (!rows.length) {
+      const when = { week: "ამ კვირაში", month: "ამ თვეში", all: "" }[lb.period];
+      return `<p class="lb-empty">${when ? when + " " : ""}${lb.grade ? `მე-${lb.grade} კლასიდან ` : ""}ჯერ არავის დაუგროვებია ქულა. იყავი პირველი!</p>`;
+    }
+    const top = rows.slice(0, 3);
+    const shown = lb.expanded ? rows.slice(3) : rows.slice(3, LB_SHORT);
+    const me = rows.find(x => x.me);
+    const meOut = me && !top.includes(me) && !shown.includes(me);
+    let html = `<div class="lb-podium lb-n${top.length}">${top.map(podiumHtml).join("")}</div>`;
+    if (shown.length || meOut) {
+      html += `<ol class="lb-list">${shown.map(rowHtml).join("")}` +
+        (meOut ? `<li class="lb-gap" aria-hidden="true">…</li>${rowHtml(me)}` : "") + `</ol>`;
+    }
+    if (rows.length > LB_SHORT) {
+      html += `<button type="button" class="lb-more">${lb.expanded ? "ნაკლების ჩვენება" : `ყველას ნახვა (${rows.length})`}</button>`;
+    }
+    return html;
+  }
+
+  async function lbRender() {
+    const box = lb.box;
+    const chip = (attr, v, label, on) =>
+      `<button type="button" class="lb-chip${on ? " on" : ""}" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
+    box.innerHTML = `
+      <h2 class="lb-title">ლიდერბორდი</h2>
+      <div class="lb-chips" role="group" aria-label="პერიოდი">${LB_PERIODS.map(([v, l]) => chip("period", v, l, v === lb.period)).join("")}</div>
+      <div class="lb-chips lb-grades" role="group" aria-label="კლასი">${chip("grade", 0, "ყველა კლასი", !lb.grade)}${
+        [7, 8, 9, 10, 11].map(g => chip("grade", g, g, g === lb.grade)).join("")}</div>
+      <div class="lb-body"><p class="lb-empty">იტვირთება...</p></div>
+      <p class="lb-foot">კვირა ორშაბათს იწყება · ქულები ყველა თამაშიდან ჯამდება · ვინც დაიმალა, აქ არ ჩანს</p>`;
+    box.hidden = false;
+    const period = lb.period;
+    try {
+      const rows = await lbLoad(period);
+      if (period !== lb.period || !box.querySelector(".lb-body")) return;
+      box.querySelector(".lb-body").innerHTML = lbBody(rows);
+    } catch (err) {
+      console.warn("games leaderboard:", err);
+      if (period === lb.period) box.querySelector(".lb-body").innerHTML = '<p class="lb-empty">ლიდერბორდი ვერ ჩაიტვირთა.</p>';
+    }
+  }
+
+  function startBoard(after) {
+    const box = document.createElement("section");
+    box.className = "lb";
+    box.setAttribute("aria-label", "ლიდერბორდი");
+    box.hidden = true;
+    after.after(box);
+    lb.box = box;
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.period) { lb.period = b.dataset.period; lb.expanded = false; }
+      else if (b.dataset.grade != null) { lb.grade = Number(b.dataset.grade); lb.expanded = false; }
+      else if (b.classList.contains("lb-more")) lb.expanded = !lb.expanded;
+      else return;
+      lbRender();
+    });
+    const refresh = () => {
+      lb.cache.clear();
+      if (!demo && !QuizAuth.isLoggedIn()) { box.hidden = true; return; }
+      lbRender();
+    };
+    if (demo) { refresh(); return; }
+    QuizAuth.ready.then(refresh);
+    QuizAuth.onChange(refresh);   // login, name change, hiding myself
+  }
+
+  function demoBoard(period) {
+    const people = [["mariam_07", "unicorn", 10], ["gio-math", "lion", 9], ["nika_math", "owl", 9, true], ["ana.k", "cat", 8],
+      ["luka_11", "penguin", 11], ["tamo", "panda", 7], ["dato_x", "frog", 10], ["elene", "koala", 8], ["sandro", "dog", 9],
+      ["keti_m", "fox", 11], ["saba", "turtle", 7], ["nino.b", "octopus", 9], ["levan", "lion", 10], ["mari", "cat", 8]];
+    const base = [312, 298, 251, 240, 233, 201, 188, 170, 152, 141, 130, 118, 96, 75];
+    const mult = { week: 0.2, month: 1, all: 3.1 }[period];
+    const rows = people.map(([name, avatar, grade, me], i) => ({ name, avatar, grade, me: !!me,
+      points: Math.round(base[i] * mult) + (period === "all" && me ? -600 : 0) }));
+    return Promise.resolve(rows.sort((a, b) => b.points - a.points));
+  }
+
   // ---------------------------------------------------------------- start
   function start() {
     const box = document.getElementById("dailyGames");
     if (!box) return;
     if (document.body.classList.contains("home") && !homeOn()) return;   // home: hidden until launch
-    if (demo) { show(box); return; }
+    if (demo) { show(box); if (onHub()) startBoard(box); return; }
     if (!window.QuizAuth) return;
+    if (onHub()) startBoard(box);
     QuizAuth.ready.then(() => show(box));
     QuizAuth.onChange(() => show(box));
     window.addEventListener("pageshow", e => { if (e.persisted) show(box); });   // back from a game page

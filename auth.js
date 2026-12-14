@@ -338,6 +338,20 @@
 .auth-gsi{display:flex;justify-content:center;min-height:44px;align-items:center}
 .auth-gsi-wait{color:var(--text-secondary);font-size:.9rem}
 .auth-alt[hidden]{display:none}
+/* my profile window */
+.auth-profile-modal{position:relative}
+.auth-modal [hidden]{display:none}
+.auth-opt{font-weight:400;color:var(--text-secondary)}
+.auth-modal input.auth-short{max-width:150px}
+.auth-modal label.auth-switch{display:flex;align-items:center;gap:.65rem;margin-top:1.1rem;cursor:pointer;font-weight:500}
+.auth-modal label.auth-switch[hidden]{display:none}
+.auth-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.auth-switch-ui{position:relative;width:42px;height:24px;border-radius:12px;background:var(--border-color);flex:none;transition:background .15s}
+.auth-switch-ui::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.auth-switch input:checked + .auth-switch-ui{background:#3fae8c}
+.auth-switch input:checked + .auth-switch-ui::after{transform:translateX(18px)}
+.auth-switch input:focus-visible + .auth-switch-ui{outline:2px solid rgba(var(--primary-rgb),.5);outline-offset:2px}
 `;
     const style = document.createElement('style');
     style.id = 'auth-styles';
@@ -425,6 +439,7 @@
       '<a href="mastery.html"><i class="fas fa-map"></i>თემების რუკა</a>' +
       '<a href="mistakes.html"><i class="fas fa-book"></i>შეცდომების რვეული</a>' +
       '<a href="duel.html"><i class="fas fa-bolt"></i>დუელები</a>' +
+      '<button type="button" class="auth-profile"><i class="fas fa-user-pen"></i>ჩემი პროფილი</button>' +
       // phones: the top bar's "write to us" icon (feedback.js) is hidden for logged-in users, it is here instead
       '<button type="button" class="auth-feedback"><i class="fas fa-comment-dots"></i>მოგვწერეთ</button>' +
       '<hr><button type="button" class="auth-out"><i class="fas fa-right-from-bracket"></i>გასვლა</button>';
@@ -437,6 +452,11 @@
       menu.hidden = true;
       const fb = document.getElementById('fb-nav-button');
       if (fb) fb.click();
+    });
+    menu.querySelector('.auth-profile').addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.hidden = true;
+      openProfile();
     });
     menu.querySelector('.auth-out').addEventListener('click', signOut);
 
@@ -521,6 +541,135 @@
     setTimeout(() => input.focus(), 50);
   }
 
+  // ---------------------------------------------------------------- my profile window
+  // The daily-games columns (class, hide_from_leaderboard; supabase/09-daily-games.sql) are read
+  // apart from loadProfile(), so the site keeps working where that file hasn't been run.
+  async function profileExtra() {
+    if (!state.user) return null;
+    const { data, error } = await client.from('profiles')
+      .select('class, hide_from_leaderboard').eq('id', state.user.id).maybeSingle();
+    if (error) { console.warn('auth.js: profile extra failed', error); return null; }
+    return data;
+  }
+
+  // Changes one's own profile. Returns an error message (Georgian) or null.
+  async function updateProfile(fields) {
+    if (!state.user) return 'ჯერ შედი ანგარიშზე.';
+    const { error } = await client.from('profiles').update(fields).eq('id', state.user.id);
+    if (error) {
+      if (error.code === '23505') return 'ეს სახელი უკვე დაკავებულია — სცადე სხვა.';
+      if (error.code === '23514') return 'სახელი: 3–20 სიმბოლო (ასოები, ციფრები, _ ან -).';
+      console.warn('auth.js: profile update failed', error);
+      return 'ვერ შევინახეთ. სცადე თავიდან.';
+    }
+    await refreshProfile();
+    notify();
+    return null;
+  }
+
+  // "ჩემი პროფილი": name, grade, class letter, avatar, leaderboard switch.
+  // opts.demo = a made-up profile (games demo on localhost): nothing is loaded or saved.
+  let profileModal = null;
+  function closeProfile() {
+    if (profileModal) { profileModal.remove(); profileModal = null; }
+    document.removeEventListener('keydown', escProfile);
+  }
+  function escProfile(e) { if (e.key === 'Escape') closeProfile(); }
+
+  async function openProfile(opts) {
+    opts = opts || {};
+    const demo = opts.demo || null;
+    if (profileModal || (!demo && !state.profile)) return;
+    const p = demo || state.profile;
+    let grade = p.grade;
+    let avatar = p.avatar in AVATARS ? p.avatar : 'fox';
+
+    profileModal = document.createElement('div');
+    profileModal.className = 'auth-backdrop';
+    profileModal.innerHTML = `
+<div class="auth-modal auth-profile-modal" role="dialog" aria-modal="true" aria-labelledby="auth-profile-title">
+  <button type="button" class="auth-x" aria-label="დახურვა">✕</button>
+  <h2 id="auth-profile-title">ჩემი პროფილი <span class="auth-profile-av"></span></h2>
+  <p class="sub">შეცვალე როცა გინდა.</p>
+  <label for="auth-p-username">მომხმარებლის სახელი</label>
+  <input id="auth-p-username" maxlength="20" autocomplete="off" spellcheck="false">
+  <div class="auth-hint">ასე გამოჩნდები ლიდერბორდზე და დუელებში · ნამდვილი სახელი საჭირო არ არის</div>
+  <label>კლასი</label>
+  <div class="auth-chips">${GRADES.map(g => `<button type="button" data-grade="${g}">${g}</button>`).join('')}</div>
+  <div class="auth-extra" hidden>
+    <label for="auth-p-class">კლასის ასო <span class="auth-opt">(არასავალდებულო)</span></label>
+    <input id="auth-p-class" class="auth-short" maxlength="20" autocomplete="off" placeholder="მაგ. 9ბ">
+  </div>
+  <label>ავატარი</label>
+  <div class="auth-avatars">${Object.entries(AVATARS).map(([k, e]) =>
+    `<button type="button" data-avatar="${k}" aria-label="${k}">${e}</button>`).join('')}</div>
+  <label class="auth-switch auth-extra" hidden><input type="checkbox" id="auth-p-show"><span class="auth-switch-ui" aria-hidden="true"></span>
+    <span>ჩამაჩვენე დღის თამაშების ლიდერბორდზე</span></label>
+  <div class="auth-err" role="alert"></div>
+  <button type="button" class="auth-go">შენახვა</button>
+  <p class="auth-privacy"><button type="button" class="auth-cancel">გაუქმება</button></p>
+</div>`;
+    const m = profileModal;
+    const $ = s => m.querySelector(s);
+    const input = $('#auth-p-username');
+    const clsInput = $('#auth-p-class');
+    const show = $('#auth-p-show');
+    const err = $('.auth-err');
+    const go = $('.auth-go');
+    input.value = p.username || '';
+
+    function mark(container, attr, value) {
+      container.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset[attr] === String(value)));
+    }
+    const chips = $('.auth-chips');
+    const avatars = $('.auth-avatars');
+    const head = $('.auth-profile-av');
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      grade = Number(b.dataset.grade); mark(chips, 'grade', grade);
+    });
+    avatars.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      avatar = b.dataset.avatar; mark(avatars, 'avatar', avatar); head.textContent = AVATARS[avatar];
+    });
+    mark(chips, 'grade', grade);
+    mark(avatars, 'avatar', avatar);
+    head.textContent = AVATARS[avatar];
+
+    $('.auth-x').addEventListener('click', closeProfile);
+    $('.auth-cancel').addEventListener('click', closeProfile);
+    m.addEventListener('click', e => { if (e.target === m) closeProfile(); });
+    document.addEventListener('keydown', escProfile);
+    document.body.appendChild(m);
+    setTimeout(() => input.focus(), 50);
+
+    // the class letter and the leaderboard switch only once we know those columns exist
+    const extra = demo || await profileExtra();
+    if (profileModal !== m) return;
+    if (extra) {
+      clsInput.value = extra.class || '';
+      show.checked = !extra.hide_from_leaderboard;
+      m.querySelectorAll('.auth-extra').forEach(n => { n.hidden = false; });
+    }
+
+    go.addEventListener('click', async () => {
+      const username = input.value.trim();
+      const cls = clsInput.value.trim();
+      err.textContent = '';
+      if (!USERNAME_RE.test(username)) { err.textContent = 'სახელი: 3–20 სიმბოლო (ასოები, ციფრები, _ ან -).'; input.focus(); return; }
+      if (!grade) { err.textContent = 'აირჩიე კლასი.'; return; }
+      if (demo) { closeProfile(); return; }
+      const fields = { username, grade, avatar };
+      if (extra) { fields.class = cls || null; fields.hide_from_leaderboard = !show.checked; }
+      go.disabled = true;
+      const msg = await updateProfile(fields);
+      go.disabled = false;
+      if (msg) { err.textContent = msg; return; }
+      closeProfile();
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
+  }
+
   // ---------------------------------------------------------------- start
   let readyResolve;
   const ready = new Promise(r => { readyResolve = r; });
@@ -552,6 +701,7 @@
     get profile() { return state.profile; },
     isLoggedIn() { return !!state.user; },
     signIn, signOut, refreshProfile,
+    openProfile, profileExtra, updateProfile,  // "ჩემი პროფილი" window; class + leaderboard switch; save own row
     onChange(fn) { listeners.push(fn); },     // fn({user, profile}) after login/logout/profile change
     AVATARS, avatarEmoji: key => AVATARS[key] || '🙂',
     liveStreak: () => liveStreak(state.profile),

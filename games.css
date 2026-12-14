@@ -19,6 +19,14 @@ body.home .dg { margin-top: .4rem; }
 .dg-streak b { color: var(--red); font-size: 1.05rem; }
 .dg-clock b { font-variant-numeric: tabular-nums; }
 
+/* hub: how I appear on the leaderboard (the switch's look comes from auth.js) */
+.dg-me { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: -.2rem 0 1.2rem; padding: .6rem .9rem;
+  background: var(--card-bg); border: 1.5px dashed var(--border-color); border-radius: var(--r-md, 10px); font-size: .92rem; color: var(--text-primary); }
+.dg-me.is-hidden .dg-me-who { color: var(--text-secondary); }
+.dg-me-edit { font: inherit; font-size: .85rem; font-weight: 600; padding: .2rem .7rem; border-radius: 7px; cursor: pointer;
+  border: 1.5px solid var(--primary-color); background: transparent; color: var(--primary-color); }
+.dg-me-edit:hover { background: rgba(var(--primary-rgb), .08); }
+.dg-me-switch { display: flex; align-items: center; gap: .55rem; margin-left: auto; cursor: pointer; }
 .dg-notes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
 .dg-note {
   position: relative; display: flex; flex-direction: column; min-height: 168px; padding: 16px 14px 12px;
@@ -52,8 +60,61 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 .dg-stamp.is-zero { color: var(--text-secondary); border-color: var(--text-secondary); }
 .dg-note.is-done b, .dg-note.is-done small { opacity: .55; }
 .dg-note.is-off { filter: grayscale(.6); opacity: .65; }
+.dg-note.is-soon { filter: grayscale(.4); opacity: .7; }
 
 .dg-msg { padding: 1rem 0; color: var(--text-secondary); }
+
+/* hub: leaderboard (games.js) — podium of sticky notes, then a list */
+.lb { margin-top: 2.4rem; max-width: 680px; }
+.lb[hidden] { display: none; }
+.lb-title { margin: 0 0 .8rem; font: 700 1.45rem/1.2 var(--heading-font); color: var(--primary-color); }
+.lb-chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.lb-grades { margin-bottom: 1.1rem; }
+.lb-chip { font: 600 .85rem 'Noto Sans Georgian', sans-serif; padding: .3rem .85rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); }
+.lb-chip.on { border-color: var(--primary-color); background: rgba(var(--primary-rgb), .12); color: var(--primary-color); }
+.lb-empty { padding: .8rem 0; color: var(--text-secondary); }
+
+.lb-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); justify-content: center; align-items: end;
+  gap: 1.1rem; margin: 1.4rem 0 1.5rem; }
+.lb-pod { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.lb-pod-1 { grid-column: 2; grid-row: 1; }
+.lb-pod-2 { grid-column: 1; grid-row: 1; }
+.lb-pod-3 { grid-column: 3; grid-row: 1; }
+.lb-pod-av { font-size: 1.9rem; line-height: 1.1; }
+.lb-pod-name { margin-top: .2rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-pod small { color: var(--text-secondary); font-size: .8rem; margin-bottom: .45rem; }
+.lb-step { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  color: var(--note-ink); border-radius: var(--r-note); box-shadow: 2px 3px 0 rgba(37, 39, 46, .2); }
+:root[data-theme="dark"] .lb-step { box-shadow: 2px 3px 0 rgba(0, 0, 0, .45); }
+.lb-step b { font-size: 1.15rem; }
+.lb-medal { font-size: 1.8rem; line-height: 1; }
+.lb-pod-1 .lb-step { height: 140px; background: var(--note-1); transform: rotate(1deg); }
+.lb-pod-2 .lb-step { height: 105px; background: var(--note-2); transform: rotate(-1.5deg); }
+.lb-pod-3 .lb-step { height: 80px;  background: var(--note-4); transform: rotate(1.5deg); }
+.lb-pod.is-me .lb-step { outline: 2.5px solid var(--primary-color); outline-offset: 3px; }
+.lb-you { font-weight: 400; color: var(--primary-color); }
+
+.lb-list { list-style: none; margin: 0; padding: .4rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; }
+.lb-row { display: flex; align-items: center; gap: .7rem; padding: .45rem .6rem; border-radius: 10px; }
+.lb-row.is-me { background: rgba(var(--primary-rgb), .12); }
+.lb-rank { flex: none; width: 2rem; text-align: center; font-weight: 700; font-size: 1.05rem; color: var(--text-secondary); }
+.lb-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem;
+  background: var(--card-bg-secondary); }
+.lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-name small { color: var(--text-secondary); }
+.lb-pts { color: var(--primary-color); white-space: nowrap; }
+.lb-gap { text-align: center; color: var(--text-secondary); line-height: 1; padding: .1rem; }
+.lb-more { margin-top: .7rem; background: none; border: 0; padding: 0; cursor: pointer; color: var(--primary-color);
+  font: 600 .9rem 'Noto Sans Georgian', sans-serif; text-decoration: underline; }
+.lb-foot { font-size: .82rem; color: var(--text-secondary); margin: .8rem 0 0; }
+
+@media (max-width: 520px) {
+  .lb-podium { gap: .6rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lb-pod-1 .lb-step { height: 120px; } .lb-pod-2 .lb-step { height: 92px; } .lb-pod-3 .lb-step { height: 72px; }
+  .lb-pod-name { font-size: .9rem; }
+  .lb-name small { display: none; }
+}
 
 @media (max-width: 860px) {
   .dg-notes { grid-template-columns: 1fr 1fr; gap: .9rem; }

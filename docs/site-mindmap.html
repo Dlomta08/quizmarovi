@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>komaroviqvizebi.ge — mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #fbfaf7; font-family: "Noto Sans Georgian", system-ui, sans-serif; }
+  body { background-image: radial-gradient(#e4e1d8 1px, transparent 1px); background-size: 18px 18px; }
+  header { padding: 18px 28px 0; color: #3b3a36; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: #8a877e; font-size: 14px; }
+  svg { display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto; }
+  .leaf text, .sub text { font-size: 13px; fill: #3b3a36; }
+  .sub text { font-weight: 600; }
+  .main text { font-size: 15px; font-weight: 700; fill: #fff; }
+  .main .emoji { font-size: 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>komaroviqvizebi.ge — what the site does</h1>
+  <p>Every section of the website and its main features</p>
+</header>
+<svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<script>
+// side: 1 = branches to the right, -1 = to the left
+const MAP = [
+  { name: "Quizzes", ka: "ქვიზები", emoji: "📝", color: "#c0504d", side: 1, subs: [
+    ["Past olympiad quizzes", ["Math, grades 7–11", "Physics, grades 8–11"]],
+    ["Quiz modes", ["Standard: instant grading", "Simulation: 3-hour timer, graded at the end"]],
+    ["Random quiz", ["Generator by grade and topic", "Build a quiz from problem filters"]],
+  ]},
+  { name: "Problem bank", ka: "ამოცანები", emoji: "🔎", color: "#d9b93b", side: -1, subs: [
+    ["Problem browser", ["Filter by topic, difficulty and type", "Math / physics switch"]],
+    ["Help on every problem", ["Stepped hints with topic tags", "Step-by-step solutions"]],
+    ["Work it out", ["Open any problem on the board", "Bookmark and come back later"]],
+  ]},
+  { name: "Theory", ka: "თეორია", emoji: "📚", color: "#e0a63a", side: 1, subs: [
+    ["Math topics", ["One page per topic, with proofs", "Solved examples and self-checks"]],
+    ["Physics topics", ["Laws and derivations", "Every topic has a page"]],
+    ["Formula sheet", ["All formulas, theorems and laws", "\"Practise\" opens the topic's problems"]],
+  ]},
+  { name: "Training", ka: "ვარჯიში", emoji: "🏋️", color: "#c7b53c", side: -1, subs: [
+    ["Board", ["Endless drawing sheet", "Rooms: solve together live"]],
+    ["Graph & geometry", ["Function graphs with sliders", "Compass-and-straightedge tasks"]],
+    ["Drills & lab", ["Endless mental-math drills", "43 physics simulations"]],
+  ]},
+  { name: "Daily games", ka: "დღის თამაშები", emoji: "🎮", color: "#5b9bd5", side: 1, subs: [
+    ["Five games a day", ["Estimate and chess", "Sprint, make the number, olympiad"]],
+    ["Rewards", ["Points and a games streak", "Weekly and monthly leaderboard"]],
+  ]},
+  { name: "Duels", ka: "დუელები", emoji: "⚔️", color: "#e8892e", side: -1, subs: [
+    ["Head to head", ["The server picks the problems", "120 seconds per problem"]],
+    ["Leaderboard", ["Win 3 points, draw 1", "All time and this month"]],
+  ]},
+  { name: "My progress", ka: "ჩემი პროგრესი", emoji: "📈", color: "#3fae8c", side: 1, subs: [
+    ["Stats", ["XP and daily streak", "Results per topic"]],
+    ["Mastery map", ["5 levels for every topic", "\"Practise next\" suggestions"]],
+    ["Badges & mistakes", ["9 badges, 3 tiers each", "Retry the problems you got wrong"]],
+  ]},
+  { name: "Accounts & site", ka: "ანგარიში", emoji: "⚙️", color: "#9b7fc4", side: -1, subs: [
+    ["Login", ["Google sign-in", "Guests can solve every quiz"]],
+    ["Daily problem", ["One per grade every day", "20 XP for a right first answer"]],
+    ["Comfort", ["Dark mode", "Feedback button and festive theme"]],
+  ]},
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const W = 1400, CX = 700, ROW = 38, GROUP_GAP = 26, TOP = 30;
+const MAIN_W = 190, MAIN_H = 84, SUB_GAP = 60, LEAF_GAP = 70;
+const edges = svg.appendChild(el("g"));
+
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function soft(hex, a) { // mix the colour with white
+  const n = parseInt(hex.slice(1), 16), m = c => Math.round(c + (255 - c) * a);
+  return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`;
+}
+function curve(x1, y1, x2, y2, color, width) {
+  const mx = (x1 + x2) / 2;
+  el("path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: "none",
+    stroke: color, "stroke-width": width, "stroke-linecap": "round" }, edges);
+}
+// a text box whose inner edge sits at x (side tells which way it grows)
+function box(cls, label, x, y, side, color, fill) {
+  const g = el("g", { class: cls }, svg);
+  const t = el("text", { y: y + 4.5 }, g);
+  t.textContent = label;
+  const w = t.getBBox().width + 22, h = 28;
+  const left = side > 0 ? x : x - w;
+  t.setAttribute("x", left + 11);
+  const r = el("rect", { x: left, y: y - h / 2, width: w, height: h, rx: 6,
+    fill, stroke: color, "stroke-width": 1.6 });
+  g.insertBefore(r, t);
+  return side > 0 ? left + w : left; // outer edge
+}
+
+let y = TOP;
+for (const m of MAP) {
+  const leafCount = m.subs.reduce((s, [, l]) => s + l.length, 0);
+  const startY = y;
+  const subInner = CX + m.side * (MAIN_W / 2 + SUB_GAP);
+  const subYs = [];
+  let row = 0;
+  for (const [subName, leaves] of m.subs) {
+    const ys = leaves.map((_, i) => startY + (row + i) * ROW + ROW / 2);
+    row += leaves.length;
+    const sy = (ys[0] + ys[ys.length - 1]) / 2;
+    subYs.push(sy);
+    const outer = box("sub", subName, subInner, sy, m.side, m.color, "#fff");
+    const leafInner = outer + m.side * LEAF_GAP;
+    for (const ly of ys) {
+      const label = leaves[ys.indexOf(ly)];
+      box("leaf", label, leafInner, ly, m.side, m.color, soft(m.color, 0.88));
+      curve(outer, sy, leafInner, ly, m.color, 1.6);
+    }
+  }
+  const my = (subYs[0] + subYs[subYs.length - 1]) / 2;
+  for (const sy of subYs) curve(CX + m.side * MAIN_W / 2, my, subInner, sy, m.color, 2.4);
+
+  const g = el("g", { class: "main" }, svg);
+  el("rect", { x: CX - MAIN_W / 2 + 3, y: my - MAIN_H / 2 + 4, width: MAIN_W, height: MAIN_H, rx: 8, fill: "rgba(0,0,0,.12)" }, g);
+  el("rect", { x: CX - MAIN_W / 2, y: my - MAIN_H / 2, width: MAIN_W, height: MAIN_H, rx: 8, fill: m.color }, g);
+  const e = el("text", { x: CX, y: my - 9, "text-anchor": "middle", class: "emoji" }, g); e.textContent = m.emoji;
+  const t = el("text", { x: CX, y: my + 15, "text-anchor": "middle" }, g); t.textContent = m.name;
+  const k = el("text", { x: CX, y: my + 31, "text-anchor": "middle", "font-size": 12, "font-weight": 400, opacity: .9 }, g); k.textContent = m.ka;
+
+  y += leafCount * ROW + GROUP_GAP;
+}
+svg.setAttribute("viewBox", `0 0 ${W} ${y}`);
+</script>
+</body>
+</html>
