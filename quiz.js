@@ -163,6 +163,7 @@ function buildQuizNav(form) {
   }
   document.body.classList.remove("qnav-on");
   const graded = quizData.filter(q => q.options && q.options.length).length;
+  document.body.classList.toggle("quiz-solo", graded < 2);   // no progress card (quiz-style.css centres the column)
   if (graded < 2) return;
 
   const el = document.createElement("aside");
@@ -563,6 +564,7 @@ function resumeSavedSimulation() {
   const modeSel = document.getElementById("mode-selection");
   const form = document.getElementById("quizForm");
   if (!modeSel || !form || form.style.display === "block") return;
+  if (!quizData.some(q => q.options && q.options.length)) { clearSimState(); return; }   // open questions only
   startQuiz(true, saved);
 }
 window.addEventListener("load", resumeSavedSimulation);
@@ -1255,10 +1257,10 @@ function renderQuiz(){
 
   const actionRow = document.createElement("div");
   actionRow.className = "action-row";
+  // A graded quiz counts as done once submitted (its "best-" score), so it needs no mark-done button;
+  // quizzes of open questions only can't be submitted, and the button is their only way to be marked done.
   if (quizData.some(q => q.options && q.options.length > 0)){
     actionRow.appendChild(submitBtn);
-    actionRow.appendChild(markDoneBtn);
-    actionRow.appendChild(tickSpan);
     const result = document.createElement("div");
     result.id = "result";
 
@@ -1276,6 +1278,7 @@ function renderQuiz(){
     if (timerInterval) clearInterval(timerInterval);
 
     const resultBox = document.getElementById("result");
+    if (!resultBox) return;   // open questions only: nothing to grade
     resultBox.innerHTML = "";
 
     let [score, minpt] = revealAllAnswers(form);

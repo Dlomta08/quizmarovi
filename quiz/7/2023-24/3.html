@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="quiz-style.css?v=9">
-  <link rel="stylesheet" href="theme.css?v=44">
+  <link rel="stylesheet" href="quiz-style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=45">
   <link rel="icon" type="image/png" href="paper.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -175,6 +175,10 @@
             return;
           }
           document.querySelectorAll("#mode-selection .mode-btn").forEach(b => { b.disabled = false; });
+          // the file can arrive after the page's load event, when quiz.js would call it itself
+          if (typeof renderQuizFacts === "function") renderQuizFacts();
+          // open questions only: nothing is graded and a simulation has nothing to finish, so skip the mode choice
+          if (!quizData.some(q => q.options && q.options.length)) { startQuiz(false); return; }
           if (typeof resumeSavedSimulation === "function") resumeSavedSimulation();
         };
         script.onerror = () => showMessage("ქვიზი არ ჩატარებულა.");
@@ -192,7 +196,7 @@
     })();
   </script>
   
-  <script src="quiz.js?v=20"></script>
+  <script src="quiz.js?v=24"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

@@ -536,7 +536,7 @@ body.home .home-side .cover { margin: 0; }
 .quiz-info-box { background: color-mix(in srgb, var(--card-bg) 70%, transparent) !important; border: 1.5px dashed var(--line) !important; border-radius: var(--r-card) !important; }
 
 /* every question is its own card; the number sits in a circle */
-#quizForm { margin-top: 1rem; }
+#quizForm { margin-top: 1rem; max-width: 820px; }   /* intro, task boxes and the buttons line up with the cards */
 #quizForm fieldset {
   max-width: 820px; min-width: 0 !important; margin: 0 0 1.6rem !important; padding: 1.4rem 1.7rem !important;
   background: var(--card-bg); border: 2px solid var(--line) !important; border-radius: var(--r-sheet); box-shadow: var(--card-shadow);

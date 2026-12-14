@@ -127,6 +127,11 @@ function quizPage(template, subjectId, cls, year, number, problems) {
   h.replaceOnce(/(<div id="mode-selection" class="mode-selection-card">[\s\S]*?<\/div>\s*)(<\/div>)/,
     `$1  <details class="quiz-static">\n          <summary>ამ ქვიზის ამოცანები (${problems.length})</summary>\n` +
     `          <ol>\n${list}\n          </ol>\n        </details>\n      $2`, "#mode-selection");
+  // open questions only: quiz.html skips the mode choice, so the card must not show while the quiz file loads
+  if (!withOptions) {
+    h.replaceOnce(/<div id="mode-selection" class="mode-selection-card">/,
+      `<div id="mode-selection" class="mode-selection-card" style="display: none;">`, "#mode-selection (open quiz)");
+  }
   return h.get();
 }
 
