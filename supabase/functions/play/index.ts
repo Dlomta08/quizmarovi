@@ -8,9 +8,11 @@
 //   { action: "start",    puzzle_id }          open a play (records started_at); for the sprint also makes the
 //                                              student's 10 questions and returns them without answers
 //                                              (+ elapsed_ms, and the review once finished);
-//                                              for an answered estimate also its clues
+//                                              for an answered estimate also its clues and stats
 //   { action: "try",      puzzle_id, answer }  check one try
 //   { action: "solution", puzzle_id }          answer + explanation, only after the puzzle has closed
+//                                              (estimate: + stats)
+// stats (estimate only): { players, avg, top } = how many finished, their average points, how many got all 20
 // Answers to a try:
 //   { result: "correct", points }              solved
 //   { result: "scored", points, detail? }      a one-try game with partial points (estimate, sprint)
@@ -78,7 +80,7 @@ Deno.serve(async (req) => {
       if (puzzle.game_id === "estimate" && data?.finished_at) {
         // already answered: the clues again (as with the score), so a reload or another device shows them
         const { data: key } = await db.from("puzzle_answers").select("answer").eq("puzzle_id", puzzleId).maybeSingle();
-        return reply({ play: publicPlay(data), clues: estimateClues(key?.answer) });
+        return reply({ play: publicPlay(data), clues: estimateClues(key?.answer), stats: await stats(puzzleId) });
       }
       if (puzzle.game_id !== "sprint") return reply({ play: publicPlay(data) });
 
@@ -153,7 +155,9 @@ Deno.serve(async (req) => {
         if (upErr) console.error(upErr);
       }
 
-      const detail = r.detail ?? null;
+      const detail = puzzle.game_id === "estimate" && r.detail && typeof r.detail === "object"
+        ? { ...(r.detail as Record<string, unknown>), stats: await stats(puzzleId) }
+        : r.detail ?? null;
       if (r.correct) return reply({ result: "correct", points: saved.points, detail });
       if (finished && r.finish) return reply({ result: "scored", points: saved.points, detail });
       if (finished) return reply({ result: "out_of_tries", points: 0 });
@@ -165,13 +169,24 @@ Deno.serve(async (req) => {
       const { data: row, error } = await db.from("puzzle_answers").select("answer, explanation")
         .eq("puzzle_id", puzzleId).maybeSingle();
       if (error) return dbError(error);
-      return reply({ answer: row?.answer ?? null, explanation: row?.explanation ?? null });
+      const extra = puzzle.game_id === "estimate" ? { stats: await stats(puzzleId) } : {};
+      return reply({ answer: row?.answer ?? null, explanation: row?.explanation ?? null, ...extra });
     }
 
     default:
       return reply({ error: "bad_request" }, 400);
   }
 });
+
+// everyone's finished plays of one puzzle, without names: { players, avg, top }
+async function stats(puzzleId: number) {
+  const { data, error } = await db.from("plays").select("points")
+    .eq("puzzle_id", puzzleId).not("finished_at", "is", null).limit(20000);
+  if (error || !data) { if (error) console.error(error); return null; }
+  const pts = data.map(r => Number(r.points) || 0);
+  const sum = pts.reduce((a, b) => a + b, 0);
+  return { players: pts.length, avg: pts.length ? Math.round(sum / pts.length * 10) / 10 : 0, top: pts.filter(p => p >= 20).length };
+}
 
 // what the browser may see of a play (it can read its own plays anyway)
 function publicPlay(p: Record<string, unknown> | null) {

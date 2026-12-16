@@ -17,20 +17,24 @@ const { RULES, estimatePoints } = await import("data:text/javascript," + encodeU
 const MN = await import(new URL("make-number.mjs", dir).href);
 const SP = await import(new URL("sprint.mjs", dir).href);
 
-test("estimate: points by closeness", () => {
+test("estimate: points by how many times off", () => {
   const v = 1000;
   assert.equal(estimatePoints(1000, v), 20);
-  assert.equal(estimatePoints(1050, v), 20);   // 5%
-  assert.equal(estimatePoints(950, v), 20);
-  assert.equal(estimatePoints(1100, v), 16);   // 10%
-  assert.equal(estimatePoints(1250, v), 12);   // 25%
-  assert.equal(estimatePoints(1500, v), 8);    // 50%
-  assert.equal(estimatePoints(500, v), 8);     // 50% below
-  assert.equal(estimatePoints(2000, v), 4);    // factor of 2 above
-  assert.equal(estimatePoints(2001, v), 0);
-  assert.equal(estimatePoints(499, v), 0);     // more than a factor of 2 below
+  assert.equal(estimatePoints(1100, v), 20);   // ×1,1
+  assert.equal(estimatePoints(910, v), 20);    // ÷1,1 (1000 / 910 < 1,1)
+  assert.equal(estimatePoints(1101, v), 16);
+  assert.equal(estimatePoints(1500, v), 16);   // ×1,5
+  assert.equal(estimatePoints(667, v), 16);    // ÷1,5
+  assert.equal(estimatePoints(2000, v), 12);   // ×2
+  assert.equal(estimatePoints(500, v), 12);    // ÷2 costs the same as ×2
+  assert.equal(estimatePoints(4000, v), 8);
+  assert.equal(estimatePoints(250, v), 8);
+  assert.equal(estimatePoints(10000, v), 4);   // ×10
+  assert.equal(estimatePoints(100, v), 4);     // ÷10
+  assert.equal(estimatePoints(10001, v), 0);
+  assert.equal(estimatePoints(99, v), 0);
   assert.equal(estimatePoints(-1000, v), 0);
-  assert.equal(estimatePoints(0, 0), 20);
+  assert.equal(estimatePoints(0.105, 0.1), 20);
 });
 
 test("estimate: one try, always finishes", () => {

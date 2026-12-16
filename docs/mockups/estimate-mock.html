@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOCKUP · დღის შეფასება</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=8">
+<link rel="stylesheet" href="../../account.css?v=13">
+<link rel="stylesheet" href="../../games.css?v=7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../../theme.css?v=45">
+<script src="../../darkmode.js?v=9"></script>
+<style>
+/* ---------- shared ---------- */
+.gp-page { max-width: 720px !important; }
+.mk-wide .gp-page { max-width: 1060px !important; }
+.mk-b .ef-calc { display: none; }
+.ef-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .9rem; }
+.ef-topic { display: inline-flex; align-items: center; gap: .45rem; padding: 3px 12px; font-size: .85rem; font-weight: 600;
+  background: var(--note-4); color: var(--note-ink); border-radius: var(--r-pill); box-shadow: 1px 2px 0 rgba(37,39,46,.15); }
+.ef-q { margin: 0 0 .55rem; font: 700 1.55rem/1.35 var(--heading-font); color: var(--text-primary); }
+.ef-given { display: flex; gap: .5rem; margin: 0 0 1.3rem; color: var(--text-secondary); font-size: .97rem; line-height: 1.5; }
+.ef-given i { margin-top: .3rem; color: var(--primary-color); font-size: .8rem; }
+.ef-field { display: flex; align-items: center; gap: .6rem; }
+.ef-box { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 58px; padding: 0 1rem; background: var(--card-bg-secondary);
+  border: 2px solid var(--line); border-radius: var(--r-btn); }
+.ef-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 700 1.4rem 'Noto Sans Georgian', sans-serif; color: var(--text-primary); }
+.ef-box b { color: var(--text-secondary); font-weight: 600; }
+.ef-calc { width: 58px; height: 58px; border: 2px solid var(--line); border-radius: var(--r-btn); background: var(--card-bg);
+  font-size: 1.2rem; color: var(--text-primary); box-shadow: 2px 3px 0 var(--line); cursor: pointer; }
+.ef-read { min-height: 1.4em; margin: .45rem .2rem 0; font-size: .95rem; color: var(--text-secondary); }
+.ef-read b { color: var(--primary-color); }
+.ef-ex { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 1.1rem; font-size: .8rem; color: var(--text-secondary); }
+.ef-ex code { padding: 1px 7px; background: var(--card-bg-secondary); border: 1px dashed var(--line); border-radius: 6px; font-family: inherit; }
+.ef-go { width: 100%; }
+.ef-foot { margin: .9rem 0 0; font-size: .85rem; color: var(--text-secondary); text-align: center; }
+
+/* ---------- A: calculator as a sheet over the card ---------- */
+.ef-pad { position: fixed; inset: 0; z-index: 50; display: grid; place-items: end center; background: rgba(30,32,40,.35); }
+.ef-pad-in { width: min(640px, 100%); padding: 18px 18px 22px; background: var(--card-bg); border: 1.5px solid var(--line);
+  border-radius: 18px 18px 0 0; box-shadow: 0 -3px 0 var(--line); }
+.ef-pad-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; font-weight: 700; }
+.ef-screen { padding: .5rem .8rem; text-align: right; background: var(--card-bg-secondary); border: 1.5px solid var(--line); border-radius: 10px; }
+.ef-screen small { display: block; color: var(--text-secondary); font-size: .85rem; }
+.ef-screen b { font: 700 1.7rem 'Noto Sans Georgian', sans-serif; }
+.ef-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: .7rem 0; }
+.ef-keys span { display: grid; place-items: center; height: 44px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card-bg);
+  font-weight: 700; }
+.ef-keys .op { background: var(--note-2); color: var(--note-ink); }
+.ef-keys .eq { background: var(--primary-color); color: var(--on-primary); }
+.ef-pad-note { min-height: 64px; padding: .5rem .7rem; background: var(--note-1); color: var(--note-ink); border-radius: var(--r-note);
+  font-size: .9rem; line-height: 1.6; }
+.ef-pad-act { display: flex; gap: .6rem; margin-top: .7rem; }
+.ef-pad-act .gp-btn { flex: 1; }
+
+/* ---------- B: worksheet next to the question ---------- */
+.ef-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ef-sheet { padding: 0 20px 14px 44px; position: relative; background: var(--card-bg);
+  background-image: repeating-linear-gradient(transparent 0 35px, rgba(80,120,200,.22) 35px 36px);
+  border: 1.5px solid var(--line); border-radius: var(--r-label); box-shadow: 3px 4px 0 rgba(37,39,46,.18); }
+.ef-sheet::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 0; border-left: 2px solid rgba(220,80,80,.45); }
+.ef-sheet h3 { margin: 0 0 .3rem; font: 700 1.05rem var(--heading-font); line-height: 36px; }
+.ef-line { display: flex; align-items: center; gap: .5rem; height: 36px; font-size: 1rem; }
+.ef-line .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ef-line .t em { color: var(--text-secondary); font-style: normal; }
+.ef-line .v { font-weight: 700; color: var(--primary-color); white-space: nowrap; }
+.ef-line .use { padding: 1px 8px; font-size: .75rem; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; background: var(--hl); color: var(--on-hl); }
+.ef-line.now .t { color: var(--text-secondary); }
+.ef-line.now .t::after { content: "|"; color: var(--primary-color); animation: none; }
+.ef-sheet-tip { margin: .4rem 0 0; font-size: .82rem; color: var(--text-secondary); line-height: 1.5; }
+.ef-ans { display: flex; gap: .6rem; align-items: center; margin-top: 1rem; }
+.ef-ans .ef-box { min-height: 52px; }
+.ef-ans .gp-btn { white-space: nowrap; }
+
+/* ---------- results ---------- */
+.ef-stamp { display: inline-block; margin: .2rem 0 .6rem; padding: 4px 14px; font: 700 1.3rem var(--heading-font); color: var(--on-hl);
+  background: var(--hl); transform: rotate(-2deg); }
+.ef-mine { margin: 0 0 1rem; font-size: 1.05rem; }
+.ef-mine span { color: var(--text-secondary); }
+.ef-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0 0 1.2rem; font-size: .75rem; text-align: center; }
+.ef-scale span { padding: .35rem 0; border-radius: 6px; background: var(--card-bg-secondary); color: var(--text-secondary); line-height: 1.25; }
+.ef-scale span b { display: block; font-size: .95rem; color: var(--text-primary); }
+.ef-scale span.on { background: var(--hl); color: var(--on-hl); outline: 2px solid var(--line); }
+.ef-scale span.on b { color: var(--on-hl); }
+.ef-h { margin: 1rem 0 .5rem; font: 700 1.05rem var(--heading-font); }
+.ef-steps { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.ef-steps li { position: relative; padding: .55rem .8rem .55rem 2.3rem; background: var(--note-2); color: var(--note-ink);
+  border-radius: var(--r-note); box-shadow: 2px 3px 0 rgba(37,39,46,.15); font-size: .95rem; line-height: 1.45; counter-increment: s; }
+.ef-steps li::before { content: counter(s); position: absolute; left: .7rem; top: .55rem; width: 1.2rem; height: 1.2rem; display: grid; place-items: center;
+  font-size: .75rem; font-weight: 700; border: 1.5px solid currentColor; border-radius: 50%; }
+.ef-steps li:nth-child(2) { background: var(--note-4); }
+.ef-steps li:nth-child(3) { background: var(--note-5); }
+.ef-steps li.wait { background: var(--card-bg-secondary); color: var(--text-secondary); box-shadow: none; border: 1.5px dashed var(--line); }
+.ef-big { margin: .2rem 0 .3rem; text-align: center; font: 700 2.4rem/1.1 var(--heading-font); color: var(--red); }
+.ef-big small { display: block; margin-top: .3rem; font: 500 .95rem 'Noto Sans Georgian', sans-serif; color: var(--text-secondary); }
+.ef-line-chart { position: relative; height: 78px; margin: 1.2rem 14px 1rem; }
+.ef-axis { position: absolute; left: 0; right: 0; top: 22px; height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg, var(--card-bg-secondary) 0 35%, #f6dfa6 35% 41.2%, #cdeccd 41.2% 58.8%, #f6dfa6 58.8% 65%, var(--card-bg-secondary) 65%); border: 1.5px solid var(--line); }
+.ef-mark { position: absolute; top: 0; transform: translateX(-50%); font-size: .75rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.ef-mark::after { content: ""; display: block; width: 3px; height: 30px; margin: 2px auto 0; background: currentColor; border-radius: 2px; }
+.ef-mark.ans { color: var(--green); top: 20px; }
+.ef-mark.ans::after { display: none; }
+.ef-mark.ans::before { content: ""; display: block; width: 3px; height: 16px; margin: 0 auto 2px; background: currentColor; border-radius: 2px; }
+.ef-mark.me { color: var(--primary-color); }
+.ef-ticks span { position: absolute; top: 40px; transform: translateX(-50%); font-size: .7rem; color: var(--text-secondary); }
+.ef-src { margin: .9rem 0 0; font-size: .82rem; color: var(--text-secondary); line-height: 1.6; }
+.ef-src a { color: inherit; }
+.ef-crowd { display: flex; gap: .6rem; align-items: center; margin: 1rem 0 0; padding: .6rem .8rem; border: 1.5px dashed var(--line); border-radius: 10px; font-size: .92rem; }
+
+@media (max-width: 860px) { .ef-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .ef-q { font-size: 1.3rem; }
+  .ef-box input { font-size: 1.25rem; }
+  .ef-big { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+<nav class="main-nav"><div class="nav-content">
+  <a href="#" class="logo"><i class="fas fa-arrow-left"></i><span>დღის თამაშები</span></a>
+  <button id="toggle-dark" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+</div></nav>
+<main class="acc-page games-page gp-page"><div id="game"></div></main>
+
+<script>
+const q = new URLSearchParams(location.search);
+const V = q.get("v") || "A", S = q.get("s") || "q";
+const game = document.getElementById("game");
+
+const head = `
+  <div class="gp-head"><h1 class="gp-title">დღის შეფასება</h1><span class="gp-points">20 ქულამდე</span></div>
+  <div class="ef-top" style="margin-top:.6rem"><span class="ef-topic">🗺️ საქართველო</span></div>
+  <h2 class="ef-q">რამდენი ფეხბურთის მოედანი დაეტევა საქართველოს ტერიტორიაზე?</h2>
+  <p class="ef-given"><i class="fas fa-thumbtack"></i><span>მოედანი 105 × 68 მეტრია. ითვლება მთელი ტერიტორია: მთები, ტყეები და ტბებიც.</span></p>`;
+
+const field = (val, read) => `
+  <div class="ef-field">
+    <label class="ef-box"><input value="${val}" placeholder="შენი პასუხი" aria-label="შენი პასუხი"><b>მოედანი</b></label>
+    <button class="ef-calc" aria-label="კალკულატორი"><i class="fas fa-calculator"></i></button>
+  </div>
+  <p class="ef-read">${read}</p>`;
+
+const examples = `<div class="ef-ex"><span>შეგიძლია დაწერო:</span><code>12 ათასი</code><code>3,5 მლნ</code><code>2 მლრდ</code><code>70000 * 140</code></div>`;
+
+function viewA() {
+  let h = `<section class="gp-card">${head}
+    ${field("8 მლნ", "= <b>8 000 000</b> · რვა მილიონი")}
+    ${examples}
+    <button class="gp-btn ef-go">შეამოწმე · ერთი ცდა</button>
+    <p class="ef-foot">რაც უფრო ახლოს იქნები, მით მეტ ქულას მიიღებ: 2-ჯერ ცდომაც კარგი შედეგია.</p>
+  </section>`;
+  if (S === "calc") h += `
+  <div class="ef-pad"><div class="ef-pad-in">
+    <div class="ef-pad-h"><span><i class="fas fa-calculator"></i> კალკულატორი და ფურცელი</span><i class="fas fa-xmark"></i></div>
+    <div class="ef-screen"><small>70000 * 1000000 / (105*68)</small><b>9 803 922</b></div>
+    <div class="ef-keys">
+      <span>C</span><span>(</span><span>)</span><span>⌫</span><span class="op">÷</span>
+      <span>7</span><span>8</span><span>9</span><span>ათ.</span><span class="op">×</span>
+      <span>4</span><span>5</span><span>6</span><span>მლნ</span><span class="op">−</span>
+      <span>1</span><span>2</span><span>3</span><span>მლრდ</span><span class="op">+</span>
+      <span>0</span><span>,</span><span>×10ⁿ</span><span>%</span><span class="eq">=</span>
+    </div>
+    <div class="ef-pad-note">საქართველო ≈ 70 000 კმ²<br>1 კმ² = 1 მლნ მ² · მოედანი ≈ 7 000 მ²</div>
+    <div class="ef-pad-act"><button class="gp-btn" style="background:var(--card-bg);color:var(--text-primary)">დახურვა</button><button class="gp-btn">ჩასვი პასუხში ↓</button></div>
+  </div></div>`;
+  return h;
+}
+
+function viewB() {
+  return `<div class="ef-two">
+    <section class="gp-card">${head}
+      ${field("9,8 მლნ", "= <b>9 800 000</b> · ცხრა მილიონ რვაასი ათასი")}
+      <button class="gp-btn ef-go" style="margin-top:.8rem">შეამოწმე · ერთი ცდა</button>
+      <p class="ef-foot">ჩაწერე, რაც იცი, ფურცელზე: თითოეული სტრიქონი თავისით ითვლება.</p>
+    </section>
+    <section class="ef-sheet">
+      <h3>✎ ჩემი გამოთვლა</h3>
+      <div class="ef-line"><span class="t"><em>საქართველო, კმ²:</em> 70 000</span><span class="v">70 000</span></div>
+      <div class="ef-line"><span class="t"><em>მ²-ში:</em> 70000 * 1 მლნ</span><span class="v">70 მლრდ</span></div>
+      <div class="ef-line"><span class="t"><em>მოედანი:</em> 105 * 68</span><span class="v">7 140</span></div>
+      <div class="ef-line"><span class="t">70 მლრდ / 7140</span><span class="v">9 803 922</span><span class="use">↙ პასუხად</span></div>
+      <div class="ef-line now"><span class="t"></span></div>
+      <div class="ef-line"><span class="t"></span></div>
+      <p class="ef-sheet-tip">ფურცელი მხოლოდ შენთვისაა და ამ კომპიუტერზე რჩება. „:“-მდე წარწერაა, მის შემდეგ რიცხვები და მოქმედებები.</p>
+    </section>
+  </div>`;
+}
+
+function answered() {
+  return `<section class="gp-card">${head}
+    <div class="ef-stamp">16 ქულა · ძალიან ახლოს!</div>
+    <p class="ef-mine">შენ თქვი <b>8 მლნ მოედანი</b> <span>· 1,5-ჯერ ფარგლებში ხარ</span></p>
+    <div class="ef-scale">
+      <span><b>20</b>1,1-ჯერ</span><span class="on"><b>16</b>1,5-ჯერ</span><span><b>12</b>2-ჯერ</span><span><b>8</b>4-ჯერ</span><span><b>4</b>10-ჯერ</span><span><b>0</b>მეტი</span>
+    </div>
+    <h3 class="ef-h">ასე შეიძლებოდა დათვლა</h3>
+    <ol class="ef-steps">
+      <li>საქართველოს ფართობი დაახლოებით 70 000 კმ²-ია.</li>
+      <li>1 კმ² = 1 000 000 მ², ანუ ქვეყანა 70 მილიარდი მ²-ია.</li>
+      <li>ერთი მოედანი 105 × 68 ≈ 7 000 მ²-ია.</li>
+      <li class="wait">ზუსტი პასუხი, გამოთვლა და წყაროები: შუაღამისას · 05:12:40</li>
+    </ol>
+    <div class="ef-crowd">👥 დღეს 214-მა ითამაშა · საშუალო ქულა 9</div>
+  </section>`;
+}
+
+function reveal() {
+  return `<section class="gp-card">${head}
+    <div class="ef-big">9,8 მილიონი<small>ზუსტად 9 761 905 მოედანი</small></div>
+    <div class="ef-line-chart">
+      <div class="ef-axis"></div>
+      <div class="ef-ticks"><span style="left:0">÷10</span><span style="left:35%">÷2</span><span style="left:65%">×2</span><span style="left:100%">×10</span></div>
+      <span class="ef-mark me" style="left:45.7%">შენ: 8 მლნ</span>
+      <span class="ef-mark ans" style="left:50%">✓ 9,8 მლნ</span>
+    </div>
+    <p class="ef-mine" style="text-align:center">შენ: 8 მლნ · <b>16 ქულა</b> <span>· 1,2-ჯერ ნაკლები თქვი</span></p>
+    <h3 class="ef-h">გამოთვლა</h3>
+    <ol class="ef-steps">
+      <li>საქართველოს ფართობი: <b>69 700 კმ²</b> = 69 700 000 000 მ².</li>
+      <li>ფეხბურთის მოედანი: 105 × 68 = <b>7 140 მ²</b>.</li>
+      <li>69 700 000 000 ÷ 7 140 ≈ <b>9 761 905</b>. ანუ ყოველ მცხოვრებზე 2–3 მოედანი მოდის.</li>
+    </ol>
+    <p class="ef-src">წყაროები: საქსტატი, ფართობი 69 700 კმ² · FIFA, სტადიონის რეკომენდაციები (105 × 68 მ)</p>
+    <div class="ef-crowd">👥 214 მოთამაშე · საშუალო ქულა 9 · 20 ქულა 31-მა აიღო</div>
+  </section>`;
+}
+
+if (V === "B" && S === "q") document.documentElement.classList.add("mk-wide", "mk-b");
+game.innerHTML = S === "r" ? answered() : S === "m" ? reveal() : V === "B" ? viewB() : viewA();
+</script>
+</body>
+</html>

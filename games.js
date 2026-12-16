@@ -34,13 +34,16 @@
   const params = new URLSearchParams(location.search);
   const demo = local && params.has("gamesdemo");
 
-  // ---------------------------------------------------------------- home switch (until launch)
+  // ---------------------------------------------------------------- home switch
+  // The home section turns on by itself at launch (17 Dec 2026, 08:00 Tbilisi). Before that only
+  // ?games=1 shows it for one browser (localStorage "daily-games"); ?games=0 hides it again.
+  const LAUNCH = Date.parse("2026-12-17T08:00:00+04:00");
   try {
     if (params.get("games") === "1") localStorage.setItem("daily-games", "on");
     if (params.get("games") === "0") localStorage.removeItem("daily-games");
   } catch (e) { /* storage blocked */ }
   function homeOn() {
-    if (demo) return true;
+    if (demo || Date.now() >= LAUNCH) return true;
     try { return localStorage.getItem("daily-games") === "on"; } catch (e) { return false; }
   }
 

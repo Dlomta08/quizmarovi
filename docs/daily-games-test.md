@@ -63,6 +63,12 @@ Streak and total
 - [ ] Yesterday's puzzle page shows the solution / exact value (estimate: value + explanation; make the number: a solution)
 - [ ] Playing a game today makes the streak 2; skipping a whole day sets it back to 0 on the hub
 
-## 5. Anything wrong
+## 5. Before launch (20 Dec)
+
+- [ ] The estimate puzzles of 12–19 Dec are test copies of the 20 Dec question ("რამდენჯერ ცემს ადამიანის გული…"):
+      fine for testing, students never see them (the section is hidden until launch)
+- [ ] Delete the test plays, so the leaderboard and the month start at zero for everyone (Claude writes the SQL)
+
+## 6. Anything wrong
 
 Write down the page, the time, what you did and what you saw (a screenshot helps), and send it to Claude.

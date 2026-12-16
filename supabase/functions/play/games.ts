@@ -31,17 +31,14 @@ function field(o: unknown, k: string): unknown {
   return o && typeof o === "object" && !Array.isArray(o) ? (o as Record<string, unknown>)[k] : undefined;
 }
 
-// Daily estimate: closeness to the true value.
-// within 5% → 20, 10% → 16, 25% → 12, 50% → 8, within a factor of 2 → 4, else 0.
+// Daily estimate: scored by how many times off the guess is, the same above and below the answer
+// (a guess 10 times too big costs as much as one 10 times too small).
+// within ×1,1 → 20, ×1,5 → 16, ×2 → 12, ×4 → 8, ×10 → 4, else 0.
+export const ESTIMATE_BANDS: [number, number][] = [[1.1, 20], [1.5, 16], [2, 12], [4, 8], [10, 4]];
 export function estimatePoints(guess: number, value: number): number {
-  if (value === 0) return guess === 0 ? 20 : 0;
-  const rel = Math.abs(guess - value) / Math.abs(value);
-  const eps = 1e-9;
-  if (rel <= 0.05 + eps) return 20;
-  if (rel <= 0.10 + eps) return 16;
-  if (rel <= 0.25 + eps) return 12;
-  if (rel <= 0.50 + eps) return 8;
-  if (guess / value > 0 && Math.max(guess / value, value / guess) <= 2 + eps) return 4;
+  if (!(guess > 0) || !(value > 0)) return 0;
+  const r = Math.max(guess / value, value / guess);
+  for (const [f, pts] of ESTIMATE_BANDS) if (r <= f * (1 + 1e-9)) return pts;
   return 0;
 }
 
@@ -71,8 +68,9 @@ export const RULES: Record<string, Rule> = {
   estimate: {
     maxTries: 1,
     needsAnswer: true,
-    // payload { question, unit }; secret { value, clues: [how one could have estimated it] }.
-    // The clues come back only with the score (detail), the exact value and explanation after midnight.
+    // payload { question, unit, topic?, given? }; secret { value, clues: [steps shown right after answering],
+    // calc?: [the whole calculation], sources?: [where the numbers come from] }.
+    // The clues come back only with the score (detail); value, calc, sources and explanation after midnight.
     check({ secret, answer }) {
       const guess = num(field(answer, "value"));
       const value = num(field(secret, "value"));

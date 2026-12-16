@@ -1,9 +1,10 @@
 /*
  * estimate-game.js — "დღის შეფასება" (estimate.html?p=<puzzle id>): a guesstimate question, one try.
- * The answer is picked on a slider with one fixed scale for every question (0,1 … 1 ტრილიონი, by number of
- * zeros), so the scale never hints at the answer; −10% / +10% and "✎ ზუსტად" (type it) fine-tune it.
- * The "play" Edge Function scores it (games.ts estimatePoints: 5% → 20 … factor 2 → 4) and only then sends the
- * clues (how one could have estimated it); the exact value and the explanation come after midnight.
+ * One card (design A, docs/mockups/est-*.png): topic, question, a 📌 line with what is given, a typed answer
+ * ("8 მლნ", "3,5 ათასი", "70000*140": parse() below) with the unit, and a calculator sheet with a scratch note.
+ * The "play" Edge Function scores it by how many times off it is (games.ts estimatePoints: ×1,1 → 20 … ×10 → 4)
+ * and only then sends the clues (the first steps of the calculation) and everyone's stats; the exact value, the
+ * whole calculation, the explanation and the sources come after midnight.
  * Demo (localhost, ?gamesdemo=1, add &closed=1 for the closed day): the scoring runs in the page.
  */
 (function () {
@@ -11,58 +12,132 @@
 
 const G = window.QuizGame;
 const MAX = 20;
-const LOG_MIN = -1, LOG_MAX = 12, STEPS = 1300;      // slider: 10^-1 … 10^12, 100 steps per power of ten
+const BANDS = [[1.1, 20], [1.5, 16], [2, 12], [4, 8], [10, 4]];   // = ESTIMATE_BANDS in games.ts
+const TOPICS = {                                     // payload.topic → icon (anything else gets 🔢)
+  "საქართველო": "🗺️", "სხეული": "🫀", "კოსმოსი": "🪐", "სპორტი": "⚽", "ცხოველები": "🐾", "საჭმელი": "🍞",
+  "ქალაქი": "🏙️", "ისტორია": "📜", "ბუნება": "🌲", "ტექნიკა": "⚙️", "სკოლა": "🎒", "დედამიწა": "🌍", "სახლი": "🏠",
+};
 const box = document.getElementById("game");
-const BANDS = [["±5%", 20], ["±10%", 16], ["±25%", 12], ["±50%", 8], ["×2", 4]];   // = estimatePoints in games.ts
 
-let puzzle, play, closed, finished = false, points = 0, given = null, clues = [];
-let value = null;                                    // the student's current pick
+let puzzle, play, closed, finished = false, points = 0, given = null, clues = [], stats = null;
 
 // ------------------------------------------------------------------ demo (localhost, ?gamesdemo=1)
+function demoPoints(v, t) {
+  const r = Math.max(v / t, t / v);
+  for (const [f, p] of BANDS) if (r <= f * (1 + 1e-9)) return p;
+  return 0;
+}
 const demo = G.demo && {
   closed: new URLSearchParams(location.search).has("closed"),
   puzzle: { id: 1, game_id: "estimate", day: G.today(),
-    payload: { question: "რამდენჯერ ცემს ადამიანის გული ერთ დღე-ღამეში?", unit: "დარტყმა" } },
-  secret: { value: 100800, clues: ["მოსვენებულ მდგომარეობაში გული წუთში დაახლოებით 70-ჯერ ცემს.", "ერთ საათში 60 წუთია, დღე-ღამეში 24 საათი."] },
+    payload: { topic: "საქართველო", question: "რამდენი ფეხბურთის მოედანი დაეტევა საქართველოს ტერიტორიაზე?",
+      given: "მოედანი 105 × 68 მეტრია. ითვლება მთელი ტერიტორია: მთები, ტყეები და ტბებიც.", unit: "მოედანი" } },
+  secret: {
+    value: 9761905,
+    clues: ["საქართველოს ფართობი დაახლოებით 70 000 კმ²-ია.", "1 კმ² = 1 000 000 მ², ანუ ქვეყანა 70 მილიარდი მ²-ია.", "ერთი მოედანი 105 × 68 ≈ 7 000 მ²-ია."],
+    calc: ["საქართველოს ფართობი: 69 700 კმ² = 69 700 000 000 მ².", "ფეხბურთის მოედანი: 105 × 68 = 7 140 მ².", "69 700 000 000 ÷ 7 140 ≈ 9 761 905."],
+    sources: ["საქსტატი: ფართობი 69 700 კმ²", "FIFA, სტადიონის რეკომენდაციები: 105 × 68 მ"],
+  },
+  stats: { players: 214, avg: 9.4, top: 31 },
   call(body) {
-    if (body.action === "solution") return { answer: this.secret, explanation: "70 × 60 × 24 = 100 800. ძილში გული ნელა ცემს, ვარჯიშისას სწრაფად, ამიტომ ნამდვილი რიცხვი ადამიანზეა დამოკიდებული: დაახლოებით 80 000-დან 140 000-მდე." };
-    if (body.action === "start") return { play: null, clues: this.secret.clues };
-    const v = body.answer.value, t = this.secret.value, rel = Math.abs(v - t) / t;
-    const pts = rel <= .05 ? 20 : rel <= .1 ? 16 : rel <= .25 ? 12 : rel <= .5 ? 8 : Math.max(v / t, t / v) <= 2 ? 4 : 0;
-    return { result: pts === 20 ? "correct" : "scored", points: pts, detail: { clues: this.secret.clues } };
+    if (body.action === "solution") return { answer: this.secret, explanation: "ანუ ყოველ მცხოვრებზე 2–3 მოედანი მოდის.", stats: this.stats };
+    if (body.action === "start") return { play: null, clues: this.secret.clues, stats: this.stats };
+    const pts = demoPoints(body.answer.value, this.secret.value);
+    return { result: pts === 20 ? "correct" : "scored", points: pts, detail: { clues: this.secret.clues, stats: this.stats } };
   },
 };
 const call = body => (demo ? Promise.resolve(demo.call(body)) : G.call(body));
 
 // ------------------------------------------------------------------ numbers in Georgian style
-const nbsp = " ";
-function round(v, sig) {
-  if (!(v > 0)) return v;
-  const p = Math.pow(10, Math.floor(Math.log10(v)) - sig + 1);
-  return Math.round(v / p) * p;
-}
+const nbsp = " ";
 function fmt(v) {                                     // 120 000 · 3,5 · 0,25
   if (v >= 1000) return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, nbsp);
-  return String(Number(v.toPrecision(6))).replace(".", ",");
+  return String(Number(v.toPrecision(4))).replace(".", ",");
 }
-const BIG = [[1e12, "ტრილიონი"], [1e9, "მილიარდი"], [1e6, "მილიონი"], [1e3, "ათასი"]];
-function words(v) {                                   // 1,2 მილიონი
-  for (const [n, w] of BIG) if (v >= n) return `${String(Number((v / n).toPrecision(3))).replace(".", ",")} ${w}`;
-  return "";
+const BIG = [[1e12, "ტრილიონი", "ტრლნ"], [1e9, "მილიარდი", "მლრდ"], [1e6, "მილიონი", "მლნ"], [1e3, "ათასი", "ათასი"]];
+function words(v, short) {                            // 1,2 მილიონი / 1,2 მლნ
+  for (const [n, w, s] of BIG) if (v >= n) return `${String(Number((v / n).toPrecision(3))).replace(".", ",")} ${short ? s : w}`;
+  return fmt(v);
 }
-const toSlider = v => Math.round((Math.log10(v) - LOG_MIN) / (LOG_MAX - LOG_MIN) * STEPS);
-const fromSlider = s => round(Math.pow(10, LOG_MIN + (LOG_MAX - LOG_MIN) * s / STEPS), 2);
-function parse(text) {                                // "120 000", "3,5", "1.2e6"
-  const s = String(text).replace(/[\s ]/g, "").replace(",", ".");
-  if (!/^\d*\.?\d+(e\d+)?$/i.test(s)) return null;
-  const v = Number(s);
-  return v > 0 && v <= 1e15 ? v : null;
+const times = r => String(Number(r.toPrecision(2))).replace(".", ",");   // 1,2 · 15
+
+// Typed answers: "8 მლნ", "3,5 ათასი", "12k", "1.2e6", "70 000 * 1 მლნ / (105*68)", "10^6".
+// A decimal comma or point; spaces between digits are thousands; a word after a number multiplies it.
+// Returns the value, or null when it isn't a number we understand. No eval.
+const MULT = [
+  [/^(ტრილიონი|ტრილიონ|ტრლნ|trillion|tn|t)/i, 1e12],
+  [/^(მილიარდი|მილიარდ|მლრდ|billion|bn|b)/i, 1e9],
+  [/^(მილიონი|მილიონ|მლნ|million|mln|m)/i, 1e6],
+  [/^(ათასი|ათას|ათ\.?|thousand|k)/i, 1e3],
+];
+function parse(text) {
+  const src = String(text || "").replace(/[  ]/g, " ").trim();
+  if (!src) return null;
+  const toks = [];
+  let i = 0;
+  while (i < src.length) {
+    const rest = src.slice(i);
+    let m;
+    if ((m = rest.match(/^\d+(?: \d{3})*(?:[.,]\d+)?(?:e[+-]?\d+)?/i))) {
+      toks.push({ n: Number(m[0].replace(/ /g, "").replace(",", ".")) });
+      i += m[0].length;
+      const after = src.slice(i).replace(/^ */, "");
+      const w = MULT.find(([re]) => re.test(after));
+      if (w) {
+        const mm = after.match(w[0]);
+        if (!/^[ა-ჰa-z]/i.test(after.slice(mm[0].length))) {   // a whole word, not the start of another
+          toks[toks.length - 1].n *= w[1];
+          i += src.slice(i).length - after.length + mm[0].length;
+        }
+      }
+      continue;
+    }
+    if (rest[0] === " ") { i++; continue; }
+    const op = { "+": "+", "-": "-", "−": "-", "*": "*", "×": "*", "x": "*", "·": "*", "/": "/", "÷": "/", ":": "/", "^": "^", "(": "(", ")": ")" }[rest[0]];
+    if (!op) return null;
+    toks.push({ o: op });
+    i++;
+  }
+  let k = 0;
+  const peek = () => toks[k], take = () => toks[k++];
+  function expr() {
+    let v = term();
+    while (peek() && (peek().o === "+" || peek().o === "-")) { const o = take().o; const r = term(); v = o === "+" ? v + r : v - r; }
+    return v;
+  }
+  function term() {
+    let v = power();
+    while (peek() && (peek().o === "*" || peek().o === "/")) { const o = take().o; const r = power(); v = o === "*" ? v * r : v / r; }
+    return v;
+  }
+  function power() {
+    const b = unary();
+    if (peek() && peek().o === "^") { take(); return Math.pow(b, power()); }
+    return b;
+  }
+  function unary() {
+    if (peek() && peek().o === "-") { take(); return -unary(); }
+    const t = take();
+    if (!t) throw 0;
+    if (t.n !== undefined) return t.n;
+    if (t.o === "(") { const v = expr(); if (!peek() || take().o !== ")") throw 0; return v; }
+    throw 0;
+  }
+  try {
+    const v = expr();
+    if (k !== toks.length || !Number.isFinite(v)) return null;
+    return v;
+  } catch (e) { return null; }
 }
+const valid = v => v != null && v > 0 && v <= 1e15;
 
 // ------------------------------------------------------------------ start
 G.whenLoggedIn(async () => {
   try {
-    ({ puzzle, play, closed } = demo ? { puzzle: demo.puzzle, play: null, closed: demo.closed } : await G.load("estimate"));
+    ({ puzzle, play, closed } = demo
+      ? { puzzle: demo.puzzle, closed: demo.closed,   // the closed demo day shows a made-up answer of 8 million
+          play: demo.closed ? { finished_at: 1, points: demoPoints(8e6, demo.secret.value), last_answer: { value: 8e6 } } : null }
+      : await G.load("estimate"));
   } catch (e) {
     console.error(e);
     return showMessage("თამაში ვერ ჩაიტვირთა. სცადე გვერდის განახლება.");
@@ -74,6 +149,7 @@ G.whenLoggedIn(async () => {
   if (finished && !closed) {                          // answered earlier: the clues come with "start"
     const r = await call({ action: "start", puzzle_id: puzzle.id });
     clues = (r && r.clues) || [];
+    stats = (r && r.stats) || null;
   }
   render();
 });
@@ -84,126 +160,229 @@ function showMessage(text) {
 }
 
 // ------------------------------------------------------------------ the page
-function render() {
+function head() {
   const p = puzzle.payload;
-  const unit = p.unit ? G.esc(p.unit) : "";
-  const open = !finished && !closed;
-  const ticks = [[1, "1"], [1e3, "1000"], [1e6, "1 მლნ"], [1e9, "1 მლრდ"], [1e12, "1 ტრლნ"]]
-    .map(([v, t]) => `<span style="left:${(Math.log10(v) - LOG_MIN) / (LOG_MAX - LOG_MIN) * 100}%">${t}</span>`).join("");
-  box.innerHTML = `
-    <div class="gp-card gp-es">
-      <div class="gp-head">
-        <h1 class="gp-title">დღის შეფასება</h1>
-        <span class="gp-points">${MAX} ქულა</span>
-      </div>
-      ${open ? `<p class="gp-rules">ერთი ცდა. ზუსტად ცოდნა არ არის საჭირო: იფიქრე, შეაფასე და რაც უფრო ახლოს იქნები, მით მეტ ქულას მიიღებ.</p>` : ""}
-      <p class="es-q">${G.esc(p.question || "")}</p>
-      ${open ? `
-      <div class="es-big" id="esBig" aria-live="polite">?<small>გადაწიე სლაიდერი</small></div>
-      <div class="es-slider">
-        <input class="es-range" id="esRange" type="range" min="0" max="${STEPS}" step="1" value="${toSlider(1000)}" aria-label="შენი შეფასება">
-        <div class="es-ticks">${ticks}</div>
-      </div>
-      <div class="es-fine">
-        <button type="button" data-f="0.9">−10%</button>
-        <button type="button" data-f="edit">✎ ზუსტად</button>
-        <button type="button" data-f="1.1">+10%</button>
-      </div>
-      <div class="es-exact" id="esExact" hidden>
-        <input class="es-input" id="esInput" type="text" inputmode="decimal" autocomplete="off" aria-label="ჩაწერე რიცხვი">
-        <span class="es-unit">${unit}</span>
-      </div>
-      <div class="es-scale" aria-label="ქულები">${BANDS.map(([b, n]) => `<span>${b} → ${n}</span>`).join("")}</div>
-      <div class="gp-actions">
-        <button type="button" class="gp-btn" id="esSend" disabled>გაგზავნა</button>
-        <span class="gp-tries">1 ცდა</span>
-      </div>` : ""}
-      <div class="gp-result" id="esResult" aria-live="polite"></div>
-    </div>`;
-  if (!open) return showEnd();
-
-  const range = box.querySelector("#esRange");
-  const input = box.querySelector("#esInput");
-  range.addEventListener("input", () => { set(fromSlider(+range.value), "slider"); });
-  box.querySelector(".es-fine").addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.f === "edit") {
-      const ex = box.querySelector("#esExact");
-      ex.hidden = !ex.hidden;
-      if (!ex.hidden) { input.value = value ? fmt(value) : ""; input.focus(); }
-      return;
-    }
-    set(round((value || 1000) * Number(b.dataset.f), 3), "button");
-  });
-  input.addEventListener("input", () => { const v = parse(input.value); if (v) set(v, "input"); });
-  input.addEventListener("keydown", e => { if (e.key === "Enter" && value) submit(); });
-  box.querySelector("#esSend").addEventListener("click", submit);
+  const topic = p.topic ? `<span class="ef-topic">${TOPICS[p.topic] || "🔢"} ${G.esc(p.topic)}</span>` : "";
+  return `
+    <div class="gp-head"><h1 class="gp-title">დღის შეფასება</h1><span class="gp-points">${MAX} ქულამდე</span></div>
+    ${topic ? `<div class="ef-top">${topic}</div>` : ""}
+    <h2 class="ef-q">${G.esc(p.question || "")}</h2>
+    ${p.given ? `<p class="ef-given"><i class="fas fa-thumbtack" aria-hidden="true"></i><span>${G.esc(p.given)}</span></p>` : ""}`;
 }
 
-function set(v, from) {
-  value = Math.min(Math.max(v, 0.1), 1e15);
-  const unit = puzzle.payload.unit || "";
-  const w = words(value);
-  box.querySelector("#esBig").innerHTML = `${fmt(value)}<small>${G.esc([unit, w].filter(Boolean).join(" · "))}</small>`;
-  if (from !== "slider") box.querySelector("#esRange").value = Math.min(STEPS, Math.max(0, toSlider(value)));
-  if (from !== "input") { const i = box.querySelector("#esInput"); if (i) i.value = fmt(value); }
-  box.querySelector("#esSend").disabled = false;
+function render() {
+  const open = !finished && !closed;
+  const unit = G.esc(puzzle.payload.unit || "");
+  box.innerHTML = `<section class="gp-card gp-es">${head()}
+    ${open ? `
+    <div class="ef-field">
+      <label class="ef-box"><input id="efInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+        placeholder="შენი პასუხი" aria-label="შენი პასუხი${unit ? ", " + unit : ""}">${unit ? `<b>${unit}</b>` : ""}</label>
+      <button type="button" class="ef-calc" id="efCalc" aria-label="კალკულატორი და ფურცელი" title="კალკულატორი და ფურცელი"><i class="fas fa-calculator"></i></button>
+    </div>
+    <p class="ef-read" id="efRead" aria-live="polite"></p>
+    <div class="ef-ex"><span>შეგიძლია დაწერო:</span><code>12 ათასი</code><code>3,5 მლნ</code><code>2 მლრდ</code><code>70000 * 140</code></div>
+    <button type="button" class="gp-btn ef-go" id="efSend" disabled>შეამოწმე · ერთი ცდა</button>
+    <p class="ef-foot">რაც უფრო ახლოს იქნები, მით მეტ ქულას მიიღებ: 2-ჯერ ცდომაც კარგი შედეგია.</p>` : ""}
+    <div class="ef-result" id="efResult" aria-live="polite"></div>
+  </section>`;
+  if (!open) return showEnd();
+
+  const input = box.querySelector("#efInput");
+  const saved = sessionStorage.getItem(`estimate:${puzzle.id}`);
+  if (saved) input.value = saved;
+  input.addEventListener("input", () => { read(); try { sessionStorage.setItem(`estimate:${puzzle.id}`, input.value); } catch (e) { /* */ } });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  box.querySelector(".ef-ex").addEventListener("click", e => {
+    const c = e.target.closest("code");
+    if (c) { input.value = c.textContent; read(); input.focus(); }
+  });
+  box.querySelector("#efCalc").addEventListener("click", openPad);
+  box.querySelector("#efSend").addEventListener("click", submit);
+  read();
+}
+
+function read() {
+  const input = box.querySelector("#efInput");
+  const out = box.querySelector("#efRead");
+  const v = parse(input.value);
+  const ok = valid(v);
+  box.querySelector("#efSend").disabled = !ok;
+  if (!input.value.trim()) out.textContent = "";
+  else if (ok) out.innerHTML = `= <b>${fmt(v)}</b>${v >= 1000 ? ` · ${words(v)}` : ""}`;
+  else out.innerHTML = `<span class="ef-bad">${v != null && v <= 0 ? "პასუხი დადებითი უნდა იყოს." : "ეს რიცხვად ვერ წავიკითხე."}</span>`;
+  return ok ? v : null;
 }
 
 let busy = false;
 async function submit() {
-  if (busy || !value || finished || closed) return;
+  if (busy || finished || closed) return;
+  const value = read();
+  if (value == null) return;
   busy = true;
-  const btn = box.querySelector("#esSend");
+  const btn = box.querySelector("#efSend");
   btn.disabled = true;
   const res = await call({ action: "try", puzzle_id: puzzle.id, answer: { value } });
   busy = false;
   if (res.error) {
     btn.disabled = false;
-    box.querySelector("#esResult").innerHTML = `<p class="gp-msg">${G.esc(res.error === "bad_answer" ? "ეს რიცხვი არ მიიღება." : G.message(res.error))}</p>`;
+    box.querySelector("#efResult").innerHTML = `<p class="gp-msg">${G.esc(res.error === "bad_answer" ? "ეს რიცხვი არ მიიღება." : G.message(res.error))}</p>`;
     if (res.error === "finished" || res.error === "closed") { finished = res.error === "finished"; closed = res.error === "closed"; render(); }
     return;
   }
+  try { sessionStorage.removeItem(`estimate:${puzzle.id}`); } catch (e) { /* */ }
   finished = true;
   given = value;
   points = res.points || 0;
   clues = (res.detail && res.detail.clues) || [];
+  stats = (res.detail && res.detail.stats) || null;
   render();
 }
 
+// ------------------------------------------------------------------ calculator + scratch note
+function openPad() {
+  const noteKey = `estimate-note:${puzzle.id}`;
+  let note = "";
+  try { note = localStorage.getItem(noteKey) || ""; } catch (e) { /* */ }
+  const keys = [["C", "k"], ["(", ""], [")", ""], ["⌫", "k"], ["÷", "op"],
+    ["7", ""], ["8", ""], ["9", ""], ["ათასი", "w"], ["×", "op"],
+    ["4", ""], ["5", ""], ["6", ""], ["მლნ", "w"], ["−", "op"],
+    ["1", ""], ["2", ""], ["3", ""], ["მლრდ", "w"], ["+", "op"],
+    ["0", ""], [",", ""], ["^", ""], ["000", ""], ["=", "eq"]];
+  const pad = document.createElement("div");
+  pad.className = "ef-pad";
+  pad.innerHTML = `<div class="ef-pad-in" role="dialog" aria-modal="true" aria-label="კალკულატორი და ფურცელი">
+    <div class="ef-pad-h"><span><i class="fas fa-calculator"></i> კალკულატორი და ფურცელი</span>
+      <button type="button" class="ef-x" aria-label="დახურვა"><i class="fas fa-xmark"></i></button></div>
+    <div class="ef-screen"><input id="efExpr" type="text" autocomplete="off" spellcheck="false" aria-label="გამოსათვლელი"
+      placeholder="მაგ.: 70000 * 1 მლნ / (105*68)"><b id="efVal">0</b></div>
+    <div class="ef-keys">${keys.map(([t, c]) => `<button type="button" class="${c}" data-k="${t}">${t}</button>`).join("")}</div>
+    <textarea class="ef-pad-note" id="efNote" rows="3" placeholder="ჩანაწერები: რა იცი, რას უშვებ…">${G.esc(note)}</textarea>
+    <div class="ef-pad-act"><button type="button" class="gp-btn ef-btn2" data-close>დახურვა</button>
+      <button type="button" class="gp-btn" id="efUse" disabled>ჩასვი პასუხში ↓</button></div>
+  </div>`;
+  document.body.appendChild(pad);
+  document.documentElement.classList.add("ef-pad-open");
+  const expr = pad.querySelector("#efExpr"), val = pad.querySelector("#efVal"), use = pad.querySelector("#efUse");
+  const main = box.querySelector("#efInput");
+  expr.value = main.value;
+  let last = null;
+  function calc() {
+    const v = parse(expr.value);
+    last = v != null && Number.isFinite(v) ? v : null;
+    val.textContent = !expr.value.trim() ? "0" : last == null ? "…" : (last < 0 ? "−" : "") + fmt(Math.abs(last));
+    use.disabled = !valid(last);
+  }
+  function close() {
+    pad.remove();
+    document.documentElement.classList.remove("ef-pad-open");
+    document.removeEventListener("keydown", onKey);
+    main.focus();
+  }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  document.addEventListener("keydown", onKey);
+  pad.addEventListener("click", e => {
+    if (e.target === pad || e.target.closest("[data-close]") || e.target.closest(".ef-x")) return close();
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const k = b.dataset.k;
+    if (k === "C") expr.value = "";
+    else if (k === "⌫") expr.value = expr.value.slice(0, -1);
+    else if (k === "=") { if (last != null) expr.value = String(Number(last.toPrecision(12))).replace(".", ","); }
+    else if (b.classList.contains("w")) expr.value = expr.value.replace(/\s*$/, " ") + k + " ";
+    else if (b.classList.contains("op")) expr.value = expr.value.replace(/\s*$/, "") + " " + k + " ";
+    else expr.value += k;
+    calc();
+  });
+  expr.addEventListener("input", calc);
+  expr.addEventListener("keydown", e => { if (e.key === "Enter" && !use.disabled) use.click(); });
+  pad.querySelector("#efNote").addEventListener("input", e => { try { localStorage.setItem(noteKey, e.target.value); } catch (er) { /* */ } });
+  use.addEventListener("click", () => {
+    if (!valid(last)) return;
+    main.value = last >= 1e6 ? words(last, true) : fmt(last);
+    if (Math.abs(parse(main.value) - last) / last > 0.005) main.value = String(Math.round(last));
+    main.dispatchEvent(new Event("input"));
+    close();
+  });
+  calc();
+  if (!matchMedia("(pointer: coarse)").matches) expr.focus();
+}
+
+// ------------------------------------------------------------------ after answering / after midnight
+function ratio(g, a) { return Math.max(g / a, a / g); }
+function scaleHtml(p) {
+  const labels = ["1,1-ჯერ", "1,5-ჯერ", "2-ჯერ", "4-ჯერ", "10-ჯერ", "მეტი"];
+  const pts = [...BANDS.map(b => b[1]), 0];
+  return `<div class="ef-scale" aria-label="ქულები">${pts.map((n, i) =>
+    `<span class="${n === p ? "on" : ""}"><b>${n}</b>${labels[i]}</span>`).join("")}</div>`;
+}
+function statsHtml(s, after) {
+  if (!s || !s.players) return "";
+  let t = `👥 ${after ? "" : "დღეს "}${s.players} მოთამაშე · საშუალო ქულა ${String(s.avg).replace(".", ",")}`;
+  if (after && s.top) t += ` · 20 ქულა ${s.top}-მა აიღო`;
+  return `<div class="ef-crowd">${t}</div>`;
+}
+function untilMidnight() {                            // Tbilisi = UTC+4, no summer time
+  const day = 864e5, now = Date.now() + 4 * 36e5;
+  const left = day - (now % day);
+  const h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+  return [h, m, s].map(x => String(x).padStart(2, "0")).join(":");
+}
+const VERDICT = { 20: "ზუსტად მიაგენი!", 16: "ძალიან ახლოს!", 12: "კარგი შეფასებაა!", 8: "არც ისე შორს", 4: "მიმართულება სწორია", 0: "ამჯერად შორს აღმოჩნდა" };
+
+let timer = null;
 async function showEnd() {
-  const out = box.querySelector("#esResult");
+  const out = box.querySelector("#efResult");
   const unit = puzzle.payload.unit ? " " + G.esc(puzzle.payload.unit) : "";
   let html = "";
-  if (finished) {
-    html += `<span class="dg-stamp gp-stamp${points ? "" : " is-zero"}">${points ? "✓ " : ""}${points} / ${MAX}</span>`;
-    if (given != null) html += `<p class="es-mine">შენი შეფასება: <b>${fmt(given)}</b>${unit}</p>`;
-  } else {
-    html += `<p class="gp-msg">${G.esc(G.message("closed"))}</p>`;
-  }
   if (!closed) {
-    if (clues.length) html += `<p class="es-clues-h">როგორ შეიძლებოდა შეფასება:</p><ul class="es-clues">${clues.map(c => `<li>${G.esc(c)}</li>`).join("")}</ul>`;
-    html += `<p class="gp-rules">ზუსტ პასუხს და ახსნას შუაღამის შემდეგ ნახავ.</p>`;
-  }
-  out.innerHTML = html + `<a class="gp-btn gp-next" href="games.html" data-direct>სხვა თამაშები →</a>`;
-  if (!closed) return;
-
-  const sol = await call({ action: "solution", puzzle_id: puzzle.id });
-  const ans = sol && sol.answer && typeof sol.answer.value === "number" ? sol.answer.value : null;
-  if (ans == null && !(sol && sol.explanation)) return;
-  const solClues = sol.answer && Array.isArray(sol.answer.clues) ? sol.answer.clues : [];
-  let s = "";
-  if (ans != null) {
-    s += `<p class="es-answer">პასუხი: <b>${fmt(ans)}</b>${unit}`;
-    if (finished && given != null) {
-      const pct = Math.round(Math.abs(given - ans) / ans * 100);
-      s += pct ? ` <span>· შენ ${pct}%-ით ${given > ans ? "მეტი" : "ნაკლები"} თქვი</span>` : ` <span>· ზუსტად გამოიცანი!</span>`;
+    if (finished) {
+      html += `<div class="ef-stamp${points ? "" : " is-zero"}">${points} ქულა · ${VERDICT[points] || ""}</div>`;
+      if (given != null) html += `<p class="ef-mine">შენ თქვი <b>${G.esc(words(given, true))}${unit}</b></p>`;
+      html += scaleHtml(points);
     }
-    s += `</p>`;
+    html += `<h3 class="ef-h">ასე შეიძლებოდა დათვლა</h3><ol class="ef-steps">
+      ${clues.map(c => `<li>${G.esc(c)}</li>`).join("")}
+      <li class="wait">ზუსტი პასუხი, გამოთვლა და წყაროები: შუაღამისას · <span id="efLeft">${untilMidnight()}</span></li></ol>`;
+    html += statsHtml(stats, false);
+    out.innerHTML = html + `<a class="gp-btn gp-next" href="games.html" data-direct>სხვა თამაშები →</a>`;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const el = document.getElementById("efLeft");
+      if (!el) return clearInterval(timer);
+      el.textContent = untilMidnight();
+      if (el.textContent === "00:00:00") { clearInterval(timer); setTimeout(() => location.reload(), 2000); }
+    }, 1000);
+    return;
   }
-  if (solClues.length) s += `<ul class="es-clues">${solClues.map(c => `<li>${G.esc(c)}</li>`).join("")}</ul>`;
-  if (sol.explanation) s += `<div class="gp-solution"><p>${G.esc(sol.explanation)}</p></div>`;
-  out.insertAdjacentHTML("afterbegin", s);
+
+  out.innerHTML = `<p class="gp-msg">იტვირთება...</p>`;
+  const sol = await call({ action: "solution", puzzle_id: puzzle.id });
+  const a = sol && sol.answer && typeof sol.answer.value === "number" ? sol.answer.value : null;
+  if (a == null) {
+    out.innerHTML = `<p class="gp-msg">${G.esc(G.message("closed"))}</p><a class="gp-btn gp-next" href="games.html" data-direct>სხვა თამაშები →</a>`;
+    return;
+  }
+  const calcSteps = Array.isArray(sol.answer.calc) && sol.answer.calc.length ? sol.answer.calc : (sol.answer.clues || []);
+  const sources = Array.isArray(sol.answer.sources) ? sol.answer.sources : [];
+  html += `<div class="ef-big">${G.esc(a >= 1e3 ? words(a) : fmt(a))}<small>${a >= 1e3 ? `ზუსტად ${fmt(a)}${unit}` : unit.trim()}</small></div>`;
+  if (finished && given != null) {
+    const pos = g => 50 + Math.max(-50, Math.min(50, Math.log10(g / a) * 50));   // ÷10 … ×10
+    const r = ratio(given, a);
+    html += `<div class="ef-line-chart" aria-hidden="true">
+      <div class="ef-axis"></div>
+      <div class="ef-ticks"><span style="left:0">÷10</span><span style="left:35%">÷2</span><span style="left:65%">×2</span><span style="left:100%">×10</span></div>
+      <span class="ef-mark me" style="left:${pos(given)}%">შენ: ${G.esc(words(given, true))}</span>
+      <span class="ef-mark ans" style="left:50%">✓ ${G.esc(words(a, true))}</span>
+    </div>
+    <p class="ef-mine ef-c">შენ: ${G.esc(words(given, true))} · <b>${points} ქულა</b> <span>· ${r < 1.005 ? "ზუსტად!" : `${times(r)}-ჯერ ${given > a ? "მეტი" : "ნაკლები"} თქვი`}</span></p>`;
+  } else {
+    html += `<p class="gp-msg ef-c">${G.esc(G.message("closed"))}</p>`;
+  }
+  if (calcSteps.length) html += `<h3 class="ef-h">გამოთვლა</h3><ol class="ef-steps">${calcSteps.map(c => `<li>${G.esc(c)}</li>`).join("")}</ol>`;
+  if (sol.explanation) html += `<p class="ef-expl">${G.esc(sol.explanation)}</p>`;
+  if (sources.length) html += `<p class="ef-src">წყაროები: ${sources.map(s => G.esc(s)).join(" · ")}</p>`;
+  html += statsHtml(sol.stats, true);
+  out.innerHTML = html + `<a class="gp-btn gp-next" href="games.html" data-direct>სხვა თამაშები →</a>`;
 }
 })();
