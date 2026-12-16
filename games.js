@@ -338,7 +338,7 @@
       <h2 class="lb-title">ლიდერბორდი</h2>
       <div class="lb-chips" role="group" aria-label="პერიოდი">${LB_PERIODS.map(([v, l]) => chip("period", v, l, v === lb.period)).join("")}</div>
       <div class="lb-chips lb-grades" role="group" aria-label="კლასი">${chip("grade", 0, "ყველა კლასი", !lb.grade)}${
-        [7, 8, 9, 10, 11].map(g => chip("grade", g, g, g === lb.grade)).join("")}</div>
+        [7, 8, 9, 10, 11, 12].map(g => chip("grade", g, g, g === lb.grade)).join("")}</div>
       <div class="lb-body"><p class="lb-empty">იტვირთება...</p></div>
       <p class="lb-foot">კვირა ორშაბათს იწყება · ქულები ყველა თამაშიდან ჯამდება · ვინც დაიმალა, აქ არ ჩანს</p>`;
     box.hidden = false;

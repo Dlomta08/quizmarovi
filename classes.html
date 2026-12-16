@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="კომაროვის სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–11 კლასებისთვის. აირჩიეთ კლასი ან შექმენით შემთხვევითი ქვიზი.">
+    <meta name="description" content="კომაროვის სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–12 კლასებისთვის. აირჩიეთ კლასი ან შექმენით შემთხვევითი ქვიზი.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="კომაროვის ქვიზები">
     <meta property="og:locale" content="ka_GE">
     <meta property="og:title" content="ქვიზები კლასების მიხედვით · კომაროვის ქვიზები">
-    <meta property="og:description" content="კომაროვის სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–11 კლასებისთვის. აირჩიეთ კლასი ან შექმენით შემთხვევითი ქვიზი.">
+    <meta property="og:description" content="კომაროვის სკოლის მათემატიკისა და ფიზიკის ქვიზები 7–12 კლასებისთვის. აირჩიეთ კლასი ან შექმენით შემთხვევითი ქვიზი.">
     <meta property="og:image" content="https://www.komaroviqvizebi.ge/icons/share.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
-    <script src="auth.js?v=11" defer></script>
+    <script src="auth.js?v=12" defer></script>
     <script src="cloud.js?v=10" defer></script>
     <script src="subjects.js?v=8"></script>
     <script src="feedback.js?v=8" defer></script>
@@ -181,7 +181,7 @@
         loadQuizIndex()
             .then(render)
             .catch(() => {
-                const fallback = subject.id === "physics" ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
+                const fallback = subject.id === "physics" ? [8, 9, 10, 11] : [7, 8, 9, 10, 11, 12];
                 fallback.forEach(g => {
                     const a = document.createElement("a");
                     a.href = quizUrl(g);

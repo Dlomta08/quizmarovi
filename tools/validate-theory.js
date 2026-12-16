@@ -61,7 +61,9 @@ const warn = (id, msg) => report(id, "warnings", msg);
 const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.endsWith(".md")) : [];
 files.forEach(f => { if (!byId.has(f.slice(0, -3))) err(f, `no topic with this id in ${S.tags}`); });
 const scoped = topics.filter(inScope);
-const missing = scoped.filter(t => !files.includes(t.id + ".md"));
+// Topics taught only in grade 12 need no page: the theory covers grades 7–11.
+const grade12Only = t => (t.grades || []).length > 0 && t.grades.every(g => g > 11);
+const missing = scoped.filter(t => !files.includes(t.id + ".md") && !grade12Only(t));
 missing.forEach(t => err(t.id, "theory file is missing"));
 
 const docs = new Map();

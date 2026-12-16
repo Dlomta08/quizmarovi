@@ -43,7 +43,7 @@
     fox: '🦊', panda: '🐼', owl: '🦉', turtle: '🐢', cat: '🐱', dog: '🐶',
     lion: '🦁', frog: '🐸', penguin: '🐧', koala: '🐨', octopus: '🐙', unicorn: '🦄'
   };
-  const GRADES = [7, 8, 9, 10, 11];
+  const GRADES = [7, 8, 9, 10, 11, 12];
   // Same rule as the username_format CHECK in supabase/schema.sql.
   const USERNAME_RE = /^[A-Za-z0-9_ა-ჰ-]{3,20}$/;
 
