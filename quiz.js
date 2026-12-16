@@ -32,7 +32,7 @@ function afterMath(cb) {
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== Answer options in even columns (styles: quiz-style.css .opts) =====
-   3 columns on computers, 2 on phones, fewer when an answer doesn't fit its cell. When only the last
+   3 columns on computers (4 when there are 4 answers), 2 on phones, fewer when an answer doesn't fit its cell. When only the last
    answer is too long (often "დადგენა შეუძლებელია"), it gets a row of its own and the others keep
    their columns. Measured again after MathJax has drawn the formulas and when the width changes. */
 const MARK_ROOM = 20;   // room for the ✓ / ✗ that theme.css draws after a graded answer (not in the range below)
@@ -53,17 +53,18 @@ function fitOptionGrid(grid) {
   if (!labels.length) return;
   const last = labels[labels.length - 1];
   const fits = optionFits;
-  let cols = Math.min(window.matchMedia("(max-width: 640px)").matches ? 2 : 3, labels.length);
+  const four = labels.length === 4;   // grade 12: all in one row, else 2 + 2 (never 3 + 1)
+  let cols = Math.min(window.matchMedia("(max-width: 640px)").matches ? 2 : four ? 4 : 3, labels.length);
   let wideLast = false;
   grid.classList.remove("is-one-col");
-  for (; cols > 1; cols--) {
+  for (; cols > 1; cols -= four && cols === 4 ? 2 : 1) {
     grid.style.setProperty("--cols", cols);
     last.classList.remove("opt-wide");
     const tooLong = labels.filter(l => !fits(l));
     if (!tooLong.length) break;
     // only the last one is long: it takes a whole row (wrapping if even that is too narrow; one column
     // would give it no more room) and the others keep their columns
-    if (tooLong.length === 1 && tooLong[0] === last) { wideLast = true; break; }
+    if (tooLong.length === 1 && tooLong[0] === last && !(four && cols === 4)) { wideLast = true; break; }
   }
   grid.style.setProperty("--cols", cols);
   last.classList.toggle("opt-wide", wideLast);
@@ -1158,7 +1159,9 @@ function renderQuiz(){
       letter.textContent = variantebi[j].replace(") ", "");   // lettered circle (theme.css)
       label.appendChild(letter);
       label.appendChild(radio);
-      label.append(`${opt}`);
+      const text = document.createElement("span");   // one box, so the label's gap doesn't split "$5$ სმ$^2$"
+      text.textContent = `${opt}`;
+      label.appendChild(text);
       opts.appendChild(label);
     });
     if (opts.children.length) fieldset.appendChild(opts);

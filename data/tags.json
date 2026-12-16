@@ -22,7 +22,8 @@
       { "id": "new-operations",   "ka": "ახალი ოპერაციები",                        "grades": [7] },
       { "id": "powers",           "ka": "ხარისხი (ნატურალური, მთელი მაჩვენებელი)",  "grades": [7, 8] },
       { "id": "integer-part",     "ka": "მთელი და წილადი ნაწილი",                   "grades": [9] },
-      { "id": "number-systems",   "ka": "თვლის სისტემები (ორობითი სისტემა)",        "grades": [8] }
+      { "id": "number-systems",   "ka": "თვლის სისტემები (ორობითი სისტემა)",        "grades": [8] },
+      { "id": "complex-numbers",  "ka": "კომპლექსური რიცხვები",                     "grades": [12] }
     ]},
     { "id": "expressions", "ka": "გამოსახულებები", "area": "algebra", "children": [
       { "id": "polynomials",      "ka": "ერთწევრი და მრავალწევრი",                 "grades": [7] },
@@ -45,6 +46,7 @@
       { "id": "higher-degree",    "ka": "მაღალი ხარისხის განტოლებები",               "grades": [8, 9] },
       { "id": "irrational-eq",    "ka": "ირაციონალური განტოლება",                    "grades": [8, 9] },
       { "id": "nonlinear-systems","ka": "არაწრფივი სისტემები",                       "grades": [8, 9] },
+      { "id": "determinants",     "ka": "მატრიცა და დეტერმინანტი",                  "grades": [12] },
       { "id": "word-problems",    "ka": "ტექსტური ამოცანები (მოძრაობა, სამუშაო, ნარევი, პროცენტი)", "grades": [7, 8, 9] }
     ]},
     { "id": "inequalities", "ka": "უტოლობები", "area": "algebra", "children": [
@@ -176,7 +178,7 @@
     ]}
   ],
 
-  "grade": [7, 8, 9, 10, 11],
+  "grade": [7, 8, 9, 10, 11, 12],
 
   "difficulty": [
     { "id": 1, "ka": "მარტივი" },

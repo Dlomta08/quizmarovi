@@ -14,7 +14,7 @@
 
   const content = document.getElementById("content");
   const LETTERS = ["ა", "ბ", "გ", "დ", "ე", "ვ"];
-  const GRADES = [7, 8, 9, 10, 11];
+  const GRADES = [7, 8, 9, 10, 11, 12];
   const COUNTS = [5, 10, 15];
   const SECONDS_PER_PROBLEM = 120;          // same as duel_seconds_per_problem() in duels.sql
   const MIN_PROBLEMS = 3;                   // create_duel() needs at least this many

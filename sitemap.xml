@@ -2,52 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
   <loc>https://www.komaroviqvizebi.ge/</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/classes</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/classes?subject=physics</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/problems</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/train</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/formulas</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/drills</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/random-quiz-generator</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/random-quiz-generator?subject=physics</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/theory</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
@@ -652,12 +652,12 @@
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/theory?subject=physics</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://www.komaroviqvizebi.ge/formulas?subject=physics</loc>
-  <lastmod>2026-12-10</lastmod>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
@@ -2298,6 +2298,151 @@
 <url>
   <loc>https://www.komaroviqvizebi.ge/quiz/11/2018-19/5</loc>
   <lastmod>2026-12-03</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2024-25/1</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2024-25/2</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2024-25/3</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2024-25/4</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2024-25/5</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/1</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/2</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/3</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/4</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/5</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2023-24/6</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2022-23/1</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2022-23/2</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2022-23/3</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2022-23/4</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/1</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/2</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/3</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/4</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/5</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/6</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2021-22/7</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/1</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/2</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/3</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/4</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/5</loc>
+  <lastmod>2026-12-16</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://www.komaroviqvizebi.ge/quiz/12/2020-21/6</loc>
+  <lastmod>2026-12-16</lastmod>
   <priority>0.50</priority>
 </url>
 <url>
