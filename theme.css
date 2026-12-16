@@ -160,7 +160,7 @@ body.home .logo span::after { content: 'ქვიზების რვეულ
 .nav-links a[aria-current] { background: linear-gradient(transparent 60%, var(--hl-band) 60%); padding: 0 .15em; }
 .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
-/* donate button (nav.js): pink pill "❤ დონაცია"; at ≤1280px a heart with the word under it (fits phones) */
+/* donate button (nav.js): pink pill "❤ დონაცია"; at ≤1700px a heart with the word under it, at ≤640px and 1101–1280px the heart only */
 .nav-donate {
   display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .34rem .75rem;
   border: 2px solid var(--line); border-radius: var(--r-pill); background: var(--note-3); color: var(--note-ink);
@@ -171,7 +171,32 @@ body.home .logo span::after { content: 'ქვიზების რვეულ
 :root[data-theme="dark"] .nav-donate i { color: #ff8fb1; }
 .nav-donate:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
 .nav-donate:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
-@media (max-width: 1280px) {
+/* daily games button (nav.js), same pill as donate, green; a red dot while today's games are not played */
+.nav-games {
+  position: relative; display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .34rem .75rem;
+  border: 2px solid var(--line); border-radius: var(--r-pill); background: var(--note-4); color: var(--note-ink);
+  font-weight: 700; font-size: .9rem; text-decoration: none; white-space: nowrap; box-shadow: var(--ink-2);
+  transition: transform .1s, box-shadow .1s;
+}
+.nav-games i { color: #2b8a3e; }
+:root[data-theme="dark"] .nav-games i { color: #8ce99a; }
+.nav-games:hover { transform: translate(1px, 1px); box-shadow: var(--ink-1); }
+.nav-games:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+.nav-games[aria-current] { outline: 2px solid var(--line); outline-offset: 2px; }
+.nav-games.has-dot::after {
+  content: ""; position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%;
+  background: #e03131; border: 2px solid var(--paper);
+}
+@media (max-width: 1700px) {
+  .nav-games {
+    flex-direction: column; gap: 0; padding: .18rem .5rem .12rem; line-height: 1.1;
+    border-radius: var(--r-card); border-width: 1.5px; box-shadow: none;
+  }
+  .nav-games i { font-size: 1rem; }
+  .nav-games span { font-size: .62rem; }
+}
+@media (max-width: 389px) { .nav-games { padding: .18rem .4rem .12rem; } }
+@media (max-width: 1700px) {
   .nav-donate {
     flex-direction: column; gap: 0; padding: .18rem .5rem .12rem; line-height: 1.1;
     border-radius: var(--r-card); border-width: 1.5px; box-shadow: none;
@@ -179,7 +204,8 @@ body.home .logo span::after { content: 'ქვიზების რვეულ
   .nav-donate i { font-size: 1rem; }
   .nav-donate span { font-size: .62rem; }
 }
-@media (min-width: 1101px) and (max-width: 1280px) { .nav-content { gap: 1rem; } .nav-links { gap: 1rem; } }
+@media (min-width: 1101px) and (max-width: 1700px) { .nav-content { gap: 1rem; } .nav-links { gap: 1rem; } }
+@media (min-width: 1101px) and (max-width: 1180px) { .nav-content { gap: .6rem; } .nav-links { gap: .75rem; } }
 @media (max-width: 420px) { .nav-content { gap: .45rem !important; } }
 @media (max-width: 389px) {
   .nav-content { padding-left: .75rem !important; padding-right: .75rem !important; gap: .35rem !important; }
@@ -187,6 +213,17 @@ body.home .logo span::after { content: 'ქვიზების რვეულ
   .nav-donate { padding: .18rem .4rem .12rem; }
 }
 @media (max-width: 349px) { .nav-donate { display: none; } }   /* the smallest phones have no room */
+/* phones: the games and donate buttons show only their icons, and the bar's left margin shrinks, so the
+   login, feedback and lamp buttons still fit beside the logo */
+@media (max-width: 640px), (min-width: 1101px) and (max-width: 1280px) {
+  .nav-games span, .nav-donate span { display: none; }
+  .nav-games, .nav-donate { padding: .42rem .55rem !important; }
+  .nav-games i, .nav-donate i { font-size: 1.15rem; }
+}
+@media (max-width: 560px) { .nav-content { padding-left: .75rem !important; gap: .45rem !important; } }
+@media (max-width: 420px) { .nav-games, .nav-donate { padding: .42rem .45rem !important; } }
+@media (max-width: 360px) { .nav-content { gap: .3rem !important; } }
+@media (max-width: 340px) { .nav-content .logo span { font-size: .76rem !important; } }
 
 .tabbar { display: none; }
 @media (max-width: 1100px) {

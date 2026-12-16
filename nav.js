@@ -70,6 +70,39 @@
     if (anchor && anchor.parentNode === content) anchor.before(a); else content.appendChild(a);
   }
 
+  // "თამაშები" (daily games) in the top bar before the donate button, on every page from launch on (before it only
+  // where ?games=1 turned the games on, localStorage "daily-games"). A red dot while the games are open (08:00–24:00
+  // Tbilisi) and today's are not all played: games.js stores the day they were all finished in localStorage "games-done".
+  const GAMES_LAUNCH = Date.parse("2026-12-17T08:00:00+04:00");   // = LAUNCH in games.js
+  const GAME_PAGES = ["games", "estimate", "make-number", "sprint", "chess"];
+  function tbilisi() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi", year: "numeric",
+      month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { day: `${p.year}-${p.month}-${p.day}`, hour: +p.hour };
+  }
+  function addGames(content) {
+    if (content.querySelector(".nav-games")) return;
+    let on = Date.now() >= GAMES_LAUNCH;
+    try { on = on || localStorage.getItem("daily-games") === "on"; } catch (e) { /* storage blocked */ }
+    if (!on) return;
+    const a = document.createElement("a");
+    a.className = "nav-games";
+    a.href = "/games.html";
+    a.title = "დღის თამაშები";
+    a.setAttribute("aria-label", "დღის თამაშები");
+    a.innerHTML = '<i class="fas fa-dice" aria-hidden="true"></i><span>თამაშები</span>';
+    if (GAME_PAGES.includes(page)) a.setAttribute("aria-current", "page");
+    let done = null;
+    try { done = localStorage.getItem("games-done"); } catch (e) { /* storage blocked */ }
+    const t = tbilisi();
+    if (t.hour >= 8 && done !== t.day && !GAME_PAGES.includes(page)) {
+      a.classList.add("has-dot");
+      a.setAttribute("aria-label", "დღის თამაშები: დღევანდელი ჯერ არ გითამაშია");
+    }
+    const donate = content.querySelector(".nav-donate");
+    if (donate) donate.before(a); else content.appendChild(a);
+  }
+
   function build() {
     const bar = document.querySelector(".main-nav");
     const content = bar && bar.querySelector(".nav-content");
@@ -91,6 +124,7 @@
     }));
 
     addDonate(content);
+    addGames(content);
 
     if (NO_TAB_BAR.includes(page)) return;
     const tabs = document.createElement("nav");

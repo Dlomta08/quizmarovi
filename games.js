@@ -185,6 +185,14 @@
       }).join("")}</div>`;
     box.hidden = false;
     wireMe(box, data.me);
+    // all of today's playable games finished: nav.js stops showing the red dot on the top-bar games button
+    if (!demo) {
+      const todays = data.puzzles.filter(p => PAGES[p.game_id]);
+      const all = todays.length && todays.every(p => byPuzzle[p.id] && byPuzzle[p.id].finished_at);
+      try { if (all) localStorage.setItem("games-done", today); else localStorage.removeItem("games-done"); } catch (e) { /* */ }
+      const dot = document.querySelector(".nav-games.has-dot");
+      if (all && dot) dot.classList.remove("has-dot");
+    }
   }
 
   // ---------------------------------------------------------------- how I appear on the leaderboard
