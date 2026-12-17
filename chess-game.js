@@ -12,8 +12,8 @@
 
 const G = window.QuizGame;
 const CHESS_JS = "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
-const MAX_TRIES = 2;            // = RULES.chess.maxTries in games.ts
-const POINTS = [20, 10];        // = CHESS_POINTS in games.ts
+const MAX_TRIES = 20;           // = RULES.chess.maxTries in games.ts
+const POINTS = Array.from({ length: MAX_TRIES }, (_, i) => 20 - i);   // = CHESS_POINTS in games.ts
 const box = document.getElementById("game");
 const FILES = "abcdefgh";
 const NAMES = { w: "თეთრები", b: "შავები" };

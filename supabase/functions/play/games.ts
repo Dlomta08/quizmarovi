@@ -62,7 +62,7 @@ export function olympiadCorrect(secret: unknown, answer: unknown): boolean | nul
   return Math.abs(a - v) <= 1e-9 * Math.max(1, Math.abs(v));
 }
 
-export const CHESS_POINTS = [20, 10];
+export const CHESS_POINTS = Array.from({ length: 20 }, (_, i) => 20 - i); // 20, 19, … 1
 
 export const RULES: Record<string, Rule> = {
   estimate: {
@@ -93,9 +93,9 @@ export const RULES: Record<string, Rule> = {
   // Chess (chess-puzzle.mjs): payload { fen, goal: "mate2" | "tactic" }, secret { line?: [uci…] }.
   // answer: { moves: [uci…] } = all the student's own moves so far, the last one new; the server replays them
   // with its own replies, so nothing is kept between requests. A good move that isn't the end → "progress"
-  // (the reply move, no try used); a wrong move uses a try. 20 with no wrong move, 10 after 1, 0 after 2.
+  // (the reply move, no try used); a wrong move uses a try. 20 tries: 20 points with no wrong move, 1 less per wrong move.
   chess: {
-    maxTries: 2,
+    maxTries: 20,
     needsAnswer: true,
     check({ payload, secret, answer, tryNo }) {
       const fen = field(payload, "fen");

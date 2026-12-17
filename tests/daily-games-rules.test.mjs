@@ -69,10 +69,11 @@ test("chess mate in 2: a right first move gets a reply and uses no try, any mate
   const p = { fen: BACK_RANK, goal: "mate2" }, s = { line: ["e2e8", "a8e8", "e1e8"] };
   assert.deepEqual(chessTry(p, s, ["e2e8"]), { kind: "progress", reply: "a8e8" });
   assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"]), { kind: "checked", correct: true, points: 20 });
-  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"], 2), { kind: "checked", correct: true, points: 10 });
+  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"], 2), { kind: "checked", correct: true, points: 19 });
+  assert.deepEqual(chessTry(p, s, ["e2e8", "e1e8"], 20), { kind: "checked", correct: true, points: 1 });
   assert.deepEqual(chessTry(p, s, ["h2h3"]), { kind: "checked", correct: false, points: 0 });
   assert.deepEqual(chessTry(p, s, ["e2e8", "e1e2"]), { kind: "checked", correct: false, points: 0 });
-  assert.equal(RULES.chess.maxTries, 2);
+  assert.equal(RULES.chess.maxTries, 20);
 });
 
 test("chess mate in 2 without a stored line: every key counts, the computer defends", () => {

@@ -21,7 +21,7 @@
   // look of each note; tries must match supabase/functions/play/games.ts
   const GAMES = {
     estimate:    { ic: "≈",  note: 1, tries: 1,  blurb: "შეაფასე: რამდენია?" },
-    chess:       { ic: "♞",  note: 2, tries: 2,  blurb: "მატი 2 სვლაში" },
+    chess:       { ic: "♞",  note: 2, tries: 20, blurb: "მატი 2 სვლაში" },
     sprint:      { ic: "⚡", note: 3, tries: 1,  blurb: "10 მაგალითი, რაც შეიძლება სწრაფად" },
     make_number: { ic: "24", note: 4, tries: 10, blurb: "ოთხი რიცხვი, ერთი მიზანი" },
     olympiad:    { ic: "★",  note: 5, tries: 3,  blurb: "დღის რთული ამოცანა · 3 ცდა" },
