@@ -567,7 +567,20 @@
     return null;
   }
 
-  // "ჩემი პროფილი": name, grade, class letter, avatar, leaderboard switch.
+  // Admins only (supabase/15-admin-leaderboard-switch.sql): hide or show oneself on the games leaderboard.
+  // Returns an error message (Georgian) or null.
+  async function setLeaderboardHidden(hide) {
+    if (!state.user) return 'ჯერ შედი ანგარიშზე.';
+    const { error } = await client.rpc('set_leaderboard_hidden', { p_hide: !!hide });
+    if (error) {
+      console.warn('auth.js: leaderboard switch failed', error);
+      return 'ვერ შევინახეთ. სცადე თავიდან.';
+    }
+    notify();
+    return null;
+  }
+
+  // "ჩემი პროფილი": name, grade, class letter, avatar.
   // opts.demo = a made-up profile (games demo on localhost): nothing is loaded or saved.
   let profileModal = null;
   function closeProfile() {
@@ -697,7 +710,8 @@
     get profile() { return state.profile; },
     isLoggedIn() { return !!state.user; },
     signIn, signOut, refreshProfile,
-    openProfile, profileExtra, updateProfile,  // "ჩემი პროფილი" window; class + leaderboard switch; save own row
+    openProfile, profileExtra, updateProfile,  // "ჩემი პროფილი" window; class + admin flags; save own row
+    setLeaderboardHidden,                      // admins only: hide/show oneself on the games leaderboard
     onChange(fn) { listeners.push(fn); },     // fn({user, profile}) after login/logout/profile change
     AVATARS, avatarEmoji: key => AVATARS[key] || '🙂',
     liveStreak: () => liveStreak(state.profile),

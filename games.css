@@ -19,12 +19,14 @@ body.home .dg { margin-top: .4rem; }
 .dg-streak b { color: var(--red); font-size: 1.05rem; }
 .dg-clock b { font-variant-numeric: tabular-nums; }
 
-/* hub: how I appear on the leaderboard */
+/* hub: how I appear on the leaderboard (admins also get a show/hide switch; its look comes from auth.js) */
 .dg-me { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: -.2rem 0 1.2rem; padding: .6rem .9rem;
   background: var(--card-bg); border: 1.5px dashed var(--border-color); border-radius: var(--r-md, 10px); font-size: .92rem; color: var(--text-primary); }
 .dg-me-edit { font: inherit; font-size: .85rem; font-weight: 600; padding: .2rem .7rem; border-radius: 7px; cursor: pointer;
   border: 1.5px solid var(--primary-color); background: transparent; color: var(--primary-color); }
 .dg-me-edit:hover { background: rgba(var(--primary-rgb), .08); }
+.dg-me.is-hidden .dg-me-who { color: var(--text-secondary); }
+.dg-me-switch { display: flex; align-items: center; gap: .55rem; margin-left: auto; cursor: pointer; }
 .dg-notes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
 .dg-note {
   position: relative; display: flex; flex-direction: column; min-height: 168px; padding: 16px 14px 12px;
