@@ -11,18 +11,21 @@ and the quiz / board-room tests (13/13).
 ## 0. Before testing
 
 - [ ] `supabase/10-games-leaderboard-avatar.sql` run in the SQL Editor
+- [ ] `supabase/13-daily-games-midnight.sql` run in the SQL Editor (games open at 00:00, not 08:00)
 - [ ] `private/daily-puzzles-2026-12-15-2027-01-28.sql` run, then deleted
 - [ ] `private/estimate-puzzles-2026-12-20-2027-01-29.sql` run, then deleted
 - [ ] `supabase/check-daily-puzzles.sql`: make_number and sprint on every day from 15 Dec; `launch_games_ok` true from 20 Dec
 - [ ] The Edge Function is the latest one: `supabase functions deploy play --no-verify-jwt`
 - [ ] Open the hub on the live site once with `?games=1` (shows the home section for this browser)
 
-## 1. Before 08:00 (Tbilisi)
+## 1. Just after midnight (Tbilisi)
 
-- [ ] Hub: today's notes say "იხსნება 08:00-ზე" and the clock counts down to 08:00
-- [ ] Opening a game page directly (`make-number.html?p=<id>`) does not show the puzzle
+- [ ] Hub: today's notes are open at once (no "იხსნება" note) and the clock counts down "იხურება … -ში" to the next midnight
+- [ ] The hub's intro says "ყოველ შუაღამეს ახალი თამაშები იხსნება"
+- [ ] The red dot is on the top-bar "თამაშები" button right after midnight (until today's games are all played)
+- [ ] Tomorrow's puzzle page (`make-number.html?p=<tomorrow's id>`) does not show the puzzle yet
 
-## 2. After 08:00 — account A
+## 2. During the day — account A
 
 Hub
 - [ ] Three playable notes, chess and olympiad say "მალე", total "/ 55" (before 20 Dec the estimate note says "დღეს არ არის")
@@ -59,7 +62,7 @@ Streak and total
 
 ## 4. After midnight
 
-- [ ] Yesterday's notes close; today's open at 08:00
+- [ ] Yesterday's notes close and today's open at the same moment (00:00), with no gap
 - [ ] Yesterday's puzzle page shows the solution / exact value (estimate: value + explanation; make the number: a solution)
 - [ ] Playing a game today makes the streak 2; skipping a whole day sets it back to 0 on the hub
 
