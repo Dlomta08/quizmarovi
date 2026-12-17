@@ -27,8 +27,7 @@
     olympiad:    { ic: "★",  note: 5, tries: 3,  blurb: "დღის რთული ამოცანა · 3 ცდა" },
   };
   // games open to students; any other game shows "მალე", goes last and doesn't count toward the day's total
-  // (chess.html is built but waits for its puzzles; add chess: "chess.html" back to launch it)
-  const PAGES = { estimate: "estimate.html", make_number: "make-number.html", sprint: "sprint.html" };
+  const PAGES = { estimate: "estimate.html", make_number: "make-number.html", sprint: "sprint.html", chess: "chess.html" };
 
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const params = new URLSearchParams(location.search);
@@ -162,7 +161,9 @@
     const byPuzzle = Object.fromEntries(data.plays.map(p => [p.puzzle_id, p]));
     const games = data.games.filter(g => GAMES[g.id]);
     games.sort((a, b) => !PAGES[a.id] - !PAGES[b.id]);   // stable: playable games first, in their own order
-    const max = games.filter(g => PAGES[g.id]).reduce((n, g) => n + g.max_points, 0);
+    // only games with a puzzle today count toward the day's total (chess has puzzles only on some days)
+    const withPuzzle = games.filter(g => PAGES[g.id] && byGame[g.id]);
+    const max = (withPuzzle.length ? withPuzzle : games.filter(g => PAGES[g.id])).reduce((n, g) => n + g.max_points, 0);
     const open = new Set(data.puzzles.filter(p => PAGES[p.game_id]).map(p => p.id));
     const total = data.plays.reduce((n, p) => n + (p.finished_at && open.has(p.puzzle_id) ? p.points : 0), 0);
     // the streak is still alive if the last game day was today or yesterday
