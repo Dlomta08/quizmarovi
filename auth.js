@@ -604,7 +604,7 @@
   <div class="auth-avatars">${Object.entries(AVATARS).map(([k, e]) =>
     `<button type="button" data-avatar="${k}" aria-label="${k}">${e}</button>`).join('')}</div>
   <label class="auth-switch auth-extra" hidden><input type="checkbox" id="auth-p-show"><span class="auth-switch-ui" aria-hidden="true"></span>
-    <span>ჩამაჩვენე დღის თამაშების ლიდერბორდზე</span></label>
+    <span>ვჩანვარ ლიდერბორდზე</span></label>
   <div class="auth-err" role="alert"></div>
   <button type="button" class="auth-go">შენახვა</button>
   <p class="auth-privacy"><button type="button" class="auth-cancel">გაუქმება</button></p>
