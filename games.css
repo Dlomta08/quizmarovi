@@ -94,6 +94,7 @@ a.dg-note:hover { transform: rotate(0) translateY(-3px) !important; }
 .lb-pod-3 .lb-step { height: 80px;  background: var(--note-4); transform: rotate(1.5deg); }
 .lb-pod.is-me .lb-step { outline: 2.5px solid var(--primary-color); outline-offset: 3px; }
 .lb-you { font-weight: 400; color: var(--primary-color); }
+.lb-admin { font-weight: 700; color: #c2410c; }
 
 .lb-list { list-style: none; margin: 0; padding: .4rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; }
 .lb-row { display: flex; align-items: center; gap: .7rem; padding: .45rem .6rem; border-radius: 10px; }

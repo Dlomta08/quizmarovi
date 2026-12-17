@@ -200,7 +200,7 @@
     if (!me) return "";
     const p = demo ? DEMO_ME : QuizAuth.profile;
     if (!p) return "";
-    const who = `<b>${esc(QuizAuth.avatarEmoji(p.avatar))}&nbsp;${esc(p.username)}</b> · მე-${esc(p.grade)} კლასი` +
+    const who = `<b>${esc(QuizAuth.avatarEmoji(p.avatar))}&nbsp;${esc(p.username)}</b> · ${me.is_admin ? "<span class=\"lb-admin\">ადმინი</span>" : `მე-${esc(p.grade)} კლასი`}` +
       (me.class ? ` · <b>${esc(me.class)}</b>` : "");
     const shown = !me.hide_from_leaderboard;
     return `
@@ -279,10 +279,11 @@
     const col = `${period}_points`;
     const q = cols => QuizAuth.client.from("daily_games_leaderboard").select(cols)
       .gt(col, 0).order(col, { ascending: false }).limit(1000);
-    let r = await q(`nickname, grade, avatar, ${col}, is_me`);
-    if (r.error) r = await q(`nickname, grade, ${col}, is_me`);   // file 10 not run yet: no avatars
+    let r = await q(`nickname, grade, avatar, is_admin, ${col}, is_me`);
+    if (r.error) r = await q(`nickname, grade, avatar, ${col}, is_me`);   // file 12 not run yet: no admin label
+    if (r.error) r = await q(`nickname, grade, ${col}, is_me`);           // file 10 not run yet: no avatars
     if (r.error) throw r.error;
-    return r.data.map(x => ({ name: x.nickname, grade: x.grade, avatar: x.avatar, points: x[col], me: x.is_me }));
+    return r.data.map(x => ({ name: x.nickname, grade: x.grade, avatar: x.avatar, admin: !!x.is_admin, points: x[col], me: x.is_me }));
   }
   function lbLoad(period) {
     if (!lb.cache.has(period)) {
@@ -303,17 +304,19 @@
   }
 
   const youTag = x => (x.me ? " <span class=\"lb-you\">(შენ)</span>" : "");
+  // admins (profiles.is_admin, set by hand) show "ადმინი" where others show their grade
+  const roleText = x => (x.admin ? "<span class=\"lb-admin\">ადმინი</span>" : `მე-${esc(x.grade)} კლასი`);
   function podiumHtml(x, i) {
     return `<div class="lb-pod lb-pod-${i + 1}${x.me ? " is-me" : ""}">
       <span class="lb-pod-av" aria-hidden="true">${esc(avatarOf(x.avatar))}</span>
-      <b class="lb-pod-name">${esc(x.name)}${youTag(x)}</b><small>მე-${esc(x.grade)} კლასი</small>
+      <b class="lb-pod-name">${esc(x.name)}${youTag(x)}</b><small>${roleText(x)}</small>
       <div class="lb-step"><span class="lb-medal" aria-label="${x.rank} ადგილი">${MEDALS[x.rank - 1] || x.rank}</span><b>${x.points} ქ.</b></div>
     </div>`;
   }
   function rowHtml(x) {
     return `<li class="lb-row${x.me ? " is-me" : ""}"><span class="lb-rank">${x.rank}</span>
       <span class="lb-av" aria-hidden="true">${esc(avatarOf(x.avatar))}</span>
-      <span class="lb-name"><b>${esc(x.name)}${youTag(x)}</b> <small>· მე-${esc(x.grade)} კლასი</small></span>
+      <span class="lb-name"><b>${esc(x.name)}${youTag(x)}</b> <small>· ${roleText(x)}</small></span>
       <b class="lb-pts">${x.points} ქ.</b></li>`;
   }
 
@@ -393,7 +396,7 @@
       ["keti_m", "fox", 11], ["saba", "turtle", 7], ["nino.b", "octopus", 9], ["levan", "lion", 10], ["mari", "cat", 8]];
     const base = [312, 298, 251, 240, 233, 201, 188, 170, 152, 141, 130, 118, 96, 75];
     const mult = { week: 0.2, month: 1, all: 3.1 }[period];
-    const rows = people.map(([name, avatar, grade, me], i) => ({ name, avatar, grade, me: !!me,
+    const rows = people.map(([name, avatar, grade, me], i) => ({ name, avatar, grade, me: !!me, admin: name === "gio-math",
       points: Math.round(base[i] * mult) + (period === "all" && me ? -600 : 0) }));
     return Promise.resolve(rows.sort((a, b) => b.points - a.points));
   }

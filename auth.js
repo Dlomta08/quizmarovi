@@ -547,7 +547,7 @@
   async function profileExtra() {
     if (!state.user) return null;
     const { data, error } = await client.from('profiles')
-      .select('class, hide_from_leaderboard').eq('id', state.user.id).maybeSingle();
+      .select('class, hide_from_leaderboard, is_admin').eq('id', state.user.id).maybeSingle();
     if (error) { console.warn('auth.js: profile extra failed', error); return null; }
     return data;
   }
