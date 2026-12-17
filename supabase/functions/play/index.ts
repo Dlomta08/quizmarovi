@@ -20,7 +20,7 @@
 //   { result: "not_yet", tries_left }          wrong, may try again (nothing more is said)
 //   { result: "out_of_tries", points: 0 }      wrong and no tries left
 //   { error: "not_open" | "closed" | "finished" | "not_ready" | "bad_answer" (+ reason) | … }
-// Open/close times (08:00–24:00 Asia/Tbilisi) and try limits are checked in the database
+// Open/close times (00:00–24:00 Asia/Tbilisi, 13-daily-games-midnight.sql) and try limits are checked in the database
 // (supabase/09-daily-games.sql), so two tries sent at once can't both count.
 //
 // Deploy: supabase functions deploy play --no-verify-jwt   (the login is checked below instead)

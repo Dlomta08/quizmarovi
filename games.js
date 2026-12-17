@@ -16,7 +16,7 @@
   "use strict";
 
   const TZ = "Asia/Tbilisi";
-  const OPEN_HOUR = 8;
+  const OPEN_HOUR = 0;   // = daily_games_opens_at in 13-daily-games-midnight.sql (midnight Tbilisi)
 
   // look of each note; tries must match supabase/functions/play/games.ts
   const GAMES = {
@@ -137,7 +137,7 @@
       state = `<span class="dg-soon">მალე</span>`;
     } else if (!puzzle) {
       cls += " is-off";
-      state = `<span class="dg-max">${beforeOpen ? "იხსნება 08:00-ზე" : "დღეს არ არის"}</span>`;
+      state = `<span class="dg-max">${beforeOpen ? `იხსნება ${String(OPEN_HOUR).padStart(2, "0")}:00-ზე` : "დღეს არ არის"}</span>`;
     } else if (play && play.finished_at) {
       cls += " is-done";
       state = `<span class="dg-stamp${play.points ? "" : " is-zero"}">${play.points ? "✓ " : ""}${play.points} / ${game.max_points}</span>`;
@@ -226,7 +226,7 @@
     });
   }
 
-  // one clock for the page: "იხურება HH:MM:SS-ში" (or "იხსნება" before 08:00); reloads at 08:00 and midnight
+  // one clock for the page: "იხურება HH:MM:SS-ში" (or "იხსნება" before OPEN_HOUR); reloads at OPEN_HOUR and midnight
   let clockTimer = null;
   function startClock(box, refresh) {
     clearInterval(clockTimer);

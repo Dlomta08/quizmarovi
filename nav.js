@@ -71,9 +71,10 @@
   }
 
   // "თამაშები" (daily games) in the top bar before the donate button, on every page from launch on (before it only
-  // where ?games=1 turned the games on, localStorage "daily-games"). A red dot while the games are open (08:00–24:00
-  // Tbilisi) and today's are not all played: games.js stores the day they were all finished in localStorage "games-done".
+  // where ?games=1 turned the games on, localStorage "daily-games"). A red dot while the games are open (00:00–24:00
+  // Tbilisi, GAMES_OPEN_HOUR = OPEN_HOUR in games.js) and today's are not all played: games.js stores the day they were all finished in localStorage "games-done".
   const GAMES_LAUNCH = Date.parse("2026-12-17T08:00:00+04:00");   // = LAUNCH in games.js
+  const GAMES_OPEN_HOUR = 0;
   const GAME_PAGES = ["games", "estimate", "make-number", "sprint", "chess"];
   function tbilisi() {
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi", year: "numeric",
@@ -95,7 +96,7 @@
     let done = null;
     try { done = localStorage.getItem("games-done"); } catch (e) { /* storage blocked */ }
     const t = tbilisi();
-    if (t.hour >= 8 && done !== t.day && !GAME_PAGES.includes(page)) {
+    if (t.hour >= GAMES_OPEN_HOUR && done !== t.day && !GAME_PAGES.includes(page)) {
       a.classList.add("has-dot");
       a.setAttribute("aria-label", "დღის თამაშები: დღევანდელი ჯერ არ გითამაშია");
     }
