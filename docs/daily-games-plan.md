@@ -4,7 +4,7 @@ The daily games feature for komaroviqvizebi (a static plain-JavaScript site on V
 
 ## Feature
 
-Every day at 08:00 Tbilisi time (Asia/Tbilisi, used for every day boundary) five games open, each closing at midnight. A student plays each once a day; a leaderboard sums points from all five (max 105/day).
+Every day at midnight Tbilisi time (Asia/Tbilisi, used for every day boundary) five new games open, and yesterday's close at that same moment (until 18 Dec 2026 they opened at 08:00). A student plays each once a day; a leaderboard sums points from all five (max 105/day).
 
 - **Daily estimate** (max 20): guess a number from clues; scored by closeness (within 5% → 20, 10% → 16, 25% → 12, 50% → 8, within a factor of 2 → 4, else 0). The team writes one a day.
 - **Chess puzzle** (max 20): mate in 2 / tactic; 20 with no wrong move, 10 after 1, 0 after 2. Positions as FEN, checked with chess.js; accept any mating final move.
@@ -20,7 +20,7 @@ Answers never reach the browser. They live in a table students cannot read; one 
 
 - **profiles**: user id, nickname, grade, class, hide_from_leaderboard, is_admin (own row; nickname and grade readable for the leaderboard)
 - **games**: id (estimate, chess, sprint, make_number, olympiad, weekend), name, max_points (everyone)
-- **puzzles**: id, game_id, date, public payload JSON (estimate question; chess FEN + side to move; make_number four numbers + target; olympiad Markdown+LaTeX statement), status (draft, checked, scheduled), author, checked_by; unique on (game_id, date); readable once its date's 08:00 has passed
+- **puzzles**: id, game_id, date, public payload JSON (estimate question; chess FEN + side to move; make_number four numbers + target; olympiad Markdown+LaTeX statement), status (draft, checked, scheduled), author, checked_by; unique on (game_id, date); readable once its date has begun (00:00 Tbilisi)
 - **puzzle_answers**: puzzle_id, answer JSON, explanation (Edge Function only)
 - **plays**: user id, puzzle_id, started_at, finished_at, tries, last answer, is_correct, points (own rows; points feed the leaderboard view)
 - **sprint_sessions**: user id, date, generated questions, answers, started_at (Edge Function only)

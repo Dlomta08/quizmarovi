@@ -1,12 +1,15 @@
 -- =====================================================================
 -- 09-daily-games.sql — daily games, step 1 (tables, security rules, games list, helpers)
--- Run once in the Supabase SQL Editor, AFTER 08-board-rooms-physics.sql. Safe to run again.
+-- Run once in the Supabase SQL Editor, AFTER 08-board-rooms-physics.sql. Safe to run again only before
+-- 10-games-leaderboard-avatar.sql: after it the leaderboard view has more columns and this file fails with
+-- "cannot drop columns from view". Changes after that go in new numbered files.
 -- Plan: docs/daily-games-plan.md. The Edge Function is supabase/functions/play.
 --
--- Every day at 08:00 Tbilisi time five games open; each closes at midnight (Asia/Tbilisi).
+-- Every day at midnight Tbilisi time five games open; each closes at the next midnight (Asia/Tbilisi),
+-- when the next day's puzzles take their place. (Until 13-daily-games-midnight.sql they opened at 08:00.)
 -- Who may do what:
 --   games            everyone reads
---   puzzles          everyone reads a puzzle once it is scheduled and its day's 08:00 has passed
+--   puzzles          everyone reads a puzzle once it is scheduled and its day has begun (00:00 Tbilisi)
 --                    (admins read all, incl. drafts)
 --   puzzle_answers   nobody from the browser (no policies): only the Edge Function (service key)
 --   plays            a student reads own rows; only the Edge Function writes (through the functions below)
@@ -40,10 +43,10 @@ grant execute on function public.is_daily_games_admin() to authenticated;
 -- ---------------------------------------------------------------------
 -- 2. OPEN / CLOSE TIMES (Asia/Tbilisi)
 -- ---------------------------------------------------------------------
--- A puzzle of day D opens at D 08:00 and closes at D+1 00:00, Tbilisi time.
+-- A puzzle of day D opens at D 00:00 and closes at D+1 00:00, Tbilisi time.
 create or replace function public.daily_games_opens_at(p_day date)
 returns timestamptz language sql stable as
-  $$ select (p_day + time '08:00') at time zone 'Asia/Tbilisi' $$;
+  $$ select (p_day::timestamp) at time zone 'Asia/Tbilisi' $$;
 
 create or replace function public.daily_games_closes_at(p_day date)
 returns timestamptz language sql stable as

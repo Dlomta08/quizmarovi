@@ -70,7 +70,7 @@ begin
   end;
   insert into dg_check values (5, 'call daily_games_save_try', case when v_ok then 'OK: permission denied' else 'FAIL: allowed' end);
 
-  -- 6. puzzles that are not open yet (drafts, or before 08:00)
+  -- 6. puzzles that are not open yet (drafts, or days that have not begun)
   insert into dg_check
   select 6, 'see unopened puzzles',
          case when count(*) = 0 then 'OK: none visible' else 'FAIL: ' || count(*) || ' visible' end

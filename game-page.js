@@ -46,7 +46,17 @@
     ]);
     if (pz.error) throw pz.error;
     const puzzle = pz.data && pz.data.game_id === gameId ? pz.data : null;
-    return { puzzle, play: puzzle ? pl.data : null, closed: !!puzzle && puzzle.day < today() };
+    const closed = !!puzzle && puzzle.day < today();
+    if (puzzle && !closed && !demo) closeAtMidnight(puzzle.day);
+    return { puzzle, play: puzzle ? pl.data : null, closed };
+  }
+
+  // the games change at midnight (Tbilisi): a page left open on today's puzzle reloads then, showing it closed
+  // (with its answer) instead of letting the student try a game the server now refuses
+  let midnightTimer = null;
+  function closeAtMidnight(day) {
+    clearInterval(midnightTimer);
+    midnightTimer = setInterval(() => { if (today() > day) { clearInterval(midnightTimer); location.reload(); } }, 15000);
   }
 
   // wait for the login; then fn() (again after logging in on the gate card)
