@@ -58,7 +58,7 @@ Streak and total
 - [ ] Grade chip of A's grade: only players of that grade
 - [ ] B: "✎ შეცვლა" → change the name → it shows in the strip and on the leaderboard after saving
 - [ ] B: a name A already uses → "ეს სახელი უკვე დაკავებულია"
-- [ ] B: switch off "ვჩანვარ ლიდერბორდზე" → B disappears from A's leaderboard (A reloads); switch on → back
+- [ ] B: the hub strip reads "ლიდერბორდზე ჩანხარ ასე: …" with no show/hide switch; B is on A's leaderboard
 
 ## 4. After midnight
 

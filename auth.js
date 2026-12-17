@@ -603,8 +603,6 @@
   <label>ავატარი</label>
   <div class="auth-avatars">${Object.entries(AVATARS).map(([k, e]) =>
     `<button type="button" data-avatar="${k}" aria-label="${k}">${e}</button>`).join('')}</div>
-  <label class="auth-switch auth-extra" hidden><input type="checkbox" id="auth-p-show"><span class="auth-switch-ui" aria-hidden="true"></span>
-    <span>ვჩანვარ ლიდერბორდზე</span></label>
   <div class="auth-err" role="alert"></div>
   <button type="button" class="auth-go">შენახვა</button>
   <p class="auth-privacy"><button type="button" class="auth-cancel">გაუქმება</button></p>
@@ -613,7 +611,6 @@
     const $ = s => m.querySelector(s);
     const input = $('#auth-p-username');
     const clsInput = $('#auth-p-class');
-    const show = $('#auth-p-show');
     const err = $('.auth-err');
     const go = $('.auth-go');
     input.value = p.username || '';
@@ -643,12 +640,11 @@
     document.body.appendChild(m);
     setTimeout(() => input.focus(), 50);
 
-    // the class letter and the leaderboard switch only once we know those columns exist
+    // the class letter only once we know that column exists
     const extra = demo || await profileExtra();
     if (profileModal !== m) return;
     if (extra) {
       clsInput.value = extra.class || '';
-      show.checked = !extra.hide_from_leaderboard;
       m.querySelectorAll('.auth-extra').forEach(n => { n.hidden = false; });
     }
 
@@ -660,7 +656,7 @@
       if (!grade) { err.textContent = 'აირჩიე კლასი.'; return; }
       if (demo) { closeProfile(); return; }
       const fields = { username, grade, avatar };
-      if (extra) { fields.class = cls || null; fields.hide_from_leaderboard = !show.checked; }
+      if (extra) fields.class = cls || null;
       go.disabled = true;
       const msg = await updateProfile(fields);
       go.disabled = false;

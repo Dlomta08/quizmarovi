@@ -88,7 +88,7 @@
 
   // the "how you appear on the leaderboard" strip is on the hub only, not on the home page
   const onHub = () => !document.body.classList.contains("home");
-  const DEMO_ME = { username: "nika_math", grade: 9, avatar: "owl", class: "9ბ", hide_from_leaderboard: false };
+  const DEMO_ME = { username: "nika_math", grade: 9, avatar: "owl", class: "9ბ" };
 
   function demoData(today) {
     const games = [
@@ -203,13 +203,10 @@
     if (!p) return "";
     const who = `<b>${esc(QuizAuth.avatarEmoji(p.avatar))}&nbsp;${esc(p.username)}</b> · ${me.is_admin ? "<span class=\"lb-admin\">ადმინი</span>" : `მე-${esc(p.grade)} კლასი`}` +
       (me.class ? ` · <b>${esc(me.class)}</b>` : "");
-    const shown = !me.hide_from_leaderboard;
     return `
-      <div class="dg-me${shown ? "" : " is-hidden"}">
-        <span class="dg-me-who">${shown ? "ლიდერბორდზე ჩანხარ ასე:" : "ლიდერბორდზე არ ჩანხარ. სახელი:"} ${who}</span>
+      <div class="dg-me">
+        <span class="dg-me-who">ლიდერბორდზე ჩანხარ ასე: ${who}</span>
         <button type="button" class="dg-me-edit">✎ შეცვლა</button>
-        <label class="auth-switch dg-me-switch"><input type="checkbox"${shown ? " checked" : ""}><span class="auth-switch-ui" aria-hidden="true"></span>
-          <span>ვჩანვარ ლიდერბორდზე</span></label>
       </div>`;
   }
 
@@ -218,13 +215,6 @@
     if (!strip) return;
     strip.querySelector(".dg-me-edit").addEventListener("click", () =>
       QuizAuth.openProfile(demo ? { demo: { ...DEMO_ME, ...me } } : undefined));
-    const sw = strip.querySelector(".dg-me-switch input");
-    sw.addEventListener("change", async () => {
-      if (demo) { me.hide_from_leaderboard = !sw.checked; strip.outerHTML = meHtml(me); wireMe(box, me); return; }
-      sw.disabled = true;
-      const msg = await QuizAuth.updateProfile({ hide_from_leaderboard: !sw.checked });   // notify() redraws the hub
-      if (msg) { sw.checked = !sw.checked; sw.disabled = false; alert(msg); }
-    });
   }
 
   // one clock for the page: "იხურება HH:MM:SS-ში" (or "იხსნება" before OPEN_HOUR); reloads at OPEN_HOUR and midnight
