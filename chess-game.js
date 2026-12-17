@@ -117,7 +117,7 @@ function render() {
         <h1 class="gp-title">${G.esc(title)}</h1>
         <span class="gp-points">${POINTS[0]} ქულა</span>
       </div>
-      <p class="gp-rules">${G.esc(task)} უშეცდომოდ ${POINTS[0]} ქულა, ერთი შეცდომის შემდეგ ${POINTS[1]}.
+      <p class="gp-rules">${G.esc(task)} ${MAX_TRIES} ცდა: უშეცდომოდ ${POINTS[0]} ქულა, ყოველი შეცდომა −1 ქულა.
         დააჭირე ფიგურას, მერე უჯრას.</p>
       <div class="ch-wrap">
         <div class="ch-board${side === "b" ? " is-flipped" : ""}" id="chBoard" role="grid" aria-label="საჭადრაკო დაფა"></div>
