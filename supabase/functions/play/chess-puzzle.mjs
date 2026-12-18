@@ -165,10 +165,10 @@ export function makeChess(Chess) {
     let keys;
     if (goal === "mate2") {
       keys = mateInTwoKeys(fen);
-      if (!keys.length) errors.push("ეს არ არის მატი 2 სვლაში: არცერთი პირველი სვლა არ აიძულებს მატს");
-      if (matingMoves(new Chess(fen)).length) warnings.push("აქ მატი 1 სვლაშიც არის (ძალიან მარტივია)");
+      if (!keys.length) errors.push("ეს არ არის შამათი 2 სვლაში: არცერთი პირველი სვლა არ აიძულებს შამათს");
+      if (matingMoves(new Chess(fen)).length) warnings.push("აქ შამათი 1 სვლაშიც არის (ძალიან მარტივია)");
       if (keys.length > 1) warnings.push(`რამდენიმე სწორი პირველი სვლაა: ${keys.join(", ")} (ყველა ჩაითვლება)`);
-      if (uciLine && !keys.includes(uciLine[0])) errors.push(`შენახული ხაზის პირველი სვლა (${uciLine[0]}) მატს არ აიძულებს`);
+      if (uciLine && !keys.includes(uciLine[0])) errors.push(`შენახული ხაზის პირველი სვლა (${uciLine[0]}) შამათს არ აიძულებს`);
     } else if (LINE_GOALS.includes(goal)) {
       if (!uciLine) errors.push("ამ ამოცანას სჭირდება ამოხსნის ხაზი (line:)");
       else if (uciLine.length % 2 === 0) errors.push("ხაზი მოსწავლის სვლით უნდა მთავრდებოდეს (კენტი რაოდენობის სვლა)");

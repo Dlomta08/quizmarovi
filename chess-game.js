@@ -18,7 +18,7 @@ const box = document.getElementById("game");
 const FILES = "abcdefgh";
 const NAMES = { w: "თეთრები", b: "შავები" };
 const PROMO = ["q", "r", "b", "n"];
-const TITLES = { mate2: "მატი 2 სვლაში", win: "ეტიუდი: მოგება", draw: "ეტიუდი: ფრე", tactic: "იპოვე საუკეთესო სვლა" };
+const TITLES = { mate2: "შამათი 2 სვლაში", win: "ეტიუდი: მოგება", draw: "ეტიუდი: ფრე", tactic: "იპოვე საუკეთესო სვლა" };
 
 let Chess;                      // the chess.js class
 let puzzle, closed, tries = 0, finished = false, points = 0;
@@ -107,7 +107,7 @@ function render() {
   const p = puzzle.payload;
   const title = p.title || TITLES[p.goal] || TITLES.tactic;
   const task = {
-    mate2: `${NAMES[side]} იწყებენ და მატს აცხადებენ 2 სვლაში. ნებისმიერი მატი ჩაითვლება.`,
+    mate2: `${NAMES[side]} იწყებენ და შამათს აცხადებენ 2 სვლაში. ნებისმიერი შამათი ჩაითვლება.`,
     win: `${NAMES[side]} იწყებენ და იგებენ. იპოვე ერთადერთი გზა.`,
     draw: `${NAMES[side]} იწყებენ და ფრეს აღწევენ. იპოვე ერთადერთი გზა.`,
   }[p.goal] || `${NAMES[side]} იწყებენ. იპოვე საუკეთესო გაგრძელება.`;
@@ -264,7 +264,7 @@ async function send(uci) {
     busy = false;
     clearSaved();
     draw(); update();
-    status(game.isCheckmate() ? "მატი!" : "სწორია!", "good");
+    status(game.isCheckmate() ? "შამათი!" : "სწორია!", "good");
     return showEnd();
   }
 
