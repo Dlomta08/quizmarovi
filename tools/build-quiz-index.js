@@ -103,13 +103,16 @@ console.log(`supabase/answer-key.sql: ${keys.count} math + ${keys.physics} physi
 // Per subject (math: theory/, physics: theory/physics/):
 // the theory list (data/theory.json, data/physics-theory.json), whose problem counts come from the problem index;
 // the formula sheet (data/formulas.json, data/physics-formulas.json), from the pages' formula and theorem boxes;
+// (informatics: informatics/<id>.md → /informatics/<id> and the list page informatics.html; no formula sheet)
 // one static page per reviewed topic (theory/<id>.html → /theory/<id>, theory/physics/<id>.html → /theory/physics/<id>).
 const { SUBJECTS } = require("./build-theory-index");
 for (const s of Object.values(SUBJECTS)) {
   const theory = require("./build-theory-index").build(s.id);
   console.log(`${s.index}: ${theory.count} theory pages (${theory.reviewed} reviewed)`);
-  const formulas = require("./build-formulas-index").build(s.id);
-  console.log(`${s.formulas}: ${formulas.count} boxes from ${formulas.topics} theory pages`);
+  if (s.formulas) {
+    const formulas = require("./build-formulas-index").build(s.id);
+    console.log(`${s.formulas}: ${formulas.count} boxes from ${formulas.topics} theory pages`);
+  }
   const theoryPages = require("./build-theory-pages").build(s.id);
   console.log(`${s.dir}/*.html: ${theoryPages.count} pages (${theoryPages.written} written, ${theoryPages.removed} removed)`);
 }

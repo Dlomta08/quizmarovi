@@ -1,0 +1,105 @@
+{
+  "_info": "Informatics topics for komaroviqvizebi.ge/informatics (same shape as tags.json, theory only: no quizzes or problems are tagged with these). An area is a level, ordered from beginner to olympiad; topics have no grades. The order here is the order on the page. Topic ids are part of the page address (/informatics/<id>): don't change them once published.",
+  "area": [
+    { "id": "basics", "ka": "C++-ის საფუძვლები" },
+    { "id": "first-algorithms", "ka": "პირველი ალგორითმები" },
+    { "id": "core-tools", "ka": "ძირითადი ხერხები" },
+    { "id": "olympiad", "ka": "საოლიმპიადო თემები" }
+  ],
+  "topics": [
+    {
+      "id": "first-programs", "ka": "პირველი პროგრამები", "area": "basics",
+      "children": [
+        { "id": "input-output", "ka": "პირველი პროგრამა, შეტანა და გამოტანა" },
+        { "id": "variables", "ka": "ცვლადები და ტიპები, გადავსება" },
+        { "id": "conditions", "ka": "პირობითი ოპერატორი" },
+        { "id": "loops", "ka": "ციკლები" }
+      ]
+    },
+    {
+      "id": "data-functions", "ka": "მონაცემები და ფუნქციები", "area": "basics",
+      "children": [
+        { "id": "arrays", "ka": "მასივი და vector" },
+        { "id": "strings", "ka": "სტრიქონები" },
+        { "id": "functions", "ka": "ფუნქციები" }
+      ]
+    },
+    {
+      "id": "number-representation", "ka": "რიცხვები კომპიუტერში", "area": "basics",
+      "children": [
+        { "id": "number-systems", "ka": "თვლის სისტემები" },
+        { "id": "logic-bits", "ka": "ლოგიკა და ბიტები" }
+      ]
+    },
+    {
+      "id": "search-sort", "ka": "ძებნა და დალაგება", "area": "first-algorithms",
+      "children": [
+        { "id": "complexity", "ka": "ალგორითმის სირთულე" },
+        { "id": "linear-search", "ka": "წრფივი ძებნა" },
+        { "id": "binary-search", "ka": "ორობითი ძებნა" },
+        { "id": "simple-sorts", "ka": "მარტივი დალაგებები" },
+        { "id": "sort-comparators", "ka": "sort და შედარების ფუნქცია" }
+      ]
+    },
+    {
+      "id": "number-algorithms", "ka": "რიცხვითი ალგორითმები", "area": "first-algorithms",
+      "children": [
+        { "id": "euclid", "ka": "ევკლიდეს ალგორითმი" },
+        { "id": "primes-sieve", "ka": "მარტივი რიცხვები, ერატოსთენეს საცერი" }
+      ]
+    },
+    {
+      "id": "array-techniques", "ka": "მასივთან მუშაობის ხერხები", "area": "first-algorithms",
+      "children": [
+        { "id": "prefix-sums", "ka": "პრეფიქსული ჯამები" },
+        { "id": "two-pointers", "ka": "ორი მაჩვენებელი" }
+      ]
+    },
+    {
+      "id": "recursion-greedy", "ka": "რეკურსია და ამოხსნის სტრატეგიები", "area": "core-tools",
+      "children": [
+        { "id": "recursion", "ka": "რეკურსია" },
+        { "id": "backtracking", "ka": "სრული გადარჩევა, უკან დაბრუნება" },
+        { "id": "merge-sort", "ka": "შერწყმით დალაგება" },
+        { "id": "greedy", "ka": "ხარბი ალგორითმები" }
+      ]
+    },
+    {
+      "id": "data-structures", "ka": "მონაცემთა სტრუქტურები", "area": "core-tools",
+      "children": [
+        { "id": "stack", "ka": "სტეკი" },
+        { "id": "queue", "ka": "რიგი" },
+        { "id": "set-map", "ka": "set და map" },
+        { "id": "priority-queue", "ka": "პრიორიტეტული რიგი" }
+      ]
+    },
+    {
+      "id": "graphs", "ka": "გრაფები", "area": "olympiad",
+      "children": [
+        { "id": "graph-representation", "ka": "გრაფის შენახვა პროგრამაში" },
+        { "id": "dfs", "ka": "სიღრმეში ძებნა (DFS)" },
+        { "id": "bfs", "ka": "სიგანეში ძებნა (BFS)" },
+        { "id": "dijkstra", "ka": "დეიქსტრას ალგორითმი" },
+        { "id": "dsu-mst", "ka": "DSU და მინიმალური დამფარავი ხე" }
+      ]
+    },
+    {
+      "id": "dynamic-programming", "ka": "დინამიკური პროგრამირება", "area": "olympiad",
+      "children": [
+        { "id": "dp-intro", "ka": "შესავალი დინამიკურ პროგრამირებაში" },
+        { "id": "knapsack", "ka": "ზურგჩანთის ამოცანა" }
+      ]
+    },
+    {
+      "id": "advanced-tools", "ka": "სწრაფი ხარისხი და ხეები", "area": "olympiad",
+      "children": [
+        { "id": "fast-power", "ka": "სწრაფი ახარისხება" },
+        { "id": "segment-tree", "ka": "სეგმენტების ხე" }
+      ]
+    }
+  ],
+  "grade": [],
+  "difficulty": [],
+  "type": [],
+  "method": []
+}

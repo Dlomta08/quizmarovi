@@ -55,7 +55,7 @@ function build(subjectId) {
 module.exports = { build };
 
 if (require.main === module) {
-  for (const s of Object.values(SUBJECTS)) {
+  for (const s of Object.values(SUBJECTS).filter(x => x.formulas)) {
     const r = build(s.id);
     console.log(`${s.formulas}: ${r.count} boxes from ${r.topics} theory pages`);
   }

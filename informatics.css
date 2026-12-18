@@ -1,0 +1,109 @@
+/* Informatics (/informatics, /informatics/<id>; see informatics.js): violet ink, level colours, C++ code, the step-by-step
+   pictures. Loaded after theory.css and theme.css, only on informatics pages (tools/build-theory-pages.js). */
+
+:root[data-subject="informatics"][data-theme="light"] { --primary-color: #6b3fa8; --secondary-color: #50307d; --accent-color: #6b3fa8; --primary-rgb: 107, 63, 168; --accent-rgb: 107, 63, 168; }
+:root[data-subject="informatics"][data-theme="dark"]  { --primary-color: #cbb0ff; --secondary-color: #e0d0ff; --accent-color: #cbb0ff; --primary-rgb: 203, 176, 255; --accent-rgb: 203, 176, 255; }
+
+/* levels (areas of data/informatics-tags.json) */
+[data-area="basics"]           { --tag-rgb: var(--area-geometry);   --tag-fg: var(--area-geometry-fg); }
+[data-area="first-algorithms"] { --tag-rgb: var(--area-algebra);    --tag-fg: var(--area-algebra-fg); }
+[data-area="core-tools"]       { --tag-rgb: var(--area-solid);      --tag-fg: var(--area-solid-fg); }
+[data-area="olympiad"]         { --tag-rgb: var(--area-prob-stats); --tag-fg: var(--area-prob-stats-fg); }
+
+.th-box--complexity { background: var(--note-5) !important; }
+
+/* ---------------------------------------------------------------- code */
+.inf-code, .inf-io { --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans Georgian", monospace; }
+.inf-code { margin: .9rem 0; border: 2px solid var(--line); border-radius: var(--r-card); background: var(--card-bg); overflow: hidden; }
+.inf-code-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .25rem .4rem .25rem .9rem;
+  border-bottom: 1px solid var(--border-color); font-size: .8rem; color: var(--text-secondary); }
+.inf-code-head button { font: inherit; padding: .3rem .6rem; border: 0; border-radius: 6px; background: transparent; color: var(--primary-color); cursor: pointer; }
+.inf-code-head button:hover { background: rgba(var(--primary-rgb), .12); }
+.inf-code pre, .inf-io pre { margin: 0; padding: .7rem 0; overflow-x: auto; font: .86rem/1.6 var(--mono); tab-size: 4; color: var(--text-primary); }
+.inf-code pre code { display: block; width: max-content; min-width: 100%; padding: 0; background: none; border-radius: 0; font: inherit; }
+.inf-line { display: block; padding: 0 .9rem; white-space: pre; }
+.inf-line.is-now { background: var(--hl-band); box-shadow: inset 4px 0 0 var(--hl); }
+.inf-code.is-wrong { border-color: var(--red); border-style: dashed; }
+.inf-code.is-wrong .inf-code-head span { color: var(--red); font-weight: 600; }
+.th-wrap :is(.inf-code, .inf-io) pre:focus-visible, .inf-viz :is(button, select, input):focus-visible { outline: 3px solid var(--primary-color); outline-offset: -2px; }
+
+.cpp-k { color: var(--primary-color); font-weight: 600; }
+.cpp-t { color: #1b63a8; }
+.cpp-n { color: #a2460f; }
+.cpp-s { color: #1f7a4d; }
+.cpp-c { color: var(--text-secondary); }
+.cpp-p { color: #8a5a00; }
+[data-theme="dark"] .cpp-t { color: #9db6ff; }
+[data-theme="dark"] .cpp-n { color: #ffb38a; }
+[data-theme="dark"] .cpp-s { color: #86dcae; }
+[data-theme="dark"] .cpp-p { color: #ffc560; }
+
+.inf-io { margin: .6rem 0; padding: 0 .9rem; border-left: 3px solid var(--border-color); }
+.inf-io figcaption { font-size: .8rem; color: var(--text-secondary); }
+.inf-io pre { padding: .2rem 0; }
+
+/* ---------------------------------------------------------------- step-by-step pictures */
+.inf-viz { margin: 1.1rem 0; padding: 1rem; border: 2px solid var(--line); border-radius: var(--r-card); background: var(--card-bg); box-shadow: var(--ink-2); }
+.inf-viz .inf-code { margin-bottom: 0; }
+.inf-hint { font-size: .85rem; color: var(--text-secondary); margin: .5rem 0 .8rem !important; }
+.inf-field { display: inline-flex; align-items: center; gap: .6rem; font-size: .95rem; margin-bottom: .9rem; }
+.inf-field input, .inf-speed select { font: inherit; background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-btn); padding: .3rem .5rem; }
+.inf-field input { width: 5.5rem; }
+
+.inf-array { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.inf-array button { font: inherit; padding: 0; border: 0; background: none; color: var(--text-primary); cursor: pointer; display: grid; justify-items: center; gap: .15rem; transition: opacity .2s; }
+.inf-array b { width: 100%; padding: .55rem 0; text-align: center; border: 2px solid var(--line); border-radius: 6px; background: var(--note-2); color: var(--note-ink); transition: background .2s; }
+.inf-array small { font-size: .75rem; color: var(--text-secondary); }
+.inf-array em { font: 700 .8rem/1.25 ui-monospace, Menlo, Consolas, monospace; min-height: 3.75em; color: var(--primary-color); width: min-content; text-align: center; }
+.inf-array .is-out { opacity: .35; }
+.inf-array .is-mid b { background: var(--hl); color: var(--on-hl); }
+.inf-array .is-found b { background: var(--green); color: var(--card-bg); }
+
+.inf-graph { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+.inf-graph line { stroke: var(--text-secondary); stroke-width: 2; opacity: .6; }
+.inf-graph line.is-now { stroke: var(--primary-color); stroke-width: 5; opacity: 1; }
+.inf-graph g { cursor: pointer; outline: none; }
+.inf-graph circle { fill: var(--card-bg); stroke: var(--line); stroke-width: 2; transition: fill .2s; }
+.inf-graph text { text-anchor: middle; font: 600 17px "Noto Sans Georgian", sans-serif; fill: var(--text-primary); }
+.inf-graph .d { font-size: 16px; fill: var(--primary-color); font-weight: 700; paint-order: stroke; stroke: var(--card-bg); stroke-width: 5px; }
+.inf-graph .is-seen circle { fill: var(--note-4); }
+.inf-graph .is-queued circle { fill: var(--note-1); stroke-dasharray: 5 3; }
+.inf-graph .is-now circle { fill: var(--hl); }
+.inf-graph .is-now text:not(.d) { fill: var(--on-hl); }
+.inf-graph g.is-next circle, .inf-graph g:focus-visible circle { stroke: var(--primary-color); stroke-width: 4; }
+.inf-queue { display: flex; align-items: center; gap: .7rem; margin-top: .4rem; min-height: 2.4rem; }
+.inf-queue span { font-size: .9rem; color: var(--text-secondary); }
+.inf-queue ol { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0 !important; padding: 0 !important; }
+.inf-queue li { margin: 0 !important; min-width: 2.1rem; text-align: center; padding: .15rem .4rem; border: 2px dashed var(--line); border-radius: 6px; background: var(--note-1); color: var(--note-ink); font-weight: 600; }
+.inf-queue li.is-empty { border-color: transparent; background: none; color: var(--text-secondary); font-weight: 400; padding-left: 0; }
+
+.inf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.inf-controls button { font: inherit; font-weight: 600; min-width: 2.6rem; min-height: 2.6rem; padding: 0 .7rem; cursor: pointer; background: var(--card-bg); color: var(--text-primary);
+  border: 2px solid var(--line); border-radius: var(--r-btn); }
+.inf-controls button:hover:not(:disabled) { background: var(--hl-band); }
+.inf-controls button:disabled { opacity: .4; cursor: default; }
+.inf-controls .inf-play { background: var(--primary-color); color: var(--on-primary); min-width: 8rem; }
+.inf-controls .inf-play:hover:not(:disabled) { background: var(--secondary-color); }
+.inf-speed { font-size: .85rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: .4rem; margin-left: auto; }
+.inf-count { font-size: .9rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; min-width: 3.6rem; text-align: right; }
+.inf-say { min-height: 3.5em; margin: .8rem 0 .3rem !important; }
+.inf-vars { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 .8rem; min-height: 1.7em; font-size: .92rem; }
+.inf-vars div { display: flex; gap: .4rem; }
+.inf-vars dt { color: var(--text-secondary); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.inf-vars dt::after { content: " ="; }
+.inf-vars dd { margin: 0; font-weight: 600; }
+
+@media (max-width: 480px) {
+  .inf-viz { padding: .7rem; }
+  .inf-array { gap: 2px; }
+  .inf-array b { font-size: .85rem; padding: .5rem 0; border-width: 1.5px; }
+  .inf-array em { font-size: .68rem; }
+  .inf-code pre, .inf-io pre { font-size: .8rem; }
+  .inf-graph text { font-size: 20px; }
+  .inf-speed { margin-left: 0; }
+  .inf-count { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .inf-viz * { transition: none !important; } }
+
+/* practice links to other sites */
+.th-content a[target="_blank"] { color: var(--primary-color); font-weight: 600; text-underline-offset: 3px; }

@@ -1,12 +1,13 @@
 // @ts-check
 /*
- * Theory pages in a real browser: every page in data/theory.json and data/physics-theory.json renders with no
+ * Theory pages in a real browser: every page in data/theory.json, data/physics-theory.json and
+ * data/informatics-theory.json renders with no
  * KaTeX errors, no console errors and no sideways scrolling, on a phone (390 px) and a desktop (1280 px).
  *
  *     npx playwright test tests/theory.spec.js --project=chromium --reporter=list
  *     THEORY_SHOTS=quadratic-eq,vieta npx playwright test tests/theory.spec.js --project=chromium
  *       → also saves screenshots to test-results/theory-shots/
- *     THEORY_ONLY=algebra (area, group or topic ids, comma-separated; or "physics") → check only those pages
+ *     THEORY_ONLY=algebra (area, group or topic ids, comma-separated; or "physics" / "informatics") → check only those pages
  *
  * It serves the repo itself on 127.0.0.1 (drafts are shown on localhost).
  */
@@ -19,11 +20,13 @@ const ROOT = path.resolve(__dirname, '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const rows = read('data/theory.json');
 const physicsRows = read('data/physics-theory.json');
-const all = rows.map(r => ({ ...r, subject: 'math' })).concat(physicsRows.map(r => ({ ...r, subject: 'physics' })));
+const infoRows = read('data/informatics-theory.json');
+const all = rows.map(r => ({ ...r, subject: 'math' })).concat(physicsRows.map(r => ({ ...r, subject: 'physics' })),
+  infoRows.map(r => ({ ...r, subject: 'informatics' })));
 const only = (process.env.THEORY_ONLY || '').split(',').filter(Boolean);
 const pages = all.filter(r => !only.length || only.some(o => o === r.id || o === r.area || o === r.group || o === r.subject));
 /** theory.html of a subject, with extra query parameters */
-const theoryPage = (subject, q) => `${base}/theory.html?${new URLSearchParams({ ...(subject === 'physics' ? { subject } : {}), ...q })}`;
+const theoryPage = (subject, q) => subject === 'informatics' ? `${base}/informatics.html?${new URLSearchParams(q)}` : `${base}/theory.html?${new URLSearchParams({ ...(subject === 'physics' ? { subject } : {}), ...q })}`;
 const shots = new Set((process.env.THEORY_SHOTS || '').split(',').filter(Boolean));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
@@ -126,6 +129,52 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
     }
   });
 }
+
+test('informatics: list by level, hidden until published', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto(`${base}/theory.html`);
+  await page.locator('.th-subjects a[href="/informatics.html"]').click();
+  await expect(page.locator('a.th-topic')).toHaveCount(infoRows.length);
+  await expect(page.locator('.th-area')).toHaveCount(4);
+  await expect(page.locator('.th-grades')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-subject', 'informatics');
+  if (!infoRows.some(r => r.reviewed)) await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  expect(errors).toEqual([]);
+});
+
+test('informatics: the binary search picture steps to the answer', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto(theoryPage('informatics', { topic: 'binary-search' }));
+  const viz = page.locator('.inf-viz');
+  const next = viz.locator('[data-act="next"]');
+  const finish = async () => { while (await next.isEnabled()) await next.click(); };
+  await viz.locator('[data-i="2"]').click();
+  await finish();
+  await expect(viz.locator('[data-i="2"]')).toHaveClass(/is-found/);
+  await expect(viz.locator('.inf-line.is-now')).toContainText('return mid');
+  await viz.locator('input').fill('46');
+  await finish();
+  await expect(viz.locator('.inf-line.is-now')).toContainText('return -1');
+  expect(errors).toEqual([]);
+});
+
+test('informatics: the BFS picture finds the distances from the clicked vertex', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto(theoryPage('informatics', { topic: 'bfs' }));
+  const viz = page.locator('.inf-viz');
+  const next = viz.locator('[data-act="next"]');
+  const finish = async () => { while (await next.isEnabled()) await next.click(); };
+  await finish();
+  await expect(viz.locator('[data-v] .d')).toHaveText(['0', '1', '1', '2', '2', '3', '3', '4']);
+  await viz.locator('[data-v="7"]').click();
+  await expect(viz.locator('.inf-count')).toHaveText(/^1 \//);
+  await finish();
+  await expect(viz.locator('[data-v] .d')).toHaveText(['4', '3', '3', '2', '2', '1', '1', '0']);
+  await viz.locator('.inf-speed select').selectOption('700');
+  await viz.locator('.inf-play').click();
+  await expect(viz.locator('.inf-count')).toHaveText(/^3 \//);
+  expect(errors).toEqual([]);
+});
 
 test('physics "ივარჯიშე" opens the topic\'s problems as a practice quiz', async ({ page }) => {
   const row = physicsRows.find(r => r.n > 0);

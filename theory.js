@@ -6,6 +6,10 @@
  *                                   (sets window.THEORY_TOPIC and <base href="/">; reviewed topics only)
  *   theory.html?subject=physics     the same for physics (subjects.js): theory/physics/<id>.md, data/physics-theory.json,
  *                                   static pages /theory/physics/<id> (they set window.SITE_SUBJECT)
+ *   /informatics, /informatics/<id> informatics: informatics/<id>.md, data/informatics-theory.json (informatics.html and
+ *                                   the static pages set window.SITE_SUBJECT). No grades and no problems of our own:
+ *                                   "ივარჯიშე" goes to the page's last section, links to Codeforces / CSES.
+ *                                   informatics.js colours the C++ code and runs the :::viz pictures.
  *
  * - The list of pages comes from data/theory.json (tools/build-theory-index.js), labels from data/tags.json (TagUI).
  * - Pages with "reviewed: false" are drafts: shown only locally or after opening any page with ?drafts=1
@@ -21,13 +25,19 @@
   const drafts = TagUI.theoryDrafts();
   const { subject, pageUrl } = window.QuizSite;
   const physics = subject.id === "physics";
-  const DIR = physics ? "theory/physics" : "theory";
-  const GRADES = physics ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
+  const informatics = subject.id === "informatics";
+  const DIR = informatics ? "informatics" : physics ? "theory/physics" : "theory";
+  const GRADES = informatics ? [] : physics ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // no clean URLs there
+  const INFORMATICS = LOCAL ? "/informatics.html" : "/informatics";
+  /** The topic list of this page's subject. */
+  const listUrl = informatics ? INFORMATICS : pageUrl("theory.html");
   const AREA_ICON = {
     algebra: "fa-square-root-variable", geometry: "fa-draw-polygon", solid: "fa-cube",
     calculus: "fa-wave-square", "prob-stats": "fa-dice",
     mechanics: "fa-gear", thermal: "fa-temperature-half", electricity: "fa-bolt", magnetism: "fa-magnet",
     oscillations: "fa-wave-square", optics: "fa-eye", modern: "fa-atom",
+    basics: "fa-code", "first-algorithms": "fa-magnifying-glass", "core-tools": "fa-layer-group", olympiad: "fa-trophy",
   };
   /** A topic's page: its static page when reviewed (TagUI.theoryUrl), else theory.html?topic= of this subject. */
   const topicHref = id => TagUI.theoryUrl(id) || pageUrl("theory.html", { topic: id });
@@ -35,7 +45,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const gradeLabel = g => (g === 7 ? "მე-7" : `მე-${g}`) + " კლასი";
 
-  const theoryIndex = fetch(physics ? "data/physics-theory.json" : "data/theory.json", { cache: "no-cache" })
+  const theoryIndex = fetch(informatics ? "data/informatics-theory.json" : physics ? "data/physics-theory.json" : "data/theory.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))));
 
   Promise.all([theoryIndex, TagUI.ready])
@@ -70,25 +80,37 @@
     if (!GRADES.includes(grade)) grade = 0;
     // math / physics switch: each subject is its own page (TagUI loaded that subject's tags)
     const subjectTab = (id, label, icon) =>
-      `<a href="${id === "math" ? "theory.html" : "theory.html?subject=" + id}"${subject.id === id ? ' aria-current="page"' : ""}>` +
+      `<a href="${id === "math" ? "theory.html" : id === "informatics" ? INFORMATICS : "theory.html?subject=" + id}"${subject.id === id ? ' aria-current="page"' : ""}>` +
       `<i class="fas ${icon}" aria-hidden="true"></i>${label}</a>`;
 
     app.innerHTML = `<div class="th-index">
       <header class="th-index-head">
         <h1>თეორია</h1>
         <nav class="th-subjects" aria-label="საგანი">
-          ${subjectTab("math", "მათემატიკა", "fa-square-root-variable")}${subjectTab("physics", "ფიზიკა", "fa-atom")}
+          ${subjectTab("math", "მათემატიკა", "fa-square-root-variable")}${subjectTab("physics", "ფიზიკა", "fa-atom")}${informatics ? subjectTab("informatics", "ინფორმატიკა", "fa-code") : ""}
         </nav>
-        <p>${physics
+        <p>${informatics
+          ? "C++ ნულიდან, ალგორითმები და მონაცემთა სტრუქტურები — პირველი პროგრამიდან ოლიმპიადამდე."
+          : physics
           ? "კანონები, ფორმულები, ამოხსნილი ამოცანები და ხშირი შეცდომები — ფიზიკის ყველა თემა, რომელიც ქვიზებში გვხვდება."
           : "განმარტებები, ფორმულები, დამტკიცებები და ამოხსნილი მაგალითები — ყველა თემა, რომელიც ქვიზებში გვხვდება."}</p>
       </header>
-      <div class="th-grades" role="group" aria-label="კლასი">
+      ${GRADES.length ? `<div class="th-grades" role="group" aria-label="კლასი">
         ${[0].concat(GRADES).map(g => `<button type="button" data-grade="${g}">${g ? gradeLabel(g) : "ყველა"}</button>`).join("")}
-      </div>
+      </div>` : ""}
       <div id="thList"></div>
     </div>`;
     const list = document.getElementById("thList");
+    // the informatics tab appears on the other subjects' lists once it has a page to show (drafts count in draft mode)
+    if (!informatics) {
+      fetch("data/informatics-theory.json", { cache: "no-cache" })
+        .then(r => (r.ok ? r.json() : []))
+        .then(all => {
+          if (!all.some(r => r.reviewed || drafts)) return;
+          app.querySelector(".th-subjects").insertAdjacentHTML("beforeend", subjectTab("informatics", "ინფორმატიკა", "fa-code"));
+        })
+        .catch(() => { /* no tab */ });
+    }
 
     function render() {
       app.querySelectorAll(".th-grades button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.grade === grade)));
@@ -121,7 +143,7 @@
       if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
     }
 
-    app.querySelector(".th-grades").addEventListener("click", e => {
+    if (GRADES.length) app.querySelector(".th-grades").addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
       grade = +b.dataset.grade;
@@ -137,7 +159,7 @@
   function showTopic(id, visible, tags) {
     const row = /^[a-z0-9-]+$/.test(id) ? visible(id) : null;
     if (!row) {
-      app.innerHTML = `<p class="th-empty">ამ თემის თეორია ჯერ არ არის. <a href="${pageUrl("theory.html")}">ყველა თემა</a></p>`;
+      app.innerHTML = `<p class="th-empty">ამ თემის თეორია ჯერ არ არის. <a href="${listUrl}">ყველა თემა</a></p>`;
       return;
     }
     return fetch(`${DIR}/${id}.md`, { cache: "no-cache" })
@@ -152,9 +174,11 @@
       .map(c => (typeof c === "string" ? marked.parse(c) : renderTree(c, ctx))).join("");
     switch (node.kind) {
       case "root": return inner();
-      case "definition": case "theorem": case "law": case "formula": case "note":
+      case "definition": case "theorem": case "law": case "formula": case "note": case "complexity":
         return `<div class="th-box th-box--${node.kind}"><div class="th-box-label">${TheoryLib.BOX_LABELS[node.kind]}` +
           `${node.title ? " · " + esc(node.title) : ""}</div>${inner()}</div>`;
+      case "viz":
+        return `<div class="inf-viz" data-viz="${esc(node.title)}">${inner()}</div>`;
       case "example": {
         const n = ++ctx.example;
         return `<div class="th-example"><div class="th-example-head"><span class="th-num">${n}</span>მაგალითი ${n}` +
@@ -183,6 +207,7 @@
     const m = doc.meta;
     const title = m.title || row.title;
     marked.use({ gfm: true });
+    if (informatics) marked.use({ renderer: { code: window.InformaticsUI.renderCode } });
     const html = TheoryLib.restoreMath(renderTree(doc.tree, { example: 0, check: 0 }), doc.math, renderMath);
 
     const tmp = document.createElement("div");
@@ -193,7 +218,13 @@
     const areaLabel = TagUI.label("area", row.area);
     const groupLabel = row.group !== row.id ? TagUI.label("topic", row.group) : "";
     // math: the problem browser filtered by this topic; physics: a practice quiz of the topic's problems (see practise)
-    const practice = !row.n
+    // informatics: down to the page's own list of problems on other sites
+    const linksHead = informatics ? hs.find(h => h.textContent.trim() === "ივარჯიშე") : null;
+    const linkCount = linksHead ? tmp.querySelectorAll(`#${linksHead.id} ~ ul > li`).length : 0;
+    if (informatics) tmp.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+    const practice = informatics
+      ? (linkCount ? `<a class="th-btn" href="${esc(location.pathname + location.search)}#${linksHead.id}"><i class="fas fa-play" aria-hidden="true"></i> ივარჯიშე · ${linkCount} ამოცანა</a>` : "")
+      : !row.n
       ? `<span class="th-btn is-disabled"><i class="fas fa-hourglass-half" aria-hidden="true"></i> ამოცანები ჯერ არ არის</span>`
       : physics
         ? `<button type="button" class="th-btn" data-practice><i class="fas fa-play" aria-hidden="true"></i> ივარჯიშე · ${row.n} ამოცანა</button>`
@@ -207,16 +238,16 @@
       <article data-area="${row.area}">
         ${row.reviewed ? "" : `<div class="th-draft"><i class="fas fa-pen" aria-hidden="true"></i> მონახაზი — ეს გვერდი ჯერ არ არის გადამოწმებული.</div>`}
         <header class="th-head">
-          <div class="th-crumbs"><a href="${pageUrl("theory.html")}#area-${row.area}">${esc(areaLabel)}</a>
+          <div class="th-crumbs"><a href="${listUrl}#area-${row.area}">${esc(areaLabel)}</a>
             ${groupLabel ? `<i class="fas fa-angle-right" aria-hidden="true"></i><span>${esc(groupLabel)}</span>` : ""}</div>
           <h1 class="th-title">${esc(title)}</h1>
           <div class="th-meta">${row.grades.map(g => `<span class="th-pill">${gradeLabel(g)}</span>`).join("")}${practice}</div>
         </header>
         <div class="th-content">${tmp.innerHTML}</div>
         <footer class="th-links">
-          <div class="th-practice"><div><b>ამოცანები ამ თემაზე</b><small>${physics
+          ${informatics ? "" : `<div class="th-practice"><div><b>ამოცანები ამ თემაზე</b><small>${physics
             ? "ძველი ქვიზებიდან, ამოხსნებით — ყველა ერთ ქვიზად"
-            : "ძველი ქვიზებიდან, ამოხსნებით"}</small></div>${practice}</div>
+            : "ძველი ქვიზებიდან, ამოხსნებით"}</small></div>${practice}</div>`}
           ${pre.length ? `<div><h3>ჯერ გაიმეორე</h3><div class="th-chips">${pre.map(x => topicChip(x, visible)).join("")}</div></div>` : ""}
           ${next.length ? `<div><h3>შემდეგი თემები</h3><div class="th-chips">${next.map(x => topicChip(x, visible)).join("")}</div></div>` : ""}
         </footer>
@@ -224,7 +255,7 @@
 
     // page title, description, drafts not indexed
     // a static page (tools/build-theory-pages.js) already has its title, description and canonical in the HTML
-    if (!window.THEORY_TOPIC) document.title = `${title} · ${physics ? "ფიზიკის " : ""}თეორია`;
+    if (!window.THEORY_TOPIC) document.title = `${title} · ${informatics ? "ინფორმატიკა" : (physics ? "ფიზიკის " : "") + "თეორია"}`;
     const firstP = app.querySelector(".th-content p");
     if (firstP && !window.THEORY_TOPIC) {
       const d = firstP.textContent.replace(/\s+/g, " ").trim().slice(0, 160);
@@ -237,6 +268,8 @@
       robots.name = "robots"; robots.content = "noindex";
       document.head.appendChild(robots);
     }
+
+    if (informatics) window.InformaticsUI.enhance(app);
 
     // table of contents: highlight the section being read
     const links = [...app.querySelectorAll(".th-toc a")];

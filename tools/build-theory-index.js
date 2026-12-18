@@ -3,13 +3,15 @@
  * Builds the theory index of each subject — one row per theory page, in taxonomy order:
  *   math:    theory/<topic-id>.md          → data/theory.json          (topics from data/tags.json)
  *   physics: theory/physics/<topic-id>.md  → data/physics-theory.json  (topics from data/physics-tags.json)
+ *   informatics: informatics/<topic-id>.md → data/informatics-theory.json (topics from data/informatics-tags.json;
+ *            no problems, no grades, no formula sheet; served at /informatics and /informatics/<id>)
  *   { id, title, area, group, grades, reviewed, words, n }
  * n = number of problems tagged with this topic (math: data/problems.json; physics: data/physics-problems.json,
  * multiple choice only) — the "ივარჯიშე" button and the index page show it.
  * The theory index page, the theory page and the 📖 links on problems all read this file,
  * so a theory file that isn't in it won't appear. build-quiz-index.js runs this too.
  *
- *     node tools/build-theory-index.js          (both subjects)
+ *     node tools/build-theory-index.js          (all subjects)
  */
 const fs = require("fs");
 const path = require("path");
@@ -26,6 +28,10 @@ const SUBJECTS = {
   physics: {
     id: "physics", tags: "data/physics-tags.json", problems: "data/physics-problems.json",
     dir: "theory/physics", index: "data/physics-theory.json", formulas: "data/physics-formulas.json", urlPath: "/theory/physics/",
+  },
+  informatics: {
+    id: "informatics", tags: "data/informatics-tags.json", problems: null,
+    dir: "informatics", index: "data/informatics-theory.json", formulas: null, urlPath: "/informatics/",
   },
 };
 function subjectOf(id) {
@@ -49,8 +55,8 @@ function build(subjectId) {
   const S = subjectOf(subjectId);
   const DIR = path.join(ROOT, S.dir);
   const tags = JSON.parse(fs.readFileSync(path.join(ROOT, S.tags), "utf8"));
-  const problemsFile = path.join(ROOT, S.problems);
-  const problems = fs.existsSync(problemsFile) ? JSON.parse(fs.readFileSync(problemsFile, "utf8")) : [];
+  const problemsFile = S.problems && path.join(ROOT, S.problems);
+  const problems = problemsFile && fs.existsSync(problemsFile) ? JSON.parse(fs.readFileSync(problemsFile, "utf8")) : [];
   const count = {};
   problems.forEach(p => (p.t || []).forEach(t => { count[t] = (count[t] || 0) + 1; }));
 

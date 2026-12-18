@@ -9,6 +9,8 @@
  * Those pages set window.QUIZ_PAGE = { subject?, class, year?, number? } instead of using a query string;
  * QuizSite.params reads either, so the page scripts don't need to know which kind of page they are on.
  * Other generated pages of one subject (physics theory pages, /theory/physics/<id>) set window.SITE_SUBJECT instead.
+ * Informatics has theory only (/informatics, /informatics/<id>): its pages always set SITE_SUBJECT, and
+ * ?subject=informatics is not a thing, so no quiz page can end up without quizzes.
  */
 (function () {
   "use strict";
@@ -29,12 +31,20 @@
       icon: "fa-atom",
       dir: "physics-quizzes",
       keyPrefix: "physics-"              // localStorage keys: done-physics-10-2025-26-1
+    },
+    informatics: {
+      id: "informatics",
+      name: "ინფორმატიკა",
+      genitive: "ინფორმატიკის",
+      icon: "fa-code",
+      theoryOnly: true
     }
   };
 
   // The page's parameters: from a generated page (window.QUIZ_PAGE) or from the query string.
   const params = new URLSearchParams(window.QUIZ_PAGE || location.search);
-  const subject = SUBJECTS[window.SITE_SUBJECT || params.get("subject")] || SUBJECTS.math;
+  const asked = SUBJECTS[params.get("subject")];
+  const subject = SUBJECTS[window.SITE_SUBJECT] || (asked && !asked.theoryOnly ? asked : SUBJECTS.math);
 
   // theme.css switches the ink colour (blue maths, green physics) from this attribute.
   document.documentElement.dataset.subject = subject.id;
@@ -45,7 +55,7 @@
   /** Build a link to a quiz page, keeping the current subject. */
   function pageUrl(page, extra) {
     const q = new URLSearchParams();
-    if (subject.id !== "math") q.set("subject", subject.id);
+    if (subject.id !== "math" && !subject.theoryOnly) q.set("subject", subject.id);
     Object.entries(extra || {}).forEach(([k, v]) => q.set(k, v));
     const qs = q.toString();
     return qs ? `${page}?${qs}` : page;

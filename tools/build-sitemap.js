@@ -81,8 +81,8 @@ function build(index) {
     const theory = fs.existsSync(theoryFile) ? JSON.parse(fs.readFileSync(theoryFile, "utf8")).filter(r => r.reviewed) : [];
     if (!theory.length) continue;
     const pages = theory.map(r => ({ loc: `${SITE}${S.urlPath}${r.id}`, lastmod: dateOf(`${S.dir}/${r.id}.md`) }));
-    add(url("/theory", S.id), pages.reduce((d, p) => (p.lastmod > d ? p.lastmod : d), dateOf("theory.html")), "0.70");
-    if (S.id !== "math") add(url("/formulas", S.id), dateOf("formulas.html"), "0.70");   // math's is in MAIN_PAGES
+    add(S.id === "informatics" ? `${SITE}/informatics` : url("/theory", S.id), pages.reduce((d, p) => (p.lastmod > d ? p.lastmod : d), dateOf("theory.html")), "0.70");
+    if (S.id !== "math" && S.formulas) add(url("/formulas", S.id), dateOf("formulas.html"), "0.70");   // math's is in MAIN_PAGES
     pages.forEach(p => add(p.loc, p.lastmod, "0.60"));
   }
 

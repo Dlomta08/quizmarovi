@@ -11,6 +11,9 @@
     `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" ` +
     `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 
+  // informatics pages keep the theory tab on informatics (clean URLs only work on Vercel)
+  const INFORMATICS = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "/informatics.html" : "/informatics";
+
   // Absolute paths, so the links also work from 404.html (served at any URL).
   const SECTIONS = [
     { href: "/", label: "ქვიზები", page: "index",
@@ -20,7 +23,8 @@
     { href: window.QUIZ_SUBJECT === "physics" ? "/problems.html?subject=physics" : "/problems.html", label: "ამოცანები", page: "problems", pages: ["problems"],
       icon: icon('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') },
     // (subjects.js sets QUIZ_SUBJECT)
-    { href: window.QUIZ_SUBJECT === "physics" ? "/theory.html?subject=physics" : "/theory.html", label: "თეორია", page: "theory", pages: ["theory"],
+    { href: { physics: "/theory.html?subject=physics", informatics: INFORMATICS }[window.QUIZ_SUBJECT] || "/theory.html",
+      label: "თეორია", page: window.QUIZ_SUBJECT === "informatics" ? "informatics" : "theory", pages: ["theory", "informatics"],
       icon: icon('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>') },
     { href: "/train.html", label: "ვარჯიში", page: "train", pages: ["train", "board", "formulas", "drills"],
       icon: icon('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>') },

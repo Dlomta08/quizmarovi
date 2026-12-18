@@ -9,6 +9,12 @@
  *     node tools/validate-theory.js --physics [mechanics|<group>|<topic-id> ...]
  *                                                    physics pages (theory/physics/, data/physics-tags.json)
  *
+ *     node tools/validate-theory.js --informatics [basics|<group>|<topic-id> ...]
+ *                                                    informatics pages (informatics/, data/informatics-tags.json):
+ *                                                    grades: [], a "## ივარჯიშე" section with 3–5 Codeforces / CSES
+ *                                                    links, known :::viz ids; missing files are only warnings
+ *                                                    (the C++ code itself is checked by tools/check-cpp.mjs)
+ *
  * Errors (exit code 1):
  *   - a topic in scope has no file; a file in theory/ matches no topic
  *   - front matter: missing/unknown fields, id ≠ file name, area/group not as in tags.json,
@@ -31,7 +37,9 @@ try { katex = require("katex"); } catch (e) { /* optional: npm install (devDepen
 const ROOT = path.resolve(__dirname, "..");
 const args = process.argv.slice(2);
 const onlyErrors = args.includes("--errors");
-const S = args.includes("--physics") ? SUBJECTS.physics : SUBJECTS.math;
+const S = args.includes("--physics") ? SUBJECTS.physics : args.includes("--informatics") ? SUBJECTS.informatics : SUBJECTS.math;
+const informatics = S.id === "informatics";
+const VIZ = informatics ? [...fs.readFileSync(path.join(ROOT, "informatics.js"), "utf8").matchAll(/^\s*VIZ\["([a-z0-9-]+)"\] =/gm)].map(m => m[1]) : [];
 const DIR = path.join(ROOT, S.dir);
 const scopeArgs = args.filter(a => !a.startsWith("--"));
 
@@ -64,7 +72,7 @@ const scoped = topics.filter(inScope);
 // Topics taught only in grade 12 need no page: the theory covers grades 7–11.
 const grade12Only = t => (t.grades || []).length > 0 && t.grades.every(g => g > 11);
 const missing = scoped.filter(t => !files.includes(t.id + ".md") && !grade12Only(t));
-missing.forEach(t => err(t.id, "theory file is missing"));
+missing.forEach(t => (informatics ? warn : err)(t.id, "theory file is missing"));
 
 const docs = new Map();
 scoped.filter(t => files.includes(t.id + ".md")).forEach(t => {
@@ -91,7 +99,8 @@ docs.forEach((doc, id) => {
   if ("area" in m && m.area !== t.area) err(id, `area "${m.area}" should be "${t.area}"`);
   if ("group" in m && m.group !== t.group) err(id, `group "${m.group}" should be "${t.group}"`);
   if (Array.isArray(m.grades)) {
-    if (!m.grades.length) err(id, "grades is empty");
+    if (informatics) { if (m.grades.length) err(id, "informatics pages have no grades: write grades: []"); }
+    else if (!m.grades.length) err(id, "grades is empty");
     m.grades.forEach(g => { if (!Number.isInteger(g) || g < 7 || g > 11) err(id, `grade ${g} is not 7–11`); });
     if (t.grades.length && m.grades.join() !== t.grades.join()) warn(id, `grades [${m.grades}] differ from tags.json [${t.grades}]`);
   }
@@ -122,6 +131,20 @@ docs.forEach((doc, id) => {
   found.forEach(h => {
     if (!TheoryLib.SECTIONS.some(s => name(s).includes(h))) err(id, `unknown section "## ${h}"`);
   });
+  if (!informatics && found.includes("ივარჯიშე")) err(id, 'section "## ივარჯიშე" is for informatics pages only');
+  if (informatics) {
+    const part = doc.body.split(/^##[ \t]+ივარჯიშე[ \t]*$/m)[1];
+    if (part === undefined) err(id, 'section "## ივარჯიშე" is missing');
+    else {
+      const items = part.split(/\r?\n/).filter(l => /^- /.test(l));
+      if (items.length < 3 || items.length > 5) err(id, `${items.length} practice problems (need 3–5)`);
+      items.forEach(l => {
+        if (!/^- \[[^\]]+\]\(https:\/\/(codeforces\.com\/problemset\/problem\/\d+\/[A-Z]\d?|cses\.fi\/problemset\/task\/\d+)\) — .{10,}/.test(l)) {
+          err(id, `practice problem should be "- [Name](Codeforces or CSES link) — note": ${l.slice(0, 70)}`);
+        }
+      });
+    }
+  }
   if (new Set(found).size !== found.length) err(id, "a section heading appears twice");
 
   // blocks
@@ -143,6 +166,10 @@ docs.forEach((doc, id) => {
       if (c.kind === "solution" && parent !== "example") err(id, `line ${c.line}: :::solution outside an example`);
       if (c.kind === "answer" && parent !== "check") err(id, `line ${c.line}: :::answer outside a check`);
       if (["example", "check"].includes(c.kind) && node.kind !== "root") err(id, `line ${c.line}: :::${c.kind} inside another block`);
+      if (c.kind === "viz") {
+        if (!VIZ.includes(c.title)) err(id, `line ${c.line}: no visualization "${c.title}" in informatics.js (${VIZ.join(", ")})`);
+        if (!c.children.join("\n").includes("```cpp")) err(id, `line ${c.line}: :::viz needs its C++ code inside`);
+      }
       walk(c, c.kind);
     });
   })(doc.tree, "root");

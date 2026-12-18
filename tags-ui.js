@@ -24,11 +24,14 @@
     return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   }
 
-  // physics pages (subjects.js sets QUIZ_SUBJECT) use their own taxonomy and theory index; they have no problem browser
+  // physics and informatics pages (subjects.js sets QUIZ_SUBJECT) use their own taxonomy and theory index;
+  // informatics has theory only: no problem browser
   const physics = window.QUIZ_SUBJECT === "physics";
+  const informatics = window.QUIZ_SUBJECT === "informatics";
+  const DATA = informatics ? "data/informatics-" : physics ? "data/physics-" : "data/";
 
   // theory pages are optional: if the file is missing, chips just have no theory link
-  const theoryReady = fetch(physics ? "data/physics-theory.json" : "data/theory.json", { cache: "no-cache" })
+  const theoryReady = fetch(DATA + "theory.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : []))
     .catch(() => [])
     .then(rows => {
@@ -36,7 +39,7 @@
       rows.forEach(r => { if (r.reviewed || drafts) state.theory.set(r.id, r); });
     });
 
-  const tagsReady = fetch(physics ? "data/physics-tags.json" : "data/tags.json", { cache: "no-cache" })
+  const tagsReady = fetch(DATA + "tags.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then(tags => {
       state.tags = tags;
@@ -65,6 +68,8 @@
     // physics
     mechanics: "fa-gear", thermal: "fa-temperature-half", electricity: "fa-bolt", magnetism: "fa-magnet",
     oscillations: "fa-wave-square", optics: "fa-eye", modern: "fa-atom",
+    // informatics (levels)
+    basics: "fa-code", "first-algorithms": "fa-magnifying-glass", "core-tools": "fa-layer-group", olympiad: "fa-trophy",
   };
   const TYPE_ICON = {
     compute: "fa-calculator", solve: "fa-equals", proof: "fa-scroll", word: "fa-book-open",
@@ -119,21 +124,26 @@
     return (state.labels[kind] || {})[String(id)] || String(id);
   }
 
-  /** Link to the problem browser filtered by one tag. */
+  /** Link to the problem browser filtered by one tag (null for informatics, which has no problems). */
   function filterUrl(kind, id) {
+    if (informatics) return null;
     return `problems.html?${physics ? "subject=physics&" : ""}${kind}=${encodeURIComponent(id)}`;
   }
 
   /** Link to the theory page of a topic of this page's subject, or null if it has none (yet).
    *  Reviewed topics have their own static page (tools/build-theory-pages.js): /theory/<id> (physics:
    *  /theory/physics/<id>) on the site, with ".html" locally (a plain static server has no clean URLs).
+   *  Informatics: /informatics/<id>, drafts /informatics?topic=.
    *  Drafts stay on theory.html?topic= (with drafts=1, so vercel.json doesn't redirect them to a static page). */
   function theoryUrl(id) {
     const row = state.theory.get(id);
     if (!row) return null;
-    if (!row.reviewed) return `theory.html?${physics ? "subject=physics&" : ""}topic=${encodeURIComponent(id)}&drafts=1`;
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    return `/theory/${physics ? "physics/" : ""}${encodeURIComponent(id)}${local ? ".html" : ""}`;
+    const ext = local ? ".html" : "";
+    if (informatics) return row.reviewed ? `/informatics/${encodeURIComponent(id)}${ext}`
+      : `/informatics${ext}?topic=${encodeURIComponent(id)}&drafts=1`;
+    if (!row.reviewed) return `theory.html?${physics ? "subject=physics&" : ""}topic=${encodeURIComponent(id)}&drafts=1`;
+    return `/theory/${physics ? "physics/" : ""}${encodeURIComponent(id)}${ext}`;
   }
 
   /** The chips for one problem, in display order. */

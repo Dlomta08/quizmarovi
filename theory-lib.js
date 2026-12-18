@@ -11,6 +11,9 @@
  *   :::definition [title]       boxes: definition, theorem, formula, note, law (a physics law: "კანონი")
  *   :::example მარტივი           worked example; inside it a :::solution block (hidden until clicked)
  *   :::check                    self-check question; inside it an :::answer block (hidden)
+ *   :::complexity [title]       informatics: time and memory of an algorithm
+ *   :::viz <id>                 informatics: step-by-step picture (informatics.js) of the C++ code block inside it
+ *   ```cpp [function|fragment|wrong]   informatics: C++ code; ```input / ```output after it (tools/check-cpp.mjs)
  *   :::                         closes the innermost open block
  *   Math: $...$ inline, $$...$$ display (KaTeX). Math is cut out before Markdown runs and put back
  *   afterwards, so Markdown can't change "_", "*" or "\\" inside formulas.
@@ -27,14 +30,15 @@
   // [heading, required]. "დამტკიცება" may be replaced by "რატომ მუშაობს" or left out.
   const SECTIONS = [
     { ka: "მთავარი იდეა", required: true },
-    { ka: "განმარტებები და ფორმულები", required: true },
+    { ka: "განმარტებები და ფორმულები", alt: ["განმარტებები და კოდი"], required: true },
     { ka: "დამტკიცება", alt: ["რატომ მუშაობს"], required: false },
     { ka: "ამოხსნილი მაგალითები", required: true },
     { ka: "გავრცელებული შეცდომები", required: true },
     { ka: "შეამოწმე თავი", required: true },
+    { ka: "ივარჯიშე", required: false },   // informatics only, required there: links to Codeforces / CSES problems
   ];
-  const BLOCKS = ["definition", "theorem", "law", "formula", "note", "example", "solution", "check", "answer"];
-  const BOX_LABELS = { definition: "განმარტება", theorem: "თეორემა", law: "კანონი", formula: "ფორმულა", note: "შენიშვნა" };
+  const BLOCKS = ["definition", "theorem", "law", "formula", "note", "example", "solution", "check", "answer", "complexity", "viz"];
+  const BOX_LABELS = { definition: "განმარტება", theorem: "თეორემა", law: "კანონი", formula: "ფორმულა", note: "შენიშვნა", complexity: "სირთულე" };
   const LEVELS = ["მარტივი", "საშუალო", "რთული"];
 
   /** Splits "---\nkey: value\n---\n body" into { meta, body, errors }. */
@@ -126,6 +130,7 @@
   function wordCount(body) {
     const text = body
       .replace(/^---[\s\S]*?---/, "")
+      .replace(/^```[\s\S]*?^```/gm, " ")
       .replace(/\$\$[\s\S]+?\$\$/g, " F ")
       .replace(/\$[^$\n]+?\$/g, " F ")
       .replace(/^:::.*$/gm, " ")

@@ -113,7 +113,7 @@ details.th-reveal > summary:focus-visible { outline: 2px solid var(--primary-col
 .th-index-head h1 { font-family: var(--heading-font); font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--text-primary); }
 .th-index-head p { color: var(--text-secondary); margin: .3rem 0 1rem; }
 /* math / physics switch (theory.html, formulas.html): links, the current one marked */
-.th-subjects { display: inline-flex; gap: .3rem; margin: .5rem 0 .2rem; padding: .25rem; border-radius: 999px; background: var(--card-bg-secondary); }
+.th-subjects { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 .2rem; padding: .25rem; border-radius: 999px; background: var(--card-bg-secondary); }
 .th-subjects a { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem 1rem; border-radius: 999px;
   text-decoration: none; color: var(--text-secondary); font-size: .92rem; font-weight: 500; }
 .th-subjects a[aria-current="page"] { background: var(--card-bg); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
