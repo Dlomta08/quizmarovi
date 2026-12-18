@@ -135,7 +135,7 @@ pre.out { margin: .4rem 0; padding: .7rem; background: var(--note); border-radiu
           <select id="goal">
             <option value="win">ეტიუდი: იგებენ</option>
             <option value="draw">ეტიუდი: ფრე</option>
-            <option value="mate2">მატი 2 სვლაში</option>
+            <option value="mate2">შამათი 2 სვლაში</option>
             <option value="tactic">სხვა (ზუსტი ხაზი)</option>
           </select></label>
         <label class="f">როქი (თუ შეიძლება)
@@ -238,7 +238,7 @@ function checkSetup() {
   const other = g.turn() === "w" ? "b" : "w";
   const ksq = Object.keys(pos).find(sq => pos[sq] === other + "K");
   if (g.isAttacked(ksq, g.turn())) return { ok: false, msg: "იმ მხარის მეფე, ვინც არ იწყებს, ქიშშია: ეს შეუძლებელია." };
-  if (g.isGameOver()) return { ok: false, msg: g.isCheckmate() ? "პოზიციაში უკვე მატია." : "პოზიციაში თამაში უკვე დასრულებულია (პატი ან ფრე)." };
+  if (g.isGameOver()) return { ok: false, msg: g.isCheckmate() ? "პოზიციაში უკვე შამათია." : "პოზიციაში თამაში უკვე დასრულებულია (პატი ან ფრე)." };
   return { ok: true, msg: "პოზიცია სწორია.", game: g };
 }
 
@@ -382,7 +382,7 @@ function afterLineChange() {
   saveDraft();
   refreshOut();
   const solver = new Chess(setupFen()).turn();
-  if (game.isCheckmate()) status("მატი. ამოხსნა დასრულებულია.", "good");
+  if (game.isCheckmate()) status("შამათი. ამოხსნა დასრულებულია.", "good");
   else if (game.isDraw() || game.isStalemate()) status(game.isStalemate() ? "პატი (ფრე)." : "ფრე.", "good");
   else if (line.length && game.turn() === solver) status("ახლა შენი (ამომხსნელის) სვლაა. ამოხსნა ამომხსნელის სვლით უნდა მთავრდებოდეს.", "");
   else if (line.length) status("ახლა მოწინააღმდეგის პასუხი. ან, თუ ამოხსნა აქ მთავრდება, დაასრულე.", "good");
@@ -528,7 +528,7 @@ function analyse(fen) {
   if (!$("engineOn").checked) return engineIdle("ძრავა გამორთულია");
   if (!engine) startEngine();
   const g = new Chess(fen);
-  if (g.isGameOver()) return engineIdle(g.isCheckmate() ? "მატი" : "თამაში დასრულებულია");
+  if (g.isGameOver()) return engineIdle(g.isCheckmate() ? "შამათი" : "თამაში დასრულებულია");
   $("evalInfo").textContent = "ფიქრობს…";
   engine.postMessage("stop");
   engine.postMessage("position fen " + fen);
@@ -552,7 +552,7 @@ function onEngine(msg) {
   $("evalInfo").textContent = `სიღრმე ${depth} · ${verdict(cp, mate, sign)} · მხოლოდ მინიშნება; ნამდვილ შემოწმებას შემმოწმებელი აკეთებს`;
 }
 function verdict(cp, mate, sign) {
-  if (mate) return +mate[1] * sign > 0 ? "თეთრები აცხადებენ მატს" : "შავები აცხადებენ მატს";
+  if (mate) return +mate[1] * sign > 0 ? "თეთრები აცხადებენ შამათს" : "შავები აცხადებენ შამათს";
   const v = (+cp[1] * sign) / 100;
   return Math.abs(v) < 0.5 ? "დაახლოებით თანაბარია" : v > 0 ? (v > 2 ? "თეთრები იგებენ" : "თეთრებს უპირატესობა აქვთ") : (v < -2 ? "შავები იგებენ" : "შავებს უპირატესობა აქვთ");
 }
