@@ -48,7 +48,7 @@ test('a quiz page shows its quiz, keeps its title and saves answers like quiz.ht
   await expect(page.locator('#quiz-title')).toHaveText('მათემატიკის მე-3 ქვიზი — 9 კლასი, 2024/25 წელი.');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://www.komaroviqvizebi.ge/quiz/9/2024-25/3');
   await expect(page.locator('.quiz-static li')).toHaveCount(25);
-  await expect(page.locator('#back-link')).toHaveAttribute('href', '/quiz/9.html');
+  await expect(page.locator('.main-nav .logo')).toHaveAttribute('href', '/');
   const start = page.locator('#mode-selection .mode-btn').first();
   await expect(start).toBeEnabled();
   expect(await page.title()).toBe('მათემატიკა · 9 კლასი · 2024–25 · ქვიზი 3 — ამოხსნებით');
@@ -132,7 +132,6 @@ test('physics pages load physics', async ({ page }) => {
   await page.goto(`${base}/quiz/physics/${g}/${y}/${n}.html`);
   await expect(page.locator('html')).toHaveAttribute('data-subject', 'physics');
   await expect(page.locator('#mode-selection .mode-btn').first()).toBeEnabled();
-  await expect(page.locator('#back-link')).toHaveAttribute('href', `/quiz/physics/${g}.html`);
   // answers are saved under "physics-…" ids (progress.js), never under the math id with the same numbers
   await page.locator('#mode-selection .mode-btn').first().click();
   await page.locator('#quizForm fieldset').first().locator('label').first().click();
@@ -183,7 +182,6 @@ test('physics problem browser: physics rows, physics links, quiz from filters', 
 test('old quiz.html links still work', async ({ page }) => {
   await page.goto(`${base}/quiz.html?class=9&year=2024-25&number=3`);
   await expect(page.locator('#mode-selection .mode-btn').first()).toBeEnabled();
-  await expect(page.locator('#back-link')).toHaveAttribute('href', '/quiz/9.html');
   await page.goto(`${base}/class-quizzes.html?class=9`);
   await expect(page.locator('a.quiz-card[href="/quiz/9/2024-25/3.html"]')).toHaveCount(1);
 });

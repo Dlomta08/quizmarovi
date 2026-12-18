@@ -64,7 +64,6 @@
 
   // ================================================================ topic list
   function showIndex(rows, visible, tags) {
-    document.getElementById("backLink").href = pageUrl("classes.html");
     if (physics) document.title = "ფიზიკის თეორია";
     const all = topicsOf(tags);
     let grade = parseInt(params.get("grade"), 10);
@@ -136,8 +135,6 @@
 
   // ================================================================ one topic
   function showTopic(id, visible, tags) {
-    document.getElementById("backLink").href = pageUrl("theory.html");
-    document.querySelector("#backLink span").textContent = "თეორია";
     const row = /^[a-z0-9-]+$/.test(id) ? visible(id) : null;
     if (!row) {
       app.innerHTML = `<p class="th-empty">ამ თემის თეორია ჯერ არ არის. <a href="${pageUrl("theory.html")}">ყველა თემა</a></p>`;

@@ -136,7 +136,6 @@ test('physics "ივარჯიშე" opens the topic\'s problems as a practi
   await page.waitForURL(/random-quiz\.html\?subject=physics/);
   await expect(page.locator('#quiz-title')).toContainText(`(${row.n} ამოცანა)`);
   expect(await page.evaluate(() => window.PRACTICE_TOPIC)).toBe(row.id);
-  await expect(page.locator('#back-link')).toHaveAttribute('href', `theory.html?subject=physics&topic=${row.id}`);
 });
 
 test('problem cards link to the theory page', async ({ page }) => {

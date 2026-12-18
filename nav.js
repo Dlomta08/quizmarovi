@@ -2,7 +2,7 @@
 // - Computers (wider than 1100px): links in the top bar, after the logo or the back link (theme.css .nav-links).
 // - Phones and tablets: a bottom tab bar (theme.css .tabbar), because the top bar has no room for the links.
 //   Quiz pages (quiz.html, random-quiz.html) get no tab bar: solving keeps the whole screen,
-//   and the top bar's back link leads out.
+//   and the top bar (logo and menu links) leads out.
 // Also keeps --nav-h (the top bar's height) on <html> for things placed under it (quiz.js, feedback.js).
 (function () {
   "use strict";

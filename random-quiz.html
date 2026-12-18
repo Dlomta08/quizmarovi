@@ -16,7 +16,7 @@
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="quiz-style.css?v=10">
-    <link rel="stylesheet" href="theme.css?v=46">
+    <link rel="stylesheet" href="theme.css?v=47">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -50,9 +50,9 @@
 
     <nav class="main-nav">
         <div class="nav-content">
-            <a href="random-quiz-generator.html" id="back-link" class="logo">
-                <i class="fas fa-arrow-left"></i>
-                <span>უკან დაბრუნება</span>
+            <a href="/" class="logo brand" data-direct>
+                <i class="fas fa-graduation-cap"></i>
+                <span>კომაროვის სკოლა</span>
             </a>
             <button id="toggle-dark" aria-label="Toggle dark mode">
                 <i class="fas fa-moon"></i>
@@ -115,15 +115,6 @@
         } else {
             window.quizData = JSON.parse(storedData);
             let config = storedConfig ? JSON.parse(storedConfig) : null;
-
-            if (config && config.subject === 'physics') {
-                document.getElementById('back-link').href = 'random-quiz-generator.html?subject=physics';
-            }
-            // quiz made in the problem browser, mistakes notebook, daily card, topic map or a theory page:
-            // go back to where it was made
-            if (config && typeof config.back === 'string' && /^(problems|mistakes|index|mastery)\.html|^theory(\.html\?|\/[a-z0-9\/-]+(\.html)?$)/.test(config.back)) {
-                document.getElementById('back-link').href = config.back;
-            }
 
             // topic practice from the topic map (mastery.js): answers count only for this topic
             if (config && typeof config.topic === 'string' && /^[a-z0-9-]{1,40}$/.test(config.topic)) {

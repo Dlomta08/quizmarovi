@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="theme.css?v=46">
+    <link rel="stylesheet" href="theme.css?v=47">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -47,9 +47,9 @@
 <body>
     <nav class="main-nav">
         <div class="nav-content">
-            <a href="index.html" class="logo">
-                <i class="fas fa-square-root-variable" id="subject-icon"></i>
-                <span id="subject-name">მათემატიკის ქვიზები</span>
+            <a href="/" class="logo brand" data-direct>
+                <i class="fas fa-graduation-cap"></i>
+                <span>კომაროვის სკოლა</span>
             </a>
             <button id="toggle-dark" aria-label="Toggle dark mode">
                 <i class="fas fa-moon"></i>
@@ -92,8 +92,6 @@
         const { subject, pageUrl, quizUrl, loadQuizIndex, ordinal } = window.QuizSite;
         const heading = `${subject.genitive} ქვიზები`;
         document.title = heading;
-        document.getElementById("subject-name").textContent = heading;
-        document.getElementById("subject-icon").className = `fas ${subject.icon}`;
 
         const grid = document.getElementById("gradeGrid");
         const extras = document.getElementById("gradeExtras");

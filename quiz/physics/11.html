@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="theme.css?v=46">
+    <link rel="stylesheet" href="theme.css?v=47">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -50,9 +50,9 @@
 <body>
     <nav class="main-nav">
         <div class="nav-content">
-            <a href="classes.html" class="logo" id="back-link">
-                <i class="fas fa-arrow-left"></i>
-                <span>უკან დაბრუნება</span>
+            <a href="/" class="logo brand" data-direct>
+                <i class="fas fa-graduation-cap"></i>
+                <span>კომაროვის სკოლა</span>
             </a>
             <button id="toggle-dark" aria-label="Toggle dark mode">
                 <i class="fas fa-moon"></i>
@@ -176,7 +176,6 @@
         const heading = `${ordinal(classNum)} კლასის ${subject.genitive} ქვიზები`;
         if (!window.QUIZ_PAGE) document.title = heading;   // a generated page (/quiz/9) has its own, longer title
         document.querySelector(".text-title").textContent = heading;
-        document.getElementById("back-link").href = pageUrl("classes.html");
 
         const yearsGrid = document.getElementById("yearsGrid");
 
