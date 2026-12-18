@@ -49,12 +49,18 @@
 .inf-field { display: inline-flex; align-items: center; gap: .6rem; font-size: .95rem; margin-bottom: .9rem; }
 .inf-field input, .inf-speed select { font: inherit; background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-btn); padding: .3rem .5rem; }
 .inf-field input { width: 5.5rem; }
+.inf-field input.is-wide { width: 10rem; font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; }
 
 .inf-array { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
-.inf-array button { font: inherit; padding: 0; border: 0; background: none; color: var(--text-primary); cursor: pointer; display: grid; justify-items: center; gap: .15rem; transition: opacity .2s; }
+.inf-array > * { font: inherit; padding: 0; border: 0; background: none; color: var(--text-primary); display: grid; justify-items: center; gap: .15rem; transition: opacity .2s; }
 .inf-array b { width: 100%; padding: .55rem 0; text-align: center; border: 2px solid var(--line); border-radius: 6px; background: var(--note-2); color: var(--note-ink); transition: background .2s; }
 .inf-array small { font-size: .75rem; color: var(--text-secondary); }
 .inf-array em { font: 700 .8rem/1.25 ui-monospace, Menlo, Consolas, monospace; min-height: 3.75em; color: var(--primary-color); width: min-content; text-align: center; }
+.inf-array button { cursor: pointer; }
+.inf-array.is-flat em, .inf-array.is-bare small { display: none; }
+.inf-array.is-ten { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px 4px; }
+.inf-new { font: inherit; font-weight: 600; margin-bottom: .9rem; padding: .35rem .8rem; cursor: pointer; background: var(--card-bg); color: var(--text-primary); border: 2px solid var(--line); border-radius: var(--r-btn); }
+.inf-new:hover { background: var(--hl-band); }
 .inf-array .is-out { opacity: .35; }
 .inf-array .is-mid b { background: var(--hl); color: var(--on-hl); }
 .inf-array .is-found b { background: var(--green); color: var(--card-bg); }
@@ -66,11 +72,26 @@
 .inf-graph circle { fill: var(--card-bg); stroke: var(--line); stroke-width: 2; transition: fill .2s; }
 .inf-graph text { text-anchor: middle; font: 600 17px "Noto Sans Georgian", sans-serif; fill: var(--text-primary); }
 .inf-graph .d { font-size: 16px; fill: var(--primary-color); font-weight: 700; paint-order: stroke; stroke: var(--card-bg); stroke-width: 5px; }
+.inf-graph .w { font-size: 16px; paint-order: stroke; stroke: var(--card-bg); stroke-width: 7px; }
 .inf-graph .is-seen circle { fill: var(--note-4); }
 .inf-graph .is-queued circle { fill: var(--note-1); stroke-dasharray: 5 3; }
 .inf-graph .is-now circle { fill: var(--hl); }
 .inf-graph .is-now text:not(.d) { fill: var(--on-hl); }
 .inf-graph g.is-next circle, .inf-graph g:focus-visible circle { stroke: var(--primary-color); stroke-width: 4; }
+.inf-fields { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.inf-tree { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+.inf-tree line { stroke: var(--text-secondary); stroke-width: 2; opacity: .45; }
+.inf-tree line.is-now { opacity: 1; }
+.inf-tree g rect { fill: var(--card-bg); stroke: var(--line); stroke-width: 2; transition: fill .2s; }
+.inf-tree text { text-anchor: middle; font: 700 20px "Noto Sans Georgian", sans-serif; fill: var(--text-primary); }
+.inf-tree .r { font-size: 14px; font-weight: 500; fill: var(--text-secondary); }
+.inf-tree [role="button"] { cursor: pointer; outline: none; }
+.inf-tree [role="button"]:is(:hover, :focus-visible) rect { stroke: var(--primary-color); stroke-width: 4; }
+.inf-tree .is-out { opacity: .35; }
+.inf-tree .is-path rect { fill: var(--note-1); stroke-dasharray: 5 3; }
+.inf-tree .is-take rect { fill: var(--note-4); stroke: var(--green); stroke-width: 3; }
+.inf-tree .is-now rect { stroke: var(--primary-color); stroke-width: 5; stroke-dasharray: none; }
+.inf-tree .q { fill: var(--primary-color); }
 .inf-queue { display: flex; align-items: center; gap: .7rem; margin-top: .4rem; min-height: 2.4rem; }
 .inf-queue span { font-size: .9rem; color: var(--text-secondary); }
 .inf-queue ol { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0 !important; padding: 0 !important; }
@@ -100,6 +121,8 @@
   .inf-array em { font-size: .68rem; }
   .inf-code pre, .inf-io pre { font-size: .8rem; }
   .inf-graph text { font-size: 20px; }
+  .inf-tree text { font-size: 23px; }
+  .inf-tree .r { font-size: 18px; }
   .inf-speed { margin-left: 0; }
   .inf-count { margin-left: auto; }
 }
@@ -107,3 +130,13 @@
 
 /* practice links to other sites */
 .th-content a[target="_blank"] { color: var(--primary-color); font-weight: 600; text-underline-offset: 3px; }
+
+/* a table in the complexity box (limit on n | expected complexity): each row is a small card, so the box is filled */
+.th-box--complexity table { border: 0; overflow: visible; }
+.th-box--complexity thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.th-box--complexity tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.th-box--complexity tr { display: grid; justify-items: center; gap: .15rem; padding: .55rem .4rem; border: 2px solid var(--line); border-radius: var(--r-note); background: var(--card-bg); color: var(--text-primary); }
+.th-box--complexity td { border: 0; padding: 0; white-space: nowrap; }
+.th-box--complexity td:first-child { font-size: .9em; color: var(--text-secondary); }
+.th-box--complexity td:last-child { font-size: 1.08em; }
+@media (max-width: 600px) { .th-box--complexity tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

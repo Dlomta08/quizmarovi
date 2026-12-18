@@ -130,6 +130,26 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
   });
 }
 
+test('the contents list stays in view and marks the section being read', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 690 });
+  for (const [subject, topic] of [['informatics', 'binary-search'], ['math', rows[0].id]]) {
+    await page.goto(theoryPage(subject, { topic }));
+    await page.waitForSelector('body[data-theory-ready]');
+    const heads = page.locator('.th-content h2'), active = page.locator('.th-toc a.is-active');
+    for (let i = 0; i < await heads.count() - 1; i++) {
+      await page.evaluate(n => document.querySelectorAll('.th-content h2')[n].scrollIntoView(), i);
+      const scrollable = await page.evaluate(n => Math.abs(document.querySelectorAll('.th-content h2')[n].getBoundingClientRect().top - 84) < 3
+        && document.documentElement.scrollHeight - innerHeight - scrollY > innerHeight, i);
+      if (scrollable) await expect(active).toHaveText(await heads.nth(i).innerText());
+      expect(await page.evaluate(() => document.querySelector('.th-toc').getBoundingClientRect().top)).toBeGreaterThan(60);
+    }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(active).toHaveText(await heads.last().innerText());
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(active).toHaveText(await heads.first().innerText());
+  }
+});
+
 test('informatics: list by level, hidden until published', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto(`${base}/theory.html`);
@@ -138,7 +158,8 @@ test('informatics: list by level, hidden until published', async ({ page }) => {
   await expect(page.locator('.th-area')).toHaveCount(4);
   await expect(page.locator('.th-grades')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-subject', 'informatics');
-  if (!infoRows.some(r => r.reviewed)) await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  // unlisted until announced: remove with `unlisted` in tools/build-theory-index.js
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   expect(errors).toEqual([]);
 });
 
@@ -175,6 +196,40 @@ test('informatics: the BFS picture finds the distances from the clicked vertex',
   await expect(viz.locator('.inf-count')).toHaveText(/^3 \//);
   expect(errors).toEqual([]);
 });
+
+// every picture: the last frame's line and one thing the picture must show by then (a wrong `at` logs a console error)
+const PICTURES = [
+  ['bubble-sort', 'simple-sorts', async viz => expect(viz.locator('.inf-array b')).toHaveText(['1', '2', '3', '4', '5', '8'])],
+  ['sieve', 'primes-sieve', async viz => expect(viz.locator('.is-found b')).toHaveText(['2', '3', '5', '7', '11', '13', '17', '19', '23', '29'])],
+  ['two-pointers', 'two-pointers', async viz => {
+    const best = viz.locator('.inf-vars div', { hasText: 'best' }).locator('dd');
+    await expect(best).toHaveText('4');
+    return async finish => { await viz.locator('input').fill('0'); await finish(); await expect(best).toHaveText('0'); };
+  }],
+  ['stack', 'stack', async viz => {
+    await expect(viz.locator('.inf-line.is-now')).toContainText('return st.empty()');
+    return async finish => { await viz.locator('input').fill('([)]'); await finish(); await expect(viz.locator('.inf-line.is-now')).toContainText('return false'); };
+  }],
+  ['dfs', 'dfs', async viz => expect(viz.locator('[data-v] .d')).toHaveText(['1', '2', '3', '5', '4', '6', '8', '7'])],
+  ['segment-tree', 'segment-tree', async viz => {
+    await expect(viz.locator('.inf-say')).toContainText('9 + 11 + 2 = 22');
+    return async finish => { await viz.locator('[data-v="10"]').click(); await finish(); await expect(viz.locator('[data-v="1"] text').first()).toHaveText('38'); };
+  }],
+  ['dijkstra', 'dijkstra', async viz => expect(viz.locator('[data-v] .d')).toHaveText(['0', '3', '1', '8', '9', '11', '11', '14'])],
+];
+for (const [id, topic, check] of PICTURES) {
+  test(`informatics: the ${id} picture runs to the end`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto(theoryPage('informatics', { topic }));
+    const viz = page.locator(`.inf-viz[data-viz="${id}"]`);
+    const next = viz.locator('[data-act="next"]');
+    const finish = async () => { while (await next.isEnabled()) await next.click(); };
+    await finish();
+    const again = await check(viz);
+    if (typeof again === 'function') await again(finish);
+    expect(errors).toEqual([]);
+  });
+}
 
 test('physics "ივარჯიშე" opens the topic\'s problems as a practice quiz', async ({ page }) => {
   const row = physicsRows.find(r => r.n > 0);

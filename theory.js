@@ -29,6 +29,8 @@
   const DIR = informatics ? "informatics" : physics ? "theory/physics" : "theory";
   const GRADES = informatics ? [] : physics ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // no clean URLs there
+  // false = live at /informatics but not linked from the other pages (see also `unlisted` in tools/build-theory-index.js)
+  const INFORMATICS_LISTED = false;
   const INFORMATICS = LOCAL ? "/informatics.html" : "/informatics";
   /** The topic list of this page's subject. */
   const listUrl = informatics ? INFORMATICS : pageUrl("theory.html");
@@ -101,12 +103,12 @@
       <div id="thList"></div>
     </div>`;
     const list = document.getElementById("thList");
-    // the informatics tab appears on the other subjects' lists once it has a page to show (drafts count in draft mode)
+    // the informatics tab on the other subjects' lists: once INFORMATICS_LISTED and a page to show, or in draft mode
     if (!informatics) {
       fetch("data/informatics-theory.json", { cache: "no-cache" })
         .then(r => (r.ok ? r.json() : []))
         .then(all => {
-          if (!all.some(r => r.reviewed || drafts)) return;
+          if (!all.some(r => drafts || (INFORMATICS_LISTED && r.reviewed))) return;
           app.querySelector(".th-subjects").insertAdjacentHTML("beforeend", subjectTab("informatics", "ინფორმატიკა", "fa-code"));
         })
         .catch(() => { /* no tab */ });
@@ -232,6 +234,7 @@
     const list = ids => (Array.isArray(ids) ? ids : []).filter(x => TagUI.state.topic.has(x));
     const pre = list(m.prerequisites), next = list(m.next);
 
+    document.body.classList.add("th-topic-page");   // wide screens: contents left of the red line (theory.css)
     app.innerHTML = `<div class="th-grid">
       <aside class="th-toc" aria-label="შინაარსი"><b>შინაარსი</b>
         ${hs.map(h => `<a href="${esc(location.pathname + location.search)}#${h.id}">${esc(h.textContent)}</a>`).join("")}</aside>
@@ -273,16 +276,29 @@
 
     // table of contents: highlight the section being read
     const links = [...app.querySelectorAll(".th-toc a")];
-    if ("IntersectionObserver" in window && links.length) {
+    if (links.length) {
       const heads = links.map(a => document.getElementById(a.hash.slice(1)));
-      const mark = id => links.forEach(a => a.classList.toggle("is-active", a.hash === "#" + id));
-      mark(heads[0].id);
-      const io = new IntersectionObserver(() => {
+      let marked = null, queued = false;
+      const update = () => {
+        queued = false;
+        // the section whose heading last passed this line: just under the top bar, moving down to the bottom of the
+        // window over the last screen, so the short last sections get their turn too
+        const root = document.scrollingElement, left = root.scrollHeight - window.innerHeight - root.scrollTop;
+        const line = 140 + Math.max(0, window.innerHeight - 140 - left);
         let cur = heads[0];
-        heads.forEach(h => { if (h.getBoundingClientRect().top < 140) cur = h; });
-        mark(cur.id);
-      }, { rootMargin: "-80px 0px -60% 0px", threshold: [0, 1] });
-      heads.forEach(h => io.observe(h));
+        heads.forEach(h => { if (h.getBoundingClientRect().top < line) cur = h; });
+        if (cur === marked) return;
+        marked = cur;
+        links.forEach(a => {
+          const on = a.hash === "#" + cur.id;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      update();
     }
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
     app.querySelectorAll("[data-practice]").forEach(b => b.addEventListener("click", () => practise(row, title, b)));

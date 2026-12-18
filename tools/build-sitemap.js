@@ -77,6 +77,7 @@ function build(index) {
 
   // theory: math /theory/<id>, physics /theory/physics/<id> (the list and formula sheet with ?subject=physics)
   for (const S of Object.values(THEORY)) {
+    if (S.unlisted) continue;
     const theoryFile = path.join(ROOT, S.index);
     const theory = fs.existsSync(theoryFile) ? JSON.parse(fs.readFileSync(theoryFile, "utf8")).filter(r => r.reviewed) : [];
     if (!theory.length) continue;

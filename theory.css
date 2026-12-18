@@ -27,11 +27,27 @@ button.th-btn:disabled { opacity: .6; cursor: progress; }
 
 /* ---------------------------------------------------------------- topic page */
 .th-grid { display: grid; grid-template-columns: 210px minmax(0, 720px); gap: 3rem; justify-content: center; }
-.th-toc { position: sticky; top: 90px; align-self: start; font-size: .9rem; }
+/* style.css hides overflow-x on <html> and <body>; on <body> that makes it a scroll box of its own and nothing inside can stick.
+   <html> alone still cuts off anything too wide. */
+body.th-topic-page { overflow: visible; }
+.th-toc { position: sticky; top: calc(var(--nav-h, 78px) + 34px); max-height: calc(100vh - var(--nav-h, 78px) - 54px); overflow-y: auto; align-self: start; font-size: .9rem; }
 .th-toc b { display: block; font-size: .78rem; letter-spacing: .06em; color: var(--text-secondary); margin-bottom: .5rem; }
 .th-toc a { display: block; padding: .3rem .7rem; border-left: 2px solid var(--border-color); color: var(--text-secondary); text-decoration: none; }
 .th-toc a:hover { color: var(--text-primary); }
 .th-toc a.is-active { border-left-color: var(--primary-color); color: var(--primary-color); font-weight: 600; }
+
+/* wide screens: the contents in the margin, left of the red line (28px before the text column, --page-l in theme.css),
+   and the text from 360px left of the middle to the end of the site's usual text column (880px wide). Narrower ones have no room left of the line. */
+@media (min-width: 1270px) {
+  .th-topic-page .th-grid { --toc: min(230px, calc(var(--page-l) - 28px - 12px - 12px)); gap: 0; justify-content: start;
+    grid-template-columns: calc(50vw - 360px - var(--page-l)) minmax(0, 1fr); }
+  .th-topic-page .th-toc { width: var(--toc); margin-left: calc(-28px - 12px - var(--toc)); }
+}
+@media (min-width: 1270px) and (max-width: 1400px) {
+  .th-topic-page .th-toc { font-size: .8rem; }
+  .th-topic-page .th-toc a { padding: .3rem 0 .3rem .5rem; }
+}
+@media (min-width: 1270px) and (max-width: 1320px) { .th-topic-page .th-toc { font-size: .74rem; } }
 
 .th-head { padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-color); }
 .th-crumbs { font-size: .88rem; color: var(--text-secondary); display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }

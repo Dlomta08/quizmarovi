@@ -32,12 +32,12 @@
       ]
     },
     {
-      "id": "search-sort", "ka": "ძებნა და დალაგება", "area": "first-algorithms",
+      "id": "search-sort", "ka": "ძებნა და სორტირება", "area": "first-algorithms",
       "children": [
         { "id": "complexity", "ka": "ალგორითმის სირთულე" },
         { "id": "linear-search", "ka": "წრფივი ძებნა" },
         { "id": "binary-search", "ka": "ორობითი ძებნა" },
-        { "id": "simple-sorts", "ka": "მარტივი დალაგებები" },
+        { "id": "simple-sorts", "ka": "მარტივი სორტირებები" },
         { "id": "sort-comparators", "ka": "sort და შედარების ფუნქცია" }
       ]
     },
@@ -51,7 +51,7 @@
     {
       "id": "array-techniques", "ka": "მასივთან მუშაობის ხერხები", "area": "first-algorithms",
       "children": [
-        { "id": "prefix-sums", "ka": "პრეფიქსული ჯამები" },
+        { "id": "prefix-sums", "ka": "პრეფიქს ჯამები" },
         { "id": "two-pointers", "ka": "ორი მაჩვენებელი" }
       ]
     },
@@ -60,7 +60,7 @@
       "children": [
         { "id": "recursion", "ka": "რეკურსია" },
         { "id": "backtracking", "ka": "სრული გადარჩევა, უკან დაბრუნება" },
-        { "id": "merge-sort", "ka": "შერწყმით დალაგება" },
+        { "id": "merge-sort", "ka": "შერწყმით სორტირება" },
         { "id": "greedy", "ka": "ხარბი ალგორითმები" }
       ]
     },
@@ -84,17 +84,22 @@
       ]
     },
     {
-      "id": "dynamic-programming", "ka": "დინამიკური პროგრამირება", "area": "olympiad",
+      "id": "dynamic-programming", "ka": "დინამიური პროგრამირება", "area": "olympiad",
       "children": [
-        { "id": "dp-intro", "ka": "შესავალი დინამიკურ პროგრამირებაში" },
+        { "id": "dp-intro", "ka": "შესავალი დინამიურ პროგრამირებაში" },
         { "id": "knapsack", "ka": "ზურგჩანთის ამოცანა" }
       ]
     },
     {
-      "id": "advanced-tools", "ka": "სწრაფი ხარისხი და ხეები", "area": "olympiad",
+      "id": "olympiad-math", "ka": "მათემატიკა", "area": "olympiad",
       "children": [
-        { "id": "fast-power", "ka": "სწრაფი ახარისხება" },
-        { "id": "segment-tree", "ka": "სეგმენტების ხე" }
+        { "id": "fast-power", "ka": "სწრაფი ახარისხება" }
+      ]
+    },
+    {
+      "id": "olympiad-data-structures", "ka": "მონაცემთა სტრუქტურები", "area": "olympiad",
+      "children": [
+        { "id": "segment-tree", "ka": "სეგმენტ ხე" }
       ]
     }
   ],
