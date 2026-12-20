@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ka" data-subject="informatics">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>ალგორითმების ლაბორატორია · კომაროვის ქვიზები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://kfdsufwykgzctdznzdfq.supabase.co" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="theme.css?v=47">
+    <link rel="stylesheet" href="lab.css?v=2">
+    <link rel="stylesheet" href="algo.css?v=1">
+    <link rel="icon" type="image/png" href="paper.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#fbfaf3">
+    <script src="darkmode.js?v=9"></script>
+    <script src="gate.js?v=3"></script>
+    <script src="algo.js?v=1" defer></script>
+    <!-- login required (gate.js): Supabase library, project config, auth -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
+    <script src="supabase-config.js?v=6" defer></script>
+    <script src="auth.js?v=16" defer></script>
+</head>
+<!-- Like the physics lab (lab.css): the picture fills the window and everything else floats on it. No site top bar here. -->
+<body class="lab-page al-page">
+    <a class="lab-back" id="alBack" href="/informatics" data-direct><i class="fas fa-arrow-left" aria-hidden="true"></i><span>ინფორმატიკა</span></a>
+
+    <header class="lab-head">
+        <h1><i id="alIcon" class="fas fa-diagram-project" aria-hidden="true"></i><span id="alTitle">ალგორითმების ლაბორატორია</span></h1>
+        <button type="button" class="lab-btn" id="alPickOpen"><i class="fas fa-shapes" aria-hidden="true"></i><span>სხვა ალგორითმი</span></button>
+    </header>
+    <div class="lab-corner">
+        <button type="button" id="toggle-dark" class="lab-round" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <main class="lab-stage al-stage">
+        <div class="al-board" id="alBoard"></div>
+        <p class="al-say" id="alSay" role="status"></p>
+        <div class="lab-time">
+            <button type="button" class="lab-ib" id="alBack1" title="ნაბიჯით უკან (←)" aria-label="ნაბიჯით უკან"><i class="fas fa-backward-step" aria-hidden="true"></i></button>
+            <button type="button" class="lab-play" id="alPlay"><i class="fas fa-play" aria-hidden="true"></i><span>გაშვება</span></button>
+            <button type="button" class="lab-ib" id="alNext" title="ნაბიჯით წინ (→)" aria-label="ნაბიჯით წინ"><i class="fas fa-forward-step" aria-hidden="true"></i></button>
+            <button type="button" class="lab-ib" id="alReset" title="თავიდან (R)" aria-label="თავიდან"><i class="fas fa-rotate-left" aria-hidden="true"></i></button>
+            <span class="al-count" id="alCount"></span>
+            <label class="lab-speed" title="სიჩქარე"><i class="fas fa-gauge-simple" aria-hidden="true"></i>
+                <select id="alSpeed" aria-label="სიჩქარე"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option></select>
+            </label>
+        </div>
+    </main>
+
+    <aside class="lab-side" aria-label="ალგორითმის მართვა">
+        <button type="button" class="lab-fold" id="alSideToggle" aria-label="პანელის დაკეცვა"><span></span></button>
+        <section class="lab-card">
+            <h2>პარამეტრები</h2>
+            <div id="alParams" class="lab-params"></div>
+        </section>
+        <section class="lab-card">
+            <h2 id="alDsTitle">მონაცემები</h2>
+            <div id="alDs" class="al-ds"></div>
+        </section>
+        <section class="lab-card lab-about">
+            <p id="alLead"></p>
+            <p class="lab-try"><i class="fas fa-lightbulb" aria-hidden="true"></i> <span id="alTry"></span></p>
+            <p class="al-theory" id="alTheory"></p>
+        </section>
+    </aside>
+
+    <dialog class="lab-pick" id="alPick" aria-labelledby="alPickTitle">
+        <div class="lab-pick-top"><h2 id="alPickTitle"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმები</h2>
+            <button type="button" class="lab-ib" id="alPickClose" aria-label="დახურვა"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>
+        <div id="alPickList"></div>
+    </dialog>
+</body>
+</html>

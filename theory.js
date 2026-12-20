@@ -9,7 +9,8 @@
  *   /informatics, /informatics/<id> informatics: informatics/<id>.md, data/informatics-theory.json (informatics.html and
  *                                   the static pages set window.SITE_SUBJECT). No grades and no problems of our own:
  *                                   "ივარჯიშე" goes to the page's last section, links to Codeforces / CSES.
- *                                   informatics.js colours the C++ code and runs the :::viz pictures.
+ *                                   informatics.js colours the C++ code and runs the :::viz pictures;
+ *                                   informatics-progress.js adds solved problems (Codeforces / by hand) and the map.
  *
  * - The list of pages comes from data/theory.json (tools/build-theory-index.js), labels from data/tags.json (TagUI).
  * - Pages with "reviewed: false" are drafts: shown only locally or after opening any page with ?drafts=1
@@ -126,7 +127,7 @@
             if (grade && !grades.includes(grade)) return "";
             if (row) {
               shown++;
-              return `<li><a class="th-topic" data-area="${area.id}" href="${topicHref(t.id)}">
+              return `<li><a class="th-topic" data-area="${area.id}" data-id="${t.id}" href="${topicHref(t.id)}">
                 <span>${esc(row.title)}</span>
                 ${row.reviewed ? "" : `<small class="th-pill th-pill--draft">მონახაზი</small>`}
                 <small>${row.n ? row.n + " ამოცანა" : ""}</small></a></li>`;
@@ -145,6 +146,11 @@
       if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
     }
 
+    // informatics: list / map switch and progress (informatics-progress.js); it calls render() for the list view
+    if (informatics && window.InfProgress) {
+      window.InfProgress.mountIndex({ app, list, rows, visible, topicHref, tags, renderList: render });
+      return;
+    }
     if (GRADES.length) app.querySelector(".th-grades").addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -273,6 +279,7 @@
     }
 
     if (informatics) window.InformaticsUI.enhance(app);
+    if (informatics && window.InfProgress) window.InfProgress.enhanceTopic(app, row);
 
     // table of contents: highlight the section being read
     const links = [...app.querySelectorAll(".th-toc a")];

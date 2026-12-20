@@ -5,7 +5,7 @@
  *   physics: theory/physics/<topic-id>.md  → data/physics-theory.json  (topics from data/physics-tags.json)
  *   informatics: informatics/<topic-id>.md → data/informatics-theory.json (topics from data/informatics-tags.json;
  *            no problems, no grades, no formula sheet; served at /informatics and /informatics/<id>)
- *   { id, title, area, group, grades, reviewed, words, n }
+ *   { id, title, area, group, grades, reviewed, words, n }   (informatics also: pre = prerequisites, practice = [[name, url]…])
  * n = number of problems tagged with this topic (math: data/problems.json; physics: data/physics-problems.json,
  * multiple choice only) — the "ივარჯიშე" button and the index page show it.
  * The theory index page, the theory page and the 📖 links on problems all read this file,
@@ -52,6 +52,13 @@ function topicList(tags) {
   return out;
 }
 
+/** The "- [Name](url) — note" lines of an informatics page's last section, "## ივარჯიშე": [[name, url], …]. */
+function practiceLinks(body) {
+  const m = /^##[ \t]+ივარჯიშე[ \t]*\r?\n([\s\S]*?)(?=^##[ \t]|(?![\s\S]))/m.exec(body);
+  if (!m) return [];
+  return [...m[1].matchAll(/^[-*][ \t]+\[([^\]]+)\]\((https?:[^)\s]+)\)/gm)].map(x => [x[1], x[2]]);
+}
+
 function build(subjectId) {
   const S = subjectOf(subjectId);
   const DIR = path.join(ROOT, S.dir);
@@ -76,8 +83,14 @@ function build(subjectId) {
       reviewed: m.reviewed === true,
       words: doc.words,
       n: count[t.id] || 0,
+      // informatics: the prerequisites (the /informatics map draws them) and the "ივარჯიშე" links (progress on the list)
+      ...(S.id === "informatics" ? { pre: Array.isArray(m.prerequisites) ? m.prerequisites : [], practice: practiceLinks(doc.body) } : {}),
     });
   });
+  if (S.id === "informatics") {
+    const ids = new Set(rows.map(r => r.id));
+    rows.forEach(r => { r.pre = r.pre.filter(p => ids.has(p)); });
+  }
 
   const json = "[\n" + rows.map(r => "  " + JSON.stringify(r)).join(",\n") + "\n]\n";
   fs.writeFileSync(path.join(ROOT, S.index), json, "utf8");
