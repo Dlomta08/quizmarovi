@@ -5,7 +5,7 @@ area: first-algorithms
 group: array-techniques
 grades: []
 prerequisites: [arrays, complexity, sort-comparators]
-next: [merge-sort, prefix-sums]
+next: [sliding-window, merge-sort, prefix-sums]
 reviewed: true
 ---
 
@@ -19,7 +19,7 @@ reviewed: true
 
 ### მოძრავი ფანჯარა
 
-მოცემულია დადებითი რიცხვები. ვეძებთ უგრძეს უწყვეტ ნაწილს, რომლის ჯამი $S$-ს არ აღემატება. $r$-ს ყოველ ბიჯზე ვწევთ. თუ ჯამი ძალიან დიდი გახდა, $l$-საც მარჯვნივ ვწევთ, სანამ ჯამი ისევ დასაშვები არ გახდება.
+მოცემულია დადებითი რიცხვები და არაუარყოფითი ზღვარი $S$. ვეძებთ უგრძეს უწყვეტ ნაწილს, რომლის ჯამი $S$-ს არ აღემატება. $r$-ს ყოველ ბიჯზე ვწევთ. თუ ჯამი ძალიან დიდი გახდა, $l$-საც მარჯვნივ ვწევთ, სანამ ჯამი ისევ დასაშვები არ გახდება.
 
 :::viz two-pointers
 ```cpp function
@@ -208,3 +208,4 @@ $n$-ჯერ, რადგან $l$ არასოდეს მცირდ�
 - [Sereja and Dima](https://codeforces.com/problemset/problem/381/A) — მარტივი. ორი მოთამაშე ბოლოებიდან იღებს ბარათებს. ერთი მარჯვნივ მიდის, მეორე მარცხნივ.
 - [Ferris Wheel](https://cses.fi/problemset/task/1090) — მარტივი. ბავშვები მაქსიმუმ ორ-ორად დასვი კაბინებში. ჯერ დაალაგე.
 - [Binary Deque](https://codeforces.com/problemset/problem/1692/E) — საშუალო. ბოლოებიდან წაშალე რაც შეიძლება ცოტა, რომ დარჩენილი ჯამი ზუსტად $s$ იყოს.
+- [BerSU Ball](https://codeforces.com/problemset/problem/489/B) — Codeforces · 1200. მოცეკვავეთა ორი სია უნარების მიხედვით დაალაგე. შეადგინე რაც შეიძლება მეტი წყვილი ისე, რომ პარტნიორების დონეები მაქსიმუმ ერთით განსხვავდებოდეს.

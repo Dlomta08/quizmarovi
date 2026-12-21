@@ -12,6 +12,10 @@ import path from 'path';
 
 const ROOT = path.resolve(__dirname, '..');
 const infoRows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/informatics-theory.json'), 'utf8'));
+function progressText(topic, solved) {
+  const row = infoRows.find(r => r.id === topic);
+  return `${solved}/${row.practice.length + row.exercises.length}`;
+}
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
@@ -62,7 +66,7 @@ test('topic page: tick by hand, Codeforces ticks by itself, the list counts both
   const cses = items.filter({ hasText: 'Labyrinth' });
   await cses.locator('.inf-tick').click();
   await expect(cses.locator('.inf-tick')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.inf-solved-pill')).toContainText('1/4');
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('bfs', 1));
   // a wrong handle says so
   await page.locator('#infCf').fill('nobody_here');
   await page.locator('.inf-cf-form button').click();
@@ -74,13 +78,13 @@ test('topic page: tick by hand, Codeforces ticks by itself, the list counts both
   const lakes = items.filter({ hasText: 'The Lakes' });
   await expect(lakes.locator('.inf-tick')).toHaveClass(/is-auto/);
   await expect(items.filter({ hasText: 'Two Buttons' }).locator('.inf-tick')).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.inf-solved-pill')).toContainText('2/4');
-  // the list: opened + 2/4 on the BFS card, totals at the top
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('bfs', 2));
+  // the list: opened + two solved on the BFS card, totals at the top
   await page.goto(`${base}/informatics.html?view=list`);
   const card = page.locator('a.th-topic[data-id="bfs"]');
   await expect(card).toHaveClass(/is-read/);
-  await expect(card.locator('small')).toContainText('2/4');
-  await expect(page.locator('.inf-totals')).toContainText('1/35 თემა');
+  await expect(card.locator('small')).toContainText(progressText('bfs', 2));
+  await expect(page.locator('.inf-totals')).toContainText(`1/${infoRows.length} თემა`);
   expect(errors).toEqual([]);
 });
 
@@ -233,4 +237,83 @@ test('the lab is linked from /informatics and the topic pages', async ({ page })
   await page.locator('.inf-lab-btn').click();
   await expect(page.locator('#alTitle')).toContainText('დეიქსტრა');
   await expect(page.locator('#alTheory a')).toHaveAttribute('href', '/informatics/dijkstra.html');
+});
+
+test('lesson search, draft navigation and remembered map view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/informatics.html`);
+  const search = page.getByRole('searchbox');
+  await search.fill('binary search');
+  await expect(page.locator('.th-topic:visible')).toHaveCount(1);
+  await search.fill('Labyrinth');
+  await expect(page.locator('.th-topic:visible')).toHaveAttribute('data-id', 'bfs');
+  await search.fill('zzzzxyz');
+  await expect(page.locator('.inf-search [role=status]')).toContainText('ვერ მოიძებნა');
+  await search.fill('მოძრავი ფანჯარა');
+  await page.locator('.th-topic:visible').click();
+  await expect(page.locator('.th-draft')).toBeVisible();
+  await expect(page.locator('.inf-exercise')).toHaveCount(2);
+  await page.goto(`${base}/informatics.html`);
+  await page.locator('[data-view=map]').click();
+  await page.goto(`${base}/informatics.html`);
+  await expect(page.locator('[data-view=map]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.inf-node')).toHaveCount(infoRows.length);
+  expect(await noSideways(page)).toBe(true);
+});
+
+test('inline practice grades integers, explains answers and keeps progress on reload', async ({ page }) => {
+  await page.goto(`${base}/informatics/input-output.html`);
+  const first = page.locator('.inf-exercise').first();
+  const answer = first.locator('input');
+  for (const value of ['abc', '5', '-5.1']) {
+    await answer.fill(value);
+    await answer.press('Enter');
+    await expect(first.locator('[role=status]')).not.toBeEmpty();
+    await expect(page.locator('.inf-solved-pill')).toBeHidden();
+  }
+  await answer.fill('−5');
+  await answer.press('Enter');
+  await expect(first.locator('details')).toHaveAttribute('open', '');
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('input-output', 1));
+  await page.reload();
+  await expect(answer).toHaveValue('-5');
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('input-output', 1));
+  await page.goto(`${base}/informatics.html`);
+  await expect(page.locator('.th-topic[data-id=input-output]')).toContainText(progressText('input-output', 1));
+});
+
+test('disconnecting a Codeforces handle ignores its pending response', async ({ page }) => {
+  let release;
+  const delayed = new Promise(resolve => { release = resolve; });
+  await page.route('https://codeforces.com/api/**handle=old', async route => {
+    await delayed;
+    await route.fulfill({ json: { status: 'OK', result: [] } });
+  });
+  await page.goto(`${base}/informatics.html?topic=bfs`);
+  await page.locator('#infCf').fill('old');
+  await page.locator('.inf-cf-form button').click();
+  await expect(page.locator('[data-cf=sync]')).toBeDisabled();
+  await page.locator('[data-cf=off]').click();
+  await page.locator('#infCf').fill('student1');
+  await page.locator('.inf-cf-form button').click();
+  const response = page.waitForResponse(r => r.url().endsWith('handle=old'));
+  release();
+  await (await response).finished();
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('bfs', 1));
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('inf-cf-solved')).handle)).toBe('student1');
+});
+
+test('new Codeforces exercises sync on the draft lessons', async ({ page }) => {
+  await page.route('https://codeforces.com/api/**', route => route.fulfill({
+    json: { status: 'OK', result: [
+      { verdict: 'OK', problem: { contestId: 510, index: 'C' } },
+      { verdict: 'WRONG_ANSWER', problem: { contestId: 1385, index: 'E' } },
+    ] }
+  }));
+  await page.goto(`${base}/informatics.html?topic=topological-sort`);
+  await page.locator('#infCf').fill('student1');
+  await page.locator('.inf-cf-form button').click();
+  await expect(page.locator('[data-key="cf:510C"] .inf-tick')).toHaveClass(/is-auto/);
+  await expect(page.locator('[data-key="cf:1385E"] .inf-tick')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.inf-solved-pill')).toContainText(progressText('topological-sort', 1));
 });

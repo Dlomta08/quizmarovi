@@ -326,3 +326,36 @@ a.th-topic small i { color: var(--green); }
   .inf-labs { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .inf-ed-line, .inf-lv-bar i { transition: none; } }
+
+/* Search across the lesson list and its practice titles. */
+.inf-home :is(.inf-search, .th-group, .th-area, .th-topics li)[hidden] { display: none; }
+.inf-search, .inf-entry { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.inf-search { margin: 1rem 0; color: var(--text-secondary); }
+.inf-search input, .inf-entry input {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border: 2px solid var(--line);
+    border-radius: var(--r-btn);
+    padding: .55rem .8rem;
+}
+.inf-search input { flex: 1 1 17rem; }
+.inf-entry input { width: 11rem; }
+.inf-exercise {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--card-bg);
+}
+.inf-exercise label { display: block; margin-bottom: .75rem; }
+.inf-exercise .inf-btn { cursor: pointer; font-family: inherit; }
+.inf-exercise [role=status]:empty { margin: 0; }
+.inf-exercise.is-solved { border-color: var(--primary-color); }
+.inf-solved-pill[hidden] { display: none; }
+.inf-pair { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .55rem; }
+.inf-pair .inf-array { grid-template-columns: repeat(7, minmax(0, 1fr)); }

@@ -6,16 +6,16 @@
  *     inf-cf-handle   the student's Codeforces handle (typed once on any informatics page)
  *     inf-cf-solved   { handle, at, keys: ["cf:1829E", …] }: accepted problems from the Codeforces API, refreshed when
  *                     older than CF_FRESH or by the "განახლება" button
- *     inf-solved      { "<key>": 1 }: problems ticked by hand (CSES has no API; a Codeforces problem solved in a
+ *     inf-solved      { "<key>": 1 }: correct inline answers and problems ticked by hand (CSES has no API; a Codeforces problem solved in a
  *                     parallel division has another id, so those can be ticked too)
  *     inf-read        { "<topic-id>": <time first opened> }
  *     inf-view        "list" | "map": the last view of /informatics (?view=map / ?view=list win)
- *   Problem keys: "cf:<contest><index>" (codeforces.com/problemset/problem/1829/E → cf:1829E), "cses:<task>", else "url:<url>".
+ *   Problem keys: "local:<topic>:<index>" (append exercises to keep ids stable), "cf:<contest><index>" (codeforces.com/problemset/problem/1829/E → cf:1829E), "cses:<task>", else "url:<url>".
  *   Nothing goes to our database: the only request is to codeforces.com/api/user.status, with the handle the student typed.
  *
  *   InfProgress.enhanceTopic(app, row)   topic page: marks it opened, adds the Codeforces bar and the tick boxes to "ივარჯიშე"
  *   InfProgress.mountIndex(opts)         /informatics: the bar, the list / map switch, the progress on each topic
- * Data: data/informatics-theory.json rows carry `pre` (prerequisites) and `practice` ([[name, url]…], tools/build-theory-index.js).
+ * Data: data/informatics-theory.json rows carry `pre` (prerequisites), `practice` ([[name, url]…]) and `exercises` (data/informatics-exercises.json); tools/build-theory-index.js.
  */
 (function () {
   "use strict";
@@ -26,7 +26,7 @@
   const LAB = "algo.html";
   const LAB_SIM = { bfs: "graph-bfs", dfs: "graph-dfs", dijkstra: "graph-dijkstra", knapsack: "knapsack", "dp-intro": "lcs", "graph-representation": "graph-bfs" };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const load = (k, d) => { try { const raw = localStorage.getItem(k); if (k === K.view) return raw || d; const v = JSON.parse(raw); return v == null ? d : v; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) { /* private mode */ } };
   const changed = () => window.dispatchEvent(new Event("inf-progress"));
 
@@ -61,10 +61,15 @@
     const r = load(K.read, {});
     if (!r[id]) { r[id] = Date.now(); save(K.read, r); }
   }
-  /** { solved, total } of a topic row's practice links */
+  const exerciseKey = (row, i) => `local:${row.id}:${i}`;
+  function problemKeys(row) {
+    return [...(row.practice || []).map(l => keyOf(l[1])),
+      ...(row.exercises || []).map((_, i) => exerciseKey(row, i))];
+  }
+
   function count(row) {
-    const links = row.practice || [];
-    return { solved: links.filter(l => solved(keyOf(l[1]))).length, total: links.length };
+    const keys = problemKeys(row);
+    return { solved: keys.filter(solved).length, total: keys.length };
   }
 
   // ================================================================ Codeforces
@@ -76,10 +81,10 @@
     const c = load(K.cf, null);
     if (!force && c && c.handle === h && Date.now() - c.at < CF_FRESH) return Promise.resolve("");
     if (syncing) return syncing;
-    changed();
-    syncing = fetch(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(h)}`)
+    const request = fetch(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(h)}`)
       .then(r => r.json().catch(() => ({ status: "FAILED", comment: "HTTP " + r.status })))
       .then(d => {
+        if (syncing !== request || handle() !== h) return "";
         if (d.status !== "OK") {
           return /not found/i.test(d.comment || "") ? "ასეთი მომხმარებელი Codeforces-ზე ვერ მოიძებნა." : "Codeforces ახლა არ პასუხობს. სცადე მოგვიანებით.";
         }
@@ -89,12 +94,22 @@
         return "";
       })
       .catch(() => "Codeforces-თან კავშირი ვერ შედგა. სცადე მოგვიანებით.")
-      .then(err => { lastError = err; syncing = null; changed(); return err; });
-    return syncing;
+      .then(err => {
+        if (syncing === request) {
+          lastError = err;
+          syncing = null;
+          changed();
+        }
+        return err;
+      });
+    syncing = request;
+    changed();
+    return request;
   }
   function setHandle(h) {
     h = h.trim().replace(/^@/, "");
     if (h) save(K.handle, h); else { try { localStorage.removeItem(K.handle); localStorage.removeItem(K.cf); } catch (e) { /* */ } }
+    syncing = null;   // responses for a previous handle must never overwrite this one
     lastError = "";
     cfSet = null;
     changed();
@@ -143,6 +158,38 @@
   }
 
   // ================================================================ topic page
+  function exerciseForm(row, exercise, i) {
+    const key = exerciseKey(row, i);
+    const form = document.createElement("form");
+    form.className = "inf-exercise";
+    form.innerHTML = `<label for="inf-answer-${i}"><b>${i + 1}.</b> ${esc(exercise.question)}</label>
+      <div class="inf-entry"><input id="inf-answer-${i}" type="text" required autocomplete="off" placeholder="მთელი რიცხვი">
+        <button class="inf-btn" type="submit">შემოწმება</button></div>
+      <p role="status"></p>
+      <details class="th-reveal"><summary>პასუხი და ახსნა</summary>
+        <div class="th-reveal-body"><b>${exercise.answer}</b> · ${esc(exercise.explanation)}</div></details>`;
+    const input = form.querySelector("input"), status = form.querySelector("p");
+    const complete = () => {
+      form.classList.add("is-solved");
+      input.value = String(exercise.answer);
+      status.textContent = "✓ სწორია!";
+    };
+    if (solved(key)) complete();
+    input.addEventListener("input", () => { status.textContent = ""; });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const value = input.value.trim().replace("−", "-");
+      if (!/^[+-]?\d+$/.test(value)) status.textContent = "ჩაწერე მთელი რიცხვი.";
+      else if (Number(value) !== exercise.answer) status.textContent = "ჯერ არასწორია. სცადე კიდევ ერთხელ.";
+      else {
+        complete();
+        form.querySelector("details").open = true;
+        tick(key, true);
+      }
+    });
+    return form;
+  }
+
   function enhanceTopic(app, row) {
     markRead(row.id);
     const head = [...app.querySelectorAll(".th-content h2")].find(h => h.textContent.trim() === "ივარჯიშე");
@@ -152,6 +199,8 @@
     ul.classList.add("inf-practice");
     const bar = document.createElement("div");
     bar.className = "inf-cf";
+    (row.exercises || []).forEach((exercise, i) => ul.before(exerciseForm(row, exercise, i)));
+    ul.insertAdjacentHTML("beforebegin", "<h3>ამოცანები სხვა საიტებზე</h3>");
     ul.before(bar);
     items.forEach(({ li, a }) => {
       const key = keyOf(a.href);
@@ -167,9 +216,13 @@
     const pill = document.createElement("span");
     pill.className = "inf-solved-pill";
     const metaBtn = app.querySelector(".th-meta .th-btn");
-    if (metaBtn) metaBtn.after(pill);
+    const total = count(row).total;
+    if (metaBtn) {
+      metaBtn.replaceChildren(metaBtn.querySelector("i"), ` ივარჯიშე · ${total} ამოცანა`);
+      metaBtn.after(pill);
+    }
 
-    const done = () => items.filter(x => solved(x.li.dataset.key)).length;
+    const done = () => count(row).solved;
     function paint() {
       items.forEach(({ li }) => {
         const key = li.dataset.key, auto = byCF(key), on = auto || byHand(key);
@@ -182,12 +235,12 @@
       });
       const n = done();
       pill.hidden = !n;
-      pill.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${n}/${items.length} ამოხსნილი`;
-      pill.classList.toggle("is-all", n === items.length);
+      pill.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${n}/${total} ამოხსნილი`;
+      pill.classList.toggle("is-all", n === total);
     }
     window.addEventListener("inf-progress", paint);
     paint();
-    cfBar(bar, () => `ამ თემიდან ამოხსნილია ${done()} / ${items.length}.`);
+    cfBar(bar, () => `ამ თემიდან ამოხსნილია ${done()} / ${total}.`);
   }
 
   // ================================================================ /informatics: the landing page
@@ -195,10 +248,10 @@
     basics: "შეტანა-გამოტანა, ცვლადები, პირობები, ციკლები, მასივები და ფუნქციები — საიდანაც ყველა პროგრამა იწყება.",
     "first-algorithms": "ძებნა, სორტირება, სირთულე და რიცხვითი ალგორითმები: პირველი ამოცანები, სადაც სიჩქარე მნიშვნელოვანია.",
     "core-tools": "რეკურსია, გადარჩევა, ხარბი ალგორითმები და მონაცემთა სტრუქტურები: სტეკი, რიგი, set და map.",
-    olympiad: "გრაფები, დინამიური პროგრამირება და სეგმენტების ხე — ოლიმპიადის ამოცანების მთავარი იარაღები.",
+    olympiad: "გრაფები, დინამიური პროგრამირება და სეგმენტ ხე — ოლიმპიადის ამოცანების მთავარი იარაღები.",
   };
   const LAB_TILES = [
-    ["graph-bfs", "fa-water", "BFS და DFS", "ააგე გრაფი და ნახე, როგორ ავსებს რიგი და სტეკი წვეროებს"],
+    ["graph-bfs", "fa-water", "BFS და DFS", "ააგე გრაფი და შეადარე წვეროების მონახულების ორი გზა"],
     ["graph-dijkstra", "fa-weight-hanging", "დეიქსტრა", "წონიანი გრაფი, პრიორიტეტული რიგი და უმოკლესი გზა"],
     ["maze", "fa-border-all", "ლაბირინთი", "დახატე კედლები და ჭაობები — სამი ალგორითმი ერთ ბადეზე"],
     ["knapsack", "fa-suitcase", "ზურგჩანთა", "DP ცხრილი უჯრა-უჯრა, ისრებით და უკან სვლით"],
@@ -228,7 +281,8 @@
     const index = app.querySelector(".th-index");
     index.classList.add("inf-home");
     const colour = window.InformaticsUI && window.InformaticsUI.colourLine ? window.InformaticsUI.colourLine : esc;
-    const nProblems = rows.reduce((n, r) => n + (r.practice || []).length, 0);
+    // A linked problem can appear on multiple lessons, but counts once overall.
+    const keys = [...new Set(shown().flatMap(problemKeys))];
 
     // hero: the subject switch stays on top, then the pitch and the code card
     const head = app.querySelector(".th-index-head");
@@ -239,11 +293,11 @@
         <div class="inf-hero-text">
           <p class="inf-eyebrow"><span aria-hidden="true">&lt;/&gt;</span> ინფორმატიკა · C++</p>
           <h1>ალგორითმები ქართულად — პირველი პროგრამიდან <em>ოლიმპიადამდე</em></h1>
-          <p class="inf-lede">${shown().length} თემა: მარტივი ახსნა, C++ კოდი, ნაბიჯ-ნაბიჯ ანიმაციები და Codeforces-ის ამოცანები ყოველ თემაზე.</p>
+          <p class="inf-lede">${shown().length} თემა: ისწავლე C++ მაგალითებით, დააკვირდი ალგორითმებს ნაბიჯ-ნაბიჯ და შეამოწმე პასუხები აქვე.</p>
           <div class="inf-cta"><a class="inf-btn is-main" id="infGo" href="#"></a>
             <a class="inf-btn" href="${LAB}"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმების ლაბორატორია</a></div>
           <ul class="inf-stats">
-            <li><b>${shown().length}</b> თემა</li><li><b>${nProblems}</b> ამოცანა</li><li><b>${tags.area.length}</b> დონე</li><li><b>${LAB_TILES.length}</b> ლაბორატორია</li>
+            <li><b>${shown().length}</b> თემა</li><li><b>${keys.length}</b> ამოცანა</li><li><b>${tags.area.length}</b> დონე</li><li><b>${LAB_TILES.length}</b> ლაბორატორია</li>
           </ul>
         </div>
         <figure class="inf-editor" aria-hidden="true">
@@ -273,6 +327,8 @@
           <button type="button" data-view="map"><i class="fas fa-diagram-project" aria-hidden="true"></i> რუკა</button>
         </div>
       </section>
+      <div class="inf-search"><input type="search" aria-label="მოძებნე თემა ან ამოცანა" placeholder="მოძებნე თემა ან ამოცანა">
+        <span role="status"></span></div>
       <div class="inf-cf"></div>`);
     index.insertAdjacentHTML("beforeend", `<section class="inf-labs" aria-labelledby="infLabsTitle">
         <div class="inf-labs-head"><h2 id="infLabsTitle"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმების ლაბორატორია</h2>
@@ -283,9 +339,29 @@
     const totals = app.querySelector(".inf-totals");
     const views = app.querySelector(".inf-views");
 
+    const search = app.querySelector(".inf-search input");
+    const searchable = new Map(shown().map(r => [r.id, [r.title, r.id.replaceAll("-", " "),
+      TagUI.label("topic", r.group), ...r.practice.map(p => p[0])].join(" ").toLowerCase()]));
+    function filterList() {
+      const term = search.value.toLowerCase().trim().replaceAll("-", " ");
+      let matches = 0;
+      list.querySelectorAll("a.th-topic").forEach(a => {
+        const match = searchable.get(a.dataset.id).includes(term);
+        a.closest("li").hidden = !match;
+        if (match) matches++;
+      });
+      list.querySelectorAll(".th-group, .th-area").forEach(section => {
+        section.hidden = !section.querySelector("li:not([hidden])");
+      });
+      search.nextElementSibling.textContent = !term ? "" : matches ? `ნაპოვნია ${matches} თემა` : "თემა ვერ მოიძებნა";
+    }
+    search.addEventListener("input", filterList);
+
     head.closest(".th-index").querySelector(".inf-levels").addEventListener("click", e => {
       const a = e.target.closest("a[data-level]");
-      if (!a || view === "list") return;
+      if (!a) return;
+      search.value = "";
+      if (view === "list") { filterList(); return; }
       // the map has no level sections: go to the list first
       e.preventDefault();
       setView("list");
@@ -295,9 +371,8 @@
 
     function summary() {
       const rs = shown();
-      let s = 0, t = 0;
-      rs.forEach(r => { const c = count(r); s += c.solved; t += c.total; });
-      return { read: rs.filter(r => isRead(r.id)).length, topics: rs.length, solved: s, total: t };
+      return { read: rs.filter(r => isRead(r.id)).length, topics: rs.length,
+        solved: keys.filter(solved).length, total: keys.length };
     }
     /** "Start" (nothing opened) or "continue" with the first topic whose prerequisites are all opened. */
     function goButton() {
@@ -327,8 +402,9 @@
       index.classList.toggle("is-map", view === "map");
       goButton();
       levels();
+      search.parentElement.hidden = view === "map";
       if (view === "map") renderMap(list, shown(), topicHref, tags);
-      else { renderList(); decorateList(); }
+      else { renderList(); decorateList(); filterList(); }
     }
     function decorateList() {
       list.querySelectorAll(".th-area").forEach(sec => {

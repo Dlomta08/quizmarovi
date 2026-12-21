@@ -198,6 +198,67 @@
     if (value !== undefined) b.querySelector("b").textContent = value;
   });
 
+  // Pair the input with the auxiliary array used by the highlighted C++ code.
+  function pairedArrays(stage, a, name, size, from) {
+    stage.innerHTML = `<div class="inf-pair"><b>a</b>${arrayHtml(a, 0, "is-flat")}
+      <b>${name}</b>${arrayHtml(Array(size).fill("·"), from, "is-flat")}</div>`;
+  }
+
+  VIZ["prefix-sums"] = {
+    start: { a: [3, 1, 4, 1, 5, 9], queries: [[0, 2], [2, 4], [3, 3]] },
+    hint: "ზედა რიგში მოცემულია მასივი, ქვედაში კი პირველი i ელემენტის ჯამი. დააკვირდი, რომ p-ს ერთი დამატებითი უჯრა აქვს.",
+    frames({ a, queries }) {
+      const p = Array(a.length + 1).fill(0);
+      const out = [{ at: "vector<long long> p", values: p.slice(), text: "ცარიელი პრეფიქსის ჯამია 0.", vars: { "p[0]": 0 } }];
+      a.forEach((x, i) => {
+        p[i + 1] = p[i] + x;
+        out.push({ at: "p[i + 1] =", i, values: p.slice(), vars: { i, x },
+          text: `p[${i + 1}] = ${p[i]} + ${x} = ${p[i + 1]}. წინა ჯამს ერთი წევრი დავუმატეთ.` });
+      });
+      for (const [l, r] of queries) {
+        const sum = p[r + 1] - p[l];
+        out.push({ at: "cout << p", values: p, l, r, vars: { l, r, "ჯამი": sum },
+          text: `[${l}, ${r}] მონაკვეთის ჯამია p[${r + 1}] − p[${l}] = ${p[r + 1]} − ${p[l]} = ${sum}.` });
+      }
+      return out;
+    },
+    mount(stage, set, { a }) { pairedArrays(stage, a, "p", a.length + 1, 0); },
+    draw(stage, f) {
+      const [input, sums] = stage.querySelectorAll(".inf-array");
+      paintArray(input, i => ({ cls: i === f.i || (i >= f.l && i <= f.r) ? "is-mid" : "" }));
+      paintArray(sums, i => ({ value: f.values[i],
+        cls: f.l !== undefined ? (i === f.l || i === f.r + 1 ? "is-found" : "")
+          : i === (f.i ?? -1) + 1 ? "is-found" : i === f.i ? "is-mid" : "" }));
+    },
+  };
+
+  VIZ["lis"] = {
+    start: { a: [8, 3, 6, 4, 5, 2, 7] },
+    hint: "ქვედა რიგის ნომერი სიგრძეა. უჯრაში წერია ამ სიგრძის ქვემიმდევრობის უმცირესი შესაძლო ბოლო წევრი.",
+    frames({ a }) {
+      const tails = [], out = [{ at: "vector<int> tails", values: [], text: "თავიდან ქვემიმდევრობა ცარიელია.", vars: { n: a.length } }];
+      a.forEach((x, i) => {
+        const pos = tails.findIndex(v => v >= x);
+        const j = pos < 0 ? tails.length : pos;
+        out.push({ at: "auto it = lower_bound", i, j, values: tails.slice(), vars: { i, x },
+          text: pos < 0 ? "ყველა შენახული ბოლო წევრი ნაკლებია. სიგრძე გაიზრდება."
+            : `პირველი წევრი, რომელიც ${x}-ზე ნაკლები არ არის, არის ${tails[j]}.` });
+        tails[j] = x;
+        out.push({ at: pos < 0 ? "tails.push_back" : "else *it", i, j, updated: true, values: tails.slice(),
+          vars: { i, x, "tails.size()": tails.length }, text: `სიგრძისთვის ${j + 1} საუკეთესო ბოლო წევრი ახლა არის ${x}.` });
+      });
+      out.push({ at: "cout << tails.size()", values: tails, vars: { "tails.size()": tails.length },
+        text: `უგრძესი ზრდადი ქვემიმდევრობის სიგრძეა ${tails.length}. ქვედა რიგი მხოლოდ ბოლო წევრებს ინახავს.` });
+      return out;
+    },
+    mount(stage, set, { a }) { pairedArrays(stage, a, "tails", a.length, 1); },
+    draw(stage, f) {
+      const [input, tails] = stage.querySelectorAll(".inf-array");
+      paintArray(input, i => ({ cls: i === f.i ? "is-mid" : "" }));
+      paintArray(tails, i => ({ value: f.values[i] ?? "·", cls: i === f.j ? (f.updated ? "is-found" : "is-mid") : "" }));
+    },
+  };
+
   VIZ["bubble-sort"] = {
     start: { a: [5, 1, 4, 2, 8, 3] },
     hint: "ყვითელია წყვილი, რომელსაც ახლა ვადარებთ, მწვანე კი უკვე თავის ადგილასაა.",

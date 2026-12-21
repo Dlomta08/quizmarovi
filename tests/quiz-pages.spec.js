@@ -233,3 +233,47 @@ test('standard mode never asks about changing an answer', async ({ page }) => {
   await q1.locator('label.option-chip').nth(1).click();
   await expect(page.locator('.ans-change')).toHaveCount(0);
 });
+
+test('mistakes keep math and physics separate when retrying and saving answers', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('login-gate', 'off'));
+  const errors = watchErrors(page);
+  await page.route('**/auth.js?*', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'window.QuizAuth = { ready: Promise.resolve(), isLoggedIn: () => true, onChange() {} };'
+  }));
+  await page.route('**/cloud.js?*', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.QuizCloud = {
+      recordAttempt() {},
+      fetchAll: async () => [
+        { subject: 'physics', problem_id: 'physics-8-2025-26-2-1', attempts: 1, last_attempt_at: '2026-01-02' },
+        { subject: 'math', problem_id: '7-2025-26-2-1', attempts: 2, last_attempt_at: '2026-01-01' }
+      ]
+    };`
+  }));
+  await page.goto(`${base}/mistakes.html`);
+  await expect(page.locator('.mistake')).toHaveCount(2);
+  await page.locator('.acc-toolbar button').filter({ hasText: 'ფიზიკა' }).click();
+  await expect(page).toHaveURL(`${base}/random-quiz.html?subject=physics`);
+  await expect(page.locator('#quizForm fieldset')).toHaveCount(1);
+  await page.locator('#quizForm label').first().click();
+  expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('problem-progress')))))
+    .toEqual(['physics-8-2025-26-2-1']);
+  await page.locator('#quiz-info-container a').click();
+  await expect(page).toHaveURL(`${base}/mistakes.html`);
+  await page.locator('.mistake').last().locator('button').click();
+  await expect(page).toHaveURL(`${base}/random-quiz.html`);
+  await expect(page.locator('#quizForm fieldset')).toHaveCount(1);
+  await page.goto(`${base}/random-quiz.html?subject=physics`);
+  await expect(page.locator('#error-container')).toBeVisible();
+  await expect(page.locator('#quizForm fieldset')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('broken practice storage shows the recovery message', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => sessionStorage.setItem('randomQuizData', '['));
+  await page.goto(`${base}/random-quiz.html`);
+  await expect(page.locator('#error-container')).toBeVisible();
+  expect(errors).toEqual([]);
+});

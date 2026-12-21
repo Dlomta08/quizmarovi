@@ -42,10 +42,11 @@ long long gcdOf(long long a, long long b) {
 
 $$\operatorname{lcm}(a,b)=\frac{a\cdot b}{\gcd(a,b)}.$$
 
-კოდში **ჯერ ვყოფთ, მერე ვამრავლებთ**, რომ ნამრავლი არ გადაივსოს:
+ვიგულისხმოთ, რომ ორივე რიცხვი არაუარყოფითია. თუ რომელიმე ნულია, უმცირეს საერთო ჯერადად ნულს ვიღებთ. ეს ცალკე შევამოწმოთ, რათა ორი ნულის შემთხვევაში ნულზე გაყოფა ავიცილოთ. სხვა შემთხვევაში **ჯერ ვყოფთ, მერე ვამრავლებთ**. საბოლოო პასუხი `long long`-ში უნდა ეტეოდეს.
 
 ```cpp function
 long long lcmOf(long long a, long long b) {
+    if (a == 0 || b == 0) return 0;
     return a / gcd(a, b) * b;
 }
 ```
@@ -197,3 +198,4 @@ $1$-ს: საერთო გამყოფი სხვაობასაც
 - [LCM Problem](https://codeforces.com/problemset/problem/1389/A) — მარტივი. იპოვე ორი რიცხვი შუალედში, რომელთა lcm-იც შუალედშია.
 - [Two Divisors](https://codeforces.com/problemset/problem/1916/B) — საშუალო. იცი რიცხვის ორი უდიდესი გამყოფი. რა არის თვითონ რიცხვი?
 - [Common Divisors](https://cses.fi/problemset/task/1081) — რთული. $2\cdot10^5$ რიცხვიდან რომელ ორს აქვს უდიდესი საერთო გამყოფი? გადაარჩიე გამყოფები და არა წყვილები.
+- [EhAb AnD gCd](https://codeforces.com/problemset/problem/1325/A) — Codeforces · 800. იპოვე ორი დადებითი მთელი რიცხვი, რომელთა უდიდესი საერთო გამყოფისა და უმცირესი საერთო ჯერადის ჯამი მოცემულ რიცხვს უდრის.

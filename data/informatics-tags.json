@@ -52,7 +52,8 @@
       "id": "array-techniques", "ka": "მასივთან მუშაობის ხერხები", "area": "first-algorithms",
       "children": [
         { "id": "prefix-sums", "ka": "პრეფიქს ჯამები" },
-        { "id": "two-pointers", "ka": "ორი მაჩვენებელი" }
+        { "id": "two-pointers", "ka": "ორი მაჩვენებელი" },
+        { "id": "sliding-window", "ka": "მოძრავი ფანჯარა" }
       ]
     },
     {
@@ -79,6 +80,7 @@
         { "id": "graph-representation", "ka": "გრაფის შენახვა პროგრამაში" },
         { "id": "dfs", "ka": "სიღრმეში ძებნა (DFS)" },
         { "id": "bfs", "ka": "სიგანეში ძებნა (BFS)" },
+        { "id": "topological-sort", "ka": "ტოპოლოგიური სორტირება" },
         { "id": "dijkstra", "ka": "დეიქსტრას ალგორითმი" },
         { "id": "dsu-mst", "ka": "DSU და მინიმალური დამფარავი ხე" }
       ]
@@ -87,7 +89,8 @@
       "id": "dynamic-programming", "ka": "დინამიური პროგრამირება", "area": "olympiad",
       "children": [
         { "id": "dp-intro", "ka": "შესავალი დინამიურ პროგრამირებაში" },
-        { "id": "knapsack", "ka": "ზურგჩანთის ამოცანა" }
+        { "id": "knapsack", "ka": "ზურგჩანთის ამოცანა" },
+        { "id": "lis", "ka": "უგრძესი ზრდადი ქვემიმდევრობა (LIS)" }
       ]
     },
     {

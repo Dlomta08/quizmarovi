@@ -2,7 +2,7 @@
  * mistakes.js — the "mistakes notebook" page (mistakes.html).
  *
  * Shows the problems the logged-in student answered wrong and hasn't solved correctly yet
- * (the my_mistakes view in the database). Question text comes from data/problems.json.
+ * (the my_mistakes view in the database). Each subject has its own problem index.
  * "თავიდან ცდა" opens a practice quiz with that problem (practice.js); a correct answer there
  * is saved like any other, so the problem disappears from this list.
  */
@@ -12,16 +12,18 @@
   const content = document.getElementById("content");
   const MAX_RETRY_ALL = 25;               // "retry all" uses at most this many (most recent first)
 
-  let problemsById = null;                // "10-2025-26-1-7" -> row of data/problems.json
+  const indexes = new Map();
+  const subjectNames = { math: "მათემატიკა", physics: "ფიზიკა" };
 
-  function loadProblems() {
-    if (problemsById) return Promise.resolve(problemsById);
-    return fetch("data/problems.json", { cache: "no-cache" })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
-      .then(list => {
-        problemsById = new Map(list.map(p => [`${p.g}-${p.y}-${p.q}-${p.n}`, p]));
-        return problemsById;
-      });
+  async function loadProblems(subject) {
+    if (indexes.has(subject)) return indexes.get(subject);
+    const prefix = subject === "physics" ? "physics-" : "";
+    const response = await fetch(`data/${prefix}problems.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const list = await response.json();
+    const byId = new Map(list.map(p => [`${prefix}${p.g}-${p.y}-${p.q}-${p.n}`, p]));
+    indexes.set(subject, byId);
+    return byId;
   }
 
   function note(html) {
@@ -50,11 +52,11 @@
     return TagUI.label("topic", info.parent || t);
   }
 
-  function retry(list, button) {
+  function retry(list, button, subject) {
     const label = button.innerHTML;
     button.disabled = true;
     button.textContent = "იტვირთება...";
-    QuizPractice.start(list, { back: "mistakes.html", title: "შეცდომების გამეორება" }).catch(err => {
+    QuizPractice.start(list, { subject, back: "mistakes.html", title: "შეცდომების გამეორება" }).catch(err => {
       console.error(err);
       alert("ქვიზის შედგენა ვერ მოხერხდა. სცადე თავიდან.");
       button.innerHTML = label;
@@ -69,7 +71,7 @@
     const meta = document.createElement("div");
     meta.className = "mistake-meta";
     meta.append(`მე-${p.g} კლასი · ${p.y} · ${ord(p.q)} ქვიზი · №${p.n}`);
-    const group = topicGroupLabel(p);
+    const group = m.subject === "physics" ? subjectNames.physics : topicGroupLabel(p);
     if (group) {
       const tag = document.createElement("span");
       tag.className = "mistake-tag";
@@ -95,23 +97,28 @@
       '<button type="button" class="acc-btn"><i class="fas fa-rotate-right"></i>თავიდან ცდა</button>';
     row.querySelector("span").textContent = `${m.attempts} ცდა · ბოლოს: ${shortDate(m.last_attempt_at)}`;
     const btn = row.querySelector("button");
-    btn.addEventListener("click", () => retry([p], btn));
+    btn.addEventListener("click", () => retry([p], btn, m.subject));
 
     li.append(meta, q, row);
     return li;
   }
 
+  let latestRequest = 0;
   async function show() {
+    const request = ++latestRequest;
     if (!QuizAuth.isLoggedIn()) { showLoggedOut(); return; }
     note("<p>იტვირთება...</p>");
     try {
-      const [rows, byId] = await Promise.all([
-        QuizCloud.fetchAll("my_mistakes", "problem_id, attempts, last_attempt_at", "last_attempt_at"),
-        loadProblems(),
+      const [rows] = await Promise.all([
+        QuizCloud.fetchAll("my_mistakes", "subject, problem_id, attempts, last_attempt_at", "last_attempt_at"),
         TagUI.ready,
       ]);
-      // skip problems that no longer exist in the quiz files
-      const items = rows.map(m => ({ m, p: byId.get(m.problem_id) })).filter(x => x.p);
+      if (request !== latestRequest) return;
+      const subjects = Object.keys(subjectNames).filter(subject => rows.some(m => m.subject === subject));
+      await Promise.all(subjects.map(loadProblems));
+      if (request !== latestRequest) return;
+      // Preserve most-recent-first order across subjects.
+      const items = rows.map(m => ({ m, p: indexes.get(m.subject)?.get(m.problem_id) })).filter(x => x.p);
 
       if (!items.length) {
         note(`<p>შეცდომები არ გაქვს 🎉</p>
@@ -123,11 +130,20 @@
       content.textContent = "";
       const toolbar = document.createElement("div");
       toolbar.className = "acc-toolbar";
-      toolbar.innerHTML = `<span class="acc-count">${items.length} ამოცანა</span>` +
-        '<button type="button" class="acc-btn"><i class="fas fa-rotate-right"></i>ყველას თავიდან ცდა</button>';
-      const allBtn = toolbar.querySelector("button");
-      if (items.length > MAX_RETRY_ALL) allBtn.title = `ბოლო ${MAX_RETRY_ALL} შეცდომა`;
-      allBtn.addEventListener("click", () => retry(items.slice(0, MAX_RETRY_ALL).map(x => x.p), allBtn));
+      toolbar.innerHTML = `<span class="acc-count">${items.length} ამოცანა</span>`;
+      // Each practice quiz loads source files and records answers for one subject.
+      for (const subject of subjects) {
+        const list = items.filter(x => x.m.subject === subject).map(x => x.p);
+        if (!list.length) continue;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "acc-btn";
+        btn.innerHTML = '<i class="fas fa-rotate-right"></i>';
+        btn.append(list.length > MAX_RETRY_ALL ? `ბოლო ${MAX_RETRY_ALL} შეცდომის გამეორება` : "ყველას თავიდან ცდა");
+        if (subjects.length > 1 || subject === "physics") btn.prepend(subjectNames[subject] + " · ");
+        btn.addEventListener("click", () => retry(list.slice(0, MAX_RETRY_ALL), btn, subject));
+        toolbar.appendChild(btn);
+      }
 
       const ul = document.createElement("ul");
       ul.className = "mistake-list";
@@ -137,6 +153,7 @@
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([ul]).catch(() => {});
       else window.addEventListener("load", () => window.MathJax && MathJax.typesetPromise && MathJax.typesetPromise([ul]), { once: true });
     } catch (err) {
+      if (request !== latestRequest) return;
       console.error(err);
       note("<p>ჩატვირთვა ვერ მოხერხდა. სცადე გვერდის განახლება.</p>");
     }

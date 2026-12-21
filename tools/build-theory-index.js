@@ -63,6 +63,7 @@ function build(subjectId) {
   const S = subjectOf(subjectId);
   const DIR = path.join(ROOT, S.dir);
   const tags = JSON.parse(fs.readFileSync(path.join(ROOT, S.tags), "utf8"));
+  const exercises = S.id === "informatics" ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/informatics-exercises.json"), "utf8")) : {};
   const problemsFile = S.problems && path.join(ROOT, S.problems);
   const problems = problemsFile && fs.existsSync(problemsFile) ? JSON.parse(fs.readFileSync(problemsFile, "utf8")) : [];
   const count = {};
@@ -84,7 +85,7 @@ function build(subjectId) {
       words: doc.words,
       n: count[t.id] || 0,
       // informatics: the prerequisites (the /informatics map draws them) and the "ივარჯიშე" links (progress on the list)
-      ...(S.id === "informatics" ? { pre: Array.isArray(m.prerequisites) ? m.prerequisites : [], practice: practiceLinks(doc.body) } : {}),
+      ...(S.id === "informatics" ? { pre: Array.isArray(m.prerequisites) ? m.prerequisites : [], practice: practiceLinks(doc.body), exercises: exercises[t.id] || [] } : {}),
     });
   });
   if (S.id === "informatics") {

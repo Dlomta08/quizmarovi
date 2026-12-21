@@ -11,7 +11,7 @@
  *
  *     node tools/validate-theory.js --informatics [basics|<group>|<topic-id> ...]
  *                                                    informatics pages (informatics/, data/informatics-tags.json):
- *                                                    grades: [], a "## ივარჯიშე" section with 3–5 Codeforces / CSES
+ *                                                    grades: [], a "## ივარჯიშე" section with 3–6 Codeforces / CSES
  *                                                    links, known :::viz ids; missing files are only warnings
  *                                                    (the C++ code itself is checked by tools/check-cpp.mjs)
  *
@@ -74,6 +74,11 @@ const grade12Only = t => (t.grades || []).length > 0 && t.grades.every(g => g > 
 const missing = scoped.filter(t => !files.includes(t.id + ".md") && !grade12Only(t));
 missing.forEach(t => (informatics ? warn : err)(t.id, "theory file is missing"));
 
+const exercises = informatics ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/informatics-exercises.json"), "utf8")) : {};
+for (const id of Object.keys(exercises)) {
+  if (!byId.has(id)) err(id, "inline exercises have no matching topic");
+}
+
 const docs = new Map();
 scoped.filter(t => files.includes(t.id + ".md")).forEach(t => {
   docs.set(t.id, TheoryLib.parse(fs.readFileSync(path.join(DIR, t.id + ".md"), "utf8")));
@@ -133,11 +138,25 @@ docs.forEach((doc, id) => {
   });
   if (!informatics && found.includes("ივარჯიშე")) err(id, 'section "## ივარჯიშე" is for informatics pages only');
   if (informatics) {
+    const tasks = exercises[id];
+    if (!Array.isArray(tasks) || tasks.length < 2) err(id, "expected at least two inline exercises");
+    else {
+      const questions = new Set();
+      for (const task of tasks) {
+        if (typeof task?.question !== "string" || !task.question.trim() ||
+            typeof task.explanation !== "string" || !task.explanation.trim() || !Number.isSafeInteger(task.answer)) {
+          err(id, "each inline exercise needs a question, integer answer and explanation");
+          continue;
+        }
+        if (questions.has(task.question.trim())) err(id, "duplicate inline question");
+        questions.add(task.question.trim());
+      }
+    }
     const part = doc.body.split(/^##[ \t]+ივარჯიშე[ \t]*$/m)[1];
     if (part === undefined) err(id, 'section "## ივარჯიშე" is missing');
     else {
       const items = part.split(/\r?\n/).filter(l => /^- /.test(l));
-      if (items.length < 3 || items.length > 5) err(id, `${items.length} practice problems (need 3–5)`);
+      if (items.length < 3 || items.length > 6) err(id, `${items.length} practice problems (need 3–6)`);
       items.forEach(l => {
         if (!/^- \[[^\]]+\]\(https:\/\/(codeforces\.com\/problemset\/problem\/\d+\/[A-Z]\d?|cses\.fi\/problemset\/task\/\d+)\) — .{10,}/.test(l)) {
           err(id, `practice problem should be "- [Name](Codeforces or CSES link) — note": ${l.slice(0, 70)}`);

@@ -6,14 +6,14 @@
     <base href="/">
     <script>window.SITE_SUBJECT = "informatics";</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="პრიორიტეტული რიგი (priority queue) ისეთი რიგია, სადაც პირველი გამოდის არა ის, ვინც ადრე მოვიდა, არამედ ის, ვინც ყველაზე მნიშვნელოვანია.">
+    <meta name="description" content="პრიორიტეტული რიგიდან (priority queue) პირველად უმაღლესი პრიორიტეტის მქონე ელემენტს ვიღებთ. მაგალითად, თუ ამოცანებს სირთულის მიხედვით ვირჩევთ და ჯერ ყველაზე…">
     <link rel="canonical" href="https://www.komaroviqvizebi.ge/informatics/priority-queue">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="კომაროვის ქვიზები">
     <meta property="og:locale" content="ka_GE">
     <meta property="og:title" content="პრიორიტეტული რიგი · თეორია">
     <meta property="og:url" content="https://www.komaroviqvizebi.ge/informatics/priority-queue">
-    <meta property="og:description" content="პრიორიტეტული რიგი (priority queue) ისეთი რიგია, სადაც პირველი გამოდის არა ის, ვინც ადრე მოვიდა, არამედ ის, ვინც ყველაზე მნიშვნელოვანია.">
+    <meta property="og:description" content="პრიორიტეტული რიგიდან (priority queue) პირველად უმაღლესი პრიორიტეტის მქონე ელემენტს ვიღებთ. მაგალითად, თუ ამოცანებს სირთულის მიხედვით ვირჩევთ და ჯერ ყველაზე…">
     <meta property="og:image" content="https://www.komaroviqvizebi.ge/icons/share.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <link rel="stylesheet" href="theme.css?v=48">
     <link rel="stylesheet" href="theory.css?v=10">
-    <link rel="stylesheet" href="informatics.css?v=6">
+    <link rel="stylesheet" href="informatics.css?v=7">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -55,10 +55,10 @@
     <script src="feedback.js?v=8" defer></script>
     <script src="notice.js?v=8" defer></script>
     <script>window.THEORY_TOPIC = "priority-queue";</script>
-    <script src="informatics.js?v=5" defer></script>
-    <script src="informatics-progress.js?v=2" defer></script>
+    <script src="informatics.js?v=6" defer></script>
+    <script src="informatics-progress.js?v=3" defer></script>
     <script src="theory.js?v=14" defer></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"პრიორიტეტული რიგი","description":"პრიორიტეტული რიგი (priority queue) ისეთი რიგია, სადაც პირველი გამოდის არა ის, ვინც ადრე მოვიდა, არამედ ის, ვინც ყველაზე მნიშვნელოვანია.","url":"https://www.komaroviqvizebi.ge/informatics/priority-queue","inLanguage":"ka","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".th-wrap"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"პრიორიტეტული რიგი","description":"პრიორიტეტული რიგიდან (priority queue) პირველად უმაღლესი პრიორიტეტის მქონე ელემენტს ვიღებთ. მაგალითად, თუ ამოცანებს სირთულის მიხედვით ვირჩევთ და ჯერ ყველაზე…","url":"https://www.komaroviqvizebi.ge/informatics/priority-queue","inLanguage":"ka","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".th-wrap"}}</script>
 </head>
 <body>
     <nav class="main-nav">
@@ -77,7 +77,7 @@
     <main class="th-wrap" id="app" aria-live="polite">
         <article class="th-static">
           <h1 class="th-title">პრიორიტეტული რიგი</h1>
-          <p>პრიორიტეტული რიგი (priority queue) ისეთი რიგია, სადაც პირველი გამოდის არა ის, ვინც ადრე მოვიდა, არამედ ის, ვინც <strong>ყველაზე მნიშვნელოვანია</strong>. ასე მუშაობს სასწრაფო დახმარების მიმღები: ჯერ ყველაზე მძიმე პაციენტი.</p>
+          <p>პრიორიტეტული რიგიდან (priority queue) პირველად უმაღლესი პრიორიტეტის მქონე ელემენტს ვიღებთ. მაგალითად, თუ ამოცანებს სირთულის მიხედვით ვირჩევთ და ჯერ ყველაზე რთულის ამოხსნა გვინდა, შეგვიძლია პრიორიტეტად სირთულის ქულა გამოვიყენოთ.</p>
           <p class="th-loading">იტვირთება...</p>
         </article>
     </main>

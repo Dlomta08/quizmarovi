@@ -106,15 +106,19 @@
     </footer>
 
     <script>
-        const storedData = sessionStorage.getItem('randomQuizData');
-        const storedConfig = sessionStorage.getItem('randomQuizConfig');
-        
-        if (!storedData) {
+        // A tab may revisit an old random quiz URL after generating one for the other subject.
+        // Never grade those stored questions against the wrong subject's answer key.
+        let config, questions;
+        try {
+            config = JSON.parse(sessionStorage.getItem('randomQuizConfig'));
+            questions = JSON.parse(sessionStorage.getItem('randomQuizData'));
+        } catch { /* unavailable or incomplete session */ }
+        if (!Array.isArray(questions) || !questions.length ||
+            (config?.subject && config.subject !== QuizSite.subject.id)) {
             document.getElementById('error-container').style.display = 'block';
             document.getElementById('quiz-title').style.display = 'none';
         } else {
-            window.quizData = JSON.parse(storedData);
-            let config = storedConfig ? JSON.parse(storedConfig) : null;
+            window.quizData = questions;
 
             // topic practice from the topic map (mastery.js): answers count only for this topic
             if (config && typeof config.topic === 'string' && /^[a-z0-9-]{1,40}$/.test(config.topic)) {
@@ -126,15 +130,25 @@
             const quizName = config && typeof config.title === 'string' ? config.title : 'შემთხვევითი ქვიზი';
             document.getElementById("quiz-title").textContent = `${quizName} (${window.quizData.length} ამოცანა)`;
             
-            if (config) {
+            if (Array.isArray(config?.classes)) {
                 const infoContainer = document.getElementById('quiz-info-container');
                 const classText = config.classes.map(c => `${c}`).join(', ');
                 infoContainer.innerHTML = `
                     <div class="quiz-info-box">
-                        <strong>კლასები:</strong> ${classText};<br>
-                        <small>მოძებნილი ამოცანები: ${config.totalAvailable} | არჩეული: ${window.quizData.length}</small>
+                        <strong>კლასები:</strong> <span></span>;<br>
+                        <small>მოძებნილი ამოცანები: <span></span> | არჩეული: ${window.quizData.length}</small>
                     </div>
                 `;
+                const [grades, count] = infoContainer.querySelectorAll('span');
+                grades.textContent = classText;
+                count.textContent = config.totalAvailable ?? questions.length;
+            }
+            if (typeof config?.back === 'string' &&
+                /^(?:(?:index|problems|mastery|mistakes|theory)(?:\.html)?|theory\/physics\/[a-z0-9-]+(?:\.html)?)(?:\?.*)?$/.test(config.back)) {
+                const link = document.createElement('a');
+                link.href = config.back;
+                link.textContent = '← უკან დაბრუნება';
+                document.getElementById('quiz-info-container').appendChild(link);
             }
             
             // A one-question quiz (daily problem, one retried mistake), topic practice and a quiz of open questions

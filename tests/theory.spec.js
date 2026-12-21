@@ -100,6 +100,19 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
         await expect(page.locator('.katex-error')).toHaveCount(0);
         await expect(page.locator('.th-example')).toHaveCount(3);
         await expect(page.locator('.th-check')).toHaveCount(3);
+        if (row.subject === 'informatics') {
+          const exercises = page.locator('.inf-exercise');
+          expect(row.exercises.length).toBeGreaterThanOrEqual(2);
+          await expect(exercises).toHaveCount(row.exercises.length);
+          for (const [i, task] of row.exercises.entries()) {
+            const form = exercises.nth(i);
+            await form.locator('input').fill(String(task.answer));
+            await form.locator('button').click();
+            await expect(form.locator('[role=status]')).toHaveText('✓ სწორია!');
+            await expect(form.locator('.th-reveal-body')).toContainText(task.explanation);
+            await form.locator('summary').click();
+          }
+        }
         // no formula needs sideways scrolling (checked with all solutions open)
         const wide = await page.evaluate(() => {
           const open = [...document.querySelectorAll('details')].filter(d => !d.open);
@@ -206,6 +219,14 @@ const PICTURES = [
     const best = viz.locator('.inf-vars div', { hasText: 'best' }).locator('dd');
     await expect(best).toHaveText('4');
     return async finish => { await viz.locator('input').fill('0'); await finish(); await expect(best).toHaveText('0'); };
+  }],
+  ['prefix-sums', 'prefix-sums', async viz => {
+    await expect(viz.locator('.inf-array').last().locator('b')).toHaveText(['0', '3', '4', '8', '9', '14', '23']);
+    await expect(viz.locator('.inf-say')).toContainText('9 − 8 = 1');
+  }],
+  ['lis', 'lis', async viz => {
+    await expect(viz.locator('.inf-array').last().locator('b')).toHaveText(['2', '4', '5', '7', '·', '·', '·']);
+    await expect(viz.locator('.inf-vars dd')).toHaveText('4');
   }],
   ['stack', 'stack', async viz => {
     await expect(viz.locator('.inf-line.is-now')).toContainText('return st.empty()');

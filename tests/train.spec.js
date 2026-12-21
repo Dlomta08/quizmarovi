@@ -27,7 +27,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 let server, base;
 test.beforeAll(async () => {
   server = http.createServer((req, res) => {
-    const file = path.join(ROOT, decodeURIComponent((req.url || '/').split('?')[0]));
+    const file = path.join(ROOT, decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/$/, '/index.html'));
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404); return res.end(); }
@@ -148,24 +148,14 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
   test.describe(device, () => {
     test.use({ viewport: { width, height } });
 
-    test('top-bar links: a named place goes there, "უკან დაბრუნება" goes back', async ({ page }) => {
-      // hub -> board -> (back) hub: "მთავარი" must open the home page, not go back to the board
-      await page.goto(`${base}/train.html`);
-      await page.goto(`${base}/board.html`);
-      await page.goBack();
-      await expect(page).toHaveURL(/train\.html$/);
-      await page.locator('.main-nav a.logo').click();
-      await expect(page).toHaveURL(/index\.html$/);
-      // drills -> formulas: "ვარჯიში" opens the hub, not the drills page
-      await page.goto(`${base}/drills.html`);
-      await page.goto(`${base}/formulas.html`);
-      await page.locator('.main-nav a.logo').click();
-      await expect(page).toHaveURL(/train\.html$/);
-      // a "უკან დაბრუნება" link still works like the browser's Back button
-      await page.goto(`${base}/train.html`);
-      await page.goto(`${base}/problems.html`, { referer: `${base}/train.html` });   // as if a link on the hub was clicked
-      await page.locator('.main-nav a.logo').click();
-      await expect(page).toHaveURL(/train\.html$/);
+    test('the site logo opens home regardless of the previous page', async ({ page }) => {
+      for (const path of ['train', 'formulas', 'problems']) {
+        await page.goto(`${base}/drills.html`);
+        await page.goto(`${base}/${path}.html`, { referer: `${base}/drills.html` });
+        await page.locator('.main-nav a.logo').click();
+        await expect(page).toHaveURL(`${base}/`);
+        await expect(page.locator('body.home')).toBeVisible();
+      }
     });
 
     test('login wall: a guest sees the sign-in card everywhere but the quizzes', async ({ browser }) => {
@@ -188,7 +178,7 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await page.goto(`${base}/train.html`);
       await expect(page.locator('.gate-card')).toBeVisible({ timeout: 20000 });
       await page.locator('.main-nav a.logo').click();
-      await expect(page).toHaveURL(/index\.html$/);
+      await expect(page).toHaveURL(`${base}/`);
       await page.close();
     });
 
@@ -242,6 +232,9 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await expect.poll(() => page.evaluate(k => (JSON.parse(localStorage.getItem(k)) || []).length, `board:${withOptions}`)).toBe(0);
       expect(await inked()).toBe(false);
       await page.locator('#drawUndo').click();
+      // Leave before the debounced save runs. The restored stroke must survive.
+      await page.reload();
+      await page.waitForSelector('body[data-board-ready]');
       expect(await inked()).toBe(true);
       // the board is endless: zoom buttons, the hand moves the stroke off screen, the % button brings the drawing back
       await page.locator('#drawZoomIn').click();
@@ -257,7 +250,7 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
       await page.mouse.up();
       expect(await grid()).not.toBe(before);
       await page.mouse.wheel(0, 3000);
-      expect(await inked()).toBe(false);
+      await expect.poll(inked).toBe(false);
       expect(await page.evaluate(k => (JSON.parse(localStorage.getItem(k)) || []).length, `board:${withOptions}`)).toBe(1);
       await page.locator('#drawZoom').click();
       expect(await inked()).toBe(true);

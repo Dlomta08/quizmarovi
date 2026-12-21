@@ -495,14 +495,24 @@
       paint();
     }
 
+    function flushDrawing() {
+      if (!saveTimer) return;
+      clearTimeout(saveTimer);
+      saveTimer = 0;
+      if (!sync.room && JSON.stringify(strokes).length < 400000) store.set(KEY, strokes);
+    }
+
     function save() {
       if (sync.room) return;                          // a room's drawing is saved by the room, not on this device
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        const data = JSON.stringify(strokes);
-        if (data.length < 400000) store.set(KEY, strokes);
-      }, 300);
+      saveTimer = setTimeout(flushDrawing, 300);
     }
+
+    // Navigation or a suspended tab can interrupt the pending save.
+    window.addEventListener("pagehide", flushDrawing);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) flushDrawing();
+    });
 
     /** Applies a step to the list; returns it with only what really changed (for undo and the room). */
     function apply(add, remove) {
@@ -700,7 +710,7 @@
       setSheet(id) {
         const next = "board:" + (id || "free");
         if (next === KEY) return;
-        if (tools.draw && !sync.room) { clearTimeout(saveTimer); if (JSON.stringify(strokes).length < 400000) store.set(KEY, strokes); }
+        flushDrawing();
         views.set(KEY, view);
         KEY = next;
         view = views.get(KEY) || { x: 0, y: 0, z: 1 };

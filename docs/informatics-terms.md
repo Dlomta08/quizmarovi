@@ -26,7 +26,7 @@ memory დრო / მეხსიერება · comparison function შე�
 **Graphs.** graph გრაფი · vertex / edge წვერო / წიბო · neighbor მეზობელი · directed / undirected მიმართული / არამიმართული · weight /
 weighted graph წონა / წონიანი გრაფი · path / shortest path გზა / უმოკლესი გზა · distance მანძილი · source საწყისი წვერო · visited
 ნანახი · to mark მონიშვნა · layer ფენა · connected component ბმული კომპონენტი · state / move მდგომარეობა / სვლა · maze ლაბირინთი ·
-BFS სიგანეში ძებნა · DFS სიღრმეში ძებნა · cycle ციკლი · degree წვეროს ხარისხი · adjacency list / matrix მეზობლობის სია / მატრიცა ·
+BFS სიგანეში ძებნა · DFS სიღრმეში ძებნა · cycle ციკლი · degree წვეროს ხარისხი · in-degree შემომავალი ხარისხი · adjacency list / matrix მეზობლობის სია / მატრიცა ·
 Dijkstra's algorithm დეიქსტრას ალგორითმი · minimum spanning tree მინიმალური დამფარავი ხე · tree / root / leaf ხე / ფესვი / ფოთოლი ·
 parent / child მშობელი / შვილი.
 
