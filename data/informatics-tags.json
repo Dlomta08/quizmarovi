@@ -8,6 +8,12 @@
   ],
   "topics": [
     {
+      "id": "start-here", "ka": "შესავალი", "area": "basics",
+      "children": [
+        { "id": "getting-started", "ka": "საიდან დავიწყოთ", "intro": true }
+      ]
+    },
+    {
       "id": "first-programs", "ka": "პირველი პროგრამები", "area": "basics",
       "children": [
         { "id": "input-output", "ka": "პირველი პროგრამა, შეტანა და გამოტანა" },

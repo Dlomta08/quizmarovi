@@ -98,8 +98,8 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
         await page.waitForSelector('body[data-theory-ready]');
         await expect(page.locator('.th-math-error')).toHaveCount(0);
         await expect(page.locator('.katex-error')).toHaveCount(0);
-        await expect(page.locator('.th-example')).toHaveCount(3);
-        await expect(page.locator('.th-check')).toHaveCount(3);
+        await expect(page.locator('.th-example')).toHaveCount(row.intro ? 1 : 3);
+        await expect(page.locator('.th-check')).toHaveCount(row.intro ? 0 : 3);
         if (row.subject === 'informatics') {
           const exercises = page.locator('.inf-exercise');
           expect(row.exercises.length).toBeGreaterThanOrEqual(2);

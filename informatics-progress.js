@@ -194,7 +194,10 @@
     markRead(row.id);
     const head = [...app.querySelectorAll(".th-content h2")].find(h => h.textContent.trim() === "ივარჯიშე");
     const ul = head && head.nextElementSibling && head.nextElementSibling.tagName === "UL" ? head.nextElementSibling : null;
-    if (!ul) return;
+    if (!ul) {   // the introduction: only our own exercises, after the section's text
+      if (head) (row.exercises || []).forEach((exercise, i) => head.parentElement.append(exerciseForm(row, exercise, i)));
+      return;
+    }
     const items = [...ul.children].map(li => ({ li, a: li.querySelector('a[href^="http"]') })).filter(x => x.a);
     ul.classList.add("inf-practice");
     const bar = document.createElement("div");
@@ -376,7 +379,9 @@
     }
     /** "Start" (nothing opened) or "continue" with the first topic whose prerequisites are all opened. */
     function goButton() {
-      const rs = shown();
+      // the introduction is the first step of a new student, never the "continue" of one who has already begun
+      const begun = shown().some(r => !r.intro && isRead(r.id));
+      const rs = shown().filter(r => !(begun && r.intro));
       const go = app.querySelector("#infGo");
       const started = rs.some(r => isRead(r.id));
       const next = rs.find(r => statusOf(r) === "next") || rs.find(r => statusOf(r) !== "done") || rs[0];
@@ -415,7 +420,7 @@
           h2.insertAdjacentHTML("afterend", `<p class="inf-area-desc">${esc(LEVELS[sec.dataset.area] || "")}</p>`);
         }
       });
-      let n = 0;
+      let n = rows.some(r => r.intro && visible(r.id)) ? -1 : 0;   // the introduction is 00, the first topic stays 01
       list.querySelectorAll("a.th-topic").forEach(a => {
         n++;
         const r = rows.find(x => x.id === a.dataset.id);

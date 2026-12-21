@@ -47,7 +47,7 @@ function topicList(tags) {
   tags.topics.forEach(g => {
     const kids = g.children || [];
     if (!kids.length) out.push({ id: g.id, ka: g.ka, area: g.area, group: g.id, grades: g.grades || [] });
-    kids.forEach(c => out.push({ id: c.id, ka: c.ka, area: g.area, group: g.id, grades: c.grades || [] }));
+    kids.forEach(c => out.push({ id: c.id, ka: c.ka, area: g.area, group: g.id, grades: c.grades || [], ...(c.intro ? { intro: true } : {}) }));
   });
   return out;
 }
@@ -84,6 +84,7 @@ function build(subjectId) {
       reviewed: m.reviewed === true,
       words: doc.words,
       n: count[t.id] || 0,
+      ...(t.intro ? { intro: true } : {}),   // an introduction with its own headings (informatics/getting-started.md)
       // informatics: the prerequisites (the /informatics map draws them) and the "ივარჯიშე" links (progress on the list)
       ...(S.id === "informatics" ? { pre: Array.isArray(m.prerequisites) ? m.prerequisites : [], practice: practiceLinks(doc.body), exercises: exercises[t.id] || [] } : {}),
     });

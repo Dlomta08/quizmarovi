@@ -23,6 +23,8 @@
  *   - sections missing or out of order, unknown "##" headings
  *   - not exactly 3 examples each with one :::solution, or 3 :::check each with one :::answer
  *   - broken ::: blocks, a stray "$", an unescaped "%" in a formula, or a formula KaTeX can't render
+ * A topic with "intro": true in the taxonomy (informatics/getting-started.md) is an introduction: it chooses its own
+ * headings and needs no fixed number of examples, checks or practice links.
  * Warnings: word count outside 400–900, example levels not მარტივი → საშუალო → რთული,
  *   grades different from tags.json, a prerequisite/next with no theory file yet.
  */
@@ -125,6 +127,7 @@ docs.forEach((doc, id) => {
 
   // sections
   const found = doc.headings;
+  if (!t.intro) {
   const name = s => [s.ka].concat(s.alt || []);
   let pos = 0;
   TheoryLib.SECTIONS.forEach(s => {
@@ -136,6 +139,7 @@ docs.forEach((doc, id) => {
   found.forEach(h => {
     if (!TheoryLib.SECTIONS.some(s => name(s).includes(h))) err(id, `unknown section "## ${h}"`);
   });
+  }
   if (!informatics && found.includes("ივარჯიშე")) err(id, 'section "## ივარჯიშე" is for informatics pages only');
   if (informatics) {
     const tasks = exercises[id];
@@ -153,7 +157,8 @@ docs.forEach((doc, id) => {
       }
     }
     const part = doc.body.split(/^##[ \t]+ივარჯიშე[ \t]*$/m)[1];
-    if (part === undefined) err(id, 'section "## ივარჯიშე" is missing');
+    if (t.intro) { /* no links to other sites needed */ }
+    else if (part === undefined) err(id, 'section "## ივარჯიშე" is missing');
     else {
       const items = part.split(/\r?\n/).filter(l => /^- /.test(l));
       if (items.length < 3 || items.length > 6) err(id, `${items.length} practice problems (need 3–6)`);
@@ -171,8 +176,8 @@ docs.forEach((doc, id) => {
   const examples = top.filter(n => n.kind === "example");
   const checks = top.filter(n => n.kind === "check");
   const count = (n, kind) => n.children.filter(c => typeof c !== "string" && c.kind === kind).length;
-  if (examples.length !== 3) err(id, `${examples.length} examples (need 3)`);
-  if (checks.length !== 3) err(id, `${checks.length} self-check questions (need 3)`);
+  if (!t.intro && examples.length !== 3) err(id, `${examples.length} examples (need 3)`);
+  if (!t.intro && checks.length !== 3) err(id, `${checks.length} self-check questions (need 3)`);
   examples.forEach(n => { if (count(n, "solution") !== 1) err(id, `example on line ${n.line} needs exactly one :::solution`); });
   checks.forEach(n => { if (count(n, "answer") !== 1) err(id, `check on line ${n.line} needs exactly one :::answer`); });
   const levels = examples.map(n => n.title);
@@ -212,7 +217,7 @@ docs.forEach((doc, id) => {
     }
   });
 
-  if (doc.words < 400 || doc.words > 900) warn(id, `${doc.words} words (aim for 400–900)`);
+  if (!t.intro && (doc.words < 400 || doc.words > 900)) warn(id, `${doc.words} words (aim for 400–900)`);
 });
 
 // ---------------------------------------------------------------- prerequisite loops

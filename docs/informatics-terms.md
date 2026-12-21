@@ -42,4 +42,4 @@ deque ორმხრივი რიგი · sliding window მოძრავ
 entry / exit time შესვლის / გამოსვლის დრო · subtree ქვეხე · ancestor წინაპარი · topological sort ტოპოლოგიური სორტირება ·
 relaxation გაუმჯობესება · representative of a set წარმომადგენელი · path compression გზის შემოკლება · spanning tree დამფარავი ხე ·
 Kruskal's algorithm კრასკალის ალგორითმი · memoization რეკურსია მახსოვრობით · 0-1 / unbounded knapsack 0-1 / შეუზღუდავი ზურგჩანთა ·
-increasing subsequence ზრდადი ქვემიმდევრობა · modulo ნაშთი / მოდული · matrix მატრიცა · identity matrix ერთეულოვანი მატრიცა.
+increasing subsequence ზრდადი ქვემიმდევრობა · verdict ვერდიქტი · online judge შემმოწმებელი სისტემა · editor რედაქტორი · compiler კომპილატორი · modulo ნაშთი / მოდული · matrix მატრიცა · identity matrix ერთეულოვანი მატრიცა.

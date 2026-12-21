@@ -230,8 +230,14 @@ test('the lab is linked from /informatics and the topic pages', async ({ page })
   await page.goto(`${base}/informatics.html`);
   await expect(page.locator('.inf-cta a[href="algo.html"]')).toBeVisible();
   await expect(page.locator('.inf-lab-tile')).toHaveCount(5);
-  // the hero's main button starts at the first topic
-  await expect(page.locator('#infGo')).toHaveAttribute('href', /input-output/);
+  // the hero's main button starts at the introduction (number 00) ...
+  await expect(page.locator('#infGo')).toHaveAttribute('href', /getting-started/);
+  await expect(page.locator('a.th-topic[data-id="getting-started"] .inf-num')).toHaveText('00');
+  await expect(page.locator('a.th-topic[data-id="input-output"] .inf-num')).toHaveText('01');
+  // ... but a student who has already begun is not sent back to it
+  await page.evaluate(() => localStorage.setItem('inf-read', JSON.stringify({ 'input-output': 1 })));
+  await page.reload();
+  await expect(page.locator('#infGo')).toHaveAttribute('href', /variables/);
   await page.goto(`${base}/informatics.html?topic=dijkstra`);
   await expect(page.locator('.inf-lab-btn')).toHaveAttribute('href', 'algo.html?sim=graph-dijkstra');
   await page.locator('.inf-lab-btn').click();
