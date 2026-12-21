@@ -6,7 +6,7 @@ group: graphs
 grades: []
 prerequisites: [graph-representation, queue, bfs]
 next: [dp-intro, priority-queue]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

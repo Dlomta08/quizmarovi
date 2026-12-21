@@ -239,7 +239,7 @@ test('the lab is linked from /informatics and the topic pages', async ({ page })
   await expect(page.locator('#alTheory a')).toHaveAttribute('href', '/informatics/dijkstra.html');
 });
 
-test('lesson search, draft navigation and remembered map view', async ({ page }) => {
+test('lesson search, opening a found lesson and remembered map view', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/informatics.html`);
   const search = page.getByRole('searchbox');
@@ -251,7 +251,8 @@ test('lesson search, draft navigation and remembered map view', async ({ page })
   await expect(page.locator('.inf-search [role=status]')).toContainText('ვერ მოიძებნა');
   await search.fill('მოძრავი ფანჯარა');
   await page.locator('.th-topic:visible').click();
-  await expect(page.locator('.th-draft')).toBeVisible();
+  await expect(page).toHaveURL(/informatics\/sliding-window\.html$/);
+  await expect(page.locator('.th-draft')).toHaveCount(0);
   await expect(page.locator('.inf-exercise')).toHaveCount(2);
   await page.goto(`${base}/informatics.html`);
   await page.locator('[data-view=map]').click();
@@ -303,14 +304,14 @@ test('disconnecting a Codeforces handle ignores its pending response', async ({ 
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('inf-cf-solved')).handle)).toBe('student1');
 });
 
-test('new Codeforces exercises sync on the draft lessons', async ({ page }) => {
+test('new Codeforces exercises sync on the new lessons', async ({ page }) => {
   await page.route('https://codeforces.com/api/**', route => route.fulfill({
     json: { status: 'OK', result: [
       { verdict: 'OK', problem: { contestId: 510, index: 'C' } },
       { verdict: 'WRONG_ANSWER', problem: { contestId: 1385, index: 'E' } },
     ] }
   }));
-  await page.goto(`${base}/informatics.html?topic=topological-sort`);
+  await page.goto(`${base}/informatics/topological-sort.html`);
   await page.locator('#infCf').fill('student1');
   await page.locator('.inf-cf-form button').click();
   await expect(page.locator('[data-key="cf:510C"] .inf-tick')).toHaveClass(/is-auto/);

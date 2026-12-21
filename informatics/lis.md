@@ -6,7 +6,7 @@ group: dynamic-programming
 grades: []
 prerequisites: [dp-intro, binary-search]
 next: [segment-tree]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა

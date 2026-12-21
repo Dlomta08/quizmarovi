@@ -6,7 +6,7 @@ group: array-techniques
 grades: []
 prerequisites: [two-pointers, prefix-sums]
 next: [queue, set-map]
-reviewed: false
+reviewed: true
 ---
 
 ## მთავარი იდეა
