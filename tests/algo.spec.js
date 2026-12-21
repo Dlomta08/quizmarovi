@@ -224,7 +224,10 @@ for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1280, 9
 
 test('the lab is linked from /informatics and the topic pages', async ({ page }) => {
   await page.goto(`${base}/informatics.html`);
-  await expect(page.locator('.inf-lab-link')).toHaveAttribute('href', 'algo.html');
+  await expect(page.locator('.inf-cta a[href="algo.html"]')).toBeVisible();
+  await expect(page.locator('.inf-lab-tile')).toHaveCount(5);
+  // the hero's main button starts at the first topic
+  await expect(page.locator('#infGo')).toHaveAttribute('href', /input-output/);
   await page.goto(`${base}/informatics.html?topic=dijkstra`);
   await expect(page.locator('.inf-lab-btn')).toHaveAttribute('href', 'algo.html?sim=graph-dijkstra');
   await page.locator('.inf-lab-btn').click();

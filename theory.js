@@ -31,7 +31,7 @@
   const GRADES = informatics ? [] : physics ? [8, 9, 10, 11] : [7, 8, 9, 10, 11];
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // no clean URLs there
   // false = live at /informatics but not linked from the other pages (see also `unlisted` in tools/build-theory-index.js)
-  const INFORMATICS_LISTED = false;
+  const INFORMATICS_LISTED = true;
   const INFORMATICS = LOCAL ? "/informatics.html" : "/informatics";
   /** The topic list of this page's subject. */
   const listUrl = informatics ? INFORMATICS : pageUrl("theory.html");

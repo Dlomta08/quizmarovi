@@ -190,26 +190,108 @@
     cfBar(bar, () => `ამ თემიდან ამოხსნილია ${done()} / ${items.length}.`);
   }
 
-  // ================================================================ /informatics: list / map
+  // ================================================================ /informatics: the landing page
+  const LEVELS = {
+    basics: "შეტანა-გამოტანა, ცვლადები, პირობები, ციკლები, მასივები და ფუნქციები — საიდანაც ყველა პროგრამა იწყება.",
+    "first-algorithms": "ძებნა, სორტირება, სირთულე და რიცხვითი ალგორითმები: პირველი ამოცანები, სადაც სიჩქარე მნიშვნელოვანია.",
+    "core-tools": "რეკურსია, გადარჩევა, ხარბი ალგორითმები და მონაცემთა სტრუქტურები: სტეკი, რიგი, set და map.",
+    olympiad: "გრაფები, დინამიური პროგრამირება და სეგმენტების ხე — ოლიმპიადის ამოცანების მთავარი იარაღები.",
+  };
+  const LAB_TILES = [
+    ["graph-bfs", "fa-water", "BFS და DFS", "ააგე გრაფი და ნახე, როგორ ავსებს რიგი და სტეკი წვეროებს"],
+    ["graph-dijkstra", "fa-weight-hanging", "დეიქსტრა", "წონიანი გრაფი, პრიორიტეტული რიგი და უმოკლესი გზა"],
+    ["maze", "fa-border-all", "ლაბირინთი", "დახატე კედლები და ჭაობები — სამი ალგორითმი ერთ ბადეზე"],
+    ["knapsack", "fa-suitcase", "ზურგჩანთა", "DP ცხრილი უჯრა-უჯრა, ისრებით და უკან სვლით"],
+    ["lcs", "fa-table-cells", "საერთო ქვემიმდევრობა", "ორი სიტყვა და ცხრილი, რომელიც მათ საერთოს პოულობს"],
+  ];
+  // the hero's code card: a BFS whose lines light up one after another
+  const HERO_CODE = [
+    "queue<int> q;",
+    "q.push(s); dist[s] = 0;",
+    "while (!q.empty()) {",
+    "    int u = q.front(); q.pop();",
+    "    for (int v : g[u])",
+    "        if (dist[v] == -1) {",
+    "            dist[v] = dist[u] + 1;",
+    "            q.push(v);",
+    "        }",
+    "}",
+  ];
+  const HERO_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7, 2, 3, 4, 5];
+
   /** opts: { app, list, rows, visible, topicHref, tags, renderList } — theory.js's own list renderer is renderList(). */
   function mountIndex(opts) {
     const { app, list, rows, visible, topicHref, tags, renderList } = opts;
     const shown = () => rows.filter(r => visible(r.id));
     const q = new URLSearchParams(location.search).get("view");
     let view = q === "map" || q === "list" ? q : load(K.view, "list") === "map" ? "map" : "list";
+    const index = app.querySelector(".th-index");
+    index.classList.add("inf-home");
+    const colour = window.InformaticsUI && window.InformaticsUI.colourLine ? window.InformaticsUI.colourLine : esc;
+    const nProblems = rows.reduce((n, r) => n + (r.practice || []).length, 0);
 
+    // hero: the subject switch stays on top, then the pitch and the code card
     const head = app.querySelector(".th-index-head");
-    head.insertAdjacentHTML("afterend", `<div class="inf-index-bar">
+    const tabs = head.querySelector(".th-subjects");
+    head.innerHTML = "";
+    head.appendChild(tabs);
+    head.insertAdjacentHTML("beforeend", `<section class="inf-hero">
+        <div class="inf-hero-text">
+          <p class="inf-eyebrow"><span aria-hidden="true">&lt;/&gt;</span> ინფორმატიკა · C++</p>
+          <h1>ალგორითმები ქართულად — პირველი პროგრამიდან <em>ოლიმპიადამდე</em></h1>
+          <p class="inf-lede">${shown().length} თემა: მარტივი ახსნა, C++ კოდი, ნაბიჯ-ნაბიჯ ანიმაციები და Codeforces-ის ამოცანები ყოველ თემაზე.</p>
+          <div class="inf-cta"><a class="inf-btn is-main" id="infGo" href="#"></a>
+            <a class="inf-btn" href="${LAB}"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმების ლაბორატორია</a></div>
+          <ul class="inf-stats">
+            <li><b>${shown().length}</b> თემა</li><li><b>${nProblems}</b> ამოცანა</li><li><b>${tags.area.length}</b> დონე</li><li><b>${LAB_TILES.length}</b> ლაბორატორია</li>
+          </ul>
+        </div>
+        <figure class="inf-editor" aria-hidden="true">
+          <div class="inf-editor-bar"><i></i><i></i><i></i><span>bfs.cpp</span></div>
+          <pre>${HERO_CODE.map((l, k) => `<span class="inf-ed-line"><span class="inf-ed-no">${k + 1}</span>${colour(l)}</span>`).join("")}</pre>
+          <figcaption><span class="inf-ed-dot"></span> ასე მუშაობს BFS — თემაში ყოველი ნაბიჯი ანიმაციით ჩანს</figcaption>
+        </figure>
+      </section>`);
+    const lines = [...head.querySelectorAll(".inf-ed-line")];
+    let step = 0;
+    const tickCode = () => { lines.forEach((l, k) => l.classList.toggle("is-now", k === HERO_STEPS[step % HERO_STEPS.length])); step++; };
+    tickCode();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(tickCode, 1100);
+
+    // the four levels, then progress + the list / map, then the lab
+    head.insertAdjacentHTML("afterend", `<section class="inf-levels" aria-label="დონეები"><ol>${tags.area.map((a, k) =>
+        `<li><a href="#area-${a.id}" data-area="${a.id}" data-level="${a.id}">
+          <span class="inf-lv-num">${k + 1}</span>
+          <b>${esc(a.ka)}</b>
+          <small>${esc(LEVELS[a.id] || "")}</small>
+          <span class="inf-lv-prog"><span class="inf-lv-bar"><i></i></span><span class="inf-lv-count"></span></span>
+        </a></li>`).join("")}</ol></section>
+      <section class="inf-progress-head">
+        <div><h2>თემები</h2><div class="inf-totals" aria-live="polite"></div></div>
         <div class="inf-views" role="group" aria-label="ხედი">
           <button type="button" data-view="list"><i class="fas fa-list" aria-hidden="true"></i> სია</button>
           <button type="button" data-view="map"><i class="fas fa-diagram-project" aria-hidden="true"></i> რუკა</button>
         </div>
-        <div class="inf-totals" aria-live="polite"></div>
-        <a class="inf-lab-link" href="${LAB}"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმების ლაბორატორია</a>
-      </div>
+      </section>
       <div class="inf-cf"></div>`);
+    index.insertAdjacentHTML("beforeend", `<section class="inf-labs" aria-labelledby="infLabsTitle">
+        <div class="inf-labs-head"><h2 id="infLabsTitle"><i class="fas fa-shapes" aria-hidden="true"></i> ალგორითმების ლაბორატორია</h2>
+          <p>შენ ხატავ გრაფს, ლაბირინთს ან ცხრილს — ალგორითმი კი ნაბიჯ-ნაბიჯ მუშაობს შენს თვალწინ. შეგიძლია უკანაც დაბრუნდე.</p></div>
+        <div class="inf-lab-grid">${LAB_TILES.map(([id, ic, name, desc]) =>
+          `<a class="inf-lab-tile" href="${LAB}?sim=${id}"><i class="fas ${ic}" aria-hidden="true"></i><b>${esc(name)}</b><small>${esc(desc)}</small></a>`).join("")}</div>
+      </section>`);
     const totals = app.querySelector(".inf-totals");
     const views = app.querySelector(".inf-views");
+
+    head.closest(".th-index").querySelector(".inf-levels").addEventListener("click", e => {
+      const a = e.target.closest("a[data-level]");
+      if (!a || view === "list") return;
+      // the map has no level sections: go to the list first
+      e.preventDefault();
+      setView("list");
+      const sec = document.getElementById("area-" + a.dataset.level);
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    });
 
     function summary() {
       const rs = shown();
@@ -217,34 +299,71 @@
       rs.forEach(r => { const c = count(r); s += c.solved; t += c.total; });
       return { read: rs.filter(r => isRead(r.id)).length, topics: rs.length, solved: s, total: t };
     }
+    /** "Start" (nothing opened) or "continue" with the first topic whose prerequisites are all opened. */
+    function goButton() {
+      const rs = shown();
+      const go = app.querySelector("#infGo");
+      const started = rs.some(r => isRead(r.id));
+      const next = rs.find(r => statusOf(r) === "next") || rs.find(r => statusOf(r) !== "done") || rs[0];
+      if (!next) return;
+      go.href = topicHref(next.id);
+      go.innerHTML = started
+        ? `<i class="fas fa-forward" aria-hidden="true"></i> გააგრძელე: ${esc(next.title)}`
+        : `<i class="fas fa-play" aria-hidden="true"></i> დაიწყე პირველი თემით`;
+    }
+    function levels() {
+      app.querySelectorAll(".inf-levels a[data-level]").forEach(a => {
+        const rs = shown().filter(r => r.area === a.dataset.level);
+        const read = rs.filter(r => isRead(r.id)).length;
+        a.querySelector(".inf-lv-bar i").style.width = rs.length ? `${(100 * read / rs.length).toFixed(0)}%` : "0";
+        a.querySelector(".inf-lv-count").textContent = `${read}/${rs.length} თემა`;
+        a.classList.toggle("is-done", rs.length > 0 && read === rs.length);
+      });
+    }
     function paint() {
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
       const s = summary();
       totals.innerHTML = `<span><b>${s.read}</b>/${s.topics} თემა გახსნილი</span><span><b>${s.solved}</b>/${s.total} ამოცანა ამოხსნილი</span>`;
-      app.querySelector(".th-index").classList.toggle("is-map", view === "map");
+      index.classList.toggle("is-map", view === "map");
+      goButton();
+      levels();
       if (view === "map") renderMap(list, shown(), topicHref, tags);
       else { renderList(); decorateList(); }
     }
     function decorateList() {
+      list.querySelectorAll(".th-area").forEach(sec => {
+        const k = tags.area.findIndex(a => a.id === sec.dataset.area);
+        const h2 = sec.querySelector("h2");
+        if (h2 && k >= 0 && !h2.querySelector(".inf-lv-tag")) {
+          h2.insertAdjacentHTML("afterbegin", `<span class="inf-lv-tag">დონე ${k + 1}</span>`);
+          h2.insertAdjacentHTML("afterend", `<p class="inf-area-desc">${esc(LEVELS[sec.dataset.area] || "")}</p>`);
+        }
+      });
+      let n = 0;
       list.querySelectorAll("a.th-topic").forEach(a => {
+        n++;
         const r = rows.find(x => x.id === a.dataset.id);
         if (!r) return;
         const c = count(r);
         a.classList.toggle("is-read", isRead(r.id));
         a.classList.toggle("is-done", c.total > 0 && c.solved === c.total);
+        if (!a.querySelector(".inf-num")) a.insertAdjacentHTML("afterbegin", `<span class="inf-num">${String(n).padStart(2, "0")}</span>`);
         const small = a.querySelector("small:last-child");
-        if (small) small.innerHTML = c.solved ? `<i class="fas fa-check" aria-hidden="true"></i> ${c.solved}/${c.total}` : isRead(r.id) ? "გახსნილი" : "";
+        if (small) small.innerHTML = c.solved ? `<i class="fas fa-check" aria-hidden="true"></i> ${c.solved}/${c.total}` : isRead(r.id) ? "გახსნილი" : c.total ? `${c.total} ამოცანა` : "";
+        a.style.setProperty("--done", c.total ? (c.solved / c.total).toFixed(2) : 0);
       });
     }
-    views.addEventListener("click", e => {
-      const b = e.target.closest("button");
-      if (!b || b.dataset.view === view) return;
-      view = b.dataset.view;
+    function setView(v) {
+      view = v;
       save(K.view, view);
       const u = new URLSearchParams(location.search);
       u.set("view", view);
-      history.replaceState(null, "", location.pathname + "?" + u + location.hash);
+      history.replaceState(null, "", location.pathname + "?" + u);
       paint();
+    }
+    views.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (b && b.dataset.view !== view) setView(b.dataset.view);
     });
     window.addEventListener("inf-progress", () => paint());
     let w = window.innerWidth, timer = 0;
@@ -256,6 +375,7 @@
     });
     cfBar(app.querySelector(".inf-cf"));
     paint();
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 
   // ---------------------------------------------------------------- the map

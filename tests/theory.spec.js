@@ -150,7 +150,7 @@ test('the contents list stays in view and marks the section being read', async (
   }
 });
 
-test('informatics: list by level, hidden until published', async ({ page }) => {
+test('informatics: list by level, published', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto(`${base}/theory.html`);
   await page.locator('.th-subjects a[href="/informatics.html"]').click();
@@ -158,8 +158,9 @@ test('informatics: list by level, hidden until published', async ({ page }) => {
   await expect(page.locator('.th-area')).toHaveCount(4);
   await expect(page.locator('.th-grades')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-subject', 'informatics');
-  // unlisted until announced: remove with `unlisted` in tools/build-theory-index.js
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  // published: indexed, with its canonical address (`unlisted` in tools/build-theory-index.js would hide it again)
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.komaroviqvizebi.ge/informatics');
   expect(errors).toEqual([]);
 });
 

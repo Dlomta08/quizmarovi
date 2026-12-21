@@ -337,6 +337,10 @@ body.home .home-side .button-wrapper { align-items: stretch; }
 .cover:hover { transform: rotate(-1deg) translateY(-2px); }
 .cover-math { background: #1d3f9e; }
 .cover-physics { background: #1f7a4d; }
+/* informatics: a wide cover under the two subjects (title + line on the left, label on the right) */
+.cover-informatics { background: #5b3596; flex: 1 1 100% !important; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; }
+.cover-informatics .cover-label { grid-column: 2; grid-row: 1 / 3; margin: 0 3.2rem 0 0 !important; white-space: nowrap; }
+.cover-informatics .cover-sym { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: -.08em; }
 .cover b { display: block; font: 700 1.45rem/1.2 var(--heading-font); }
 .cover small { display: block; margin-top: 4px; opacity: .88; font-size: .9rem; }
 .cover .cover-label {
@@ -396,6 +400,7 @@ body.home .home-side .cover { margin: 0; }
   .dp { grid-column: 2; grid-row: 1; }
   body.home .home-side .button-wrapper { flex-direction: row; gap: 1.1rem; margin: 0; }
   body.home .home-side .cover { flex: 1; min-width: 0; min-height: 170px; padding: 26px 22px 22px 36px; }
+  body.home .home-side .cover-informatics { min-height: 0; padding: 16px 22px 16px 36px; }
   body.home .home-side .cover b { font-size: 1.65rem; }
   body.home .home-side .cover small { font-size: .95rem; }
   .cover .cover-label { margin-top: 14px; font-size: .85rem; }
@@ -413,6 +418,8 @@ body.home .home-side .cover { margin: 0; }
   .cover b { font-size: 1.15rem; }
   .cover .cover-sym { font-size: 2.4rem; }
   body.home .home-side .button-wrapper .cover { flex: 1; }
+  .cover-informatics { grid-template-columns: 1fr; }
+  .cover-informatics .cover-label { grid-column: 1; grid-row: auto; margin: 8px 0 0 !important; justify-self: start; }
 }
 
 /* =====================================================================

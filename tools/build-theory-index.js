@@ -32,7 +32,7 @@ const SUBJECTS = {
   informatics: {
     id: "informatics", tags: "data/informatics-tags.json", problems: null,
     dir: "informatics", index: "data/informatics-theory.json", formulas: null, urlPath: "/informatics/",
-    unlisted: true,   // live but not announced: noindex, not in sitemap.xml; also INFORMATICS_LISTED in theory.js
+    // unlisted: true would hide it again (noindex, not in sitemap.xml; also INFORMATICS_LISTED in theory.js). Published December 2026.
   },
 };
 function subjectOf(id) {

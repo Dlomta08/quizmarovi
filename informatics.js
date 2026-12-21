@@ -601,5 +601,5 @@
     });
   }
 
-  window.InformaticsUI = { renderCode, enhance, VIZ };
+  window.InformaticsUI = { renderCode, colourLine, enhance, VIZ };
 })();
