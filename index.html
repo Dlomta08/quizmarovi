@@ -38,23 +38,25 @@
   <noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </noscript>
-  <link rel="stylesheet" href="theme.css?v=48">
+  <link rel="stylesheet" href="theme.css?v=49">
 
-  <script src="darkmode.js?v=9"></script>
-  <script src="nav.js?v=11" defer></script>
+  <script src="darkmode.js?v=10"></script>
+  <script src="nav.js?v=12" defer></script>
   <script src="festive.js?v=1" defer></script>
   <!-- student accounts (optional login): library, project config, header widget -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
   <script src="supabase-config.js?v=6" defer></script>
-  <script src="auth.js?v=16" defer></script>
-  <script src="cloud.js?v=10" defer></script>
+  <script src="auth.js?v=17" defer></script>
+  <script src="cloud.js?v=11" defer></script>
   <script src="feedback.js?v=8" defer></script>
   <script src="notice.js?v=8" defer></script>
   <!-- daily problem card: formulas (MathJax), quiz builder, card logic -->
   <script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, svg: { fontCache: "global" }, options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
-  <script src="practice.js?v=10" defer></script>
-  <script src="daily.js?v=10" defer></script>
+  <script src="quiz-content.js?v=1" defer></script>
+  <script src="practice.js?v=11" defer></script>
+  <script src="progress.js?v=8" defer></script>
+  <script src="daily.js?v=11" defer></script>
   <!-- daily games notes: hidden until launch, ?games=1 shows them in this browser (games.js) -->
   <script src="games.js?v=18" defer></script>
 
@@ -180,7 +182,9 @@
     <script>
     // "Continue where you left off": the last quiz opened on this device (saved by quiz.js),
     // or, when logged in, the quiz of the latest saved answer (works across devices). Newest wins.
-    document.addEventListener("DOMContentLoaded", async () => {   // after auth.js / cloud.js (deferred)
+    let continueRequest = 0;
+    async function showContinue() {
+        const request = ++continueRequest;
         let last = null;
         try { last = JSON.parse(localStorage.getItem("last-visit")); } catch {}
 
@@ -192,6 +196,8 @@
             const t = a ? Date.parse(a.created_at) : 0;
             if (m && (!last || t > last.t)) last = { subject: m[1] ? "physics" : "math", class: m[2], year: m[3], number: m[4], t };
         }
+        if (request !== continueRequest) return;
+        document.querySelector(".home-side .continue-card")?.remove();
         if (!last || !last.class || !last.year || !last.number) return;
 
         const physics = last.subject === "physics";
@@ -208,7 +214,12 @@
         card.querySelector("b").textContent =
             `${physics ? "ფიზიკა · " : ""}მე-${last.class} კლ. · ${last.year} · ${quizName} ქვიზი`;
         document.querySelector(".home-side").appendChild(card);
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+        showContinue();
+        window.QuizAuth?.onChange(showContinue);
     });
+    window.addEventListener("pageshow", e => { if (e.persisted) showContinue(); });
     </script>
     <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

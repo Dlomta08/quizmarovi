@@ -31,7 +31,7 @@
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   <link rel="stylesheet" href="quiz-style.css?v=10">
-  <link rel="stylesheet" href="theme.css?v=48">
+  <link rel="stylesheet" href="theme.css?v=49">
   <link rel="icon" type="image/png" href="paper.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -45,18 +45,18 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
-  <script src="darkmode.js?v=9"></script>
-  <script src="nav.js?v=11" defer></script>
+  <script src="darkmode.js?v=10"></script>
+  <script src="nav.js?v=12" defer></script>
   <script src="festive.js?v=1" defer></script>
   <!-- student accounts (optional login): library, project config, header widget -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
   <script src="supabase-config.js?v=6" defer></script>
-  <script src="auth.js?v=16" defer></script>
+  <script src="auth.js?v=17" defer></script>
   <script src="badges.js?v=5" defer></script>
-  <script src="cloud.js?v=10" defer></script>
-  <script src="subjects.js?v=9"></script>
+  <script src="cloud.js?v=11" defer></script>
+  <script src="subjects.js?v=10"></script>
   <script src="tags-ui.js?v=12"></script>
-  <script src="progress.js?v=7"></script>
+  <script src="progress.js?v=8"></script>
   <script src="feedback.js?v=8" defer></script>
   <script src="notice.js?v=8" defer></script>
 </head>
@@ -113,7 +113,7 @@
             <li value="21">მთელ რიცხვთა რამდენი &#36;(x;\ y)&#36; წყვილი აკმაყოფილებს &#36;\begin{cases} y \ge 0{,}5x + 5 \\ 0{,}5x - 9 \ge y \end{cases}&#36; უტოლობათა სისტემას?</li>
             <li value="22">იპოვეთ ყველა ისეთი &#36;a&#36; რიცხვი, რომლისთვისაც მანძილი &#36;A(2a - 1;\ a + 3)&#36; წერტილიდან აბსცისათა ღერძამდე არ არის ნაკლები, ვიდრე მანძილი ამ წერტილიდან ორდინატთა ღერძამდე.</li>
             <li value="23">გამოთვალეთ: &#36;\dfrac{2}{\sqrt{2} - 1} - \dfrac{1}{\sqrt{2} + 1}&#36;</li>
-            <li value="24">იპოვეთ &#36;m&#36;-ზე ნაკლები უდიდესი მთელი რიცხვი, თუ ცნობილია, რომ &#36;m -4&#36; უტოლობის ტოლფასია.</li>
+            <li value="24">იპოვეთ &#36;m&#36;-ზე ნაკლები უდიდესი მთელი რიცხვი, თუ ცნობილია, რომ &#36;m &lt; 0&#36;, ხოლო &#36;\dfrac{x}{|m| - 6} &lt; 1&#36; უტოლობა &#36;x &gt; -4&#36; უტოლობის ტოლფასია.</li>
             <li value="25">მცირე წრეწირი შიგნიდან ეხება დიდ წრეწირს და დიდი წრეწირის &#36;AB&#36; დიამეტრს კვეთს &#36;C&#36; და &#36;D&#36; წერტილებში. იპოვეთ მცირე წრეწირის რადიუსი, თუ &#36;AC = 6&#36;, &#36;CD = 14&#36; და &#36;BD = 4&#36;.</li>
           </ol>
         </details>
@@ -144,6 +144,8 @@
     </style>
     </footer>
 
+  <script src="quiz-content.js?v=1"></script>
+  <script src="quiz.js?v=26"></script>
   <script>
     (function () {
       const { subject, params, loadQuizIndex, ordinal } = window.QuizSite;
@@ -174,11 +176,10 @@
             return;
           }
           document.querySelectorAll("#mode-selection .mode-btn").forEach(b => { b.disabled = false; });
-          // the file can arrive after the page's load event, when quiz.js would call it itself
-          if (typeof renderQuizFacts === "function") renderQuizFacts();
+          renderQuizFacts();
           // open questions only: nothing is graded and a simulation has nothing to finish, so skip the mode choice
           if (!quizData.some(q => q.options && q.options.length)) { startQuiz(false); return; }
-          if (typeof resumeSavedSimulation === "function") resumeSavedSimulation();
+          resumeSavedSimulation();
         };
         script.onerror = () => showMessage("ქვიზი არ ჩატარებულა.");
         document.head.appendChild(script);
@@ -195,7 +196,6 @@
     })();
   </script>
   
-  <script src="quiz.js?v=25"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

@@ -120,7 +120,10 @@
     wrap.className = "mx-map";
     let selected = null;
     const select = (tile, t, scroll) => {
-      if (selected) selected.classList.remove("sel");
+      if (selected) {
+        selected.classList.remove("sel");
+        selected.setAttribute("aria-pressed", "false");
+      }
       selected = tile;
       tile.classList.add("sel");
       tile.setAttribute("aria-pressed", "true");
@@ -132,7 +135,7 @@
 
     TagUI.state.tags.area.forEach(area => {
       const groups = TagUI.state.tags.topics.filter(g => g.area === area.id)
-        .map(g => ({ g, leaves: g.children.map(c => topics.get(c.id)).filter(Boolean) }))
+        .map(g => ({ g, leaves: (g.children.length ? g.children : [g]).map(c => topics.get(c.id)).filter(Boolean) }))
         .filter(x => x.leaves.length);
       if (!groups.length) return;
       wrap.insertAdjacentHTML("beforeend", `<h2 class="mx-area">${esc(area.ka)}</h2>`);
@@ -144,6 +147,7 @@
         leaves.forEach(t => {
           const b = document.createElement("button");
           b.type = "button";
+          b.setAttribute("aria-pressed", "false");
           b.className = `mx-tile mx-l${t.level}`;
           b.title = `${TagUI.label("topic", t.id)} · ${LEVELS[t.level]} · ${t.solved}/${t.total}`;
           const name = document.createElement("span");
@@ -161,7 +165,9 @@
     return { wrap, select, first };
   }
 
+  let latestRequest = 0;
   async function show() {
+    const request = ++latestRequest;
     if (!QuizAuth.isLoggedIn()) { showLoggedOut(); return; }
     note("<p>იტვირთება...</p>");
     try {
@@ -171,6 +177,7 @@
         fetch("data/problems.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : [])),
         TagUI.ready,
       ]);
+      if (request !== latestRequest) return;
       if (!profile) { note("<p>ჯერ დაასრულე რეგისტრაცია (სახელი და კლასი).</p>"); return; }
       const grade = profile.grade;
       const topics = buildTopics(problems, stats, grade);
@@ -182,7 +189,7 @@
       const started = all.filter(t => t.level === 1 || t.level === 2).sort((a, b) => a.acc - b.acc || b.answers - a.answers);
       const good = all.filter(t => t.level === 3).sort((a, b) => a.acc - b.acc);
       const fresh = all.filter(t => t.level === 0).sort((a, b) => b.total - a.total);
-      const next = [...started, ...good, ...fresh].slice(0, 3);
+      const next = [...started, ...good, ...fresh].filter(unsolvedCount).slice(0, 3);
 
       const legend = document.createElement("div");
       legend.className = "mx-legend";
@@ -202,6 +209,7 @@
       if (start) select(start[0], start[1], false);
       else side.remove();
     } catch (err) {
+      if (request !== latestRequest) return;
       console.error(err);
       note("<p>ჩატვირთვა ვერ მოხერხდა. სცადე გვერდის განახლება.</p>");
     }

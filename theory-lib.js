@@ -175,8 +175,14 @@
 
   const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // KaTeX adds an invisible "function application" sign after \max and \min. When one stands alone in an index
+  // (v_{\max}) the sign becomes an extra child of <msub>: broken MathML, which screen readers use and Firefox
+  // reports as an error. Written as text it looks the same and the markup is right.
+  const plainIndex = tex => tex.replace(/([_^])\{\\(max|min)\}/g, "$1{\\text{$2}}");
+
   /** Browser only (needs the global KaTeX): HTML for one formula; use as the `render` of restoreMath. */
   function renderMath(tex, display) {
+    tex = plainIndex(tex);
     try {
       if (!display) return katex.renderToString(tex, { displayMode: false, throwOnError: true, strict: false });
       // Display formulas: KaTeX's display mode never line-breaks, so long formulas would overflow a phone.

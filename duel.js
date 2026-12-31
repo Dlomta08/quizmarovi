@@ -609,7 +609,7 @@
     }
     // question HTML comes from our own quiz files (same as on the quiz page)
     const text = h("div", "duel-q-text");
-    text.innerHTML = (p.in ? `<div class="duel-q-intro">${p.in}</div>` : "") + (p.x || "");
+    text.innerHTML = (p.in ? `<div class="duel-q-intro">${quizHTML(p.in)}</div>` : "") + quizHTML(p.x);
     wrap.appendChild(text);
     if (p.i) {
       const img = h("img");
@@ -627,7 +627,7 @@
       const b = h("button", "option-chip");
       b.type = "button";
       b.dataset.index = j;
-      b.innerHTML = `<span class="duel-letter">${LETTERS[j]})</span> <span>${o}</span>`;
+      b.innerHTML = `<span class="duel-letter">${LETTERS[j]})</span> <span>${quizHTML(o)}</span>`;
       opts.appendChild(b);
     });
     return opts;
@@ -881,7 +881,7 @@
         const sol = h("details", "solution");
         sol.appendChild(h("summary", null, "ამოხსნა"));
         const body = h("div", "solution-body");
-        body.innerHTML = src.solution;
+        body.innerHTML = quizHTML(src.solution);
         sol.appendChild(body);
         li.appendChild(sol);
       }

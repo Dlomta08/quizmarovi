@@ -36,7 +36,8 @@ test.afterAll(() => server && server.close());
 function watchErrors(page) {
   const errors = [];
   page.on('console', m => {
-    if (m.type() === 'error' && !/_vercel|supabase|Failed to load resource|web3forms/i.test(m.text())) errors.push(m.text());
+    // status=2152398850: Firefox cancelled a font download because the test left the page (NS_BINDING_ABORTED)
+    if (m.type() === 'error' && !/_vercel|downloadable font: download failed.*status=2152398850|supabase|Failed to load resource|web3forms/i.test(m.text())) errors.push(m.text());
   });
   page.on('pageerror', e => errors.push(String(e)));
   return errors;

@@ -14,9 +14,14 @@
   let puzzle, play, closed;
   let questions = [], answers = [], idx = 0, t0 = 0, clock = null;
 
-  const store = () => `sprint:${puzzle.id}`;
+  const store = () => G.draftKey("sprint", puzzle.id);
   function saveAnswers() { try { sessionStorage.setItem(store(), JSON.stringify(answers)); } catch (e) { /* full */ } }
-  function savedAnswers() { try { return JSON.parse(sessionStorage.getItem(store())) || []; } catch (e) { return []; } }
+  function savedAnswers() {
+    try {
+      const a = JSON.parse(sessionStorage.getItem(store()));
+      return Array.isArray(a) && a.every(v => typeof v === "string") ? a.slice(0, COUNT) : [];
+    } catch { return []; }
+  }
 
   // ---------------------------------------------------------------- demo (localhost, ?gamesdemo=1)
   let demoSprint = null;
@@ -46,7 +51,7 @@
       return message("თამაში ვერ ჩაიტვირთა. სცადე გვერდის განახლება.");
     }
     if (!puzzle) return message("ეს თამაში ჯერ არ გახსნილა ან არ არსებობს.");
-    if (play && play.finished_at) return review();          // already played: show the result
+    if (play && play.finished_at) return reloadReview();          // already played: show the result
     if (closed) return message(G.message("closed"));
     if (play) return begin();                                // started earlier (reload): carry on, clock still running
     intro();
@@ -123,6 +128,7 @@
 
   function next() {
     const input = box.querySelector("#spA");
+    if (sending) return;
     answers[idx] = input.value.trim();
     saveAnswers();
     if (idx < COUNT - 1) { idx++; show(); return; }
@@ -134,14 +140,20 @@
     if (sending) return;
     sending = true;
     box.querySelector("#spNext").disabled = true;
+    box.querySelector("#spA").disabled = true;
     const res = await call({ action: "try", puzzle_id: puzzle.id, answer: { answers: answers.slice(0, COUNT).map(a => a ?? "") } });
     sending = false;
-    clearInterval(clock);
     if (res.error) {
-      if (res.error === "finished") return reloadReview();
+      if (res.error === "finished") {
+        clearInterval(clock);
+        return reloadReview();
+      }
       box.querySelector("#spNext").disabled = false;
+      box.querySelector("#spA").disabled = false;
+      box.querySelector("#spA").focus();
       return box.querySelector(".sp-tip").textContent = G.message(res.error);
     }
+    clearInterval(clock);
     try { sessionStorage.removeItem(store()); } catch (e) { /* ignore */ }
     result(res.points, res.detail, answers);
   }
@@ -153,10 +165,10 @@
   }
 
   function review(res) {
-    if (!res) return reloadReview();
+    try { sessionStorage.removeItem(store()); } catch { /* storage blocked */ }
     questions = res.questions;
     const r = res.review;
-    const pts = play ? play.points : null;
+    const pts = res.play?.points ?? play?.points ?? null;
     result(pts, { right: r.right, answers: r.answers, correct: r.right.filter(Boolean).length }, r.given || []);
   }
 

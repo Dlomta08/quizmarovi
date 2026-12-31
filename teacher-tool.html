@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="მასწავლებლის ინსტრუმენტი კომაროვის სკოლის ქვიზებისა და ტესტების შესაქმნელად.">
-    <title>Teacher Task Creator</title>
+    <title>ტესტის შედგენა</title>
         
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -13,21 +13,26 @@
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-            svg: { fontCache: 'global' },
+            // SVG formulas, each with its own shapes: html2canvas (the PDF) draws HTML formulas off the text line
+            svg: { fontCache: 'none' },
             // formulas are not separate Tab stops (keyboard users tab between answer options)
             options: { menuOptions: { settings: { inTabOrder: false } } }
         };
     </script>
 
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <script src="darkmode.js?v=9"></script>
+    <script src="darkmode.js?v=10"></script>
 
     <script src="gate.js?v=3"></script>
 
     <style>
+        .live-preview-box, .test-question, .option-item { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .test-question { padding-right: 2rem; }
+        .test-item { break-inside: avoid; }
+        .preview-header { flex-wrap: wrap; }
         /* Layout */
         .tool-container {
             display: grid;
@@ -83,7 +88,7 @@
         .live-preview-box {
             background: #eff6ff; border: 1px dashed #2563eb; border-radius: 8px;
             padding: 1rem; min-height: 60px; margin-top: 0.5rem;
-            color: #1e3a8a; font-size: 1.1rem; display: flex; align-items: center;
+            color: #1e3a8a; font-size: 1.1rem;
         }
         .live-preview-label { font-size: 0.8rem; color: #2563eb; font-weight: bold; text-transform: uppercase; margin-bottom: 0.25rem; display: block; }
 
@@ -174,7 +179,7 @@
 
     <script src="supabase-config.js?v=6" defer></script>
 
-    <script src="auth.js?v=16" defer></script>
+    <script src="auth.js?v=17" defer></script>
     <link rel="icon" type="image/png" href="/paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -185,103 +190,103 @@
 <div class="tool-container">
     
     <div class="editor-panel">
-        <h2 class="editor-title"><i class="fas fa-edit"></i> Task Creator</h2>
+        <h2 class="editor-title"><i class="fas fa-edit"></i> ტესტის შედგენა</h2>
         
         <div class="input-group">
-            <label>1. Question Statement</label>
+            <label>1. ამოცანის პირობა</label>
             <div class="latex-toolbar">
-                <div class="latex-group-label">Basic</div>
-                <button class="latex-btn" onclick="insertMath('\\frac{a}{b}')">Fraction</button>
-                <button class="latex-btn" onclick="insertMath('\\sqrt{x}')">Root</button>
-                <button class="latex-btn" onclick="insertMath('x^{2}')">Power</button>
-                <button class="latex-btn" onclick="insertMath('x_{i}')">Sub</button>
+                <div class="latex-group-label">ძირითადი</div>
+                <button class="latex-btn" onclick="insertMath('\\frac{a}{b}')">წილადი</button>
+                <button class="latex-btn" onclick="insertMath('\\sqrt{x}')">ფესვი</button>
+                <button class="latex-btn" onclick="insertMath('x^{2}')">ხარისხი</button>
+                <button class="latex-btn" onclick="insertMath('x_{i}')">ინდექსი</button>
                 
-                <div class="latex-group-label">Trigonometry</div>
+                <div class="latex-group-label">ტრიგონომეტრია</div>
                 <button class="latex-btn" onclick="insertMath('\\sin')">sin</button>
                 <button class="latex-btn" onclick="insertMath('\\cos')">cos</button>
                 <button class="latex-btn" onclick="insertMath('\\tan')">tan</button>
                 <button class="latex-btn" onclick="insertMath('\\theta')">θ</button>
                 <button class="latex-btn" onclick="insertMath('^{\\circ}')">°</button>
 
-                <div class="latex-group-label">Calculus & Symbols</div>
+                <div class="latex-group-label">ანალიზი და სიმბოლოები</div>
                 <button class="latex-btn" onclick="insertMath('\\int_{a}^{b}')">∫</button>
                 <button class="latex-btn" onclick="insertMath('\\sum')">∑</button>
                 <button class="latex-btn" onclick="insertMath('\\infty')">∞</button>
                 <button class="latex-btn" onclick="insertMath('\\pi')">π</button>
 
-                <div class="latex-group-label">Greek Letters</div>
-                <button class="latex-btn" onclick="insertMath('\\alpha')" title="Alpha">$\alpha$</button>
-                <button class="latex-btn" onclick="insertMath('\\beta')" title="Beta">$\beta$</button>
-                <button class="latex-btn" onclick="insertMath('\\gamma')" title="Gamma">$\gamma$</button>
-                <button class="latex-btn" onclick="insertMath('\\delta')" title="Delta">$\delta$</button>
-                <button class="latex-btn" onclick="insertMath('\\theta')" title="Theta">$\theta$</button>
-                <button class="latex-btn" onclick="insertMath('\\lambda')" title="Lambda">$\lambda$</button>
-                <button class="latex-btn" onclick="insertMath('\\pi')" title="Pi">$\pi$</button>
-                <button class="latex-btn" onclick="insertMath('\\sigma')" title="Sigma">$\sigma$</button>
-                <button class="latex-btn" onclick="insertMath('\\omega')" title="Omega">$\omega$</button>
-                <button class="latex-btn" onclick="insertMath('\\Delta')" title="Big Delta">$\Delta$</button>
-                <button class="latex-btn" onclick="insertMath('\\vec{v}')" title="Vector">$\vec{v}$</button>
+                <div class="latex-group-label">ბერძნული ასოები</div>
+                <button class="latex-btn" onclick="insertMath('\\alpha')" title="ალფა">$\alpha$</button>
+                <button class="latex-btn" onclick="insertMath('\\beta')" title="ბეტა">$\beta$</button>
+                <button class="latex-btn" onclick="insertMath('\\gamma')" title="გამა">$\gamma$</button>
+                <button class="latex-btn" onclick="insertMath('\\delta')" title="დელტა">$\delta$</button>
+                <button class="latex-btn" onclick="insertMath('\\theta')" title="თეტა">$\theta$</button>
+                <button class="latex-btn" onclick="insertMath('\\lambda')" title="ლამბდა">$\lambda$</button>
+                <button class="latex-btn" onclick="insertMath('\\pi')" title="პი">$\pi$</button>
+                <button class="latex-btn" onclick="insertMath('\\sigma')" title="სიგმა">$\sigma$</button>
+                <button class="latex-btn" onclick="insertMath('\\omega')" title="ომეგა">$\omega$</button>
+                <button class="latex-btn" onclick="insertMath('\\Delta')" title="დიდი დელტა">$\Delta$</button>
+                <button class="latex-btn" onclick="insertMath('\\vec{v}')" title="ვექტორი">$\vec{v}$</button>
 
-                <div class="latex-group-label">Operators</div>
-                <button class="latex-btn" onclick="insertMath('\\times')" title="Times">$\times$</button>
-                <button class="latex-btn" onclick="insertMath('\\div')" title="Divide">$\div$</button>
-                <button class="latex-btn" onclick="insertMath('\\cdot')" title="Dot">$\cdot$</button>
-                <button class="latex-btn" onclick="insertMath('\\pm')" title="Plus Minus">$\pm$</button>
-                <button class="latex-btn" onclick="insertMath('\\neq')" title="Not Equal">$\neq$</button>
-                <button class="latex-btn" onclick="insertMath('\\approx')" title="Approx">$\approx$</button>
-                <button class="latex-btn" onclick="insertMath('\\leq')" title="Less or Equal">$\leq$</button>
-                <button class="latex-btn" onclick="insertMath('\\geq')" title="Greater or Equal">$\geq$</button>
+                <div class="latex-group-label">მოქმედებები</div>
+                <button class="latex-btn" onclick="insertMath('\\times')" title="გამრავლება">$\times$</button>
+                <button class="latex-btn" onclick="insertMath('\\div')" title="გაყოფა">$\div$</button>
+                <button class="latex-btn" onclick="insertMath('\\cdot')" title="წერტილი">$\cdot$</button>
+                <button class="latex-btn" onclick="insertMath('\\pm')" title="პლუს-მინუსი">$\pm$</button>
+                <button class="latex-btn" onclick="insertMath('\\neq')" title="არ უდრის">$\neq$</button>
+                <button class="latex-btn" onclick="insertMath('\\approx')" title="დაახლოებით">$\approx$</button>
+                <button class="latex-btn" onclick="insertMath('\\leq')" title="ნაკლებია ან ტოლია">$\leq$</button>
+                <button class="latex-btn" onclick="insertMath('\\geq')" title="მეტია ან ტოლია">$\geq$</button>
 
-                <div class="latex-group-label">Sets & Logic</div>
-                <button class="latex-btn" onclick="insertMath('\\in')" title="Element of">$\in$</button>
-                <button class="latex-btn" onclick="insertMath('\\notin')" title="Not element of">$\notin$</button>
-                <button class="latex-btn" onclick="insertMath('\\cup')" title="Union">$\cup$</button>
-                <button class="latex-btn" onclick="insertMath('\\cap')" title="Intersection">$\cap$</button>
-                <button class="latex-btn" onclick="insertMath('\\subset')" title="Subset">$\subset$</button>
-                <button class="latex-btn" onclick="insertMath('\\forall')" title="For All">$\forall$</button>
-                <button class="latex-btn" onclick="insertMath('\\exists')" title="Exists">$\exists$</button>
+                <div class="latex-group-label">სიმრავლეები და ლოგიკა</div>
+                <button class="latex-btn" onclick="insertMath('\\in')" title="ეკუთვნის">$\in$</button>
+                <button class="latex-btn" onclick="insertMath('\\notin')" title="არ ეკუთვნის">$\notin$</button>
+                <button class="latex-btn" onclick="insertMath('\\cup')" title="გაერთიანება">$\cup$</button>
+                <button class="latex-btn" onclick="insertMath('\\cap')" title="თანაკვეთა">$\cap$</button>
+                <button class="latex-btn" onclick="insertMath('\\subset')" title="ქვესიმრავლე">$\subset$</button>
+                <button class="latex-btn" onclick="insertMath('\\forall')" title="ყველა">$\forall$</button>
+                <button class="latex-btn" onclick="insertMath('\\exists')" title="არსებობს">$\exists$</button>
             </div>
             
-            <textarea id="questionInput" class="form-control" rows="3" placeholder="Type question here..."></textarea>
+            <textarea id="questionInput" class="form-control" rows="3" placeholder="ჩაწერე ამოცანის პირობა..."></textarea>
             
-            <span class="live-preview-label">Live Preview:</span>
+            <span class="live-preview-label">წინასწარი ნახვა</span>
             <div id="live-preview" class="live-preview-box"></div>
         </div>
 
         <div class="input-group">
-            <label>2. Add Image (Optional)</label>
+            <label>2. სურათი (სურვილისამებრ)</label>
             <div class="file-upload-wrapper">
                 <input type="file" id="imageInput" accept="image/*">
             </div>
         </div>
 
         <div class="input-group">
-            <label>3. Options (Leave empty to hide)</label>
+            <label>3. პასუხები (ცარიელი ველები არ გამოჩნდება)</label>
             <div class="options-grid">
-                <input type="text" id="optA" class="form-control" placeholder="Option A">
-                <input type="text" id="optB" class="form-control" placeholder="Option B">
-                <input type="text" id="optC" class="form-control" placeholder="Option C">
-                <input type="text" id="optD" class="form-control" placeholder="Option D">
-                <input type="text" id="optE" class="form-control" placeholder="Option E">
-                <input type="text" id="optF" class="form-control" placeholder="Option F">
+                <input type="text" id="optA" class="form-control" placeholder="პასუხი ა">
+                <input type="text" id="optB" class="form-control" placeholder="პასუხი ბ">
+                <input type="text" id="optC" class="form-control" placeholder="პასუხი გ">
+                <input type="text" id="optD" class="form-control" placeholder="პასუხი დ">
+                <input type="text" id="optE" class="form-control" placeholder="პასუხი ე">
+                <input type="text" id="optF" class="form-control" placeholder="პასუხი ვ">
             </div>
         </div>
 
-        <button class="add-btn" onclick="addTask()">Add Task to Test</button>
+        <button class="add-btn" onclick="addTask()">ამოცანის დამატება</button>
     </div>
 
     <div class="preview-panel">
         <div class="preview-header">
-            <h2 class="preview-title">Class Test Preview</h2>
+            <h2 class="preview-title">ტესტის ნიმუში</h2>
             <button class="download-btn" onclick="generatePDF()">
-                <i class="fas fa-file-pdf"></i> Download PDF
+                <i class="fas fa-file-pdf"></i> PDF-ის ჩამოტვირთვა
             </button>
         </div>
 
         <div id="test-paper">
             <div style="text-align: center; margin-bottom: 2rem;">
-                <h2>Mathematics Test</h2>
-                <p>Name: __________________________ &nbsp;&nbsp; Date: ____________</p>
+                <h2>მათემატიკის ტესტი</h2>
+                <p>სახელი და გვარი: __________________________ &nbsp;&nbsp; თარიღი: ____________</p>
                 <hr>
             </div>
             
@@ -293,18 +298,29 @@
 </div>
 
 <script>
-    let questionCount = 0;
+    const tasks = document.getElementById("tasks-container");
     const input = document.getElementById('questionInput');
     const preview = document.getElementById('live-preview');
 
-    // Live Preview
-    function updatePreview() {
-        preview.innerHTML = input.value;
-        if (window.MathJax && MathJax.typesetPromise) {
-            MathJax.typesetPromise([preview]).catch(err => console.log(err));
-        }
+    // Queue typesetting so rapid edits cannot replace a newer preview with an older one.
+    let pendingMath = Promise.resolve();
+    function typeset(node) {
+        pendingMath = pendingMath.then(async () => {
+            if (node.isConnected && window.MathJax?.typesetPromise) {
+                await MathJax.startup?.promise;
+                await MathJax.typesetPromise([node]);
+            }
+        }).catch(err => console.warn("MathJax", err));
     }
-    input.addEventListener('input', updatePreview);
+
+    function updatePreview() {
+        window.MathJax?.typesetClear?.([preview]);
+        const text = document.createElement("span");
+        text.textContent = input.value;
+        preview.replaceChildren(text);
+        typeset(text);
+    }
+    input.addEventListener("input", updatePreview);
 
     // Insert Math
     function insertMath(symbol) {
@@ -318,107 +334,89 @@
         updatePreview();
     }
 
-    // --- MAIN ADD TASK FUNCTION ---
-    function addTask() {
-        const qText = input.value;
-        const imgInput = document.getElementById('imageInput');
-        
-        // Collect Options
-        const opts = [
-            { label: 'A', val: document.getElementById('optA').value },
-            { label: 'B', val: document.getElementById('optB').value },
-            { label: 'C', val: document.getElementById('optC').value },
-            { label: 'D', val: document.getElementById('optD').value },
-            { label: 'E', val: document.getElementById('optE').value },
-            { label: 'F', val: document.getElementById('optF').value }
-        ];
+    function renumber() {
+        tasks.querySelectorAll(".task-number").forEach((n, i) => { n.textContent = (i + 1) + ". "; });
+    }
 
-        if (qText.trim() === "") {
-            alert("Please enter a question statement.");
+    function addTask() {
+        if (!input.value.trim()) {
+            alert("ჩაწერე ამოცანის პირობა.");
             return;
         }
+        const item = document.createElement("div");
+        item.className = "test-item";
+        item.innerHTML = '<button type="button" class="delete-btn" aria-label="ამოცანის წაშლა">×</button>' +
+            '<div class="test-question"><span class="task-number"></span></div>';
+        item.querySelector(".test-question").append(input.value);
+        item.querySelector(".delete-btn").addEventListener("click", () => {
+            window.MathJax?.typesetClear?.([item]);
+            item.remove();
+            renumber();
+        });
 
-        // Logic to handle Image Upload (Async)
-        if (imgInput.files && imgInput.files[0]) {
+        const file = document.getElementById("imageInput");
+        if (file.files[0]) {
+            const img = document.createElement("img");
+            img.alt = "ამოცანის ნახაზი";
+            img.className = "task-image-display";
+            // Attach each image to its own question, even if a later file loads first.
             const reader = new FileReader();
-            reader.onload = function(e) {
-                // Once image is read, create the task with the image
-                createTaskHTML(qText, opts, e.target.result);
-            }
-            reader.readAsDataURL(imgInput.files[0]);
-        } else {
-            // No image, create task without it
-            createTaskHTML(qText, opts, null);
-        }
-    }
-
-    function createTaskHTML(question, options, imageSrc) {
-        questionCount++;
-        
-        // 1. Build Image HTML if exists
-        let imgHTML = '';
-        if (imageSrc) {
-            imgHTML = `<img src="${imageSrc}" class="task-image-display">`;
+            reader.onload = () => { img.src = reader.result; };
+            reader.onerror = () => { img.replaceWith("სურათი ვერ ჩაიტვირთა."); };
+            reader.readAsDataURL(file.files[0]);
+            item.append(img);
         }
 
-        // 2. Build Options HTML (Horizontal & Conditional)
-        let optionsHTML = '';
-        options.forEach(opt => {
-            if (opt.val.trim() !== "") {
-                // Added class option-item for styling
-                optionsHTML += `<div class="option-item"><strong>${opt.label})</strong> ${opt.val}</div>`;
+        const options = document.createElement("div");
+        options.className = "test-options";
+        document.querySelectorAll(".options-grid input").forEach((opt, i) => {
+            if (opt.value.trim()) {
+                const answer = document.createElement("div");
+                answer.className = "option-item";
+                const label = document.createElement("strong");
+                label.textContent = "აბგდევ"[i] + ") ";
+                answer.append(label, opt.value);
+                options.append(answer);
             }
+            opt.value = "";
         });
-
-        // 3. Combine into one item
-        const newItemHTML = `
-            <div class="test-item" id="task-${questionCount}">
-                <button class="delete-btn" onclick="removeTask('task-${questionCount}')">X</button>
-                <div class="test-question">
-                    ${questionCount}. ${question}
-                </div>
-                ${imgHTML}
-                <div class="test-options">
-                    ${optionsHTML}
-                </div>
-            </div>
-        `;
-
-        // 4. Insert
-        const container = document.getElementById('tasks-container');
-        container.insertAdjacentHTML('beforeend', newItemHTML);
-
-        // 5. Render Math
-        const newTaskElement = document.getElementById(`task-${questionCount}`);
-        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([newTaskElement]).catch(err => console.log(err));
-
-        // 6. Reset Form
+        item.append(options);
+        tasks.append(item);
+        renumber();
+        typeset(item);
         input.value = "";
-        preview.innerHTML = "";
-        document.getElementById('imageInput').value = ""; // Clear file input
-        ['optA','optB','optC','optD','optE','optF'].forEach(id => document.getElementById(id).value = "");
+        file.value = "";
+        updatePreview();
     }
 
-    function removeTask(id) {
-        document.getElementById(id).remove();
-    }
-
-    function generatePDF() {
-        const element = document.getElementById('test-paper');
-        const deleteBtns = document.querySelectorAll('.delete-btn');
-        deleteBtns.forEach(btn => btn.style.display = 'none');
-
-        const opt = {
-            margin:       0.4,
-            filename:     'Class_Test.pdf',
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, useCORS: true },
-            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
-        };
-
-        html2pdf().set(opt).from(element).save().then(() => {
-            deleteBtns.forEach(btn => btn.style.display = 'block');
-        });
+    async function generatePDF() {
+        const button = document.querySelector(".download-btn");
+        if (button.disabled) return;
+        button.disabled = true;
+        try {
+            await pendingMath;
+            await Promise.all([...tasks.querySelectorAll("img")].map(img => img.decode()));
+            // Export the whole paper without changing controls in the editable preview.
+            const paper = document.getElementById("test-paper").cloneNode(true);
+            paper.querySelectorAll(".delete-btn").forEach(btn => btn.remove());
+            // only the test itself: no preview box around it (its bottom padding could also add an empty page)
+            Object.assign(paper.style, { overflow: "visible", padding: "0", border: "0", boxShadow: "none" });
+            const last = paper.querySelector(".test-item:last-child");
+            if (last) Object.assign(last.style, { margin: "0", padding: "0", border: "0" });
+            await html2pdf().set({
+                margin: 0.4,
+                filename: "Class_Test.pdf",
+                image: { type: "jpeg", quality: 0.98 },
+                // scrollY 0: otherwise the drawing moves down by as much as the page is scrolled, and the end is cut off
+                html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+                jsPDF: { unit: "in", format: "letter", orientation: "portrait" }
+            }).from(paper).save();
+        } catch (err) {
+            console.warn(err);
+            alert("PDF-ის შექმნა ვერ მოხერხდა. შეამოწმე სურათები და სცადე თავიდან.");
+        } finally {
+            button.disabled = false;
+        }
     }
 </script>
 

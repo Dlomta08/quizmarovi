@@ -11,9 +11,13 @@
 
   const KEY = "problem-progress";
 
-  function all() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+  function readMap(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    } catch { return {}; }
   }
+  const all = () => readMap(KEY);
 
   /**
    * Id of one problem, e.g. "10-2025-26-1-7" (math) or "physics-10-2025-26-1-7".
@@ -28,6 +32,8 @@
     const a = all();   // re-read so another open tab's results aren't overwritten
     a[pid] = { s: correct ? 1 : 0, t: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {}
+    // The daily problem can also be answered in its original quiz or in practice.
+    if (!pid.startsWith("physics-")) recordDailyFirst(pid, correct);
   }
 
   /** "right", "wrong" or "new" (never answered). Pass `data` from all() when checking many problems. */
@@ -43,11 +49,14 @@
    * Logged-in students don't need this: the database keeps the one try (03-daily-one-try.sql).
    */
   const DAILY_KEY = "daily-first";
-  const tbilisiDay = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi" }).format(new Date());
-
-  function dailyFirst() {
-    try { return JSON.parse(localStorage.getItem(DAILY_KEY)) || {}; } catch { return {}; }
+  const dateFormat = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Tbilisi", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  function tbilisiDay(ms = Date.now()) {
+    const parts = Object.fromEntries(dateFormat.formatToParts(ms).map(p => [p.type, p.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
   }
+  const dailyFirst = () => readMap(DAILY_KEY);
 
   function recordDailyFirst(pid, correct) {
     if (!pid) return;
@@ -60,5 +69,5 @@
     try { localStorage.setItem(DAILY_KEY, JSON.stringify(kept)); } catch {}
   }
 
-  window.QuizProgress = { id, record, status, all, recordDailyFirst, dailyFirst };
+  window.QuizProgress = { id, record, status, all, dailyFirst, tbilisiDay };
 })();

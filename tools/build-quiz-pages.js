@@ -22,6 +22,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const quizHTML = require("../quiz-content");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "quiz");
@@ -40,7 +41,7 @@ const yearShow = y => y.replace("-", "–");                       // 2024-25 �
 
 /** A problem's HTML (question text with $math$) → plain text, math kept as TeX for MathJax. */
 function htmlToText(html) {
-  return String(html || "")
+  return quizHTML(html)
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/<sup>(.*?)<\/sup>/gi, "^$1").replace(/<sub>(.*?)<\/sub>/gi, "_$1")
     .replace(/<[^>]+>/g, "")

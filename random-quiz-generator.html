@@ -25,21 +25,21 @@
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="random-quiz-generator.css?v=5">
-    <link rel="stylesheet" href="theme.css?v=48">
+    <link rel="stylesheet" href="theme.css?v=49">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#fbfaf3">
-    <script src="darkmode.js?v=9"></script>
+    <script src="darkmode.js?v=10"></script>
     <script src="gate.js?v=3"></script>
-    <script src="nav.js?v=11" defer></script>
+    <script src="nav.js?v=12" defer></script>
     <script src="festive.js?v=1" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
-    <script src="auth.js?v=16" defer></script>
-    <script src="cloud.js?v=10" defer></script>
-    <script src="subjects.js?v=9"></script>
+    <script src="auth.js?v=17" defer></script>
+    <script src="cloud.js?v=11" defer></script>
+    <script src="subjects.js?v=10"></script>
     <script src="feedback.js?v=8" defer></script>
     <script src="notice.js?v=8" defer></script>
 </head>
@@ -84,7 +84,7 @@
             <div id="loadingSpinner" class="loading-spinner">იტვირთება... გთხოვთ დაელოდოთ</div>
 
             <div class="generate-btn-container">
-                <button class="generate-btn button" onclick="generateQuiz()">
+                <button class="generate-btn button" onclick="generateQuiz()" disabled>
                     <i class="fas fa-dice"></i> ქვიზის გენერირება
                 </button>
             </div>
@@ -112,16 +112,15 @@
     <script>
         // The subject (?subject=physics) and the available classes come from subjects.js / quizzes.json.
         (function () {
-            const { subject, pageUrl, loadQuizIndex, ordinal } = window.QuizSite;
+            const { subject, loadQuizIndex, ordinal } = window.QuizSite;
             const title = `${subject.genitive} შემთხვევითი ქვიზის გენერატორი`;
             // the <title> in the HTML is the math one (what Google shows); physics gets its own here
             if (subject.id === 'physics') {
-                document.title = 'შექმენი შენი ქვიზი — ფიზიკის ამოცანები, 7–11 კლასი';
+                document.title = 'შექმენი შენი ქვიზი — ფიზიკის ამოცანები, 8–11 კლასი';
                 const d = document.querySelector('meta[name="description"]');
                 if (d) d.content = 'აირჩიე კლასი და ამოცანების რაოდენობა და მიიღე ახალი ფიზიკის ქვიზი წინა წლების ამოცანებიდან, პასუხების მყისიერი შემოწმებით.';
             }
             document.querySelector('.generator-title').textContent = title;
-            document.querySelector('.main-nav .logo').href = pageUrl('classes.html');
 
             function addCheckbox(container, name, value, text, checked) {
                 const label = document.createElement('label');
@@ -133,20 +132,43 @@
                 container.appendChild(label);
             }
 
-            function render(classes) {
+            function render(index) {
+                const classes = Object.keys(index).map(Number).sort((a, b) => a - b);
                 const classContainer = document.getElementById('classCheckboxes');
                 classes.forEach((c, i) => addCheckbox(classContainer, 'class', c, `${c} კლასი`, i === 0));
                 const quizContainer = document.getElementById('quizCheckboxes');
-                for (let i = 1; i <= 5; i++) addCheckbox(quizContainer, 'quiz', i, `${ordinal(i)} ქვიზი`, true);
+                const numbers = grades => new Set(grades.flatMap(g => Object.values(index[g]).flat()));
+                for (const i of [...numbers(classes)].sort((a, b) => a - b)) {
+                    addCheckbox(quizContainer, 'quiz', i, `${ordinal(i)} ქვიზი`, true);
+                }
+                // Keep the student's selections when switching grades. Only grade 12 has quizzes 6 and 7.
+                function updateNumbers() {
+                    const selected = [...classContainer.querySelectorAll('input:checked')].map(c => c.value);
+                    const available = numbers(selected.length ? selected : classes);
+                    quizContainer.querySelectorAll('input').forEach(cb => {
+                        cb.disabled = !available.has(Number(cb.value));
+                        cb.parentElement.style.display = cb.disabled ? 'none' : '';
+                    });
+                }
+                classContainer.querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateNumbers));
+                updateNumbers();
+                document.querySelector('.generate-btn').disabled = false;
             }
 
-            loadQuizIndex()
-                .then(index => render(Object.keys(index).map(Number).sort((a, b) => a - b)))
-                .catch(() => render(subject.id === 'physics' ? [8, 9, 10, 11] : [7, 8, 9, 10, 11, 12]));
+            loadQuizIndex().then(render).catch(() => {
+                const error = document.getElementById('errorMessage');
+                error.textContent = 'ქვიზების სია ვერ ჩაიტვირთა. ';
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.textContent = 'სცადე თავიდან';
+                retry.onclick = () => location.reload();
+                error.appendChild(retry);
+                error.style.display = 'block';
+            });
         })();
     </script>
-    <script src="practice.js?v=10"></script>
-    <script src="rand.js?v=8"></script>
+    <script src="practice.js?v=11"></script>
+    <script src="rand.js?v=9"></script>
     <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

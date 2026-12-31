@@ -57,7 +57,7 @@
       const rows = statsById.get(`${p.g}-${p.y}-${p.q}-${p.n}`) || [];
       (p.t || []).forEach(tid => {
         const info = TagUI.state.topic.get(tid);
-        if (!info || !info.parent) return;              // only topics on the map (leaves of data/tags.json)
+        if (!info || info.children.length) return;              // only topics on the map (leaves of data/tags.json)
         let t = topics.get(tid);
         if (!t) topics.set(tid, t = { id: tid, problems: [], total: 0, solved: 0, answers: 0, right: 0 });
         // this problem's answers that count for this topic

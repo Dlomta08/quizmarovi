@@ -82,7 +82,7 @@
     // question text is HTML from our own quiz files (same as on the quiz page)
     const q = document.createElement("div");
     q.className = "mistake-q";
-    q.innerHTML = (p.in ? `<div>${p.in}</div>` : "") + p.x;
+    q.innerHTML = (p.in ? `<div>${quizHTML(p.in)}</div>` : "") + quizHTML(p.x);
     if (p.i) {
       const img = document.createElement("img");
       img.src = p.i;
@@ -164,5 +164,6 @@
     return;
   }
   QuizAuth.ready.then(show);
+  window.addEventListener("pageshow", e => { if (e.persisted) show(); });
   QuizAuth.onChange(() => show());       // logged in / out on this page
 })();
