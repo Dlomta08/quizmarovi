@@ -55,7 +55,8 @@ function watchErrors(page) {
   const errors = [];
   page.on('console', m => {
     if (m.type() !== 'error' && !(m.type() === 'warning' && m.text().startsWith('KaTeX'))) return;
-    if (/_vercel|supabase|Failed to load resource/i.test(m.text())) return;
+    // status=2152398850: Firefox cancelled a font download because the test left the page (NS_BINDING_ABORTED)
+    if (/_vercel|downloadable font: download failed.*status=2152398850|supabase|Failed to load resource/i.test(m.text())) return;
     errors.push(m.text());
   });
   page.on('pageerror', e => errors.push(String(e)));

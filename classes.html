@@ -27,20 +27,20 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="theme.css?v=48">
+    <link rel="stylesheet" href="theme.css?v=49">
     <link rel="icon" type="image/png" href="paper.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#fbfaf3">
-    <script src="darkmode.js?v=9"></script>
-    <script src="nav.js?v=11" defer></script>
+    <script src="darkmode.js?v=10"></script>
+    <script src="nav.js?v=12" defer></script>
     <script src="festive.js?v=1" defer></script>
     <!-- student accounts (optional login): library, project config, header widget -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
     <script src="supabase-config.js?v=6" defer></script>
-    <script src="auth.js?v=16" defer></script>
-    <script src="cloud.js?v=10" defer></script>
-    <script src="subjects.js?v=9"></script>
+    <script src="auth.js?v=17" defer></script>
+    <script src="cloud.js?v=11" defer></script>
+    <script src="subjects.js?v=10"></script>
     <script src="feedback.js?v=8" defer></script>
     <script src="notice.js?v=8" defer></script>
 </head>
@@ -169,15 +169,19 @@
             extras.appendChild(random);
         }
 
-        function render(index) {
+        function renderGrades(index) {
+            grid.replaceChildren();
             const grades = Object.keys(index).map(Number).sort((a, b) => a - b);
             const showProgress = grades.some(g => Object.keys(index[g]).some(y => index[g][y].some(q => quizDone(g, y, q))));
             grades.forEach(g => grid.appendChild(gradeNote(g, index[g], showProgress)));
-            renderExtras();
         }
 
         loadQuizIndex()
-            .then(render)
+            .then(index => {
+                renderGrades(index);
+                renderExtras();
+                window.addEventListener("pageshow", e => { if (e.persisted) renderGrades(index); });
+            })
             .catch(() => {
                 const fallback = subject.id === "physics" ? [8, 9, 10, 11] : [7, 8, 9, 10, 11, 12];
                 fallback.forEach(g => {

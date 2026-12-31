@@ -1,7 +1,8 @@
 const root = document.documentElement;
 
 function applyTheme() {
-    const savedTheme = localStorage.getItem('theme');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch { return; }
     // The light notebook is the default; dark (chalkboard) only when the student chose it with the toggle.
     root.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
 }
@@ -25,12 +26,6 @@ document.addEventListener('click', (e) => {
     history.back();
 });
 
-window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-        applyTheme();
-    }
-});
-
 document.addEventListener('DOMContentLoaded', () => {
     const toggleButton = document.getElementById('toggle-dark');
     if (!toggleButton) return;
@@ -48,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateTheme(isDark) {
         root.setAttribute('data-theme', isDark ? 'dark' : 'light');
         showSwitch(isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch { /* this page only */ }
         if (isDark) {                       // the lamp light fades in once (theme.css .lamp-turning-on)
             root.classList.add('lamp-turning-on');
             setTimeout(() => root.classList.remove('lamp-turning-on'), 950);
@@ -56,6 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     showSwitch(root.getAttribute('data-theme') === 'dark');
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            applyTheme();
+            showSwitch(root.getAttribute('data-theme') === 'dark');
+        }
+    });
 
     toggleButton.addEventListener('click', () => {
         const isDark = root.getAttribute('data-theme') === 'dark';

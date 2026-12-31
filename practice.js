@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  // Loads one quiz file and returns its quizData array (or null). Same approach as rand.js.
+  // Loads one quiz file in its own scope (physics files declare const quizData).
   async function loadQuizScript(path) {
     try {
       const res = await fetch(path);
@@ -68,21 +68,31 @@
     }).filter(Boolean);
     if (!quiz.length) throw new Error("no problems loaded");
 
-    // same storage as rand.js, plus where to go back to
-    Object.keys(sessionStorage).filter(k => k.startsWith("sim-state:/random-quiz")).forEach(k => sessionStorage.removeItem(k));
-    sessionStorage.setItem("randomQuizData", JSON.stringify(quiz));
-    sessionStorage.setItem("randomQuizConfig", JSON.stringify({
+    openQuiz(quiz, {
       subject: physics ? "physics" : "math",
       classes: [...new Set(quiz.map(q => Number(q.origin.class)))].sort((a, b) => a - b),
       totalAvailable: opts.totalAvailable || quiz.length,
       back: opts.back || "index.html",
       title: opts.title,                 // optional heading, e.g. "შეცდომების გამეორება"
       topic: opts.topic,                 // topic map practice: answers count only for this topic
-      daily: opts.daily === true,        // daily problem: the first answer of the day is kept (progress.js)
-    }));
-    // subjects.js reads the subject from the URL: physics tags, and no saving under math problem ids
-    location.href = physics ? "random-quiz.html?subject=physics" : "random-quiz.html";
+    });
   }
 
-  window.QuizPractice = { start, loadQuizScript, standalone };
+  // Both generators reuse the same URL. A failed write (e.g. quota) must leave the
+  // previous questions, subject and running simulation together.
+  function openQuiz(quiz, config) {
+    const oldConfig = sessionStorage.getItem("randomQuizConfig");
+    sessionStorage.setItem("randomQuizConfig", JSON.stringify(config));
+    try {
+      sessionStorage.setItem("randomQuizData", JSON.stringify(quiz));
+    } catch (err) {
+      if (oldConfig === null) sessionStorage.removeItem("randomQuizConfig");
+      else sessionStorage.setItem("randomQuizConfig", oldConfig);
+      throw err;
+    }
+    Object.keys(sessionStorage).filter(k => k.startsWith("sim-state:/random-quiz")).forEach(k => sessionStorage.removeItem(k));
+    location.href = config.subject === "physics" ? "random-quiz.html?subject=physics" : "random-quiz.html";
+  }
+
+  window.QuizPractice = { start, openQuiz, loadQuizScript, standalone };
 })();

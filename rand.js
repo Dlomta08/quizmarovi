@@ -7,11 +7,8 @@ function toggleAllClasses() {
     });
 }
 
-
-
-
 function toggleAllQuizzes() {
-    const checkboxes = document.querySelectorAll('input[name="quiz"]');
+    const checkboxes = document.querySelectorAll('input[name="quiz"]:enabled');
     const allChecked = Array.from(checkboxes).every(cb => cb.checked);
     checkboxes.forEach(cb => {
         cb.checked = !allChecked;
@@ -22,24 +19,6 @@ function toggleAllQuizzes() {
 // Subject comes from the URL (?subject=physics) via subjects.js.
 const RANDOM_SUBJECT = window.QuizSite.subject.id;
 const QUIZ_BASE_DIR = window.QuizSite.subject.dir;
-
-// Loads one quiz file and returns its quizData array (or null).
-// Files are fetched and run in their own scope instead of being added as <script> tags,
-// because physics files declare `const quizData`, which can't be declared twice on one page.
-async function loadQuizScript(path) {
-    try {
-        const res = await fetch(path);
-        if (!res.ok) return null;
-        const source = (await res.text())
-            .replace(/^﻿/, '')
-            .replace(/^\s*(?:const|let|var)\s+quizData\s*=/m, 'quizData =');
-        const data = new Function('let quizData;\n' + source + '\n;return quizData;')();
-        return Array.isArray(data) ? data : null;
-    } catch (err) {
-        console.warn(`Failed to load ${path}:`, err);
-        return null;
-    }
-}
 
 // Unbiased Fisher–Yates shuffle (returns a new array).
 function shuffle(array) {
@@ -60,11 +39,11 @@ async function generateQuiz() {
     loadingDiv.style.display = 'none';
 
     const classes = Array.from(document.querySelectorAll('input[name="class"]:checked')).map(cb => cb.value);
-    const quizNumbers = Array.from(document.querySelectorAll('input[name="quiz"]:checked')).map(cb => cb.value);
-    const problemCount = parseInt(document.getElementById('problemCount').value);
+    const quizNumbers = Array.from(document.querySelectorAll('input[name="quiz"]:enabled:checked')).map(cb => cb.value);
+    const problemCount = document.getElementById('problemCount').valueAsNumber;
 
-    if (classes.length === 0 || quizNumbers.length === 0 || isNaN(problemCount) || problemCount < 1 || problemCount > 100){
-        errorDiv.textContent = 'გთხოვთ შეავსოთ ყველა ველი და აირჩიოთ მინიმუმ 1 და მაქსიმუმ 100 ამოცანა.';
+    if (!classes.length || !quizNumbers.length || !Number.isInteger(problemCount) || problemCount < 1 || problemCount > 100) {
+        errorDiv.textContent = 'აირჩიეთ კლასი და ქვიზი. ამოცანების რაოდენობა უნდა იყოს მთელი რიცხვი 1-დან 100-მდე.';
         errorDiv.style.display = 'block';
         return;
     }
@@ -92,7 +71,7 @@ async function generateQuiz() {
     const results = await Promise.all(
         paths.map(async ({path, meta}) => {
             try {
-                const data = await loadQuizScript(path);
+                const data = await QuizPractice.loadQuizScript(path);
                 if (data) {
                     return data.map((p, k) => ({
                         // with its group's shared statement (and picture), see practice.js
@@ -125,16 +104,8 @@ async function generateQuiz() {
     const selectedProblems = shuffled.slice(0, Math.min(problemCount, allProblems.length));
 
     try {
-        // A new random quiz has the same URL as the previous one, so drop any unfinished
-        // simulation progress saved for it (see SIM_STATE_KEY in quiz.js).
-        Object.keys(sessionStorage)
-            .filter(k => k.startsWith('sim-state:/random-quiz'))
-            .forEach(k => sessionStorage.removeItem(k));
-        sessionStorage.setItem('randomQuizData', JSON.stringify(selectedProblems));
         const config = { subject: RANDOM_SUBJECT, classes, quizNumbers, totalAvailable: allProblems.length };
-        sessionStorage.setItem('randomQuizConfig', JSON.stringify(config));
-        // the subject in the URL too: subjects.js then loads physics tags, and quiz.js saves no physics answers
-        window.location.href = RANDOM_SUBJECT === 'math' ? 'random-quiz.html' : `random-quiz.html?subject=${RANDOM_SUBJECT}`;
+        QuizPractice.openQuiz(selectedProblems, config);
     } catch (e) {
         errorDiv.textContent = 'მონაცემების შენახვისას მოხდა შეცდომა.';
         errorDiv.style.display = 'block';

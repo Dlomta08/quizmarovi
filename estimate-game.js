@@ -189,9 +189,8 @@ function render() {
   if (!open) return showEnd();
 
   const input = box.querySelector("#efInput");
-  const saved = sessionStorage.getItem(`estimate:${puzzle.id}`);
-  if (saved) input.value = saved;
-  input.addEventListener("input", () => { read(); try { sessionStorage.setItem(`estimate:${puzzle.id}`, input.value); } catch (e) { /* */ } });
+  try { input.value = sessionStorage.getItem(G.draftKey("estimate", puzzle.id)) || ""; } catch { /* storage blocked */ }
+  input.addEventListener("input", () => { read(); try { sessionStorage.setItem(G.draftKey("estimate", puzzle.id), input.value); } catch (e) { /* */ } });
   input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
   box.querySelector(".ef-ex").addEventListener("click", e => {
     const c = e.target.closest("code");
@@ -230,7 +229,7 @@ async function submit() {
     if (res.error === "finished" || res.error === "closed") { finished = res.error === "finished"; closed = res.error === "closed"; render(); }
     return;
   }
-  try { sessionStorage.removeItem(`estimate:${puzzle.id}`); } catch (e) { /* */ }
+  try { sessionStorage.removeItem(G.draftKey("estimate", puzzle.id)); } catch (e) { /* */ }
   finished = true;
   given = value;
   points = res.points || 0;

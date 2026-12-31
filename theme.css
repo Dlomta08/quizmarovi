@@ -612,6 +612,8 @@ html body .option-chip {
   margin: .3rem .6rem .3rem 0 !important;
 }
 html body .option-chip:hover { transform: none; border-color: rgba(var(--primary-rgb), .45) !important; }
+html body #quizForm .answered .option-chip { cursor: default; }   /* graded: the answers no longer react (quiz.js) */
+html body #quizForm .answered .option-chip:hover { border-color: transparent !important; }
 .chip-ripple { display: none; }
 .opt-letter {
   flex: none; width: 36px; height: 36px; border: 2px solid var(--line); border-radius: 50%; background: var(--card-bg);

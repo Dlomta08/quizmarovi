@@ -43,7 +43,8 @@
 
   // The page's parameters: from a generated page (window.QUIZ_PAGE) or from the query string.
   const params = new URLSearchParams(window.QUIZ_PAGE || location.search);
-  const asked = SUBJECTS[params.get("subject")];
+  const requested = params.get("subject");
+  const asked = Object.keys(SUBJECTS).includes(requested) ? SUBJECTS[requested] : null;   // not "constructor" etc.
   const subject = SUBJECTS[window.SITE_SUBJECT] || (asked && !asked.theoryOnly ? asked : SUBJECTS.math);
 
   // theme.css switches the ink colour (blue maths, green physics) from this attribute.

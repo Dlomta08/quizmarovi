@@ -39,7 +39,8 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorag
 
 function watchErrors(page) {
   const errors = [];
-  page.on('console', m => { if (m.type() === 'error' && !/_vercel|Failed to load resource/i.test(m.text())) errors.push(m.text()); });
+  // status=2152398850: Firefox cancelled a font download because the test left the page (NS_BINDING_ABORTED)
+  page.on('console', m => { if (m.type() === 'error' && !/_vercel|downloadable font: download failed.*status=2152398850|Failed to load resource/i.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
   return errors;
 }

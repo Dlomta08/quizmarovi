@@ -3,7 +3,6 @@ let timerInterval;
 let timeLeft = 3 * 60 * 60;
 let simulationMode = false;
 const variantebi = ["ა) ", "ბ) ", "გ) ", "დ) ", "ე) ", "ვ) "];
-const selectionFadeTimers = new WeakMap();
 
 /**
  * Typesets the math inside `nodes`. MathJax loads async, and until it has started
@@ -465,7 +464,7 @@ function askAnswerChange(qNumber, fromIdx, toIdx) {
     back.addEventListener("click", e => { if (e.target === back) close(false); });
     document.addEventListener("keydown", onKey, true);
     document.body.appendChild(back);
-    answerChangeOpen = back;
+    answerChangeOpen = () => close(false);
     // "გაუქმება" has the focus: a stray Enter keeps the old answer
     back.querySelector(".ans-change-no").focus({ preventScroll: true });
   });
@@ -513,17 +512,36 @@ function removeFloatingTimer(){
 }
 
 /* ===== Simulation progress saved in sessionStorage (survives a page refresh) ===== */
-// One entry per quiz page (URL), shaped like { endTime: <ms timestamp>, answers: { "<question index>": <option index> } }.
-// A generated quiz page (/quiz/9/2024-25/3) uses the same key as quiz.html?class=9&year=2024-25&number=3,
-// so class-quizzes.html can read the class/year/number out of it either way.
-const SIM_STATE_KEY = "sim-state:" +
-  (window.QUIZ_PAGE ? "/quiz.html?" + new URLSearchParams(window.QUIZ_PAGE) : location.pathname + location.search);
+// Key regular quizzes by identity, including on legacy links with reordered or extra parameters.
+// Keep the query string format read by class-quizzes.html.
+const SIM_STATE_KEY = (() => {
+  const { subject, params } = QuizSite;
+  const p = new URLSearchParams();
+  if (subject.id === "physics") p.set("subject", "physics");
+  const random = /\/random-quiz(?:\.html)?$/.test(location.pathname);
+  if (!random) {
+    for (const name of ["class", "year", "number"]) p.set(name, params.get(name));
+  }
+  const query = p.toString();   // not p.size: older browsers lack it, and every quiz would share one key
+  return "sim-state:" + (random ? "/random-quiz" : "/quiz.html") + (query ? "?" + query : "");
+})();
 let simState = null;
 
 function loadSimState() {
   try {
-    const s = JSON.parse(sessionStorage.getItem(SIM_STATE_KEY));
-    return s && typeof s.endTime === "number" ? s : null;
+    const oldKey = "sim-state:" + location.pathname + location.search;
+    const raw = sessionStorage.getItem(SIM_STATE_KEY) ?? sessionStorage.getItem(oldKey);
+    const s = JSON.parse(raw);
+    if (!Number.isFinite(s?.endTime)) return null;
+    if (oldKey !== SIM_STATE_KEY && !window.QUIZ_PAGE) {
+      try {
+        sessionStorage.setItem(SIM_STATE_KEY, raw);
+        sessionStorage.removeItem(oldKey);
+      } catch { /* still resume if the storage quota is full */ }
+    }
+    if (!s.answers || typeof s.answers !== "object" || Array.isArray(s.answers)) s.answers = {};
+    if (!s.hints || typeof s.hints !== "object" || Array.isArray(s.hints)) s.hints = {};
+    return s;
   } catch { return null; }
 }
 function saveSimState() {
@@ -539,14 +557,14 @@ function clearSimState() {
 function restoreSimAnswers() {
   if (!simState) return;
   Object.entries(simState.hints || {}).forEach(([qi, level]) => {
-    if (hintControls[Number(qi)]) hintControls[Number(qi)].restore(level);
+    if (Number.isInteger(level) && level > 0) hintControls[Number(qi)]?.restore(level);
   });
   if (!simState.answers) return;
   const form = document.getElementById("quizForm");
   const fieldsets = form.querySelectorAll("fieldset");
   Object.entries(simState.answers).forEach(([qi, optIdx]) => {
     const fs = fieldsets[Number(qi)];
-    if (!fs) return;
+    if (!fs || !Number.isInteger(optIdx)) return;
     const label = fs.querySelector(`label.option-chip[data-index="${optIdx}"]`);
     if (!label) return;
     label.classList.add("selected");
@@ -560,20 +578,22 @@ function restoreSimAnswers() {
 // Called when the page has loaded (random-quiz.html, where quizData is set inline) and by
 // quiz.html right after its quiz data file arrives. Safe to call more than once.
 function resumeSavedSimulation() {
-  const saved = loadSimState();
-  if (!saved || typeof quizData === "undefined" || !Array.isArray(quizData)) return;
+  if (typeof quizData === "undefined" || !Array.isArray(quizData)) return;
   const modeSel = document.getElementById("mode-selection");
   const form = document.getElementById("quizForm");
   if (!modeSel || !form || form.style.display === "block") return;
+  const saved = loadSimState();
+  if (!saved) return;
   if (!quizData.some(q => q.options && q.options.length)) { clearSimState(); return; }   // open questions only
   startQuiz(true, saved);
 }
 window.addEventListener("load", resumeSavedSimulation);
 
 function startQuiz(withTimer, savedState) {
+  const quizForm = document.getElementById("quizForm");
+  if (!quizForm || quizForm.style.display === "block" || typeof quizData === "undefined") return;
   simulationMode = withTimer;
   document.getElementById("mode-selection").style.display = "none";
-  const quizForm = document.getElementById("quizForm");
   quizForm.style.display = "block";
   renderQuiz();
 
@@ -581,7 +601,6 @@ function startQuiz(withTimer, savedState) {
   if (withTimer) {
     if (savedState) {
       simState = savedState;
-      if (!simState.answers) simState.answers = {};
     } else {
       const customMinutesInput = document.getElementById("customTime");
       let customMinutes = 180;
@@ -600,7 +619,8 @@ function startQuiz(withTimer, savedState) {
     // Time is computed from the saved end time, so it stays correct across refreshes
     // and doesn't drift when the tab is in the background.
     const tick = () => {
-      timeLeft = Math.max(0, Math.round((simState.endTime - Date.now()) / 1000));
+      if (!simState) return;
+      timeLeft = Math.max(0, Math.ceil((simState.endTime - Date.now()) / 1000));
       updateTimerDisplay();
       if (timeLeft <= 0) {
         clearInterval(timerInterval);
@@ -608,10 +628,8 @@ function startQuiz(withTimer, savedState) {
         document.getElementById("quizForm").requestSubmit();
       }
     };
-    timeLeft = Math.max(0, Math.round((simState.endTime - Date.now()) / 1000));
-    updateTimerDisplay();
     timerInterval = setInterval(tick, 1000);
-    if (timeLeft <= 0) setTimeout(tick, 0);
+    tick();
   } else {
     if (pageTimerEl) {
       pageTimerEl.style.display = "none";
@@ -665,7 +683,7 @@ function addRipple(el, x, y, color){
 let hintControls = [];
 let hintUsed = [];
 // Standard mode: the first option clicked per question (that's the answer that counts).
-// Clicking other options afterwards only highlights them and must not change the score.
+// Clicking other options afterwards must not change the recorded choice or score.
 let firstAnswers = [];
 
 // The answer that is graded for question i (index of the option, or null if unanswered).
@@ -709,10 +727,10 @@ function saveResult(q, i, idx, isCorrect, seconds) {
   const pid = problemIdFor(q, i);
   if (!pid) return null;
   QuizProgress.record(pid, isCorrect);
-  // daily problem (random-quiz.html sets window.DAILY_PROBLEM): keep the first answer of the day
-  if (window.DAILY_PROBLEM && QuizProgress.recordDailyFirst) QuizProgress.recordDailyFirst(pid, isCorrect);
-  // window.PRACTICE_TOPIC is set by random-quiz.html for topic practice from the topic map
-  if (window.QuizCloud) QuizCloud.recordAttempt(pid, idx, isCorrect, seconds, window.PRACTICE_TOPIC || null);
+  // The quiz can open before the deferred account scripts finish loading.
+  const send = () => window.QuizCloud?.recordAttempt(pid, idx, isCorrect, seconds, window.PRACTICE_TOPIC || null);
+  if (window.QuizCloud) send();
+  else if (document.readyState !== "complete") document.addEventListener("DOMContentLoaded", send, { once: true });
   return pid;
 }
 
@@ -886,13 +904,13 @@ function renderQuiz(){
     if (quizData.length > 0 && typeof quizData[i].intro === "string" && quizData[i].intro.trim() !== "") {
       const introDiv = document.createElement("div");
       introDiv.className = "introduction";
-      introDiv.innerHTML = quizData[i].intro;
+      introDiv.innerHTML = quizHTML(quizData[i].intro);
       form.appendChild(introDiv);
     }
     if (quizData.length > 0 && typeof quizData[i].task === "string" && quizData[i].task.trim() !== "") {
       const taskDiv = document.createElement("div");
       taskDiv.className = "task";
-      taskDiv.innerHTML = quizData[i].task;
+      taskDiv.innerHTML = quizHTML(quizData[i].task);
       form.appendChild(taskDiv);
     }
     if (typeof q.warning === "string" && q.warning.trim() !== "") {
@@ -906,7 +924,7 @@ function renderQuiz(){
     contentWrapper.className = "quiz-question-wrapper";
 
     const legend = document.createElement("legend");
-    legend.innerHTML = `<strong>${i + 1}.</strong><br>${q.question}`;
+    legend.innerHTML = `<strong>${i + 1}.</strong><br>${quizHTML(q.question)}`;
     contentWrapper.appendChild(legend);
 
     if (q.image) {
@@ -1054,8 +1072,6 @@ function renderQuiz(){
     function selectPersistent(selectedIdx, clickEvent){
       fieldset.querySelectorAll("label.option-chip").forEach(l => {
         l.classList.remove("selected","pop");
-        const pending = selectionFadeTimers.get(l);
-        if (pending) { clearTimeout(pending); selectionFadeTimers.delete(l); }
       });
       const selectedLabel = fieldset.querySelector(`label.option-chip[data-index="${selectedIdx}"]`);
       if (selectedLabel){
@@ -1077,34 +1093,6 @@ function renderQuiz(){
       }
     }
 
-    function selectOnly(selectedIdx, clickEvent){
-      fieldset.querySelectorAll("label.option-chip").forEach(l => {
-        l.classList.remove("selected","pop");
-        const pending = selectionFadeTimers.get(l);
-        if (pending) { clearTimeout(pending); selectionFadeTimers.delete(l); }
-      });
-
-      const selectedLabel = fieldset.querySelector(`label.option-chip[data-index="${selectedIdx}"]`);
-      if (selectedLabel){
-        selectedLabel.classList.add("selected","pop");
-        const radio = selectedLabel.querySelector('input[type="radio"]');
-        if (radio) radio.checked = true;
-
-        if (clickEvent){
-          const rect = selectedLabel.getBoundingClientRect();
-          const x = clickEvent.clientX - rect.left;
-          const y = clickEvent.clientY - rect.top;
-          addRipple(selectedLabel, x, y, "rgba(67,97,238,.3)");
-        }
-
-        const fadeId = setTimeout(() => {
-          selectedLabel.classList.remove("selected");
-          selectionFadeTimers.delete(selectedLabel);
-        }, 200);
-        selectionFadeTimers.set(selectedLabel, fadeId);
-      }
-    }
-
     q.options.forEach((opt, j) => {
       const label = document.createElement("label");
       label.classList.add("option-chip");
@@ -1123,16 +1111,15 @@ function renderQuiz(){
         const formEl = document.getElementById("quizForm");
         const isFinished = () => formEl && formEl.classList.contains("finished");
 
-        if (isFinished() || fieldset.classList.contains("answered")) {
-          radio.checked = true;
-          selectOnly(j, clickEvent);
-        } else if (simulationMode) {
+        if (isFinished() || fieldset.classList.contains("answered")) return;
+        if (simulationMode) {
+          if (!simState || Date.now() >= simState.endTime) return;
           // changing an answer already chosen asks first (askAnswerChange)
           const cur = fieldset.querySelector('input[type="radio"]:checked');
           const curIdx = cur ? parseInt(cur.value, 10) : null;
           if (curIdx == null || curIdx === j) { selectPersistent(j, clickEvent); return; }
           askAnswerChange(i + 1, curIdx, j).then(ok => {
-            if (ok && !isFinished()) selectPersistent(j, clickEvent);   // the time may have run out meanwhile
+            if (ok && !isFinished() && simState && Date.now() < simState.endTime) selectPersistent(j, clickEvent);
           });
         } else {
           radio.checked = true;
@@ -1184,7 +1171,7 @@ function renderQuiz(){
       });
       const body = document.createElement("div");
       body.className = "solution-body";
-      body.innerHTML = q.solution;
+      body.innerHTML = quizHTML(q.solution);
       sol.append(summary, body);
       foot.appendChild(sol);
     }
@@ -1236,7 +1223,8 @@ function renderQuiz(){
     } catch {}
   }
 
-  let isMarkedDone = localStorage.getItem(doneKey) === "true";
+  let isMarkedDone = false;
+  try { isMarkedDone = localStorage.getItem(doneKey) === "true"; } catch {}
   if (isMarkedDone) {
     tickSpan.textContent = "✔";
     markDoneBtn.classList.add("is-done");
@@ -1244,14 +1232,19 @@ function renderQuiz(){
   }
 
   markDoneBtn.addEventListener("click", () => {
+    try {
+      if (isMarkedDone) localStorage.removeItem(doneKey);
+      else localStorage.setItem(doneKey, "true");
+    } catch {
+      alert("შედეგი ვერ შეინახა. შეამოწმე ბრაუზერის მეხსიერების პარამეტრები.");
+      return;
+    }
     isMarkedDone = !isMarkedDone;
     if (isMarkedDone) {
-      localStorage.setItem(doneKey, "true");
       tickSpan.textContent = "✔";
       markDoneBtn.classList.add("is-done");
       markDoneBtn.textContent = "ქვიზი მონიშნულია";
     } else {
-      localStorage.removeItem(doneKey);
       tickSpan.textContent = "";
       markDoneBtn.classList.remove("is-done");
       markDoneBtn.textContent = "ქვიზის გაკეთებულად მონიშვნა";
@@ -1278,6 +1271,8 @@ function renderQuiz(){
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (form.classList.contains("finished")) return;
+    if (answerChangeOpen) answerChangeOpen();
     if (timerInterval) clearInterval(timerInterval);
 
     const resultBox = document.getElementById("result");
@@ -1355,7 +1350,7 @@ function renderQuiz(){
     form.classList.add("finished");
     updateQuizProgress();
 
-    if (simulationMode) form.querySelector("button[type='submit']").disabled = true;
+    submitBtn.disabled = true;
     removeFloatingTimer();
     typesetMath([form]);
   });

@@ -135,6 +135,7 @@
           render(p, subject);
         })
         .catch(e => {
+          if (rowId({ g, y, q, n }, subject) !== problemId) return;
           console.error(e);
           body.innerHTML = `<p>ამოცანა ვერ მოიძებნა.</p><button type="button" class="bd-pill" data-pick>სხვა ამოცანის არჩევა</button>`;
         });
@@ -144,11 +145,11 @@
       const body = $("bdProblemBody");
       solLoaded = false;
       body.innerHTML =
-        `<div class="bd-question">${p.in ? `<div class="bd-intro">${p.in}</div>` : ""}${p.x}</div>` +
+        `<div class="bd-question">${p.in ? `<div class="bd-intro">${quizHTML(p.in)}</div>` : ""}${quizHTML(p.x)}</div>` +
         (p.i ? `<button type="button" class="bd-image" data-zoom title="გადიდება"><img src="${esc(p.i)}" alt="${p.n}-ე ამოცანის ნახაზი">` +
           `<span class="bd-zoom-ic"><i class="fas fa-expand" aria-hidden="true"></i></span></button>` : "") +
         (p.o && p.o.length
-          ? `<ul class="bd-options">${p.o.map((o, i) => `<li><b>${LETTERS[i] || i + 1})</b> ${o}</li>`).join("")}</ul>`
+          ? `<ul class="bd-options">${p.o.map((o, i) => `<li><b>${LETTERS[i] || i + 1})</b> ${quizHTML(o)}</li>`).join("")}</ul>`
           : "") +
         `<div class="bd-actions">` +
         `<button type="button" class="bd-pill" id="bdSolBtn" aria-expanded="false" aria-controls="bdSolution"><i class="fas fa-check" aria-hidden="true"></i> პასუხი და ამოხსნა</button>` +
@@ -173,8 +174,8 @@
         if (!src) { out.innerHTML = `<p>ამოხსნა ვერ ჩაიტვირთა.</p>`; return; }
         const right = [].concat(src.correct).filter(i => Number.isInteger(i) && p.o && p.o[i] !== undefined);
         out.innerHTML =
-          (right.length ? `<p><strong>სწორი პასუხი:</strong> ${right.map(i => `${LETTERS[i]}) ${p.o[i]}`).join("; ")}</p>` : "") +
-          (src.solution ? `<div>${src.solution}</div>` : right.length ? "" : `<p>ამ ამოცანას ამოხსნა არ აქვს.</p>`);
+          (right.length ? `<p><strong>სწორი პასუხი:</strong> ${right.map(i => `${LETTERS[i]}) ${quizHTML(p.o[i])}`).join("; ")}</p>` : "") +
+          (src.solution ? `<div>${quizHTML(src.solution)}</div>` : right.length ? "" : `<p>ამ ამოცანას ამოხსნა არ აქვს.</p>`);
         typeset([out]);
         setTimeout(() => { out.scrollIntoView({ block: "nearest", behavior: "smooth" }); edge(); }, 60);
       }).catch(() => { out.innerHTML = `<p>ამოხსნა ვერ ჩაიტვირთა.</p>`; });
@@ -214,7 +215,7 @@
     let subject = "math";        // the picker's subject (math / physics switch); rows and tags are that subject's
     const sorted = {};           // subject -> its rows, sorted and with search text
     const f = { q: "", grade: 0, area: "", topic: "", unsolved: false };
-    const plain = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const plain = s => quizHTML(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const norm = s => plain(s).toLowerCase().replace(/[\\${}]/g, "");
 
     function fillTopics() {
@@ -243,7 +244,7 @@
         return `<button type="button" class="bd-prow${id === problemId ? " is-current" : ""}" data-id="${id}">` +
           `<span class="m">${dot}მე-${r.g} კლ. · ${r.y.replace("-", "/")} · ქვიზი ${r.q} · №${r.n}</span>` +
           `<span class="tg">${esc((r.t || []).map(t => tags.names[t] || t).join(", "))}</span>` +
-          `<span class="x">${plain(r.x)}</span></button>`;
+          `<span class="x">${plain(r.x || r.in || "ამოცანა ნახაზზე")}</span></button>`;
       }).join("") + (list.length > shown ? `<button type="button" class="bd-pill bd-more" data-more>მეტის ჩვენება (${list.length - shown})</button>` : "");
       typeset([box]);
     }

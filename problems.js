@@ -375,7 +375,7 @@
 
     const body = document.createElement("div");
     body.className = "pb-question";
-    body.innerHTML = (p.in ? `<div class="pb-intro">${p.in}</div>` : "") + p.x;
+    body.innerHTML = (p.in ? `<div class="pb-intro">${quizHTML(p.in)}</div>` : "") + quizHTML(p.x);
     if (p.i) {
       const img = document.createElement("img");
       img.src = p.i;
@@ -391,7 +391,7 @@
       ol.className = "pb-options-list";
       p.o.forEach((o, i) => {
         const item = document.createElement("li");
-        item.innerHTML = `<span class="pb-letter">${LETTERS[i] || i + 1})</span> ${o}`;
+        item.innerHTML = `<span class="pb-letter">${LETTERS[i] || i + 1})</span> ${quizHTML(o)}`;
         ol.appendChild(item);
       });
       li.appendChild(ol);
@@ -429,6 +429,7 @@
     el.practice.title = quizable
       ? `შემთხვევითი ქვიზი ამ ${quizable} ტესტური ამოცანიდან`
       : "ამ ფილტრებით ტესტური ამოცანა არ არის";
+    window.MathJax?.typesetClear?.([el.list]);
     el.list.textContent = "";
     shown = 0;
     renderFilters();
@@ -452,7 +453,6 @@
     const size = Math.min(Number(el.practiceSize.value) || 10, pool.length);
     const pick = shuffle(pool.slice()).slice(0, size);
 
-    const label = el.practice.innerHTML;
     el.practice.disabled = true;
     el.practice.textContent = "იტვირთება...";
     try {
@@ -461,13 +461,15 @@
     } catch (err) {
       console.error(err);
       alert("ქვიზის შედგენა ვერ მოხერხდა. სცადეთ თავიდან.");
-      el.practice.innerHTML = label;
-      el.practice.disabled = false;
+    } finally {
+      el.practice.innerHTML = practiceLabel;
+      el.practice.disabled = !results.some(p => p.o?.length);
     }
   }
 
   /* ---------------------------------------------------------------- start */
 
+  const practiceLabel = el.practice.innerHTML;
   el.more.addEventListener("click", renderMore);
   el.practice.addEventListener("click", makeQuiz);
   el.clear.addEventListener("click", () => { KINDS.forEach(k => selected[k].clear()); update(); });
@@ -486,18 +488,30 @@
     document.title = "ფიზიკის ამოცანები · ამოცანების ბაზა";
   }
 
+  function readProgress() {
+    const progress = window.QuizProgress ? QuizProgress.all() : {};
+    // physics ids start with "physics-" (progress.js); only this subject's results open "ჩემი შედეგი"
+    hasProgress = Object.keys(progress).some(k => k.startsWith("physics-") === physics);
+    problems.forEach(p => {
+      p.st = window.QuizProgress ? QuizProgress.status(QuizProgress.id(p.g, p.y, p.q, p.n, SUBJECT), progress) : "new";
+    });
+  }
+
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted || !problems.length) return;
+    const count = shown;
+    readProgress();
+    update();
+    while (shown < count && shown < results.length) renderMore();
+  });
+
   Promise.all([
     TagUI.ready.then(t => { tags = t; }),
     fetch(physics ? "data/physics-problems.json" : "data/problems.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))),
   ])
     .then(([, data]) => {
       problems = data;
-      const progress = window.QuizProgress ? QuizProgress.all() : {};
-      // physics ids start with "physics-" (progress.js); only this subject's results open "ჩემი შედეგი"
-      hasProgress = Object.keys(progress).some(k => k.startsWith("physics-") === physics);
-      problems.forEach(p => {
-        p.st = window.QuizProgress ? QuizProgress.status(QuizProgress.id(p.g, p.y, p.q, p.n, SUBJECT), progress) : "new";
-      });
+      readProgress();
       readUrl();
       update();
     })

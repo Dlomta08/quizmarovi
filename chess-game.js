@@ -4,7 +4,7 @@
  * knows the rules here: legal moves, check, promotion. Whether a move is right is decided by the "play" Edge
  * Function (supabase/functions/play/chess-puzzle.mjs): the page sends all the student's own moves so far and
  * gets back "good" + the reply move (no try used), or a try is used. 20 points with no wrong move, 10 after one.
- * The moves so far are kept in sessionStorage chess:<id>, so a reload carries on.
+ * The moves so far are kept in sessionStorage per student and puzzle, so a reload carries on.
  * Demo (localhost, ?gamesdemo=1, add &closed=1 for the closed day): the checking runs in the page.
  */
 (function () {
@@ -82,7 +82,7 @@ function showMessage(text) {
 }
 
 // the moves played so far (sessionStorage), replayed on the board
-const storeKey = () => `chess:${puzzle.id}`;
+const storeKey = () => G.draftKey("chess", puzzle.id);
 function save() {
   try { sessionStorage.setItem(storeKey(), JSON.stringify({ mine, hist })); } catch (e) { /* private mode */ }
 }
@@ -90,7 +90,7 @@ function restore() {
   if (finished || closed) return;
   try {
     const s = JSON.parse(sessionStorage.getItem(storeKey()) || "null");
-    if (!s || !Array.isArray(s.hist)) return;
+    if (!s || !Array.isArray(s.hist) || !Array.isArray(s.mine)) return;
     for (const u of s.hist) if (!move(u)) throw new Error("bad history");
     mine = s.mine; hist = s.hist;
   } catch (e) {

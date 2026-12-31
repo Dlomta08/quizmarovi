@@ -49,12 +49,16 @@
 
   // Current state, shared with the rest of the site through window.QuizAuth.
   const state = { user: null, profile: null };
+  let profileFailed = false;     // the last profile request failed: "unknown", not "no profile yet"
   const listeners = [];
 
   // Today's date in Tbilisi as 'YYYY-MM-DD' (the same "day" the database uses for streaks).
+  // Built from parts: what a locale's own short date looks like differs between browser versions.
+  const dateFormat = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Tbilisi', year: 'numeric', month: '2-digit', day: '2-digit' });
   function tbilisiDate(offsetDays) {
-    const d = new Date(Date.now() + (offsetDays || 0) * 86400000);
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tbilisi' }).format(d);
+    const parts = dateFormat.formatToParts(Date.now() + (offsetDays || 0) * 86400000);
+    const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}`;
   }
 
   // The DB only updates the streak when you solve something, so an old streak may
@@ -72,12 +76,16 @@
       .select('id, username, grade, avatar, xp, current_streak, longest_streak, last_active_date, show_on_leaderboard')
       .eq('id', userId)
       .maybeSingle();            // null (not an error) when the row doesn't exist yet
-    if (error) { console.warn('auth.js: profile load failed', error); return null; }
+    if (error) { console.warn('auth.js: profile load failed', error); return undefined; }
     return data;
   }
 
   async function refreshProfile() {
-    state.profile = state.user ? await loadProfile(state.user.id) : null;
+    const uid = state.user?.id;
+    const profile = uid ? await loadProfile(uid) : null;
+    if (uid !== state.user?.id) return state.profile;
+    profileFailed = profile === undefined;
+    if (!profileFailed) state.profile = profile;   // a failed refresh keeps the profile we had
     render();
     return state.profile;
   }
@@ -468,7 +476,8 @@
     currentMenu = menu;
     slot.append(chip, menu);
 
-    if (!p) openOnboarding(); else closeOnboarding();
+    if (p) closeOnboarding();
+    else if (!profileFailed) openOnboarding();   // no registration window just because the network failed
   }
 
   // ---------------------------------------------------------------- onboarding
@@ -687,6 +696,7 @@
   client.auth.onAuthStateChange((event, session) => {
     const newUser = session ? session.user : null;
     const changed = (newUser && newUser.id) !== (state.user && state.user.id);
+    if (changed) { state.profile = null; profileFailed = false; }
     state.user = newUser;
     // Run outside the callback (Supabase recommends not awaiting other calls inside it).
     if (event === 'INITIAL_SESSION') {
@@ -708,6 +718,7 @@
     ready,                                    // Promise: resolves once we know if someone is logged in
     get user() { return state.user; },
     get profile() { return state.profile; },
+    get profileFailed() { return profileFailed; },   // logged in, but the profile could not be loaded
     isLoggedIn() { return !!state.user; },
     signIn, signOut, refreshProfile,
     openProfile, profileExtra, updateProfile,  // "ჩემი პროფილი" window; class + admin flags; save own row

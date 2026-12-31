@@ -8,8 +8,12 @@
   "use strict";
 
   const demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("gamesdemo");
-  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi" });
-  const today = () => fmt.format(new Date());
+  // YYYY-MM-DD in Tbilisi, built from parts (a locale's own short date differs between browser versions)
+  const fmt = new Intl.DateTimeFormat("en", { timeZone: "Asia/Tbilisi", year: "numeric", month: "2-digit", day: "2-digit" });
+  const today = () => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}`;
+  };
 
   const MESSAGES = {
     not_open: "ეს თამაში ჯერ არ გახსნილა.",
@@ -44,7 +48,7 @@
       client.from("puzzles").select("id, game_id, day, payload").eq("id", id).maybeSingle(),
       client.from("plays").select("tries, finished_at, points, is_correct, last_answer").eq("puzzle_id", id).maybeSingle(),
     ]);
-    if (pz.error) throw pz.error;
+    if (pz.error || pl.error) throw pz.error || pl.error;
     const puzzle = pz.data && pz.data.game_id === gameId ? pz.data : null;
     const closed = !!puzzle && puzzle.day < today();
     if (puzzle && !closed && !demo) closeAtMidnight(puzzle.day);
@@ -59,13 +63,20 @@
     midnightTimer = setInterval(() => { if (today() > day) { clearInterval(midnightTimer); location.reload(); } }, 15000);
   }
 
+  // A shared tab can switch accounts, but a student's draft belongs to their puzzle only.
+  let player = null;
+  const draftKey = (game, id) => `${game}:${demo ? "demo" : player}:${id}`;
+
   // wait for the login; then fn() (again after logging in on the gate card)
   function whenLoggedIn(fn) {
     function start() {
       if (demo) { fn(); return; }
       if (!window.QuizAuth) return;
-      let ran = false;
-      const go = () => { if (!ran && QuizAuth.isLoggedIn()) { ran = true; fn(); } };
+      const go = () => {
+        const uid = QuizAuth.user?.id;
+        if (player && player !== uid) { location.reload(); return; }
+        if (!player && uid) { player = uid; fn(); }
+      };
       QuizAuth.ready.then(go);
       QuizAuth.onChange(go);
     }
@@ -75,5 +86,5 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  window.QuizGame = { call, load, message, whenLoggedIn, esc, today, demo };
+  window.QuizGame = { call, load, message, whenLoggedIn, draftKey, esc, today, demo };
 })();

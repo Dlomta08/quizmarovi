@@ -128,7 +128,9 @@
     return box;
   }
 
+  let latestRequest = 0;
   async function show() {
+    const request = ++latestRequest;
     if (!QuizAuth.isLoggedIn()) { showLoggedOut(); return; }
     note("<p>იტვირთება...</p>");
     try {
@@ -142,6 +144,7 @@
           .then(({ data, error }) => (error ? null : data), () => null),
         TagUI.ready,
       ]);
+      if (request !== latestRequest) return;
       const byId = new Map(problems.map(p => [`${p.g}-${p.y}-${p.q}-${p.n}`, p]));
 
       if (profile) {
@@ -168,6 +171,7 @@
       if (window.QuizBadges) {
         const forBadges = topicStats || stats.map(s => ({ ...s, practice_topic: null }));
         const values = await QuizBadges.fullValues(problems, forBadges, profile);
+        if (request !== latestRequest) return;
         badgeBox = QuizBadges.renderGrid(QuizBadges.compute(values));
         QuizBadges.check(values);
       }
@@ -175,6 +179,7 @@
       content.textContent = "";
       content.append(...[tiles, badgeBox, topicBox(topicRows(topicStats || stats, byId)), duelBox(duels), deleteBox()].filter(Boolean));
     } catch (err) {
+      if (request !== latestRequest) return;
       console.error(err);
       note("<p>ჩატვირთვა ვერ მოხერხდა. სცადე გვერდის განახლება.</p>");
     }
@@ -185,5 +190,6 @@
     return;
   }
   QuizAuth.ready.then(show);
+  window.addEventListener("pageshow", e => { if (e.persisted) show(); });
   QuizAuth.onChange(() => show());
 })();
